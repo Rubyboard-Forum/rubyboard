@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if [[ -n "${DATABASE_URL:-}${PRIMARY_DATABASE_URL:-}${RUBYBOARD_DATABASE_URL:-}" ]]; then
+  echo "Unset external database URLs. Use RUBYBOARD_TEST_DATABASE_URL for PostgreSQL tests." >&2
+  exit 1
+fi
+if [[ -n "${RUBYBOARD_TEST_DATABASE_URL:-}" ]]; then
+  export RAILS_ENV=test
+  bin/rails db:migrate
+fi
+bin/rails zeitwerk:check
+bin/rails test
+RUBYBOARD_ADDONS=harbour,pinboard bin/rails test test/integration/server_addons_test.rb
+bundle exec brakeman --quiet --no-pager
+if [[ -n "${RUBY_ADVISORY_DB:-}" ]]; then
+  bundle exec bundle-audit check --no-update --database "$RUBY_ADVISORY_DB"
+else
+  bundle exec bundle-audit check --update
+fi

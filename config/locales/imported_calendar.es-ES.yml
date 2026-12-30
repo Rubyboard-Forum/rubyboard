@@ -1,0 +1,26 @@
+es-ES:
+  imported_calendar:
+    title: "Calendario importado"
+    audit: "Volver a la revisión de acceso"
+    snapshots: "Calendarios guardados"
+    intro: "Solo los propietarios del foro pueden consultar este archivo. De los eventos solo se muestra el total. Los permisos importados no conceden acceso aquí."
+    status: "Calendario al importar"
+    states:
+      enabled: "Activado"
+      disabled: "Desactivado"
+      unknown: "Desconocido"
+    counts:
+      calendar: "Registros de calendarios"
+      policy: "Registros de permisos"
+      setting: "Ajustes"
+      event: "Eventos"
+      holiday: "Festivos"
+    engines:
+      smf20: "SMF 2.0"
+      smf21: "SMF 2.1"
+      mybb18: "MyBB 1.8"
+    date_key: "Las fechas se muestran tal como se guardaron. Esta versión de SMF usa el año %{year} para los festivos anuales."
+    annual: "Cada %{day} de %{month}"
+    fixed: "Fecha fija"
+    invalid_date: "Fecha no válida"
+    untitled: "Festivo sin título"

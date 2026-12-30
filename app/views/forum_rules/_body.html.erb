@@ -1,0 +1,6 @@
+<% if presentation.fetch("mode") == "link" %>
+  <%= link_to forum_rule_title(presentation), presentation.fetch("link"), rel: "nofollow noreferrer noopener", class: "forum-rule-link" %>
+  <span class="forum-rule-destination"><%= t("forum_rules.external_link") %> · <%= presentation.fetch("link") %></span>
+<% else %>
+  <div class="forum-rule-text"><%= presentation.fetch("body") %></div>
+<% end %>

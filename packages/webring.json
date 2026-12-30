@@ -1,0 +1,15 @@
+{
+  "api": 2,
+  "kind": "plugin",
+  "slug": "webring",
+  "name": "Webring",
+  "version": "1.0.0",
+  "options": {
+    "component": "webring",
+    "hook": "after_forums",
+    "audience": "everyone",
+    "heading": "Sister sites",
+    "text": "",
+    "entries": []
+  }
+}

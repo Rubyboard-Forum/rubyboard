@@ -1,0 +1,36 @@
+<% forums.each do |forum| %>
+  <% readable = @tree.readable?(forum) %>
+  <% summary = @tree.summary(forum) if readable %>
+  <div class="directory-forum">
+    <div class="subject">
+      <%= folder(readable && summary.unread) %>
+      <div>
+        <% if readable %>
+          <strong><%= link_to forum.name, forum %></strong>
+          <% if forum.description.present? %><p><%= forum.description %></p><% end %>
+          <%= render "forums/children", forum: forum %>
+        <% else %>
+          <strong><%= forum.name %></strong>
+          <p><%= t("ui.restricted_access") %></p>
+        <% end %>
+      </div>
+    </div>
+    <% if readable %>
+      <div class="directory-numbers">
+        <span><b><%= number_with_delimiter(summary.topics) %></b> <%= t("club.topics", count: summary.topics) %></span>
+        <span><b><%= number_with_delimiter(summary.posts) %></b> <%= t("club.posts", count: summary.posts) %></span>
+      </div>
+      <div class="directory-last">
+        <% if (post = summary.latest) %>
+          <%= member_avatar(post.member) %>
+          <div>
+            <%= link_to post_path(post), class: "directory-reply", title: t("club.latest", title: post.topic.title) do %><%= post.topic.title %><% end %>
+            <div class="directory-by"><%= author_link(post.member) %> <span>·</span> <%= directory_stamp(post) %></div>
+          </div>
+        <% else %>
+          <%= t("ui.no_posts_yet") %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

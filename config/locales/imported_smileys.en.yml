@@ -1,0 +1,13 @@
+en:
+  imported_smileys:
+    title: "Original SMF smiley list"
+    audit: "Import review"
+    intro: "You can look up the old codes even when image files are missing. File names are shown exactly as saved. This list is private and does not change the editor."
+    copy: "Saved copy"
+    download: "Download the complete list (.jsonl)"
+    all: "All"
+    definition: "Smileys"
+    mapping: "File assignments"
+    setting: "Settings"
+    empty: "This copy has no entries of that kind."
+    position: "Row %{row} · Order %{order} · Hidden flag %{hidden}"

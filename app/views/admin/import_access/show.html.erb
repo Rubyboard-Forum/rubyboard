@@ -1,0 +1,90 @@
+<% content_for :title, "Compare forum access" %>
+<%= render layout: "administration/shell" do %>
+  <h1>Compare forum access</h1>
+  <section class="panel">
+    <h2 class="bar"><%= @source %> · Current permissions</h2>
+    <%= form_with url: admin_import_access_path(@source), method: :get, class: "editor" do |f| %>
+      <div class="acp-inline">
+        <div>
+          <%= f.label :member_name, "Local member name" %>
+          <%= f.text_field :member_name, value: @member&.name, maxlength: 24, required: true, autocomplete: "off" %>
+        </div>
+        <%= f.button "Compare", class: "button", name: nil %>
+      </div>
+      <p class="acp-note">Enter the exact name used on this board. Topic locks and edit limits still apply.</p>
+      <% if @member && !@member_access.signed_in? %>
+        <p role="status"><strong><%= @member.name %> cannot sign in.</strong> Only guest access applies.</p>
+      <% elsif @member_access&.owner? %>
+        <p role="status"><strong><%= @member.name %> is a board owner.</strong> Owners have all six permissions.</p>
+      <% end %>
+      <p class="acp-note"><%= link_to "Back to access review", admin_import_audit_path(@source) %>
+        <% if @member %> · <%= link_to "Guests only", admin_import_access_path(@source) %><% end %>
+      </p>
+    <% end %>
+  </section>
+  <section class="panel usage-panel" id="archived-permissions">
+    <h2 class="bar"><%= t("access_snapshots.title") %></h2>
+    <% if @access_snapshot_counts.any? %>
+      <p><strong><%= t("access_snapshots.count", count: @access_snapshot_counts.values.sum) %></strong> · <%= access_snapshot_engines(@access_snapshot_counts) %></p>
+      <p><%= t("access_snapshots.offline_only") %></p>
+      <p><%= t("access_snapshots.compare") %> <code>bin/forum-move compare-access BEFORE RETURNED</code></p>
+      <p><%= t("access_snapshots.review") %> <code>bin/forum-move review-access PACKAGE FILE</code></p>
+    <% else %>
+      <p><%= t("access_snapshots.empty") %></p>
+    <% end %>
+  </section>
+  <section class="panel usage-panel">
+    <% if @native_engine %>
+      <h2 class="bar"><%= t("access_comparison.title") %></h2>
+      <p><%= link_to t("access_comparison.open", engine: @native_engine), admin_import_access_comparison_path(@source, reader: @member&.name) %></p>
+    <% else %>
+      <h2 class="bar"><%= t("access_rehearsal.title") %></h2>
+      <p><%= link_to t("access_rehearsal.open"), admin_import_access_rehearsal_path(@source) %> · <%= t("access_rehearsal.link_help") %></p>
+    <% end %>
+  </section>
+  <% if @links %>
+    <% rights = Admin::PermissionsController::RIGHTS %>
+    <% @links.each do |original_id, local_id| %>
+      <% forum = @forums[local_id] %>
+      <section class="panel" id="original-forum-<%= original_id %>">
+        <h2 class="bar">Original #<%= original_id %> · <%= forum&.name || "Local forum unavailable" %></h2>
+        <% if forum %>
+          <div class="acp-grid acp-rights-head" aria-hidden="true">
+            <strong>Reader</strong>
+            <% rights.each_value do |label| %><strong><%= label %></strong><% end %>
+          </div>
+          <% @readers.each do |name, access| %>
+            <div class="acp-grid acp-rights">
+              <strong><%= name ? "Member · #{name}" : "Guests" %></strong>
+              <% rights.each do |action, label| %>
+                <% allowed = access.allowed?(forum, action) %>
+                <div class="<%= allowed ? "acp-yes" : "acp-no" %>">
+                  <span><%= label %></span><b><%= allowed ? "Yes" : "No" %></b>
+                </div>
+              <% end %>
+            </div>
+          <% end %>
+          <div class="permission-why">
+            <% @readers.each do |name, access| %>
+              <% why = access.explanation(forum) %>
+              <% if why&.dig(:inherited_from) %>
+                <p><%= name || "Guests" %> · Inherited from <strong><%= @parent_names.fetch(why[:inherited_from]) %></strong>.</p>
+              <% end %>
+              <% if why&.dig(:restricted_rights).present? %>
+                <p><%= name || "Guests" %> · Parent <strong><%= @parent_names.fetch(why[:restricted_by]) %></strong>
+                  blocks <%= why[:restricted_rights].map { |right| rights.fetch(right) }.join(", ") %>.</p>
+              <% end %>
+              <% if access.posting_banned?(forum) %>
+                <p><strong><%= name %> · Active posting ban</strong> in this forum.</p>
+              <% end %>
+            <% end %>
+            <p><%= link_to "Edit permissions", edit_admin_permission_path(forum) %> ·
+              <%= Admin::PermissionsController::MODE_NAMES.fetch(forum.access_mode) %></p>
+          </div>
+        <% end %>
+      </section>
+    <% end %>
+    <%= render "shared/pages", page: @page, pages: @pages, jump_path: admin_import_access_path(@source),
+          filters: (@member ? { member_name: @member.name } : {}) %>
+  <% end %>
+<% end %>

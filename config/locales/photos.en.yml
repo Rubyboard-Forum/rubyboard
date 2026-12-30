@@ -1,0 +1,20 @@
+en:
+  photos:
+    title: My photos
+    explanation: Only photos on your own readable posts appear here. Photos on hidden posts still count towards your allowance. You can change or remove a photo while its post is open for editing.
+    sort: Sort by
+    newest: Newest first
+    largest: Largest first
+    none: No photos to show. Choose “Add a photo” when you write a topic or reply.
+    manage: Manage photo
+    edit: Edit description
+    description_help: "Describe what someone would miss if they couldn’t see the photo. Use one line, up to %{limit} characters."
+    save: Save description
+    updated: Description saved.
+    changed: "Someone changed the description. Review your version before saving again. Current description — %{current}"
+    changed_remove: The photo has changed. Check it again before removing it.
+    confirm: "Permanently remove “%{description}” from this post? This cannot be undone."
+    delete: Yes, remove photo
+    added: Photo added.
+    removed: Photo removed.
+    invalid: Enter a one-line description between 1 and 250 characters.

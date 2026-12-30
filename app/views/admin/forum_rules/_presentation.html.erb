@@ -1,0 +1,6 @@
+<p><strong><%= forum_rule_title(presentation) %></strong> · <%= t("forum_rules.modes.#{presentation.fetch('mode')}") %></p>
+<% if presentation.fetch("mode") == "link" %>
+  <p class="forum-rule-text"><%= presentation.fetch("link") %></p>
+<% else %>
+  <div class="forum-rule-text"><%= presentation.fetch("body") %></div>
+<% end %>

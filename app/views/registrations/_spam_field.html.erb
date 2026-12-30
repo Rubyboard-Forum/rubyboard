@@ -1,0 +1,7 @@
+<% spam = SpamSetting.current %>
+<% if spam.enabled? && spam.signup_honeypot? %>
+  <div hidden>
+    <%= f.label :registration_note, t("spam_members.honeypot_label") %>
+    <%= f.text_field :registration_note, tabindex: -1, autocomplete: "off", value: "" %>
+  </div>
+<% end %>

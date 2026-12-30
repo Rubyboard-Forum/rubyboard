@@ -1,0 +1,59 @@
+<% content_for :title, t("moderation_forms.organise") %>
+<div class="account-page transfers">
+  <h1><%= @topic.title %></h1>
+  <% if @first %>
+    <section class="panel">
+      <h2 class="bar"><%= t("moderation_forms.split") %></h2>
+      <p class="pad"><%= t("moderation_forms.split_hint_html", name: @first.member.name, forum: @forum.name) %></p>
+      <blockquote><%= @first.body.truncate(180) %></blockquote>
+      <%= form_with url: topic_transfer_path(@topic), class: "editor" do |f| %>
+        <%= f.hidden_field :post_id, value: @first.id %>
+        <%= f.label :title, t("moderation_forms.new_title") %>
+        <%= f.text_field :title, required: true, maxlength: 120, value: params[:title] %>
+        <%= render "confirm", f: f, operation: "split", label: t("moderation_forms.split") %>
+      <% end %>
+    </section>
+  <% else %>
+    <% if @forums.any? %>
+      <section class="panel">
+        <h2 class="bar"><%= t("moderation_forms.move_forum") %></h2>
+        <%= form_with url: topic_transfer_path(@topic), namespace: "move", class: "editor" do |f| %>
+          <%= f.label :forum_id, t("moderation_forms.destination_forum") %>
+          <%= f.collection_select :forum_id, @forums, :id, :name, { prompt: t("moderation_forms.choose_forum") }, required: true %>
+          <label class="lock-topic"><%= f.check_box :confirm, required: true %> <%= t("moderation_forms.checked_audience") %></label>
+          <%= render "confirm", f: f, operation: "move", label: t("moderation_forms.move_topic") %>
+        <% end %>
+      </section>
+    <% end %>
+    <section class="panel">
+      <h2 class="bar"><%= t("moderation_forms.merge") %></h2>
+      <p class="pad"><%= t("moderation_forms.merge_hint") %></p>
+      <%= form_with url: new_topic_transfer_path(@topic, anchor: "merge"), method: :get, class: "editor", id: "merge" do |f| %>
+        <%= f.label :destination, t("moderation_forms.find_discussion", forum: @forum.name) %>
+        <%= f.search_field :destination, value: @query, maxlength: 120, placeholder: t("moderation_forms.search_placeholder") %>
+        <%= f.submit t("moderation_forms.find"), class: "button secondary" %>
+        <%= link_to t("moderation_forms.clear"), new_topic_transfer_path(@topic, anchor: "merge") if @query.present? %>
+      <% end %>
+      <% if @destinations.empty? %>
+        <p class="pad"><%= t("moderation_forms.no_discussions") %></p>
+      <% else %>
+        <%= render "shared/pages", page: @page, pages: @pages, jump_path: new_topic_transfer_path(@topic),
+          filters: { destination: @query }.compact_blank %>
+        <%= form_with url: topic_transfer_path(@topic), namespace: "merge", class: "editor" do |f| %>
+          <%= f.hidden_field :destination, value: @query %>
+          <%= f.hidden_field :page, value: @page %>
+          <%= f.label :destination_id, t("moderation_forms.merge_into") %>
+          <%= f.collection_select :destination_id, @destinations, :id, ->(topic) { "#{topic.title} (##{topic.id})" },
+            { prompt: t("moderation_forms.choose_discussion"), selected: params[:destination_id] }, required: true %>
+          <label class="lock-topic"><%= f.check_box :confirm, required: true %> <%= t("moderation_forms.confirm_merge") %></label>
+          <%= render "confirm", f: f, operation: "merge", label: t("moderation_forms.merge_topics") %>
+        <% end %>
+      <% end %>
+    </section>
+    <section class="panel">
+      <h2 class="bar"><%= t("moderation_forms.split") %></h2>
+      <p class="pad"><%= t("moderation_forms.split_instruction_html") %></p>
+    </section>
+  <% end %>
+  <%= link_to t("moderation_forms.back_topic"), @topic %>
+</div>

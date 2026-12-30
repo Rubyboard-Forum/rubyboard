@@ -1,0 +1,14 @@
+en:
+  access_snapshots:
+    title: "Archived permission snapshots"
+    count:
+      one: "1 snapshot"
+      other: "%{count} snapshots"
+    empty: "No archived permission snapshots for this import."
+    unknown_profile: "Unknown source profile"
+    offline_only: "These encrypted source copies are for private offline review only. They grant no permissions and cannot establish current access. Use the current permission comparison on this page before opening the board."
+    compare: "Compare the original and returned packages offline with"
+    review: "Review the archived evidence privately with"
+    audit_link:
+      one: "Review archived permission snapshot (1)"
+      other: "Review archived permission snapshots (%{count})"

@@ -1,0 +1,11 @@
+#!/usr/bin/env ruby
+require_relative "../ops/board/installer"
+
+begin
+  Board::Installer.new.run(ARGV)
+rescue OptionParser::ParseError, ArgumentError, RuntimeError, SystemCallError, LoadError => error
+  abort "Setup stopped. #{error.message}"
+rescue Interrupt
+  warn "Setup interrupted. Use bin/board status to check the selected data directory."
+  exit 130
+end

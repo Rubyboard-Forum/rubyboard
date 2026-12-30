@@ -1,0 +1,36 @@
+.find-posts { display:grid; gap:.9em; grid-template-columns:1.55fr 1.2fr 1fr 10.6em 10.6em }
+.find-posts > div { min-width:0 }
+.find-posts label { display:block; font-weight:bold; margin-bottom:.3em }
+.find-posts input,.find-posts select {
+  display:block; width:100%; min-width:0; height:2.55em; padding:.45em;
+  background:white; font:inherit; color:inherit; border:1px solid #7194bb; border-radius:3px
+}
+.find-posts :is(input,select):focus { border-color:#24507e; background:#f3f8ff; outline:none }
+.find-posts .alert,.search-actions { grid-column:1/-1 }
+.search-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.5em 1em }
+.search-actions span { color:#41536d; font-size:.94rem }
+@media (max-width:1000px) {
+  .find-posts { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .find-posts .keywords { grid-column:1/-1 }
+}
+@media (max-width:740px) {
+  .find-posts { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8em }
+  .find-posts input,.find-posts select { font-size:16px; height:44px }
+  .search-actions .button { min-height:44px }
+}
+@media (max-width:390px) {
+  .find-posts { grid-template-columns:minmax(0,1fr) }
+}
+.save-search,.saved-search-name { border-top:1px solid var(--line); background:var(--tint) }
+.save-search summary { list-style:revert; color:var(--link); font-weight:bold; padding:.7rem 1rem }
+.save-search .editor { max-width:32rem; padding-top:.35rem }
+.saved-search { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.3rem 1rem }
+.saved-search > div { min-width:0; overflow-wrap:anywhere; color:var(--quiet) }
+.saved-search-name { overflow-wrap:anywhere }
+.forum-mute { font-size:.94rem }
+.forum-mute .text-action { text-decoration:none }
+.forum-mute .text-action:hover { text-decoration:underline }
+@media (max-width:740px) {
+  .save-search .button,.saved-search button,.forum-mute button { min-height:44px }
+  .save-search input { font-size:16px }
+}

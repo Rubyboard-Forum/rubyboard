@@ -1,0 +1,7 @@
+<details class="photo-remove">
+  <summary><%= t("member_forms.remove_photo") %></summary>
+  <p><%= t("photos.confirm", description: photo.alt_text) %></p>
+  <%= button_to t("photos.delete"), post_image_path(post, photo), method: :delete, class: "button",
+    params: local_assigns.fetch(:options, {}).merge(version: photo.description_version),
+    aria: { label: t("member_forms.remove_photo_label", description: photo.alt_text) } %>
+</details>

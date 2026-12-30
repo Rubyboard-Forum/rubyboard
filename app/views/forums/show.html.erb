@@ -1,0 +1,34 @@
+<% content_for :title, @forum.name %>
+<div class="heading">
+  <div>
+    <h1><%= @forum.name %></h1>
+    <% if current_member %>
+      <div class="forum-reading">
+        <%= button_to t("ui.mark_forum_read"), mark_read_forum_path(@forum), class: "text-action" %>
+        <%= button_to @watching ? t("ui.stop_watching") : t("ui.watch_forum"), forum_watch_path(@forum),
+          method: @watching ? :delete : :put, class: "text-action" %>
+        <%= button_to @muted ? t("ui.unmute_forum") : t("ui.mute_forum"), forum_mute_path(@forum),
+          method: @muted ? :delete : :put, class: "text-action", form_class: "forum-mute" %>
+      </div>
+    <% end %>
+    <% if current_member&.staff? %>
+      <div class="staff-links"><%= link_to t("member_forms.edit_forum"), edit_forum_path(@forum) %> · <%= link_to t("member_forms.add_subforum"), new_forum_subforum_path(@forum) %> · <%= link_to t("member_forms.slow_mode"), edit_admin_slow_mode_path(@forum) %> · <%= link_to t("forum_rules.manage"), new_admin_forum_rule_path(forum_id: @forum.id) %></div>
+    <% end %>
+  </div>
+  <% if current_member && forum_access.allowed?(@forum, :create_topic) %>
+    <%= link_to (draft_only? ? t("ui.write_draft") : t("ui.new_topic")), new_forum_topic_path(@forum), class: "button" %>
+  <% elsif !current_member && !board_config.read_only? %>
+    <%= link_to t("ui.sign_in_to_post"), new_session_path, class: "button" %>
+  <% end %>
+</div>
+<%= addon_slot(:forum_tools, forum: @forum) %>
+<%= render "forum_bans/notice" if forum_access.posting_banned?(@forum) %>
+<%= render "forum_rules/notice", forum: @forum, placement: :forum %>
+<% if @tree %>
+  <section class="panel category-panel">
+    <h2 class="bar grid"><strong><%= t("ui.subforums") %></strong><span><%= t("board.topics") %></span><span><%= t("board.posts") %></span><span><%= t("board.latest") %></span></h2>
+    <%= render "forums/rows", forums: @tree.children(@forum) %>
+  </section>
+<% end %>
+<%= render "boards/extensions", hook: "forum_header", forum: @forum %>
+<%= render "topics/list" %>

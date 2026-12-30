@@ -1,0 +1,20 @@
+<nav class="board-nav" aria-label="<%= t("navigation.main") %>">
+  <% [[root_path, :forums, t("navigation.forums")], [new_posts_path, :posts, t("navigation.posts")], [members_path, :members, t("navigation.members")]].each do |url, image, name| %>
+    <% active = request.path == url || (url == members_path && request.path.start_with?("/members/")) || (url == "/" && request.path.start_with?("/topics", "/forums")) %>
+    <%= link_to url, class: ("active" if active), aria: { current: ("page" if request.path == url) } do %><%= icon image %><%= name %><% end %>
+  <% end %>
+  <%= render "layouts/board_search" %>
+  <% if board_design["navigation"] == "masthead" %>
+    <%= link_to t("navigation.search"), search_path, class: "paper-search" %>
+  <% end %>
+  <% if current_member %>
+    <%= render "layouts/member_menu" %>
+  <% else %>
+    <div class="guest-links">
+      <%= link_to new_session_path do %><%= icon :key %><%= t("navigation.sign_in") %><% end %>
+      <% unless Member.registration_mode == "closed" %>
+        <%= link_to new_registration_path do %><%= icon :register %><%= t("navigation.register") %><% end %>
+      <% end %>
+    </div>
+  <% end %>
+</nav>

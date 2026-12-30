@@ -1,0 +1,38 @@
+<% content_for :title, t("moderation_forms.account_restrictions") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("moderation_forms.account_restrictions") %></h1>
+  <section class="panel">
+    <h2 class="bar"><%= t("moderation_forms.find_member") %></h2>
+    <%= form_with url: admin_sanctions_path, method: :get, class: "editor" do |f| %>
+      <div class="acp-inline">
+        <%= render "administration/member_field", f: f, name: params[:member_name], required: true %>
+        <%= f.submit t("moderation_forms.review_account"), class: "button" %>
+      </div>
+      <p class="acp-note"><%= t("moderation_forms.account_hint") %></p>
+    <% end %>
+  </section>
+  <section class="panel">
+    <h2 class="bar"><%= t("moderation_forms.active_restrictions") %></h2>
+    <% if @active.empty? %><p class="pad"><%= t("moderation_forms.no_accounts") %></p><% end %>
+    <% @active.first(25).each do |member| %>
+      <div class="row pad sanction-record">
+        <strong><%= link_to member.name, admin_sanction_path(member) %></strong>
+        <% if member.suspended_until %>
+          <%= t("moderation_forms.suspended_until") %> <%= time_tag member.suspended_until, l(member.suspended_until.in_time_zone, format: :board) %>
+        <% else %>
+          Indefinite
+        <% end %>
+      </div>
+    <% end %>
+  </section>
+  <%= render "pages", rows: @active %>
+  <section class="panel">
+    <h2 class="bar"><%= t("moderation_forms.slow_mode") %></h2>
+    <% Forum.in_board_order.each do |forum| %>
+      <div class="row pad sanction-record">
+        <strong><%= link_to forum.name, edit_admin_slow_mode_path(forum) %></strong>
+        <span><%= forum.slow_mode_seconds.zero? ? t("moderation_forms.off") : t("moderation_forms.seconds", count: forum.slow_mode_seconds) %></span>
+      </div>
+    <% end %>
+  </section>
+<% end %>

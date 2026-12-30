@@ -1,0 +1,40 @@
+<% if %w[directory activity edition].include?(board_design["index"]) %>
+  <%= render "forums/directory", forums: forums %>
+<% elsif board_design["index"] == "table" %>
+  <%= render "forums/table", forums: forums %>
+<% elsif forums.any? %>
+  <div class="forum-entries">
+    <% forums.each_with_index do |forum, position| %>
+      <% readable = @tree.readable?(forum) %>
+      <% summary = @tree.summary(forum) if readable %>
+      <div class="forum-entry" data-read="<%= readable && summary.unread ? "no" : "yes" %>">
+        <div class="subject">
+          <div class="entry-art" aria-hidden="true">
+            <% if board_design["index"] == "terminal" %><span class="entry-no">[<%= format("%02d", position + 1) %>]</span><% end %>
+            <%= pixel(readable && summary.unread ? "unread" : "read") %>
+          </div>
+          <div class="entry-body">
+            <% if readable %>
+              <h3>
+                <% if current_member && summary.unread %><span class="sr"><%= t("ui.unread_posts") %> · </span><% end %>
+                <%= link_to forum.name, forum %>
+              </h3>
+              <p><%= forum.description %></p>
+              <%= render "forums/children", forum: forum %>
+            <% else %>
+              <h3><%= forum.name %></h3>
+              <p><%= t("ui.restricted_access") %></p>
+            <% end %>
+          </div>
+        </div>
+        <% if readable %>
+          <div class="entry-counts">
+            <span><b><%= number_with_delimiter(summary.topics) %></b> <%= t("board.topics").downcase %></span>
+            <span><b><%= number_with_delimiter(summary.posts) %></b> <%= t("board.posts").downcase %></span>
+          </div>
+          <%= render "boards/last_post", post: summary.latest %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

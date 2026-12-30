@@ -1,0 +1,58 @@
+es-ES:
+  admin_reasons:
+    title: Motivos de denuncia
+    board: Motivos del foro
+    intro: "Al denunciar un mensaje, los miembros verán estas opciones junto a los motivos generales. Editar o desactivar un motivo no cambia las denuncias anteriores."
+    add: Añadir un motivo
+    empty: Aún no hay motivos propios del foro.
+    edit: Editar
+    edit_named: "Editar %{label}"
+    edit_reason: Editar motivo
+    disable: Desactivar
+    disable_named: "Desactivar %{label}"
+    enabled: Activo
+    disabled: Inactivo
+    details: Detalles obligatorios
+    order_number: "Orden %{number}"
+    label_help: Los miembros verán el nombre tal como lo escribas, en todos los idiomas.
+    order_help: Los números menores aparecen primero. En caso de empate, aparece primero el motivo más antiguo.
+    require_details: Exigir al menos 3 caracteres en los detalles
+    enable: Mostrar este motivo al denunciar un mensaje
+    approve: Apruebo este texto para las denuncias de mensajes.
+    save: Guardar motivo
+    cancel: Cancelar
+    saved: Motivo guardado.
+    changed: Otro administrador ha cambiado este motivo. Revisa los valores actuales antes de volver a guardar.
+    approval_required: Revisa el texto y marca la casilla de aprobación.
+    already_added: El foro ya tiene una copia de este motivo.
+    imported: Motivos de denuncia importados
+    original: Motivo original
+    originals: Motivos originales
+    audit: Revisar los permisos importados
+    archive_help: Solo los administradores pueden ver los originales. Revisa cada motivo y decide si quieres añadir una copia al foro.
+    source: Origen
+    all: Todos
+    no_imports: No hay motivos importados.
+    untitled: Sin nombre
+    edit_copy: Editar copia del foro
+    archive_only: Solo en el archivo
+    review: Revisar
+    back: Ver motivos importados
+    catalog: Catálogo
+    label: Nombre original
+    description: Descripción
+    download: Descargar la descripción completa (TXT)
+    scope: Se aplica a
+    no_scope: Sin destinatarios
+    no_value: "No"
+    yes_value: "Sí"
+    original_fields:
+      extra: Detalles obligatorios
+      require_details: Detalles obligatorios
+      enabled: Activo en el foro original
+      disporder: Orden de aparición
+      position: Orden de aparición
+      reason_order: Orden de aparición
+    languages: El foro anterior podía obtener este texto de un archivo de idioma. Revisa el nombre sugerido antes de guardar.
+    copy: Añadir al foro
+    ineligible: El ámbito original no incluye claramente las denuncias de mensajes. Este motivo se conserva en el archivo.

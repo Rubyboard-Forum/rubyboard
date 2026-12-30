@@ -1,0 +1,8 @@
+en:
+  imported_mail:
+    discard_draft: "Discard this unsent draft"
+    discard_draft_help: "The saved writing and addresses will be permanently removed from your imported drafts and from future personal downloads and transfers. Nothing will be sent."
+    discard_draft_confirm: "I want to discard this saved draft."
+    discard_draft_button: "Delete draft"
+    discard_draft_error: "Confirm that you want to delete this draft."
+    draft_discarded: "Unsent draft deleted."

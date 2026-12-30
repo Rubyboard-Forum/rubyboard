@@ -1,0 +1,18 @@
+en:
+  moderation_filters:
+    forum: "Forum"
+    all_forums: "All moderated forums"
+    signal: "Review reason"
+    all_signals: "All flagged reasons"
+    unavailable_choice: "Unavailable selection"
+    unavailable: "This filter is no longer available. Choose another filter or clear it."
+    no_matching: "Nothing matches these filters."
+    pending:
+      one: "%{count} pending post"
+      other: "%{count} pending posts"
+    reports:
+      one: "%{count} report"
+      other: "%{count} reports"
+    waiting_now: "Waiting now (all dates)"
+    waiting_count: "%{reason} (%{count})"
+    available: "Available reports"

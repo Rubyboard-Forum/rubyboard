@@ -1,0 +1,72 @@
+<% content_for :title, t("signup_review.title") %>
+<%= render layout: "administration/shell" do %>
+<section class="panel">
+  <h1 class="bar"><%= t("signup_review.title") %></h1>
+  <% if RegistrationSetting.tracks_signups? %>
+    <p class="pad">
+      <strong><%= t("signup_review.today") %></strong>
+      <%= t(@daily_limit.zero? ? "signup_review.unlimited" : "signup_review.counted", used: @used, limit: @daily_limit) %>
+      <% if @daily_limit.positive? && @used >= @daily_limit %><%= t("signup_review.resumes") %><% end %>
+    </p>
+  <% end %>
+  <% if RegistrationSetting.managed? %>
+    <p class="pad"><strong><%= t("signup_review.modes.#{@mode}") %></strong> <%= t("signup_review.managed") %></p>
+  <% else %>
+    <%= form_with url: registration_settings_path, method: :patch, class: "editor" do |f| %>
+      <fieldset class="registration-options">
+        <legend><%= t("signup_review.who") %></legend>
+        <% RegistrationSetting.available.each_key do |value| %>
+          <label><%= f.radio_button :mode, value, checked: value == @mode %> <%= t("signup_review.modes.#{value}") %></label>
+        <% end %>
+      </fieldset>
+      <% unless RegistrationSetting.available.key?("open") %>
+        <p><%= t("signup_review.mail_missing") %></p>
+      <% end %>
+      <p><%= t("signup_review.policy_change") %></p>
+      <% if RegistrationSetting.supports_questions? %>
+        <%= f.label :approval_question, t("signup_review.question_label") %>
+        <%= f.text_field :approval_question, value: @question, maxlength: RegistrationSetting::MAX_QUESTION_LENGTH,
+          aria: { describedby: "question-hint" } %>
+        <p id="question-hint"><%= t("signup_review.question_hint") %></p>
+      <% end %>
+      <% if RegistrationSetting.tracks_signups? %>
+        <%= f.label :daily_limit, t("signup_review.limit") %>
+        <%= f.number_field :daily_limit, value: @entered_limit || @daily_limit, min: 0, max: RegistrationSetting::MAX_DAILY_LIMIT,
+          required: true, aria: { describedby: "limit-hint" } %>
+        <p id="limit-hint"><%= t("signup_review.limit_hint") %></p>
+      <% end %>
+      <%= f.submit t("signup_review.save"), class: "button" %>
+    <% end %>
+  <% end %>
+  <% if RegistrationSetting::MAIL_ENABLED.include?(Member.registration_mode) %>
+    <p class="pad"><%= link_to t("signup_review.manage_invitations"), invitations_path %></p>
+  <% end %>
+</section>
+<section class="panel" id="pending">
+  <h2 class="bar"><%= t("signup_review.waiting", total: @pending_count) %></h2>
+  <% if @pending.empty? %>
+    <p class="pad"><%= t("signup_review.none") %></p>
+  <% else %>
+    <p class="pad"><%= t("signup_review.review_hint") %></p>
+    <% @pending.each do |member| %>
+      <div class="row review pad">
+        <div class="applicant">
+          <strong><%= member.name %></strong> · <%= time_tag member.created_at, member.created_at.utc.strftime("%Y-%m-%d, %H:%M UTC") %>
+          <% if (answer = @answers[member.id]) %>
+            <p><b><%= answer.question %></b></p>
+            <p class="applicant-answer" dir="auto"><%= answer.body %></p>
+          <% end %>
+        </div>
+        <%= button_to t("signup_review.approve"), approve_registration_settings_path(member), params: { page: @page },
+          method: :patch, class: "button", aria: { label: t("signup_review.approve_name", name: member.name) } %>
+        <details>
+          <summary class="decline" aria-label="<%= t("signup_review.decline_name", name: member.name) %>"><%= t("signup_review.decline") %></summary>
+          <%= button_to t("signup_review.confirm_decline", name: member.name), reject_registration_settings_path(member),
+            params: { page: @page }, method: :delete, class: "decline" %>
+        </details>
+      </div>
+    <% end %>
+    <%= render "shared/pages", page: @page, pages: @pages, jump_path: registration_settings_path %>
+  <% end %>
+</section>
+<% end %>

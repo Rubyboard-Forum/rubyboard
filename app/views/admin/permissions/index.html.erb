@@ -1,0 +1,18 @@
+<% content_for :title, t("admin_permissions.title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("admin_permissions.title") %></h1>
+  <% if @categories.empty? %><p class="pad"><%= t("admin_permissions.index_empty_html", forums: link_to(t("admin_navigation.forums"), administration_path)) %></p><% end %>
+  <% @categories.each do |category, rows| %>
+    <section class="panel">
+      <h2 class="bar"><%= category.name %></h2>
+      <% if rows.empty? %><p class="pad"><%= t("admin_permissions.category_empty") %></p><% end %>
+      <% rows.each do |forum, level| %>
+        <div class="row acp-permission pad" id="<%= dom_id(forum) %>">
+          <strong><%= "↳ " if level.positive? %><%= link_to forum.name, edit_admin_permission_path(forum) %></strong>
+          <span><%= t("admin_permissions.modes.#{forum.access_mode}") %></span>
+          <%= link_to t("admin_permissions.edit"), edit_admin_permission_path(forum), aria: { label: t("admin_permissions.edit_named", name: forum.name) } %>
+        </div>
+      <% end %>
+    </section>
+  <% end %>
+<% end %>

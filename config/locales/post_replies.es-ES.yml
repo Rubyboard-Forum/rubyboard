@@ -1,0 +1,13 @@
+es-ES:
+  post_replies:
+    reply: "Responder"
+    link: "En respuesta al mensaje n.º %{number}"
+    choose: "Responder al mensaje n.º %{number}"
+    unavailable: "Ese mensaje ya no está disponible aquí. Revisa tu respuesta antes de enviarla."
+  activerecord:
+    errors:
+      models:
+        post:
+          attributes:
+            base:
+              invalid_reply_target: "Elige un mensaje de este tema que no enlace de vuelta a esta respuesta."

@@ -1,0 +1,7 @@
+#!/usr/bin/env ruby
+abort "Usage: bin/rehearse-upgrade" unless ARGV.empty?
+require_relative "../config/boot"
+require_relative "../ops/rehearsal/upgrade"
+
+File.umask(0o077)
+Board::UpgradeRehearsal.new.run

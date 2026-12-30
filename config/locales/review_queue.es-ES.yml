@@ -1,0 +1,17 @@
+es-ES:
+  review_queue:
+    filters: "Filtrar mensajes pendientes"
+    all: "Todos (%{total})"
+    flagged: "Marcados (%{total})"
+    first: "Primeros mensajes sin marcar (%{total})"
+    empty_flagged: "No hay mensajes marcados pendientes de revisión."
+    empty_first: "No hay primeros mensajes sin marcar pendientes de revisión."
+    results:
+      jump: "Resultados de la revisión"
+      title: "Mensajes marcados · últimos %{days} días (UTC)"
+      empty: "No se marcó ningún mensaje de tu cola de revisión en este período."
+      pending: "Pendientes %{total}"
+      approved: "Aprobados %{total}"
+      declined: "Rechazados %{total}"
+      withdrawn: "Retirados %{total}"
+      hint: "El recuento se basa en la fecha de envío y excluye tus propios mensajes. Si se aprueban muchos, puede que una regla esté marcando mensajes legítimos."

@@ -1,0 +1,22 @@
+<% if report.warning_read_at.nil? %>
+  <div class="report-line">
+    <b><%= t("ui.unread") %></b>
+    <%= button_to t("ui.mark_read"), read_report_path(report), method: :patch, class: "text-action" %>
+  </div>
+<% end %>
+<p class="report-copy"><%= report.resolution.reason %></p>
+<%= render "review_unavailable" unless report.appeal&.reviewed_at? || @reviewers.available_for?(report) %>
+<% if report.appeal %>
+  <p><strong><%= report.pending_appeal? ? t("ui.appeal_pending") : t("moderation_case.appeal_decisions.#{report.appeal.outcome}") %></strong></p>
+  <% if report.appeal.reviewed_at? %><p class="report-copy"><%= report.appeal.review_reason %></p><% end %>
+<% else %>
+  <details>
+    <summary><%= t("ui.appeal_warning") %></summary>
+    <%= form_with url: appeal_report_path(report), namespace: dom_id(report), class: "editor" do |f| %>
+      <%= f.label :appeal_statement, t("ui.appeal_question") %>
+      <%= f.text_area :appeal_statement, required: true, rows: 4, maxlength: 2000 %>
+      <p class="report-hint"><%= t("ui.appeal_once") %></p>
+      <%= f.submit t("ui.submit_appeal"), class: "button" %>
+    <% end %>
+  </details>
+<% end %>

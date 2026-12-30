@@ -1,0 +1,24 @@
+<% content_for :title, t("admin_permissions.confirm.title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("admin_permissions.confirm.named", name: @forum.name) %></h1>
+  <section class="panel">
+    <h2 class="bar"><%= t("admin_permissions.confirm.guest_diff") %></h2>
+    <div class="pad">
+      <p><%= t("admin_permissions.confirm.mode_change_html", before: t("admin_permissions.modes.#{@previous_mode}"), after: t("admin_permissions.modes.#{@mode}")) %></p>
+      <p class="acp-note"><%= t("admin_permissions.confirm.help") %></p>
+    </div>
+    <%= render "shared/guest_access_changes" %>
+    <%= form_with url: admin_permission_path(@forum), method: :patch, class: "editor" do |f| %>
+      <%= f.hidden_field :revision, value: @revision %>
+      <%= f.hidden_field :access_mode, value: @mode %>
+      <%= f.hidden_field :confirmation, value: @confirmation %>
+      <% @rows.each do |key, row| %>
+        <% row[:rights].each do |right, enabled| %>
+          <%= hidden_field_tag "rules[#{key}][#{right}]", enabled ? "1" : "0", id: nil %>
+        <% end %>
+      <% end %>
+      <%= f.submit t("admin_permissions.confirm.submit"), class: "button" %>
+      <%= link_to t("ui.cancel"), edit_admin_permission_path(@forum) %>
+    <% end %>
+  </section>
+<% end %>

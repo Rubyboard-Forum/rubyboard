@@ -1,0 +1,62 @@
+es-ES:
+  private_account_flow:
+    claim:
+      help: "Pide al propietario del foro que verifique tu cuenta en el foro original. Usa el código privado en un plazo de 30 minutos. Tu antigua contraseña, dirección de correo electrónico y permisos de administración y moderación seguirán en el foro anterior."
+      code: "Código de un solo uso"
+      password_policy: "Usa al menos 12 caracteres y un máximo de 72 bytes."
+      submit: "Restaurar mi cuenta"
+      restored: "Cuenta restaurada. Inicia sesión como %{name} y guarda tus códigos de recuperación."
+      invalid: "Comprueba el código y que las contraseñas coincidan. Si tu código ha caducado, pide otro al propietario."
+    message:
+      blocked: "Has bloqueado los mensajes con este miembro."
+      recipient_help_html: "¿No estás seguro del nombre? %{directory} y elige «Enviar mensaje» en su perfil."
+      demo: "Este es un perfil de ejemplo. Tu mensaje permanece en este foro local. Nadie lo leerá ni responderá."
+      demo_help: "Los mensajes a los perfiles de ejemplo permanecen en este foro. Solo los miembros registrados pueden responder."
+      demo_policy: "Usa solo texto ficticio, de hasta 4000 caracteres. Los mensajes de ejemplo caducan a los 180 días."
+      demo_saved: "Guardado en la conversación de ejemplo local."
+    block:
+      policy: "Al bloquear a otro miembro, ninguno de los dos podrá enviar mensajes privados al otro. Los mensajes anteriores siguen disponibles hasta que caduquen. Las publicaciones del foro no se ven afectadas."
+      ignore_help: "Elige «Ignorar mensajes» en el perfil de un miembro para plegar sus publicaciones en el foro."
+      invalid: "Introduce el nombre de otro miembro."
+      added: "Mensajes bloqueados."
+      removed: "Bloqueo eliminado."
+    report:
+      title: "Denuncias de mensajes"
+      pending_count: "Denuncias de mensajes (%{count})"
+      expiring_count:
+        one: "%{count} denuncia de mensajes abierta caduca en los próximos siete días"
+        other: "%{count} denuncias de mensajes abiertas caducan en los próximos siete días"
+      already_reported: "Ya has denunciado ese mensaje."
+      no_reviewer: "Ningún propietario independiente puede revisar esta denuncia. Utiliza el contacto independiente para denunciar abusos."
+      already_reviewed: "Esta denuncia ya ha sido revisada."
+      closed_notice: "Denuncia de mensaje cerrada."
+      invalid_outcome: "Elige un resultado."
+      open_reports: "Denuncias abiertas"
+      closed_reports: "Denuncias cerradas"
+      closed: "Cerradas"
+      empty: "No hay denuncias en esta lista."
+      summary: "N.º %{id} · %{category}"
+      reported: "%{reporter} ha denunciado a %{author}"
+      review_before_expiry: "Revisar antes de que caduque"
+      pages: "Páginas de denuncias"
+      page: "Página %{page} de %{pages}"
+      retention: "Las denuncias caducan 90 días después de su envío. Se ocultan las denuncias en las que participas."
+      review_title: "Revisar denuncia de mensaje"
+      heading: "Denuncia de mensaje n.º %{id}"
+      reports: "Denuncias"
+      sent_html: "%{author} escribió a %{reporter} el %{date}."
+      resolved_html: "%{outcome} por %{reviewer} el %{date}."
+      review_expiring: "Revisa esta denuncia antes de que caduque."
+      outcome: "Resultado"
+      choose_outcome: "Elige un resultado"
+      action_help: "Gestiona las restricciones de la cuenta por separado desde el perfil del autor. Al cerrar esta denuncia, se registra tu decisión sin contactar con los participantes."
+      close: "Cerrar denuncia"
+    validation:
+      submission_key: "no es válida. Vuelve a cargar esta página e inténtalo de nuevo."
+      subject: "debe tener una sola línea de hasta %{limit} caracteres"
+  activerecord:
+    attributes:
+      private_message:
+        body: Mensaje
+        subject: Asunto
+        submission_key: Clave de envío

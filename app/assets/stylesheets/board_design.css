@@ -1,0 +1,228 @@
+html[data-skin][data-backing=panel] .banner > span:last-child {
+  background:var(--skin-title-background);
+  box-shadow:0 0 0 .11em var(--skin-title-background);
+  color:var(--skin-lettering);
+  text-shadow:none
+}
+html[data-skin][data-backing=panel] .banner > span:last-child small {
+  color:inherit;
+  text-shadow:none
+}
+
+/* Board proportions. Keep the legacy table intact when no choices are set. */
+@media screen {
+  html[data-width=narrow] body { max-width:1020px }
+  html[data-width=wide] body { width:98%; max-width:none }
+  html[data-paper=dots] { background-image:radial-gradient(#0003 .8px,transparent 1px); background-size:5px 5px }
+  html[data-paper=grid] { background-image:linear-gradient(#8bc8cc17 1px, transparent 1px),linear-gradient(90deg,#8bc8cc17 1px,transparent 1px); background-size:16px 16px }
+  html[data-paper=diagonal] { background-image:repeating-linear-gradient(130deg,#0000000c 0 2px,transparent 2px 6px) }
+  html[data-paper=cloth] { background-image:repeating-linear-gradient(0deg,#00000007 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#fff3 0 1px,transparent 1px 3px) }
+  html[data-density=tight] { --entry-pad:.53rem }
+  html[data-density=normal] { --entry-pad:.86rem }
+  html[data-density=spacious] { --entry-pad:1.28rem }
+  html[data-density=spacious] .row:is(.grid,.list) > div { padding-block:1rem }
+  html[data-density=tight] .row:is(.grid,.list) > div { padding-block:.26rem }
+  html[data-density=tight] .row .pixel { width:2.55rem }
+  html[data-density=tight] .row .subject { gap:.62rem }
+  html[data-density=tight] .panel + .panel { margin-top:.85rem }
+  html[data-density=spacious] .message .body { line-height:1.66 }
+  html[data-density=spacious] .message { padding:1.5rem }
+}
+
+/* Banners are static, local vector plates. The title is live text. */
+html[data-banner=coast] { --scene:url("scene-coast.svg") }
+html[data-banner=sunset] { --scene:url("scene-sunset.svg") }
+html[data-banner=radio] { --scene:url("scene-radio.svg") }
+html[data-banner=airmail] { --scene:url("scene-airmail.svg") }
+html[data-banner=film] { --scene:url("scene-film.svg") }
+html[data-banner=fuji] { --scene:url("scene-fuji.svg") }
+html:is([data-banner=coast],[data-banner=sunset],[data-banner=radio],[data-banner=airmail],[data-banner=film],[data-banner=fuji]) .banner {
+  background:var(--skin-accent) var(--scene) 52% 50% / cover no-repeat; background-blend-mode:normal;
+  min-height:0; aspect-ratio:6.7; align-items:center; padding:0 4.65%; text-decoration:none; border:0
+}
+html[data-masthead=strip] .banner { aspect-ratio:10; min-height:5.7rem; align-items:center; padding-block:0 }
+html[data-masthead=tall] .banner { aspect-ratio:5.85; align-items:center; padding-block:0 }
+html:where([data-wordmark]:not([data-wordmark=original])) .banner > span:last-child {
+  max-width:76%
+}
+html[data-wordmark=print] .banner > span:last-child { font:700 5.75cqw/.98 Georgia,"Liberation Serif",serif; letter-spacing:-.29cqw; text-shadow:none }
+html[data-wordmark=italic] .banner > span:last-child { font:italic 900 5.85cqw/.98 Georgia,serif; letter-spacing:-.36cqw; text-shadow:.17cqw .19cqw #fff2cc80 }
+html[data-wordmark=sans] .banner > span:last-child { font:900 4.8cqw/.97 "DejaVu Sans",Arial,sans-serif; letter-spacing:-.26cqw; text-shadow:1px 2px 2px #14111166 }
+html[data-wordmark=mono] .banner > span:last-child { text-shadow:none; font:700 4.1cqw/1 "Courier New",monospace; text-transform:uppercase; letter-spacing:.11cqw }
+html[data-wordmark=pixel] .banner > span:last-child {
+  font:900 5cqw/1 "Courier New",monospace; letter-spacing:-.26cqw; text-transform:uppercase;
+  text-shadow:0 .28cqw #c05092,.28cqw .28cqw #c05092,.28cqw .56cqw #411d5e,.56cqw .56cqw #411d5e
+}
+html:where([data-wordmark]:not([data-wordmark=original])) .banner small {
+  margin:.72cqw 0 0 .24cqw; font:bold 1cqw/1.35 Verdana,sans-serif; color:inherit; letter-spacing:.42cqw; text-shadow:none
+}
+html[data-wordmark=mono] .banner small { font-family:monospace; margin-top:.25cqw; letter-spacing:.48cqw }
+html[data-wordmark=pixel] .banner small { margin-top:1.1cqw; font-family:monospace; font-size:1.2cqw; letter-spacing:.56cqw }
+html[data-skin][data-wordmark] .banner > span.long-name { font-size:2.8cqw; max-width:56%; letter-spacing:-.06cqw; line-height:1.06 }
+html[data-skin][data-wordmark] .banner small.long-tagline { font-size:1.15cqw; letter-spacing:.055cqw; line-height:1.35; max-width:46cqw }
+html[data-skin][data-banner] .banner:hover { color:var(--skin-lettering) }
+html[data-skin]:not([data-masthead=original]) .banner .ruby { margin-top:0; width:6.25cqw }
+
+html[data-navigation=tabs] .board-nav { padding:.44em 1em 0; gap:.3em; border-bottom:1px solid var(--line) }
+html[data-navigation=tabs] .board-nav > a {
+  border-radius:6px 6px 0 0; padding:.54em .94em; background:var(--skin-highlight);
+  box-shadow:inset 0 1px #ffffff5c; border:1px solid #0002; border-bottom:0
+}
+html[data-navigation=tabs] .board-nav > a:is(:hover,.active) { background:var(--surface); color:var(--link) }
+html[data-navigation=tabs] .board-nav > a:focus-visible { outline-offset:-4px; outline-color:currentColor }
+html[data-navigation=tabs] .board-nav :is(.guest-links,.account,.search-form) { margin-bottom:.38em }
+html[data-navigation=flat] .board-nav {
+  border-top:3px double var(--skin-highlight); border-bottom:1px solid var(--skin-highlight);
+  font-size:1.02rem; padding:.35em 1em; background:var(--surface); color:var(--navy)
+}
+html[data-navigation=flat] .board-nav > a,
+html[data-navigation=flat] .board-nav :is(.guest-links a,.account summary) { color:var(--link) }
+html[data-navigation=flat] .board-nav .guest-links a + a { color:white }
+html[data-navigation=flat] .board-nav > a { border-radius:0 }
+html[data-navigation=flat] .board-nav > a:is(.active,:hover) { color:var(--link); background:var(--tint); box-shadow:inset 0 -2px var(--link) }
+html[data-navigation=flat] .board-nav .account:before { background:var(--line) }
+html[data-navigation=flat] .board-nav .search-form { border:1px solid var(--line) }
+html[data-navigation=flat] .board-nav :focus-visible { outline-color:var(--focus) }
+html[data-navigation=top] .board-nav { border-top:0; padding-block:.32em; font-size:1.01rem }
+html[data-navigation=top] :is(body,.banner,.board-nav,.board-nav>a) { border-radius:0 }
+
+/* On a narrow screen, the left or right column goes below the discussions. */
+.board-columns { display:grid; grid-template-columns:minmax(0,1fr) clamp(15.5rem,23%,21rem); gap:1.1rem; align-items:start }
+.board-content,.board-sidebar,.board-sidebar .board-widget { min-width:0 }
+[data-sidebar=left] .board-columns { grid-template-columns:clamp(15.5rem,23%,21rem) minmax(0,1fr) }
+[data-sidebar=left] .board-sidebar { grid-column:1; grid-row:1 }
+[data-sidebar=left] .board-content { grid-column:2; grid-row:1 }
+.section-links a { display:block; padding:.52em 1em; text-decoration:none; font-weight:bold; border-block-end:1px solid var(--line) }
+.section-links a:hover { background:var(--tint); text-decoration:underline }
+.section-links a:last-child { border:0 }
+.board-sidebar .stats { display:block; padding:.2em 0; background:var(--surface) }
+.board-sidebar .stats span { display:block; border:0; text-align:left; padding:.5em 1em }
+.board-sidebar .stats span + span { border:0; border-top:1px dotted var(--line) }
+.board-sidebar .stats .icon { margin:0 .55em 0 0 }
+.board-sidebar :is(.topic-activity li,.chat-compose) { flex-wrap:wrap }
+.board-sidebar .chat-log { max-height:16rem }
+.board-sidebar .chat-compose input { min-width:0 }
+.board-sidebar .chat-compose .button { margin:0 }
+.board-sidebar .topic-activity li { display:block }
+.board-sidebar .topic-activity li span { margin-left:.5em }
+.board-sidebar .topic-activity time { display:block; margin-top:.16em }
+.board-sidebar .panel + .panel { margin-top:1.1rem }
+
+html[data-headings=squared] :is(.panel,.bar,.button,body) { border-radius:0; box-shadow:none }
+html[data-headings=squared] .bar { background:var(--skin-accent); border-bottom:2px solid var(--skin-highlight); text-shadow:none }
+html[data-headings=stamp] .category-panel { border-radius:0; box-shadow:none; background:none; border:0 }
+html[data-headings=stamp] .category-panel > .bar {
+  border-radius:0; padding-block:.45em; background:var(--skin-highlight); color:white;
+  box-shadow:inset 0 0 0 3px var(--skin-highlight),inset 0 0 0 4px #ffffff60;
+  border:0; letter-spacing:.04em
+}
+html[data-headings=line] :is(body,.panel,.bar) { border-radius:0; box-shadow:none }
+html[data-headings=line] .panel { border:0; border-bottom:1px solid var(--line) }
+html[data-headings=line] :is(.category-panel,.topic-list,.board-sidebar .panel) > .bar {
+  border:0; background:var(--surface); color:var(--link); text-shadow:none; box-shadow:inset 0 -2px currentColor; padding-block:.54em
+}
+html[data-headings=line] .category-panel .bar strong { font-size:1.18em }
+html[data-headings=line] .bar:focus-visible { outline-color:currentColor; outline-offset:-3px }
+html[data-headings=line] :is(.category-panel, .board-sidebar .board-widget) .bar i {
+  color:var(--link); border:1px solid var(--line); background:var(--surface); text-shadow:none; box-shadow:none
+}
+html[data-index]:not([data-index=table],[data-index=directory],[data-index=activity],[data-index=edition]) .category-panel > .bar.grid { grid-template-columns:minmax(0,1fr); padding-right:2.65em }
+html[data-index]:not([data-index=table],[data-index=directory],[data-index=activity],[data-index=edition]) .category-panel > .bar.grid > span { display:none }
+
+/* These views share the same permission-filtered forum tree. Only a
+   reader who can open the section gets counts and latest-post metadata. */
+.forum-entries { min-width:0; display:grid; grid-template-columns:minmax(0,1fr); background:var(--line); gap:1px }
+.forum-entry { background:var(--surface); display:grid; grid-template-columns:minmax(0,1fr) 8.6rem minmax(11rem,31%); align-items:center; min-width:0 }
+.forum-entry:nth-child(even) { background:var(--tint) }
+.forum-entry > *,.entry-body { min-width:0 }
+.forum-entry .subject { padding:var(--entry-pad); align-items:center; gap:1rem; min-width:0 }
+.entry-body h3 { font:700 1.24em/1.25 var(--skin-font),Verdana,sans-serif; margin:0 }
+.entry-body p { margin:.25em 0 0; font-size:.96em; line-height:1.45 }
+.forum-entry :is(h3,.last) a { text-decoration:none; font-weight:bold }
+.forum-entry :is(h3,.last) a:is(:hover,:focus-visible) { text-decoration:underline }
+.entry-art { flex:none; display:flex; align-items:center; gap:.45rem; color:var(--quiet) }
+.entry-art .pixel { width:3.35rem }
+.entry-counts { color:var(--quiet); font-size:.93em; padding-inline:.65rem }
+.entry-counts span { display:block; overflow-wrap:anywhere }
+.entry-counts b { color:var(--navy) }
+.forum-entry .last { color:var(--quiet); padding:var(--entry-pad); font-size:.95em; line-height:1.4 }
+.forum-entry .last .pixel { flex:none; width:2.65rem }
+.forum-entry .last > div { min-width:0 }
+.forum-entry[data-read=no] h3 { text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:.2em }
+[data-index=letters] .entry-body h3 { font:700 1.38em/1.12 Georgia,serif }
+[data-index=letters] .entry-art .pixel { width:3.7rem }
+[data-index=letters] .forum-entry { grid-template-columns:minmax(0,1fr) 31%; padding:0 0 .45rem }
+[data-index=letters] .entry-counts { grid-column:1; grid-row:2; padding:0 0 .52em calc(4.7rem + var(--entry-pad)); font-style:italic }
+[data-index=letters] .subject { padding-bottom:.48em }
+[data-index=letters] .entry-counts span { display:inline-block; margin-right:1em }
+[data-index=letters] .forum-entry .last { grid-column:2; grid-row:1/3; align-self:stretch; border-left:1px dotted var(--line) }
+[data-index=letters] .last .pixel { width:2.9rem }
+[data-index=letters] .forum-entry + .forum-entry { border-top:1px dashed var(--line) }
+
+html:is([data-index=tiles],[data-index=gallery]) .forum-entries { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; background:transparent; padding-top:.7rem }
+html[data-index=gallery] .forum-entries { grid-template-columns:repeat(3,minmax(0,1fr)) }
+html:is([data-index=tiles],[data-index=gallery]) .category-panel { background:transparent; border:0; box-shadow:none }
+html:is([data-index=tiles],[data-index=gallery]) .forum-entry {
+  display:flex; flex-direction:column; align-items:stretch; gap:0;
+  border:1px solid var(--line); background:var(--surface)
+}
+html:is([data-index=tiles],[data-index=gallery]) .forum-entry > .subject { flex:auto; align-items:flex-start }
+html:is([data-index=tiles],[data-index=gallery]) .entry-counts { display:flex; flex-wrap:wrap; gap:.9em; padding:0 var(--entry-pad) .65em }
+html:is([data-index=tiles],[data-index=gallery]) .forum-entry > .last {
+  font-size:.9em; padding:.66em var(--entry-pad); background:var(--tint); border-top:1px dotted var(--line)
+}
+html[data-index=tiles] .entry-body h3 { font-size:1.46em }
+html[data-index=tiles] .forum-entry:nth-last-child(1):nth-child(odd) { grid-column:1/-1 }
+html[data-index=gallery] .forum-entry > .subject { flex-direction:column; text-align:center; align-items:center; gap:.45em }
+html[data-index=gallery] .entry-art { display:flex; width:100%; align-items:center; justify-content:center }
+html[data-index=gallery] .entry-art:before,html[data-index=gallery] .entry-art:after { content:""; height:4px; flex:auto; border-block:1px solid var(--line); margin:0 .2rem }
+html[data-index=gallery] .entry-art .pixel { width:4.6rem }
+html[data-index=gallery] .entry-body h3 { font-size:1.32em }
+html[data-index=gallery] .entry-counts { justify-content:center }
+html[data-index=gazette] .forum-entries { grid-template-columns:repeat(2,minmax(0,1fr)) }
+html[data-index=gazette] .forum-entry {
+  background:var(--surface); grid-template-columns:minmax(0,1fr) auto; align-items:start;
+  padding:0 var(--entry-pad); gap:.3rem; align-content:start
+}
+html[data-index=gazette] .forum-entry:last-child:nth-child(odd) { grid-column:1/-1 }
+html[data-index=gazette] .forum-entry .subject { padding-inline:0; align-items:start; gap:.7em }
+html[data-index=gazette] .entry-body h3 { font:700 1.38rem/1.15 Georgia,serif }
+html[data-index=gazette] .entry-art .pixel { width:2.35em }
+html[data-index=gazette] .entry-counts { padding:var(--entry-pad) 0 .4rem; text-align:right; font-size:.85em }
+html[data-index=gazette] .forum-entry .last { grid-column:1/-1; display:block; padding:.55em 0; border-top:1px dotted var(--line) }
+html[data-index=gazette] .forum-entry .last :is(br,.pixel) { display:none }
+html[data-index=gazette] .forum-entry .last b { margin-right:.6em }
+
+[data-index=terminal] .forum-entry { font:1rem/1.35 var(--skin-font),monospace; grid-template-columns:minmax(0,1fr) 9rem 31% }
+[data-index=terminal] .entry-body p { font-size:.94rem }
+[data-index=terminal] .entry-body h3 { font-size:1.06rem }
+[data-index=terminal] .entry-no { font:700 1.02em/1 monospace }
+[data-index=terminal] .entry-art .pixel { width:2.4rem }
+[data-index=terminal] .forum-entry .subject { gap:.6rem }
+[data-index=terminal] .forum-entry .last { line-height:1.27 }
+[data-index=terminal] .forum-entry .last .pixel { display:none }
+[data-index=terminal] .entry-counts { border-inline:1px dashed var(--line) }
+
+/* Topic indexes, thread authors and first-unread links keep their native controls. */
+html[data-topics=stream] .topic-list .bar.list { display:flex }
+html[data-topics=stream] .topic-list .bar.list > span { display:none }
+html[data-topics=stream] .row.list { grid-template-columns:minmax(0,1fr) 32% }
+html[data-topics=stream] .row.list .subject { align-items:flex-start; padding:var(--entry-pad); gap:.85rem }
+html[data-topics=stream] .row.list .count { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+html[data-topics=stream] .row.list .mobile-topic-counts { display:block; font-size:.93em; margin-top:.31em; color:var(--quiet) }
+html[data-topics=stream] .row.list .last { border:0 }
+html[data-topics=stream] .row.list .subject strong { font-size:1.24rem }
+html[data-topics=compact] .row.list .subject .pixel { width:2rem }
+html[data-topics=compact] .row.list .last .pixel { display:none }
+html[data-topics=compact] .row.list .subject { gap:.5em }
+html[data-topics=compact] .row.list :is(.subject,.last) { padding-block:.4em; font-size:.94em }
+html[data-topics=compact] .row.list .subject strong { font-size:1.1em }
+@media screen and (min-width:731px) {
+  [data-authors=right] article[id^="post-"] { grid-template-columns:minmax(0,1fr) 12rem }
+  [data-authors=right] article[id^="post-"] > aside { grid-column:2; grid-row:1; border-right:0; border-left:1px solid var(--line) }
+  [data-authors=right] article[id^="post-"] > .message { grid-column:1; grid-row:1 }
+  [data-authors=top] article[id^="post-"] { grid-template-columns:minmax(0,1fr) }
+  [data-authors=top] article[id^="post-"] > aside { display:flex; gap:1rem; align-items:center; text-align:left; padding:.65rem 1rem; border-right:0; border-bottom:1px solid var(--line) }
+  [data-authors=top] article[id^="post-"] > aside .pixel { width:3.65rem; order:-1 }
+  [data-authors=top] article[id^="post-"] > aside > div:last-child { margin-left:auto; text-align:right }
+}

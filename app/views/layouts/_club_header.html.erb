@@ -1,0 +1,35 @@
+<div class="club-head">
+  <%= render "layouts/board_title" %>
+  <div class="club-account">
+    <% if current_member %>
+      <%= link_to conversations_path, class: "club-mail" do %>
+        <span class="menu-icon mail" aria-hidden="true"></span>
+        <%= t("club.inbox") %><%= " (#{unread_message_count})" if unread_message_count.positive? %>
+      <% end %>
+      <%= render "layouts/member_menu" %>
+    <% else %>
+      <%= link_to new_session_path do %>
+        <span class="club-key" aria-hidden="true"></span><%= t("navigation.sign_in") %>
+      <% end %>
+      <% unless Member.registration_mode == "closed" %>
+        <%= link_to new_registration_path do %>
+          <span class="menu-icon pencil" aria-hidden="true"></span><%= t("navigation.register") %>
+        <% end %>
+      <% end %>
+    <% end %>
+  </div>
+</div>
+<nav class="board-nav club-tabs" aria-label="<%= t("navigation.main") %>">
+  <% tabs = [[root_path, "folder", t("navigation.forums")], [new_posts_path, "papers", t("navigation.posts")]] %>
+  <% tabs << [new_posts_path(view: "mine"), "bookmark", TopicFeed.label("mine")] if current_member %>
+  <% tabs << [members_path, "register", t("navigation.members")] << [faq_path, "ledger", t("ui.faq")] %>
+  <% tabs.each do |url, image, name| %>
+    <% active = current_page?(url, check_parameters: true) || (url == root_path && request.path.start_with?("/topics/", "/forums/")) ||
+         (url == members_path && request.path.start_with?("/members/")) %>
+    <%= link_to url, class: class_names(active: active, "mine-tab": image == "bookmark"), aria: { current: ("page" if active) } do %>
+      <%= tag.span class: "menu-icon #{image}", aria: { hidden: true } %><%= name %>
+    <% end %>
+  <% end %>
+  <%= link_to search_path, class: "small-search", aria: { label: t("navigation.search") } do %><%= icon :search %><% end %>
+  <%= render "layouts/board_search" %>
+</nav>

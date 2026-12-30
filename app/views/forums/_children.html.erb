@@ -1,0 +1,11 @@
+<% if @tree.children(forum).any? %>
+  <div class="subforums"><%= t("ui.subforums") %>
+    <% @tree.children(forum).each do |child| %>
+      <% if @tree.readable?(child) %>
+        <%= link_to child.name, child, class: ("has-new" if @tree.summary(child).unread) %>
+      <% else %>
+        <span>↳ <%= child.name %> (<%= t("member_forms.restricted") %>)</span>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>

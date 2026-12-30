@@ -1,0 +1,14 @@
+en:
+  message_copy:
+    title: Remove my copy
+    direct: Conversation message
+    sent: Sent copy
+    received: Received copy
+    remove: Remove my copy
+    remove_sent: Remove sent copy
+    remove_received: Remove received copy
+    confirm: I understand that I cannot undo this.
+    explain: This copy will disappear from your mailbox and data download. Other copies and existing reports stay intact.
+    retention: The board keeps a protected record until the normal expiry to enforce sending limits and prevent duplicate deliveries.
+    error: Tick the box to confirm removal.
+    removed: Your copy has been removed.

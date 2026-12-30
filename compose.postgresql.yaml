@@ -1,0 +1,37 @@
+# Local PostgreSQL for one board. The database has no TCP listener.
+services:
+  board:
+    volumes:
+      - postgres-socket:/var/run/postgresql
+  postgres:
+    image: postgres:17
+    platform: linux/amd64
+    restart: unless-stopped
+    command: ["postgres", "-c", "listen_addresses="]
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_INITDB_ARGS: "--auth-local=scram-sha-256 --auth-host=scram-sha-256"
+    secrets:
+      - postgres_password
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - postgres-socket:/var/run/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+      start_period: 10s
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
+secrets:
+  postgres_password:
+    file: ${RUBYBOARD_COMPOSE_STATE:?Set the private state directory}/postgres-password
+volumes:
+  postgres-data:
+  postgres-socket:

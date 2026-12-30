@@ -1,0 +1,25 @@
+.topic-following { display:flex; flex-wrap:wrap; gap:.3em 1em; margin:.25em 0 .65em }
+.topic-following button { font-size:.96em; min-height:2.5rem }
+.board-alert time { color:#41536d; font-size:.93em }
+.board-alert .alert-new { margin-right:.4em; color:#8a2918; font-size:.96em }
+.bar [data-activity] a { color:inherit; text-decoration:underline }
+.heading:has(.topic-following) { flex-wrap:wrap }
+.heading .topic-following { align-items:center; margin:0 }
+.alert-settings .reading-preferences label {
+  display:flex; gap:.65rem; align-items:center; min-height:44px; padding:.45rem 0;
+  font-weight:normal; cursor:pointer
+}
+.alert-settings .reading-preferences label + label { border-top:1px dotted var(--line) }
+.alert-settings .reading-preferences input { flex:none }
+.alert-settings .alert-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.25rem 1rem; margin-top:1rem }
+.account-page .alert-settings .alert-actions a { display:inline-flex; min-height:44px; align-items:center; margin:0 }
+.muted-forums { margin-top:1rem }
+.muted-forums form { flex:none }
+
+.forum-reading, .feed-links { display:flex; flex-wrap:wrap; gap:.3em 1em; align-items:center }
+.forum-reading .text-action, .feed-links a { min-height:2.2rem; display:inline-flex; align-items:center }
+.heading:has(.feed-links) { flex-wrap:wrap; gap:.55rem }
+.feed-links { gap:.3rem; font-size:.94rem }
+.feed-links a { padding:.28rem .6rem; border:1px solid transparent; border-radius:3px; text-decoration:none }
+.feed-links a[aria-current], .feed-links a:hover { background:var(--tint); border-color:var(--line) }
+.feed-links a[aria-current] { color:inherit; font-weight:bold }

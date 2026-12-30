@@ -1,0 +1,87 @@
+<% content_for :title, t("moderation_queue.title") %>
+<% filters = @forum_filter.params.merge(queue: @queue, sort: ("oldest" if @oldest_first)).compact %>
+<div class="report-page">
+  <div class="report-line">
+    <h1><%= t("moderation_queue.title") %></h1>
+    <%= link_to t("spam_staff.center.title"), moderation_center_path %>
+    <div role="navigation" class="report-tabs report-line" aria-label="<%= t("moderation_queue.title") %>">
+      <% Moderation::ReportsController::QUEUES.each do |key| %>
+        <%= link_to t("ui.report_queues.#{key}"), moderation_reports_path(@forum_filter.params.merge(queue: key, sort: ("oldest" if @oldest_first && Moderation::ReportsController::SORTABLE_QUEUES.include?(key))).compact), aria: { current: ("page" if key == @queue) } %>
+      <% end %>
+    </div>
+  </div>
+  <%= form_with url: moderation_reports_path, method: :get, class: "panel editor report-lookup", html: { role: "search", aria: { label: t("moderation_queue.find_report") } } do |f| %>
+    <% @case_filters.each do |key, value| %><%= f.hidden_field key, value: value, id: nil %><% end %>
+    <% if @report_lookup_failed %>
+      <p class="alert" role="alert" id="report-lookup-error"><%= t("moderation_queue.find_unavailable") %></p>
+    <% end %>
+    <div class="queue-filter-field">
+      <%= f.label :report_number, t("moderation_queue.report_number") %>
+      <%= f.text_field :report_number, value: @report_number, required: true, maxlength: 20, inputmode: "numeric", autocomplete: "off",
+        aria: { invalid: ("true" if @report_lookup_failed), describedby: ("report-lookup-error" if @report_lookup_failed) } %>
+    </div>
+    <div class="queue-filter-actions"><%= f.submit t("moderation_queue.open_report"), class: "button" %></div>
+  <% end %>
+  <% if @forums.many? || @forum_filter.specified? %>
+    <%= form_with url: moderation_reports_path, method: :get, class: "panel editor queue-filters" do |f| %>
+      <%= f.hidden_field :queue, value: @queue unless @queue == "open" %>
+      <%= f.hidden_field :sort, value: "oldest" if @oldest_first %>
+      <%= render "moderation/shared/forum_filter", f: f, forums: @forums, filter: @forum_filter %>
+      <div class="queue-filter-actions">
+        <%= f.submit t("ui.filter"), class: "button" %>
+        <%= link_to t("ui.clear"), moderation_reports_path(filters.except(:forum_id)) if @forum_filter.specified? %>
+      </div>
+    <% end %>
+  <% end %>
+  <section class="panel">
+    <h2 class="bar"><%= t("ui.report_queues.#{@queue}") %></h2>
+    <% if @queue == "available" && !@forum_filter.invalid? %>
+      <div class="pad">
+        <p><strong><%= t("moderation_available.count", count: @total) %></strong> · <%= t(forum_access.owner? ? "moderation_available.owner_hint" : "moderation_available.hint") %></p>
+        <% if @oldest_waiting %>
+          <p><%= t("moderation_queue.oldest_waiting") %> <%= time_tag @oldest_waiting.in_time_zone, l(@oldest_waiting.in_time_zone, format: :board), title: Time.zone.name %></p>
+        <% end %>
+      </div>
+    <% end %>
+    <% if @queue != "available" && @forum_filter.specified? && !@forum_filter.invalid? %>
+      <div class="pad">
+        <p><strong><%= t("moderation_filters.reports", count: @total) %></strong></p>
+        <% if @oldest_waiting %>
+          <p><%= t("moderation_queue.oldest_waiting") %> <%= time_tag @oldest_waiting.in_time_zone, l(@oldest_waiting.in_time_zone, format: :board), title: Time.zone.name %></p>
+        <% end %>
+      </div>
+    <% end %>
+    <% if @sortable %>
+      <div role="navigation" class="report-tabs report-line pad" aria-label="<%= t("moderation_queue.sort") %>">
+        <%= link_to t("moderation_queue.newest"), moderation_reports_path(@forum_filter.params.merge(queue: @queue)), aria: { current: ("true" unless @oldest_first) } %>
+        <%= link_to t("moderation_queue.oldest"), moderation_reports_path(@forum_filter.params.merge(queue: @queue, sort: "oldest")), aria: { current: ("true" if @oldest_first) } %>
+      </div>
+    <% end %>
+    <% if @reports.empty? %><p class="pad">
+      <% if @forum_filter.invalid? %><%= t("moderation_filters.unavailable") %>
+      <% elsif @forum_filter.specified? %><%= t("moderation_filters.no_matching") %>
+      <% else %><%= t("moderation_queue.empty") %><% end %>
+    </p><% end %>
+    <% @reports.each do |report| %>
+      <div class="row report-line pad">
+        <p><strong><%= link_to t("ui.report_id", id: report.id), moderation_report_path(report, **@case_filters) %></strong> · <%= report.reason_name %>
+        <br><%= report.forum.name %> · <%= t("moderation_queue.post_by", author: report.author.name) %></p>
+        <p>
+          <% if @appeal_queue %>
+            <%= t("moderation_queue.appeal_submitted") %> <%= stamp report.appeal %>
+          <% else %>
+            <%= stamp report %>
+          <% end %>
+          <% unless @queue == "closed" %><br><%= report.assignee&.name || t("moderation_queue.unassigned") %><% end %>
+        </p>
+      </div>
+    <% end %>
+  </section>
+  <% if @pages > 1 %>
+    <div class="pages">
+      <%= link_to t("ui.previous"), moderation_reports_path(filters.merge(page: @page - 1)) if @page > 1 %>
+      <%= t("moderation_queue.page", page: @page, pages: @pages) %>
+      <%= link_to t("ui.next"), moderation_reports_path(filters.merge(page: @page + 1)) if @page < @pages %>
+    </div>
+  <% end %>
+</div>

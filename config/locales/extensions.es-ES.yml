@@ -1,0 +1,149 @@
+es-ES:
+  extensions:
+    title: Temas y complementos
+    on_board: Instalados en este foro
+    default: "Tema predeterminado: %{name}."
+    preference: Los miembros pueden mantener Azul clásico o Medianoche.
+    profile: Mis preferencias
+    active: Activo
+    inactive: Inactivo
+    plugin: Complemento
+    theme: Tema
+    edit: Ajustes
+    preview: Vista previa
+    preview_saved: Ver el tema guardado
+    previewing: "Vista previa de %{name}."
+    preview_hint: Solo tú ves esta vista previa. Los enlaces abren el foro habitual.
+    back: Volver a temas y complementos
+    download: Descargar paquete
+    enable: Activar
+    disable: Desactivar
+    remove: Quitar
+    delete: Eliminar paquete
+    delete_name: "Eliminar paquete %{name}"
+    delete_chat: Se eliminarán todos los mensajes de la sala.
+    delete_warning: Se eliminarán los cambios guardados.
+    install_package: Subir un paquete
+    file: Tema ZIP de hasta 5 MB o JSON de hasta 16 KB
+    install: Instalar
+    review: El paquete se instala desactivado. Revisa los ajustes antes de activarlo.
+    themes: Temas incluidos
+    plugins: Complementos incluidos
+    format: "Descargar %{file_type}"
+    download_name: "Descargar %{file_type} de %{title}"
+    go_to: Instalado
+    install_name: "Instalar %{title}"
+    installed: "Se ha instalado %{name}. Revisa los ajustes antes de activarlo."
+    activated: "Se ha activado %{name}."
+    deactivated: "Se ha desactivado %{name}."
+    saved: "Se ha guardado %{name}."
+    removed: Paquete eliminado.
+    missing_component: Falta el componente del servidor o no es compatible. Pide al operador que revise la instalación.
+    choose_file: Elige el archivo del paquete.
+    image_limit: Elige archivos PNG o JPEG de hasta 5 MB en total.
+    theme_settings: Ajustes del tema
+    plugin_settings: Ajustes del complemento
+    live_hint: Los cambios se muestran en el foro al guardar.
+    off_hint: Este paquete está desactivado. Puedes guardar cambios antes de activarlo.
+    make_copy: Editar una copia inactiva
+    copy_name: "Copia de %{name}"
+    copied: Estás editando una copia. El original sigue igual.
+    copied_room: La nueva sala tiene sus propios ajustes y empieza con el chat vacío.
+    pending: Cambios sin guardar
+    copy_after_save: Guarda los cambios antes de hacer una copia.
+    save_link: Guardar
+    preview_tab: Ver el tema guardado en una pestaña nueva
+    name: Nombre del paquete
+    save: Guardar ajustes
+    cancel: Cancelar
+    heading: Título en el foro
+    text: Mensaje
+    location: Posición
+    audience: Visible para
+    lines: "Filas (de %{min} a %{max})"
+    locations:
+      before_forums: Encima del índice de foros
+      after_forums: Debajo del índice de foros
+      forum_header: Encima de los temas de cada foro
+      after_topic: Debajo de cada discusión
+    audiences:
+      members: Miembros conectados
+      guests: Solo visitantes
+      everyone: Todos
+    layout: Estilo base
+    layouts:
+      classic: Clásico
+      bevel: Biselado
+      compact: Compacto
+      journal: Diario
+      press: Periódico
+    font: Tipografía
+    banner: Cabecera predeterminada
+    banners:
+      field_book: Cuaderno de campo
+      orbit: Órbita
+      mountains: Montañas
+      plain: Color sólido
+    mark: Emblema predeterminado
+    marks:
+      ruby: Rubí
+      none: Ninguno
+    colours: Colores
+    pick_colour: "Elegir el color de %{field}"
+    hex: "Escribe seis dígitos después de #, por ejemplo, #174e67."
+    save_preview: Guardar y previsualizar
+    palette:
+      accent: Navegación
+      highlight: Cabecera
+      surface: Página
+      stripe: Filas alternas
+      link: Enlaces
+      page: Margen exterior
+      lettering: Nombre del foro
+    contrast: Comprueba el texto blanco de la navegación y la cabecera y los enlaces de las filas de ambos colores.
+    images: Imágenes
+    image_hint: Usa PNG o JPEG de hasta 5 MB en total. Las imágenes grandes se reducen. Deja libre el centro de la cabecera para las pantallas pequeñas.
+    contrast_help:
+      accent: Oscurece la navegación para que se lea el menú blanco.
+      highlight: Oscurece la cabecera para que se lean los títulos blancos.
+      surface: Elige un color de página más claro o más oscuro para que se lea el texto.
+      stripe: Usa un color más parecido al de la página en las filas alternas para que se lea el texto.
+      link_surface: Elige un color de enlaces que destaque sobre el fondo de la página.
+      link_stripe: Elige un color de enlaces que destaque en las filas alternas.
+      lettering: Cambia el color del nombre del foro o la cabecera predeterminada para que se lea el título.
+    undo_file: Deshacer selección
+    file_preview: Selección
+    no_preview: Sin vista previa. Usa PNG o JPEG de hasta 20 megapíxeles y 8192 píxeles por lado.
+    jump_drawing: Ver el diseño
+    artwork_hint: Las imágenes se envían al guardar.
+    artwork:
+      banner: Cabecera
+      logo: Logotipo
+      background: Fondo de mosaico
+      read: Icono de leído
+      unread: Icono de no leído
+    view_art: "Ver %{name}"
+    samples:
+      themes:
+        dial-up: ["Dial-Up ’98", "Estrellas, botones en relieve y el estilo del viejo club de informática."]
+        tactical: ["LAN Party", "Verde oliva, enlaces ámbar y cajas de suministros."]
+        vinyl: ["The Crate", "Tocadiscos, papel crema y vinilos junto a cada tema nuevo."]
+        field-notes: ["Field Notes", "Cabecera verde y letras de libro."]
+        press: ["Small Press", "Fija un tema para encabezar la portada. A su lado aparecen los otros tres debates más recientes."]
+      plugins:
+        live-chat: ["Chat en directo", "Una sala para miembros. Los mensajes caducan en 24 horas."]
+        meetup: ["Aviso del club", "Un mensaje breve para visitantes. Edítalo antes de activarlo."]
+        recent-topics: ["Últimas conversaciones", "Temas accesibles para el lector. Respeta los foros silenciados en el índice."]
+        unanswered: ["Temas sin respuesta", "Temas abiertos que esperan una primera respuesta."]
+    no_questions: No quedan temas abiertos sin respuesta.
+    chat:
+      scope: Todos los miembros conectados pueden leer la sala. Los propietarios pueden borrar mensajes. El historial dura 24 horas.
+      empty: Todavía no hay mensajes.
+      label: Mensaje de chat
+      prompt: Escribe un mensaje…
+      send: Enviar
+      remove: "Borrar el mensaje de %{name}"
+      sent: Mensaje enviado.
+      removed: Mensaje eliminado.
+      offline: Reconectando. Es posible que falten mensajes.
+      failed: No se pudo confirmar. Revisa la sala antes de intentarlo de nuevo.

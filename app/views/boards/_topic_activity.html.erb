@@ -1,0 +1,14 @@
+<% topics = BoardPlugin.topic_activity(plugin, current_member, forum: forum, topic: topic) %>
+<% if topics.empty? %>
+  <p class="pad"><%= t(plugin.component == "unanswered" ? "extensions.no_questions" : "ui.no_topics") %></p>
+<% else %>
+  <ul class="topic-activity">
+    <% topics.each do |item| %>
+      <li>
+        <%= link_to item.title, item %>
+        <% unless forum %><span><%= link_to item.forum.name, item.forum %></span><% end %>
+        <%= time_tag item.updated_at, l(item.updated_at.in_time_zone, format: :board) %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

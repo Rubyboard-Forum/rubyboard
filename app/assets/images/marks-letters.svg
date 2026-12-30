@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="32" viewBox="0 0 192 32" shape-rendering="crispEdges">
+  <defs>
+    <!-- Low wooden pigeonhole, with the lip in front of the letters. -->
+    <g id="tray">
+      <path fill="#202327" opacity=".14" d="M4 27h25v2H4z"/>
+      <path fill="#70462d" d="M2 14h3v-3h22v3h3v13H2z"/>
+      <path fill="#aa713d" d="M3 15h3v-3h20v3h3v10H3z"/>
+      <path fill="#76442b" d="M5 16h22v8H5z"/>
+    </g>
+    <g id="front">
+      <path fill="#643826" d="M2 18h10v2h8v-2h10v10H2z"/>
+      <path fill="#c78649" d="M3 19h8v2h10v-2h8v8H3z"/>
+      <path fill="#ffe2a2" d="M3 19h8v1H4v6H3zm18 0h8v1h-8z"/>
+      <path fill="#e9b46b" d="M4 20h7v1h10v-1h7v4H4z"/>
+      <path fill="#8c4d2e" d="M28 20h1v7H4v-1h24z"/>
+      <path fill="#91522b" d="M12 22h8v4h-8z"/>
+      <path fill="#fff1ce" d="M13 23h6v2h-6z"/>
+    </g>
+    <g id="letter">
+      <path fill="#665953" d="M6 7h20v14H6z"/>
+      <path fill="#f3edda" d="M7 8h18v12H7z"/>
+      <path fill="#e2d4b8" d="M7 19l9-7 9 7z"/>
+      <path fill="#fffef4" d="M7 8h18l-9 7z"/>
+      <path fill="none" stroke="#958572" d="m7 9 9 6 9-6"/>
+    </g>
+    <g id="gem">
+      <path fill="#781c31" d="M0 3l2-3h6l2 3-5 6z"/>
+      <path fill="#f72446" d="M1 3l2-2h4l2 2-4 4z"/>
+      <path fill="#9f1033" d="M6 3h3L5 7z"/>
+      <path fill="#ffb5af" d="M2 3h3l1-2H4z"/>
+    </g>
+    <g id="note">
+      <path fill="#534f46" d="M7 3h13l5 5v21H7z"/>
+      <path fill="#fffcf2" d="M8 4h12v5h4v19H8z"/>
+      <path fill="#d2cdbd" d="M20 4l4 4h-4zM8 27h15V9h1v19H8z"/>
+      <path stroke="#989ca1" d="M11 11.5h10M11 15.5h10M11 19.5h6M11 23.5h9"/>
+    </g>
+  </defs>
+  <g>
+    <use href="#tray"/><use href="#letter" y="2"/><use href="#front"/>
+  </g>
+  <g transform="translate(32)">
+    <use href="#tray"/><use href="#note" x="2" y="-2"/><use href="#letter"/>
+    <use href="#front"/><use href="#gem" x="20" y="1"/>
+  </g>
+  <g transform="translate(64)">
+    <use href="#note" x="-4"/>
+    <path d="M17 16v-3a5 5 0 1 1 10 0v3h2v13H15V16z" fill="#604526"/>
+    <path d="M19 16v-3a3 3 0 1 1 6 0v3" fill="none" stroke="#e6e9e9" stroke-width="2"/>
+    <path d="M16 17h12v11H16z" fill="#e6ad3b"/>
+    <path fill="#fff192" d="M16 17h12v2H17v8h-1z"/>
+    <path d="M21 20h3v3h-1v3h-2v-3h-1v-3z" fill="#65371e"/>
+  </g>
+  <g transform="translate(96)">
+    <use href="#note" x="-2"/>
+    <path fill="#672031" d="M15 5h4V2h11v4h-2v6h2v3h-8l-8 9v-4l5-6h-4z"/>
+    <path fill="#db344a" d="M16 6h4V3h9v2h-2v8h-9z"/>
+    <path fill="#ff9585" d="M20 3h8v1h-8zm-3 4h4v1h-4z"/>
+    <path fill="#80766e" d="M21 14h2l-9 9z"/>
+  </g>
+  <g transform="translate(128)">
+    <path fill="#5b5047" d="M3 4h26v24H3z"/>
+    <path fill="#fffcef" d="M4 5h24v22H4z"/>
+    <path fill="#8a938c" d="M6 24h20v1H6z"/>
+    <path fill="#39688a" d="M7 12h5v11H7z"/>
+    <path fill="#b5394b" d="M14 8h5v15h-5z"/>
+    <path fill="#5c8a47" d="M21 16h5v7h-5z"/>
+    <path fill="#fff" opacity=".55" d="M8 13h1v8H8zM15 9h1v12h-1zm7 8h1v4h-1z"/>
+  </g>
+  <g transform="translate(160)">
+    <use href="#letter" x="-4" y="-2"/><use href="#letter" x="3" y="3"/><use href="#gem" x="14" y="14"/>
+  </g>
+</svg>

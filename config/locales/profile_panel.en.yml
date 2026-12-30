@@ -1,0 +1,10 @@
+en:
+  profile_panel:
+    shortcuts: Profile settings
+    identity: Name and avatar
+    signature: Signature
+    account: My account
+    photo_list: View photos and sizes
+    unsaved: You have unsaved changes.
+    preview: Signature preview
+    control_panel: Control panel

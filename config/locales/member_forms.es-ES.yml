@@ -1,0 +1,242 @@
+es-ES:
+  member_forms:
+    print_view: Vista de impresión
+    topic_settings: Ajustes del tema
+    move_merge: Mover o fusionar
+    placement: Ubicación
+    normal_topic: Tema normal
+    pin_forum: Fijar en este foro
+    announce_board: Anunciar en todos los foros
+    lock_topic: Cerrar tema
+    lock_help: Los miembros pueden seguir leyendo un tema cerrado. Las respuestas y los cambios en los mensajes están desactivados.
+    moderation_reason: Motivo para el registro de moderación
+    save_settings: Guardar ajustes
+    reason_required: Indica un motivo de entre 1 y 400 caracteres para el registro de moderación.
+    settings_saved: Se han guardado los ajustes del tema.
+    back_topic: Volver al tema
+    hide_photos: Ocultar fotos
+    include_photos: Incluir fotos
+    print_section: Imprimir esta sección
+    print_topic: Imprimir tema
+    browser_print: Elige Imprimir en el menú del navegador.
+    section: "Sección %{page} de %{pages}"
+    jump_section: Ir a otra sección
+    post_range: "Mensajes %{first}–%{last} de %{total}"
+    post_count:
+      one: "%{count} mensaje"
+      other: "%{count} mensajes"
+    no_posts: No quedan mensajes en este tema.
+    edit_forum: Editar foro
+    parent_forum: Foro superior
+    top_level: "Nivel principal de %{category}"
+    save_forum: Guardar foro
+    add_subforum: Añadir subforo
+    slow_mode: Modo lento
+    restricted: restringido
+    review_access: Revisar acceso público
+    review_forum: "Revisar el acceso público a %{forum}"
+    moving_forum_html: "Se moverá de <strong>%{old}</strong> a <strong>%{new}</strong>."
+    access_warning: El cambio puede mostrar conversaciones e imágenes existentes a los invitados. Revisa los foros afectados y los subforos que heredan sus límites antes de guardar.
+    confirm_forum: Confirmar cambio del foro
+    initial_access: Acceso inicial
+    inherit: Heredar del foro superior
+    members_only: Solo miembros
+    groups: Grupos seleccionados
+    staff_only: Solo personal
+    add_to: "Añadir un subforo a %{forum}"
+    subforum_help: Los subforos siguen los límites del foro superior. Selecciona los grupos en Administración después de crear un subforo restringido.
+    create_subforum: Crear subforo
+    forum_read: "Se ha marcado %{forum} como leído."
+    forum_updated: Se ha actualizado el foro.
+    structure_changed: La estructura del foro ha cambiado. Revisa la comparación actual.
+    subforum_created: Se ha creado el subforo.
+    post_removed: Ese mensaje se ha eliminado. El resto del tema está aquí.
+    search_saved: Se ha guardado la búsqueda.
+    search_deleted: Se ha eliminado la búsqueda guardada.
+    saved_search_hint_html: "Ejecuta una búsqueda y elige <strong>%{action}</strong> para conservar aquí sus filtros."
+    remove_photo: Eliminar foto
+    remove_photo_label: "Eliminar foto, %{description}"
+    photo_limits: Hasta cuatro fotos por mensaje y 20 MB por cuenta.
+    private_message_short: "MP"
+    example_label: "etiqueta"
+    example_hello: "hola"
+    example_sample: "ejemplo"
+    example_answer: "respuesta"
+    classic_pack: "Clásico"
+    twemoji_credit: "Twemoji de Twitter y colaboradores"
+    smilies:
+      "Smile": "Sonrisa"
+      "Sad": "Triste"
+      "Wink": "Guiño"
+      "Grin": "Sonrisa amplia"
+      "Flutter": "Aleteo"
+      "Confused": "Confusión"
+      "Lovestruck": "Enamorado"
+      "Blush": "Sonrojo"
+      "Tongue": "Lengua"
+      "Kiss": "Beso"
+      "Surprise": "Sorpresa"
+      "Angry": "Enfado"
+      "Smug": "Engreído"
+      "Cool": "Genial"
+      "Worried": "Preocupado"
+      "Devil": "Diablo"
+      "Tears": "Lágrimas"
+      "Laugh": "Risa"
+      "Neutral": "Neutral"
+      "Skeptical": "Escéptico"
+      "Angel": "Ángel"
+      "Nerd": "Empollón"
+      "Stop": "Parar"
+      "Sleep": "Dormir"
+      "Eye roll": "Poner los ojos en blanco"
+      "Sick": "Enfermo"
+      "Secret": "Secreto"
+      "Silent": "Silencio"
+      "Clown": "Payaso"
+      "Goofy": "Alocado"
+      "Yawn": "Bostezo"
+      "Drool": "Babeo"
+      "Think": "Pensar"
+      "Facepalm": "Mano en la cara"
+      "Clap": "Aplausos"
+      "Pig": "Cerdo"
+      "Cow": "Vaca"
+      "Monkey": "Mono"
+      "Chicken": "Pollo"
+      "Rose": "Rosa"
+      "Clover": "Trébol"
+      "Flag": "Bandera"
+      "Pumpkin": "Calabaza"
+      "Coffee": "Café"
+      "Idea": "Idea"
+      "Skull": "Calavera"
+      "Bunny": "Conejo"
+      "Alien": "Extraterrestre"
+      "Frustrated": "Frustrado"
+      "Cowboy": "Vaquero"
+      "Pray": "Rezar"
+      "Hypnosis": "Hipnosis"
+      "Money": "Dinero"
+      "Whistle": "Silbar"
+      "Fib": "Mentir"
+      "Black eye": "Ojo morado"
+      "Peace": "Paz"
+      "Scold": "Regañar"
+      "Dance": "Bailar"
+      "Hug": "Abrazo"
+      "Red hero": "Héroe rojo"
+      "Blue hero": "Héroe azul"
+      "Pink hero": "Héroe rosa"
+      "Yin yang": "Yin y yang"
+      "Broken heart": "Corazón roto"
+      "Relief": "Alivio"
+      "Rolling": "Rodar"
+      "Tease": "Burlarse"
+      "Party": "Fiesta"
+      "Nervous": "Nervioso"
+      "Waiting": "Esperando"
+      "Sigh": "Suspiro"
+      "Raspberry": "Frambuesa"
+      "Challenge": "Desafío"
+      "Giggle": "Risita"
+      "Chatty": "Conversador"
+      "Bow": "Reverencia"
+      "Go on": "Adelante"
+      "Star": "Estrella"
+      "Phone": "Teléfono"
+      "Call me": "Llámame"
+      "Furious": "Furioso"
+      "Wave": "Saludar"
+      "Time out": "Tiempo muerto"
+      "Dream": "Sueño"
+      "Shrug": "Encogerse de hombros"
+      "Earmuffs": "Orejeras"
+      "Puppy": "Cachorro"
+      "Cover eyes": "Taparse los ojos"
+      "Hurry": "Prisa"
+      "Rock on": "Rock and roll"
+      "Thumbs down": "Pulgar abajo"
+      "Thumbs up": "Pulgar arriba"
+      "Innocent": "Inocente"
+      "Bee": "Abeja"
+      "Cheer": "Alegría"
+      "Dizzy": "Mareo"
+      "Cook": "Cocinar"
+      "Eat": "Comer"
+      "Surrender": "Rendirse"
+      "Cold": "Frío"
+      "Hot": "Calor"
+      "Music": "Música"
+      "Queasy": "Náuseas"
+      "Sing": "Cantar"
+      "Catch": "Atrapar"
+      "Workout": "Entrenamiento"
+      "High five": "Choca esos cinco"
+      "Gaming": "Jugar"
+      "Puzzled": "Desconcertado"
+      "Spooky": "Escalofriante"
+      "Study": "Estudiar"
+      "Television": "Televisión"
+      "Present": "Regalo"
+      "Bad luck": "Mala suerte"
+      "Disappointed": "Decepcionado"
+      "Boxing": "Boxeo"
+      "Pirate": "Pirata"
+      "Robot": "Robot"
+      "Grinning": "Sonriente"
+      "Joy": "Alegría"
+      "Rofl": "Risa descontrolada"
+      "Melting": "Derritiéndose"
+      "Winkwink": "Guiños"
+      "Angelic": "Angelical"
+      "Hearts": "Corazones"
+      "Dreamy": "Soñador"
+      "Starstruck": "Fascinado"
+      "Yum": "Delicioso"
+      "Cheeky": "Travieso"
+      "Goofyface": "Cara alocada"
+      "Hugging": "Abrazando"
+      "Thinking": "Pensando"
+      "Shush": "Chist"
+      "Salute": "Saludo"
+      "Peek": "Espiar"
+      "Straightface": "Cara seria"
+      "Sideeye": "Mirada de reojo"
+      "Roll": "Rodar"
+      "Sighing": "Suspirando"
+      "Sleeping": "Durmiendo"
+      "Sob": "Sollozo"
+      "Scream": "Grito"
+      "Rage": "Furia"
+      "Nerdy": "Empollón"
+      "Shades": "Gafas de sol"
+      "Partyface": "Cara de fiesta"
+      "Clownface": "Cara de payaso"
+      "Ghost": "Fantasma"
+      "Spaceinvader": "Invasor espacial"
+      "Catgrin": "Gato sonriente"
+      "Heart": "Corazón"
+      "Fire": "Fuego"
+      "Hundred": "Cien"
+      "Thumbsup": "Pulgar arriba"
+      "Thumbsdown": "Pulgar abajo"
+      "Applause": "Aplausos"
+      "Waving hand": "Mano saludando"
+      "Handshake": "Apretón de manos"
+      "Eyes": "Ojos"
+      "Sparkles": "Destellos"
+      "Popcorn": "Palomitas"
+      "Rocket": "Cohete"
+      "Disk": "Disco"
+      "Headphones": "Auriculares"
+      "Gamepad": "Mando de videojuegos"
+      "Trophy": "Trofeo"
+      "Ruby": "Rubí"
+      "Ruby wink": "Guiño rubí"
+      "Ruby love": "Amor rubí"
+      "Ruby grin": "Sonrisa rubí"
+      "Ruby cool": "Rubí genial"
+      "Ruby cry": "Rubí llorando"
+    example_strike: "tachado"
+    add_photo_button: "Añadir foto"

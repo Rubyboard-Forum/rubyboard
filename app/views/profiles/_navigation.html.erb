@@ -1,0 +1,11 @@
+<nav class="panel profile-jumps" aria-labelledby="profile-links-title">
+  <h2 class="bar" id="profile-links-title"><%= t("profile_panel.shortcuts") %></h2>
+  <div class="profile-options">
+    <%= member_shortcut :pencil, t("profile_panel.identity"), "#member_name" %>
+    <%= member_shortcut :draft, t("profile_panel.signature"), "#member_signature" %>
+    <%= member_shortcut :computer, t("reading.heading"), "#member_time_zone" %>
+    <%= member_shortcut :mail, t("ui.messaging_preferences"), "#member_receive_private_messages" %>
+    <%= member_shortcut :folder, t("photos.title"), personal_photos_path %>
+    <%= member_shortcut :papers, t("profile_panel.account"), "#account-options" %>
+  </div>
+</nav>

@@ -1,0 +1,11 @@
+<% content_for :title, t("account_flow.password.reset_title") %>
+<section class="panel account-panel">
+  <h1 class="bar"><%= icon :key %><%= t("account_flow.password.reset_title") %></h1>
+  <%= render "shared/account_language", path: edit_password_path(token: params[:token]) %>
+  <p class="pad"><%= t("ui.password_changed_devices") %></p>
+  <%= form_with url: password_path, method: :patch, class: "editor account-form" do |f| %>
+    <%= f.hidden_field :token, value: params[:token] %>
+    <%= render "passwords/fields", f: f %>
+    <div class="account-actions"><%= f.submit t("account_flow.password.reset_title"), class: "button" %></div>
+  <% end %>
+</section>

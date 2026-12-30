@@ -1,0 +1,17 @@
+<section class="panel password-code-sheet">
+  <h1 class="bar"><%= heading %></h1>
+  <div class="pad">
+    <p><strong><%= board_config.name %></strong> · <%= request.base_url %><br><%= t("ui.member_name") %>: <strong><%= current_member.name %></strong></p>
+    <p><%= instructions %></p>
+    <ol id="recovery-codes">
+      <% @recovery_codes.each do |code| %>
+        <li><code><%= code %></code></li>
+      <% end %>
+    </ol>
+    <p><%= t(purpose, password_codes: link_to(t("account_flow.second_factor.password_codes"), password_recovery_codes_path)) %></p>
+    <div class="recovery-actions">
+      <button type="button" class="button secondary" data-print hidden><%= t("ui.print_save_pdf") %></button>
+      <%= link_to done, destination, class: "button" %>
+    </div>
+  </div>
+</section>

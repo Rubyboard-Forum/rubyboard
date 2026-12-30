@@ -1,0 +1,19 @@
+es-ES:
+  reading_discovery:
+    continue_unread: Continuar al primer mensaje sin leer
+    read_progress: Al abrir una página posterior, los mensajes hasta esa página se marcan como leídos.
+    new_replies: Nuevas respuestas
+    topic_lists: Listas de temas
+    guest_feed: "Aquí se muestran temas recientes. Inicia sesión para seguir los mensajes sin leer."
+    muted_feed: Esta lista excluye los foros silenciados.
+    unread_empty: No hay temas sin leer en los foros no silenciados.
+    search_help: "Deben coincidir todas las palabras. Las fechas incluyen ambos días en %{zone}."
+    saved_search: Búsqueda guardada
+    results_for: "Resultados para «%{query}»"
+    result_count:
+      one: "%{count} mensaje"
+      other: "%{count} mensajes"
+    date_order: La fecha inicial debe ser anterior o igual a la fecha final.
+    date_format: Introduce las fechas con el formato AAAA-MM-DD.
+    forum_format: Elige un foro válido o busca en todos los foros.
+    collapsed_result: Tu preferencia de ignorar mantiene este mensaje contraído.

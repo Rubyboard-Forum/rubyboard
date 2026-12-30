@@ -1,0 +1,24 @@
+<% approving = @batch.decision == "approved" %>
+<% title = t(approving ? "spam_staff.queue.approve_count" : "spam_staff.queue.decline_count", count: @batch.reviews.size) %>
+<% content_for :title, title %>
+<div class="heading">
+  <h1><%= t("spam_staff.queue.confirm_question", title: title) %></h1>
+  <%= link_to t("spam_staff.queue.back"), post_reviews_path(@queue_params) %>
+</div>
+<% @batch.reviews.each do |review| %>
+  <section class="panel">
+    <h2 class="bar"><%= review.member.name %> · <%= review.forum.name %> <small>#<%= review.id %></small></h2>
+    <%= render "submission", review: review %>
+  </section>
+<% end %>
+<section class="panel">
+  <h2 class="bar"><%= t("spam_staff.queue.confirm") %></h2>
+  <%= form_with url: decide_post_reviews_path(@queue_params), class: "editor" do |f| %>
+    <%= f.hidden_field :token, value: @batch.token %>
+    <%= f.label :reason, t("spam_staff.queue.shared_reason") %>
+    <p><%= t("spam_staff.queue.shared_hint") %></p>
+    <%= f.text_area :reason, required: true, rows: 3, maxlength: 500 %>
+    <%= f.submit title, class: "button" %>
+    <%= link_to t("ui.cancel"), post_reviews_path(@queue_params) %>
+  <% end %>
+</section>

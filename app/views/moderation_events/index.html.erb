@@ -1,0 +1,70 @@
+<% content_for :title, t("post_removal.log.title") %>
+<div class="heading moderation-heading">
+  <h1><%= t("post_removal.log.title") %></h1>
+  <%= link_to t("post_removal.log.center"), moderation_center_path %>
+  <%= link_to t("post_removal.log.receipts"), spam_cleanup_batches_path %>
+  <%= link_to t(@hidden ? "post_removal.log.all" : "post_removal.log.deleted_posts"), moderation_log_path(**@filters.except(:filter).merge(filter: ("hidden" unless @hidden)).compact), class: "button secondary" %>
+</div>
+<details class="panel disclosure" <%= "open" if @log_filters.filtered? %>>
+  <summary class="bar"><%= t("post_removal.log.filter_title") %></summary>
+  <%= form_with url: moderation_log_path, method: :get, class: "find-posts pad" do |form| %>
+    <%= form.hidden_field :filter, value: "hidden" if @hidden %>
+    <div class="keywords">
+      <%= form.label :actor, t("post_removal.log.filter_actor") %>
+      <%= form.text_field :actor, value: @filters[:actor], maxlength: 24, autocomplete: "off" %>
+    </div>
+    <div>
+      <%= form.label :forum_id, t("post_removal.log.filter_forum") %>
+      <%= form.select :forum_id, options_for_select(@forums, @filters[:forum_id]), include_blank: t("post_removal.log.filter_all_forums") %>
+    </div>
+    <div>
+      <%= form.label :event_action, t("post_removal.log.filter_action") %>
+      <% actions = @actions | Array(@filters[:event_action]) %>
+      <%= form.select :event_action, options_for_select(actions.map { |action| [t("post_removal.log.actions.#{action}", default: action.humanize), action] }, @filters[:event_action]), include_blank: t("post_removal.log.filter_all_actions") %>
+    </div>
+    <div>
+      <%= form.label :target_type, t("post_removal.log.filter_target") %>
+      <%= form.select :target_type, options_for_select(Moderation::LogFilters::TARGETS.map { |type| [t("post_removal.log.targets.#{type}"), type] }, @filters[:target_type]), include_blank: t("post_removal.log.filter_all_targets") %>
+    </div>
+    <div>
+      <%= form.label :target_id, t("post_removal.log.filter_target_number") %>
+      <%= form.text_field :target_id, value: @filters[:target_id], maxlength: 20, inputmode: "numeric" %>
+    </div>
+    <div class="search-actions">
+      <%= form.button t("post_removal.log.filter_submit"), name: nil, class: "button" %>
+      <%= link_to t("post_removal.log.filter_clear"), moderation_log_path(filter: ("hidden" if @hidden)) %>
+    </div>
+  <% end %>
+</details>
+<section class="panel moderation-log">
+  <h2 class="bar"><%= t(@hidden ? "post_removal.log.deleted_posts" : "post_removal.log.recent") %></h2>
+  <% if @log_filters.invalid? %>
+    <p class="pad" role="alert"><%= t("post_removal.log.filter_unavailable") %></p>
+  <% elsif @events.empty? %>
+    <p class="pad"><%= t(@log_filters.filtered? ? "post_removal.log.filter_no_matches" : (@hidden ? "post_removal.log.no_deleted" : "post_removal.log.no_actions")) %></p>
+  <% end %>
+  <% @events.each do |event| %>
+    <div class="row pad" id="<%= dom_id(event) %>">
+      <div>
+        <strong><%= t("post_removal.log.actions.#{event.action}", default: event.action.humanize) %></strong> · <%= t("post_removal.log.targets.#{event.target_type}", default: event.target_type) %> #<%= event.target_id %>
+        <p><%= event.forum.name %><% if event.related_forum %> → <%= event.related_forum.name %><% end %></p>
+        <p class="moderation-reason"><%= event.reason %></p>
+        <p class="moderation-byline"><%= link_to event.actor.name, event.actor %> · <%= stamp event %></p>
+        <% if (batch_id = @batch_ids[event.id]) %><%= link_to t("post_removal.log.cleanup_receipt", id: batch_id), spam_cleanup_batch_path(batch_id, **@log_context) %><% end %>
+        <% if event.target_type == "Post" && (report_id = @report_ids[[event.forum_id, event.target_id]]) %>
+          <%= link_to t("post_removal.log.related_report", id: report_id), moderation_report_path(report_id, **@log_filters.context_params(page: @page)) %>
+        <% end %>
+      </div>
+      <% if (post = @restorable[event.id]) && post.topic.forum_id == event.forum_id %>
+        <%= link_to t("post_removal.restore_title"), edit_post_removal_path(post, **@log_context), class: "button secondary", aria: { label: t("post_removal.log.restore_post", id: post.id) } %>
+      <% end %>
+    </div>
+  <% end %>
+</section>
+<% if @pages > 1 %>
+  <div class="pages" role="navigation" aria-label="<%= t("post_removal.log.pages") %>">
+    <% if @page > 1 %><%= link_to t("ui.previous"), moderation_log_path(**@log_filters.url_params(page: @page - 1)), rel: "prev" %><% end %>
+    <span><%= t("post_removal.log.page", page: @page, pages: @pages) %></span>
+    <% if @page < @pages %><%= link_to t("ui.next"), moderation_log_path(**@log_filters.url_params(page: @page + 1)), rel: "next" %><% end %>
+  </div>
+<% end %>

@@ -1,0 +1,20 @@
+en:
+  reading_copy:
+    title: My writing
+    privacy: Private copy. Keep the whole folder together. These pages show the original text, including formatting codes. They work offline.
+    guide: File guide
+    text: Plain text
+    empty: There are no posts, drafts or messages in this copy.
+    posts: Forum posts
+    earlier: Earlier versions
+    pending: Awaiting review
+    drafts: Saved drafts
+    messages: Private messages
+    unsent: Unsent mail
+    imported: Earlier mailbox
+    chat: Chat
+    previous: Previous page
+    page: "Page %{number} of %{total}"
+    next: Next page
+    top: Back to top
+    open: Unzip the folder and open index.html to browse your writing and photos offline. Start here.txt explains the other files.

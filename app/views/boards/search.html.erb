@@ -1,0 +1,50 @@
+<% content_for :title, t("ui.search") %>
+<section class="panel">
+  <h1 class="bar"><%= t("ui.search_forums") %></h1>
+  <%= form_with url: search_path, method: :get, class: "find-posts pad" do |f| %>
+    <div class="keywords">
+      <%= f.label :q, t("ui.keywords"), for: "keywords" %>
+      <%= f.search_field :q, id: "keywords", value: @query, maxlength: 100, placeholder: t("ui.search_words") %>
+    </div>
+    <div>
+      <%= f.label :forum_id, t("ui.forum") %>
+      <%= f.collection_select :forum_id, @forums, :id, :name, include_blank: t("ui.all_forums"), selected: @search.forum_id %>
+    </div>
+    <div>
+      <%= f.label :author, t("ui.author") %>
+      <%= f.text_field :author, value: @search.author, maxlength: 24, placeholder: t("ui.member_name") %>
+    </div>
+    <div>
+      <%= f.label :from, t("ui.from") %>
+      <%= f.date_field :from, value: @search.from %>
+    </div>
+    <div>
+      <%= f.label :to, t("ui.through") %>
+      <%= f.date_field :to, value: @search.to %>
+    </div>
+    <div class="search-actions">
+      <%= f.button t("ui.search_posts"), class: "button", name: nil %>
+      <%= link_to t("ui.clear"), search_path %>
+      <%= link_to t("ui.saved_searches"), saved_searches_path if current_member %>
+      <span><%= t("reading_discovery.search_help", zone: Time.zone.name) %></span>
+    </div>
+    <% if @search.error %><p role="alert" class="alert"><%= @search.error %></p><% end %>
+  <% end %>
+  <% if @saved_search %>
+    <p class="pad saved-search-name"><%= t("reading_discovery.saved_search") %> · <strong><%= @saved_search.name %></strong></p>
+  <% elsif current_member && @search.filters.any? && !@search.error %>
+    <%= render "saved_searches/save" %>
+  <% end %>
+</section>
+<% if @search.filters.any? && !@search.error %>
+  <% title = @query.present? ? t("reading_discovery.results_for", query: @query) : t("ui.search_results") %>
+  <% search_page_path = @saved_search ? saved_search_path(@saved_search) : search_path %>
+  <% search_filters = @saved_search ? {} : @search.filters %>
+  <% if @search.pages > 1 %>
+    <%= render "shared/pages", page: @search.page, pages: @search.pages, jump_path: search_page_path,
+      jump_id: "jump-page-top", filters: search_filters, navigation_label: t("ui.search_pages") %>
+  <% end %>
+  <%= render "boards/results", title: "#{title} · #{t("reading_discovery.result_count", count: @search.count)}" %>
+  <%= render "shared/pages", page: @search.page, pages: @search.pages, jump_path: search_page_path,
+    filters: search_filters, navigation_label: t("ui.search_pages") %>
+<% end %>

@@ -1,0 +1,156 @@
+es-ES:
+  moderation_forms:
+    private_log_reason: Motivo privado para el registro de moderación
+    review_ban: Revisar la prohibición de publicar
+    posting_ban: Prohibición de publicar
+    board_restrictions: Restricciones de cuenta en todo el foro
+    board_restrictions_lower: restricciones de cuenta en todo el foro
+    lift_ban: Levantar la prohibición de publicar
+    cancel: Cancelar
+    posting_bans: Prohibiciones de publicar
+    moderation_center: Centro de moderación
+    active_bans: Prohibiciones activas en tus foros
+    no_bans: No hay prohibiciones activas en esta página.
+    review: Revisar
+    previous: Anterior
+    next: Siguiente
+    ban_from_posting: Prohibir publicar
+    choose_duration: Elige una duración
+    warn_member: Advertir al miembro
+    back_post: Volver a la publicación
+    category: Categoría
+    send_warning: Enviar advertencia
+    account_restrictions: Restricciones de cuenta
+    find_member: Buscar un miembro
+    review_account: Revisar cuenta
+    account_hint: Consulta el historial privado, suspende una cuenta o levanta una restricción. Solo los propietarios tienen
+      acceso.
+    active_restrictions: Restricciones activas
+    no_accounts: No hay cuentas en esta página.
+    indefinite: Indefinida
+    slow_mode: Modo lento del foro
+    'off': Desactivado
+    lift_restriction: Levantar restricción
+    restrict_account: Restringir cuenta
+    restriction: Restricción
+    private_reason: Motivo privado
+    apply_restriction: Aplicar restricción
+    private_history: Historial privado
+    no_changes: No hay cambios registrados.
+    staff_edit: Edición del personal
+    edit_own: Editar tu publicación
+    edit_member: Editar la publicación de un miembro
+    currently_saved: Versión guardada
+    your_draft: Tu borrador
+    message: Mensaje
+    edit_reason: Motivo de la edición
+    save_edit: Guardar edición del personal
+    preview: Vista previa
+    log_reason: Motivo para el registro de moderación
+    organise: Organizar discusión
+    split: Dividir discusión
+    new_title: Título del nuevo tema
+    move_forum: Mover a otro foro
+    destination_forum: Foro de destino
+    choose_forum: Elige un foro
+    move_topic: Mover tema
+    merge: Fusionar discusiones
+    find: Buscar
+    clear: Borrar
+    no_discussions: No hay otras discusiones que coincidan en este foro.
+    merge_into: Fusionar con
+    choose_discussion: Elige una discusión
+    merge_topics: Fusionar temas
+    back_topic: Volver al tema
+    ban_applied: Se ha prohibido publicar en %{forum}.
+    ban_lifted: Se ha levantado la prohibición de publicar.
+    warning_issued: Advertencia enviada.
+    staff_saved: Se ha guardado la edición del personal.
+    post_unchanged: La publicación no ha cambiado.
+    discussion_updated: Se ha actualizado la discusión.
+    choose_account: Elige una cuenta de miembro registrado. No se pueden restringir las cuentas de los propietarios.
+    account_changed: La cuenta ha cambiado. Revisa su estado actual antes de volver a intentarlo.
+    review_this_ban: Revisar esta prohibición
+    ban_changed: La publicación o la restricción ha cambiado. Vuelve a abrirla antes de intentarlo de nuevo.
+    edit_changed: La publicación ha cambiado o se ha movido. Compara la versión actual con tu borrador antes de guardar.
+    ends: Finaliza el %{date}
+    permanent: Permanente
+    applied_by: Aplicada por %{name}
+    by: Por %{name}
+    review_aria: Revisar la prohibición de %{name} en %{forum}
+    ban_name: Prohibir publicar a %{name}
+    ban_scope_html: Esto impide crear temas, responder, votar y editar solo en <strong>%{forum}</strong>. El miembro puede
+      seguir leyendo este foro y participando en los demás.
+    block_signin: Para impedir el inicio de sesión en todo el foro, usa
+    confirm_ban: Para confirmar una prohibición permanente, escribe %{name}
+    warn_name: Advertir a %{name}
+    already_warned: Ya se ha enviado una advertencia por esta publicación.
+    warning_to: Advertencia a %{name}
+    warning_hint: El miembro verá este mensaje y podrá recurrir ante otro moderador. La publicación seguirá visible y el miembro
+      conservará el acceso a su cuenta.
+    suspended_until: Suspendida hasta
+    seconds:
+      one: '%{count} segundo'
+      other: '%{count} segundos'
+    signin_since: Inicio de sesión bloqueado desde %{date}
+    no_expiry: Sin fecha de fin
+    restrict_hint: Se cerrará la sesión del miembro en todos sus dispositivos y se cancelarán las solicitudes de restablecimiento
+      de contraseña abiertas. Las publicaciones existentes seguirán visibles.
+    history_by: por %{name} el %{date}
+    scheduled_end: 'Fin previsto: %{date}'
+    own_edit_hint: Estás editando como administrador. Los lectores verán «Editado por moderación».
+    member_edit_hint_html: La publicación seguirá a nombre de <strong>%{name}</strong>. Los lectores verán «Editado por el
+      personal».
+    edit_hint: Solo el personal con acceso al registro de moderación de este foro puede ver el motivo. No incluyas información
+      personal.
+    split_hint_html: Esta respuesta de <strong>%{name}</strong> y todas las posteriores iniciarán un tema nuevo en %{forum}.
+    checked_audience: He comprobado quién puede leer el foro de destino.
+    merge_hint: Las publicaciones se combinarán en orden cronológico. El tema de destino conservará su título y sus ajustes.
+      Los enlaces existentes apuntarán a él. La fusión no se puede deshacer automáticamente.
+    find_discussion: Buscar una discusión en %{forum}
+    search_placeholder: 'Parte de un título o #123'
+    confirm_merge: Fusionar esta discusión con el tema elegido.
+    split_instruction_html: Usa <strong>Dividir aquí</strong> en la primera respuesta que quieras mover a un tema nuevo.
+    posting_disabled_html: Tu cuenta no puede publicar en <strong>%{forum}</strong>.
+    post_again: Podrás volver a publicar el
+    no_expiry_notice: Esta restricción no tiene fecha de fin.
+    duration:
+      '15': 15 minutos
+      '60': 1 hora
+      '1440': 1 día
+      '10080': 7 días
+      '43200': 30 días
+      ban: Prohibición permanente
+    category_option:
+      spam: Correo basura
+      harassment: Acoso
+      unsafe: Contenido peligroso
+      privacy: Problema de privacidad
+      other: Otro
+    sanction_kind:
+      suspend: Suspendida
+      ban: Bloqueada
+      lift: Restricción levantada
+    account_updated: '%{label}. Cuenta actualizada.'
+    choose_suspension: Elige una duración de suspensión o una prohibición permanente.
+    confirm_account: Escribe el nombre exacto del miembro para confirmar la prohibición.
+    choose_ban: Elige la duración de la prohibición.
+    confirm_forum_ban: Escribe el nombre exacto del miembro para una prohibición permanente.
+    private_reason_length: Escribe un motivo privado de entre 1 y 400 caracteres.
+    warning_changed: Esta publicación ha cambiado. Revísala de nuevo antes de enviar una advertencia.
+    warning_duplicate: Ya se ha enviado una advertencia por esta publicación.
+    transfer_reason: Escribe un motivo de entre 1 y 400 caracteres.
+    transfer_changed: Esta discusión ha cambiado. Revisa primero las últimas publicaciones.
+    transfer_action: Selecciona una acción para el tema.
+    transfer_hidden: Restaura las publicaciones ocultas antes de reorganizar esta discusión.
+    transfer_review: Termina de revisar las respuestas antes de reorganizar esta discusión.
+    transfer_forum: Elige otro foro.
+    transfer_owner: Solo un propietario puede mover una discusión entre foros con distintas políticas de acceso.
+    transfer_audience: Confirma el cambio de audiencia.
+    transfer_first: Deja al menos una publicación en la discusión original.
+    transfer_destination: Elige una discusión con la que fusionar esta.
+    transfer_poll: El tema con la encuesta debe ser el de destino.
+    transfer_locked: Desbloquea primero el tema de origen o fusiónalo con otro tema bloqueado.
+    transfer_confirm: Confirma primero la fusión.
+    transfer_draft: La fusión sobrescribiría un borrador guardado. No se ha realizado ningún cambio.
+    transfer_views: El total de visitas es demasiado alto para almacenarlo.

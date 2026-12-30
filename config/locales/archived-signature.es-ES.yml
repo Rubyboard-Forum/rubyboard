@@ -1,0 +1,6 @@
+es-ES:
+  archived_signature:
+    claim: "Si tu firma anterior se ocultó o se acortó, el original seguirá siendo privado cuando reclames tu cuenta. Puedes descargarlo con tus datos o eliminarlo en tu perfil."
+    profile: "Tu firma original es privada. Al descargar tus datos, la encontrarás en el campo archived_signature de profile.json. Si cambias o borras la firma pública, también se eliminará el original privado."
+    discard: "Eliminar el original privado al guardar mi perfil"
+    download: "El campo archived_signature de profile.json contiene tu firma original privada. Puedes eliminarla en tu perfil."

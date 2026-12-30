@@ -1,0 +1,8 @@
+<p class="notice">
+  <%= t("moderation_forms.posting_disabled_html", forum: @forum.name) %>
+  <% if (ending = forum_access.ban_ends_at(@forum)) %>
+    <%= t("moderation_forms.post_again") %> <%= time_tag ending, l(ending.in_time_zone, format: :board) %>.
+  <% else %>
+    <%= t("moderation_forms.no_expiry_notice") %>
+  <% end %>
+</p>

@@ -1,0 +1,50 @@
+es-ES:
+  discussion_move:
+    my_copy: Descarga tus datos
+    whole_board: Trasladar una comunidad
+    guide: Trasladar el foro completo
+    guide_hint: Elige phpBB 3.x, MyBB 1.8 o SMF 2.0–2.1 para preparar el traslado sin conexión. Revisa las cuentas, los archivos, los permisos y el historial privado antes de hacer cambios. La guía técnica está en inglés.
+    fields: Guía de campos de migración
+    fields_hint: Consulta en inglés qué campos se pueden trasladar, cuáles hay que revisar y cuáles se omiten.
+    export: Exportar debates públicos
+    export_hint: Descarga los debates que puede leer un visitante sin iniciar sesión en un archivo JSONL. Conserva los números de los foros para asociarlos a los de destino.
+    public_list: "Ver los números de los foros públicos (%{total})"
+    download: Descargar debates
+    no_forums: No hay foros públicos que exportar.
+    imports: Últimos foros importados
+    accounts: Revisar las cuentas importadas
+    files: Revisar los archivos importados
+    review_access: Revisar el acceso por origen
+    access: Acceso
+    no_imports: Aún no se han importado foros.
+    review: Revisar la importación
+    import: Importar debates
+    contents: Foros del archivo seleccionado
+    forum: Foro
+    topics: Temas
+    posts: Mensajes
+    total: "Todos los foros (%{total})"
+    first_rows: Solo se muestran los primeros %{total} foros. Los totales incluyen todo el archivo.
+    aliases:
+      one: Se creará un alias porque el nombre ya está en uso o no cumple las normas del foro.
+      other: "Se crearán %{count} alias porque los nombres ya están en uso o no cumplen las normas del foro."
+    limited: "Has alcanzado el límite de transferencias. Espera diez minutos para volver a intentarlo. No se ha importado ningún debate."
+    review_hint: Aún no se ha guardado nada. Solo los administradores podrán ver los nuevos foros. Los autores archivados no podrán iniciar sesión. Revisa los totales y confirma con tu contraseña en los próximos 15 minutos.
+    summary: Para importar el texto de los debates, los nombres y las fechas. Si necesitas cuentas, fotos, mensajes privados o permisos, consulta la guía de traslado del foro completo.
+    how: ¿Cómo consigo un archivo de debates?
+    steps: Usa «Descargar debates» en el otro foro de RubyBoard o ejecuta bin/forum-bridge en una copia sin conexión de phpBB 3.x, MyBB 1.8 o SMF 1.1–2.1. Sigue la guía docs/members/transfers.md del paquete. Guarda una copia de seguridad completa.
+    source: Nombre del foro de origen
+    source_hint: Elige un nombre corto y único, como club-foto. Empieza por una letra minúscula o un número. También puedes usar guiones y guiones bajos.
+    package: Archivo de debates (.jsonl)
+    limits: Hasta 5 MB y 2000 registros. Para foros más grandes usa la línea de comandos.
+    reselect: Vuelve a seleccionar el mismo archivo. RubyBoard lo comparará con la vista previa.
+    password: Contraseña actual
+    confirm: Importar a foros privados
+    preview: Vista previa
+    cancel: Cancelar
+    checking: Comprobando el archivo…
+    failed: No se pudo cargar la vista previa. Vuelve a intentarlo con el formulario normal.
+    choose_file: Elige un archivo de debates de hasta 5 MB.
+    imported: Importación completada. Solo los administradores pueden leer estos foros.
+    expired: Revisa la vista previa de nuevo antes de importar.
+    bad_password: Comprueba tu contraseña y vuelve a abrir la vista previa del archivo.

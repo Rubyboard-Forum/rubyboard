@@ -1,0 +1,15 @@
+{
+  "api": 2,
+  "kind": "plugin",
+  "slug": "club-diary",
+  "name": "Club diary",
+  "version": "1.0.0",
+  "options": {
+    "component": "club_diary",
+    "hook": "before_forums",
+    "audience": "everyone",
+    "heading": "Club diary",
+    "text": "",
+    "entries": []
+  }
+}

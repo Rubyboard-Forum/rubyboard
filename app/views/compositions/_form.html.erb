@@ -1,0 +1,62 @@
+<% topic = @composition.new_topic? %>
+<% action = topic ? forum_topics_path(@forum) : topic_posts_path(@topic) %>
+<% can_attach = !draft_only? && !first_post_review_required? && forum_access.allowed?(@forum, :edit) %>
+<%= addon_slot(:before_editor, forum: @forum, topic: @topic) %>
+<section class="panel composer" id="reply" tabindex="-1">
+  <% if topic %>
+    <h1 class="bar"><%= draft_only? ? t("ui.draft") : t("ui.new_topic") %> <%= t("ui.in_forum") %> <%= @forum.name %></h1>
+  <% else %>
+    <h2 class="bar"><%= draft_only? ? t("ui.draft_reply") : t("ui.quick_reply") %></h2>
+  <% end %>
+  <%= render "forum_rules/notice", forum: @forum, placement: :compose, already_visible: local_assigns.fetch(:rules_visible, false) %>
+  <% if @forum.slow_mode_seconds.positive? %>
+    <p class="pad"><%= t("spam_members.slow_mode_hint", count: @forum.slow_mode_seconds) %></p>
+  <% end %>
+  <% if @quote_limit_reached %>
+    <p class="alert" role="alert"><%= t("editor.js.quote_limit") %></p>
+  <% end %>
+  <%= render "compositions/preview", body: @composition.body, markup: @composition.markup, subject: @composition.subject, attachment: can_attach %>
+  <%= form_with url: action, multipart: true, class: "editor", id: "composer", data: { messages: t("editor.js").to_json, preview_url: preview_path } do |f| %>
+    <%= f.hidden_field :submission_key, value: @composition.key %>
+    <%= f.hidden_field :draft_version, value: @composition.version %>
+    <% if !topic && Post.reply_links? && !draft_only? %>
+      <% parent = @composition.reply_to %>
+      <%= tag.div class: "reply-target", hidden: !parent do %>
+        <label>
+          <%= check_box_tag :reply_to_id, parent&.id, parent.present?, disabled: !parent %>
+          <span><%= t("post_replies.link", number: parent.reply_number) if parent %></span>
+        </label>
+      <% end %>
+    <% end %>
+    <% if topic %>
+      <%= f.label :body_title, t("ui.subject"), for: "title" %>
+      <%= f.text_field :body_title, id: "title", value: @composition.subject, required: true, maxlength: 120 %>
+    <% end %>
+    <%= f.label :body, t("ui.message") %>
+    <%= render "compositions/formatting", f: f, source: @composition.body, markup: @composition.markup %>
+    <%= f.text_area :body, value: @composition.body, required: true, maxlength: 10000, rows: topic ? 8 : 5 %>
+    <% if post_awaiting_review? %>
+      <p class="review-hint">
+        <%= t("ui.waiting_for_review") %>
+        <%= link_to t("ui.my_submissions"), my_submissions_path %>
+      </p>
+    <% elsif first_post_review_required? %>
+      <p class="review-hint"><%= t("ui.first_post_review") %></p>
+    <% elsif can_attach %>
+      <%= render "compositions/photo", f: f %>
+    <% end %>
+    <%= render "compositions/poll_fields", f: f, fields: @composition.poll_fields if topic %>
+    <div class="compose-actions">
+      <% unless draft_only? %>
+        <% label = topic ? t("ui.post_topic") : t("ui.submit_reply") %>
+        <%= f.button first_post_review_required? ? t("ui.send_review") : label, name: "intent", value: "publish", class: "button" %>
+      <% end %>
+      <%= f.button t("ui.preview"), name: "intent", value: "preview", class: "button secondary", formenctype: "application/x-www-form-urlencoded", formnovalidate: true, aria: { controls: "preview" } %>
+      <%= f.button t("ui.save_draft"), name: "intent", value: "save", class: (draft_only? ? "button" : "text-action"), formenctype: "application/x-www-form-urlencoded", formnovalidate: true %>
+      <%= link_to t("ui.cancel"), @forum if topic %>
+      <%= link_to t("ui.cancel"), @topic if !topic && local_assigns[:standalone] %>
+      <span class="draft-state" role="status"><%= @composition.saved? ? t("ui.draft_restored") : "" %></span>
+    </div>
+  <% end %>
+</section>
+<%= javascript_include_tag "/visual.js?v=48", "/composer.js?v=52", skip_pipeline: true, defer: true %>

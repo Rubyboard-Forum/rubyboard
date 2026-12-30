@@ -1,0 +1,19 @@
+<% content_for :title, t("member_forms.topic_settings") %>
+<section class="account-page panel">
+  <h1 class="bar"><%= t("member_forms.topic_settings") %></h1>
+  <%= form_with url: topic_path(@topic), method: :patch, class: "editor" do |f| %>
+    <% if @topic.errors.any? %><p class="alert" role="alert"><%= @topic.errors.full_messages.to_sentence %></p><% end %>
+    <%= f.label :title, t("ui.subject") %>
+    <%= f.text_field :title, value: @topic.title, required: true, maxlength: @topic.title_limit %>
+    <%= f.label :pin_scope, t("member_forms.placement") %>
+    <% placements = [[t("member_forms.normal_topic"), "none"], [t("member_forms.pin_forum"), "forum"]] %>
+    <% placements << [t("member_forms.announce_board"), "board"] if current_member.staff? %>
+    <%= f.select :pin_scope, placements, selected: @topic.pin_scope %>
+    <label class="lock-topic"><%= f.check_box :locked, checked: @topic.locked? %> <%= t("member_forms.lock_topic") %></label>
+    <p><%= t("member_forms.lock_help") %></p>
+    <%= f.label :reason, t("member_forms.moderation_reason") %>
+    <%= f.text_field :reason, maxlength: 400, required: true, value: params[:reason] %>
+    <%= f.submit t("member_forms.save_settings"), class: "button" %>
+    <%= link_to t("ui.cancel"), @topic %>
+  <% end %>
+</section>

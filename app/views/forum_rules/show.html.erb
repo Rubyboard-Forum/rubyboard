@@ -1,0 +1,6 @@
+<% content_for :title, forum_rule_title(@presentation) %>
+<div class="heading"><h1><%= @forum.name %></h1><%= link_to t("forum_rules.visit_forum"), forum_path(@forum), class: "button" %></div>
+<section class="panel">
+  <h2 class="bar"><%= @presentation.fetch("mode") == "link" ? t("forum_rules.title") : forum_rule_title(@presentation) %></h2>
+  <div class="pad"><%= render "body", presentation: @presentation %></div>
+</section>

@@ -1,0 +1,17 @@
+<% path = @rank.persisted? ? admin_rank_path(@rank, @listing || {}) : admin_ranks_path %>
+<%= form_with model: [:admin, @rank], url: path, class: "editor rank-settings" do |f| %>
+  <% if @rank.errors.any? %><p role="alert" class="alert"><%= @rank.errors.full_messages.to_sentence %></p><% end %>
+  <div class="rank-fields">
+    <div>
+      <%= f.label :name, t("admin_rank_holders.rank_name") %>
+      <%= f.text_field :name, required: true, maxlength: 32 %>
+    </div>
+    <div>
+      <%= f.label :minimum_posts, t("admin_rank_holders.minimum_posts") %>
+      <%= f.number_field :minimum_posts, min: 0, max: Rank::MAX_POSTS, step: 1, inputmode: "numeric", aria: { describedby: "rank-note" } %>
+    </div>
+  </div>
+  <p class="acp-note" id="rank-note"><%= t("admin_rank_holders.threshold_help") %></p>
+  <%= f.submit t(@rank.persisted? ? "admin_rank_holders.save_rank" : "admin_rank_holders.create_rank"), class: "button" %>
+  <% if @rank.persisted? %><%= link_to t("admin_rank_holders.all_ranks"), admin_ranks_path %><% end %>
+<% end %>

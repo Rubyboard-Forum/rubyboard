@@ -1,0 +1,14 @@
+<div class="acp">
+  <details class="acp-index panel">
+    <summary class="bar"><%= t("administration.control_panel") %></summary>
+    <div class="acp-menu" role="navigation" aria-label="<%= t("ui.administration") %>">
+      <% admin_sections.each do |heading, links| %>
+        <h3><%= heading %></h3>
+        <% links.each do |label, path, image, selected| %>
+          <%= link_to path, aria: { current: ("page" if selected) } do %><%= icon image %><%= label %><% end %>
+        <% end %>
+      <% end %>
+    </div>
+  </details>
+  <div class="acp-main"><%= yield %></div>
+</div>

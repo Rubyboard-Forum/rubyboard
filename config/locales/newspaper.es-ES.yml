@@ -1,0 +1,9 @@
+es-ES:
+  design:
+    choices:
+      index:
+        edition: Tema destacado e índice de foros
+      navigation:
+        masthead: Cabecera de periódico
+  paper:
+    dateline: "%A, %-d de %B de %Y"

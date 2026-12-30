@@ -1,0 +1,26 @@
+en:
+  imported_calendar:
+    title: "Imported calendar"
+    audit: "Back to access review"
+    snapshots: "Saved calendars"
+    intro: "Only board owners can review this archive. Events appear as a count only. Imported permissions grant no access here."
+    status: "Calendar at import"
+    states:
+      enabled: "Enabled"
+      disabled: "Disabled"
+      unknown: "Unknown"
+    counts:
+      calendar: "Calendar records"
+      policy: "Permission records"
+      setting: "Settings"
+      event: "Events"
+      holiday: "Holidays"
+    engines:
+      smf20: "SMF 2.0"
+      smf21: "SMF 2.1"
+      mybb18: "MyBB 1.8"
+    date_key: "Dates appear as stored. This version of SMF uses the year %{year} for annual holidays."
+    annual: "Every %{month} %{day}"
+    fixed: "Fixed date"
+    invalid_date: "Invalid date"
+    untitled: "Untitled holiday"

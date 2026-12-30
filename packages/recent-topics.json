@@ -1,0 +1,15 @@
+{
+  "api": 2,
+  "slug": "recent-topics",
+  "name": "Latest discussions",
+  "kind": "plugin",
+  "version": "1.0.0",
+  "options": {
+    "component": "recent",
+    "hook": "after_forums",
+    "heading": "Latest discussions",
+    "text": "",
+    "audience": "everyone",
+    "lines": 5
+  }
+}

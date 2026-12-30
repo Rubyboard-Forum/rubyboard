@@ -1,0 +1,4 @@
+# Project-scoped image for the guided installation.
+services:
+  board:
+    image: ${RUBYBOARD_COMPOSE_IMAGE:?Set the project image}

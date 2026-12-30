@@ -1,0 +1,15 @@
+{
+  "api": 2,
+  "slug": "search-book",
+  "name": "My saved searches",
+  "kind": "plugin",
+  "version": "1.0.0",
+  "options": {
+    "component": "search_book",
+    "hook": "after_forums",
+    "heading": "My saved searches",
+    "text": "",
+    "audience": "members",
+    "lines": 5
+  }
+}

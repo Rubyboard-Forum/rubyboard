@@ -1,0 +1,16 @@
+<% if (presentation = current_forum_rule(forum)&.published_for(placement)) %>
+  <% if placement == :compose && local_assigns[:already_visible] && %w[inline link].include?(presentation.fetch("mode")) %>
+    <p class="pad"><%= link_to forum_rule_title(presentation), "#discussion-rules" %></p>
+  <% else %>
+    <section class="panel forum-rule-notice" id="<%= placement == :topic ? "discussion-rules" : "#{placement}-rules" %>" aria-label="<%= t('forum_rules.title') %>">
+      <h2 class="bar"><%= presentation.fetch("mode") == "link" ? t("forum_rules.title") : forum_rule_title(presentation) %></h2>
+      <div class="pad">
+        <% if presentation.fetch("mode") == "page" %>
+          <%= link_to t("forum_rules.read_rules"), forum_rules_path(forum) %>
+        <% else %>
+          <%= render "forum_rules/body", presentation: presentation %>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+<% end %>

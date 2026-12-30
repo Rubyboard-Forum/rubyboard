@@ -1,0 +1,24 @@
+[Unit]
+Description=RubyBoard forum
+After=network.target
+
+[Service]
+Type=simple
+User=rubyboard
+Group=rubyboard
+WorkingDirectory=/opt/rubyboard/current
+EnvironmentFile=/etc/rubyboard/board.env
+ExecStart=/usr/bin/env bin/board serve
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=45s
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/rubyboard /opt/rubyboard/current/tmp
+RestrictSUIDSGID=yes
+
+[Install]
+WantedBy=multi-user.target

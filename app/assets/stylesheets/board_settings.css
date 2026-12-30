@@ -1,0 +1,36 @@
+.board-settings { margin-top:1rem }
+.board-settings .bar { padding:.5rem .9rem }
+.board-settings .editor :is(textarea, input[type=number]) { margin-bottom:0 }
+.board-settings .page-sizes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem }
+.board-settings .page-sizes input { width:100%; min-width:0; border:1px solid #7194bb; border-radius:3px; margin-top:.4em; padding:.6em }
+.board-settings .page-sizes input:focus { border-color:#285986; outline:none; box-shadow:none }
+.board-settings .field_with_errors :is(input, select) { border-color:#991a1a }
+.board-settings #maintenance-hint { margin-bottom:.8rem }
+.board-settings #utc-clock { display:block; margin-top:.7rem; color:var(--quiet, #405977) }
+.board-settings #utc-clock time { display:inline-block }
+.board-settings .page-sizes input[type=datetime-local] { max-width:100%; min-height:2.9rem; font-family:inherit }
+.board-settings .button { margin-top:1rem }
+@media (max-width:44rem) {
+  .board-settings .page-sizes { grid-template-columns:1fr }
+  .board-settings .page-sizes input, .board-settings textarea { font-size:16px }
+}
+@media (forced-colors:active) {
+  .board-settings .page-sizes input:focus { outline:1px solid Highlight }
+}
+
+.site-setting-review { margin-top:1rem }
+.site-setting-review .site-setting-row { display:block; padding:.8rem 1rem; min-width:0 }
+.site-setting-row h3 { margin:0 0 .6rem; font-size:1rem }
+.site-setting-row .site-setting-values { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem 1rem; margin:.4rem 0 }
+.site-setting-values div { min-width:0 }
+.site-setting-values dt { font-weight:bold; margin:0 0 .35rem; color:var(--quiet, #405977) }
+.site-setting-values dd, .site-setting-proposal { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.45 }
+.site-setting-proposal { margin:.6rem 0 }
+.site-setting-choice { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; width:fit-content; min-height:42px; margin:.4rem 0 0; cursor:pointer }
+.site-setting-choice input { width:1.15rem; height:1.15rem; margin:0; accent-color:var(--navy) }
+.site-setting-note { margin:.65rem 0; color:var(--quiet, #405977) }
+@media (max-width:40rem) {
+  .site-setting-row .site-setting-values { grid-template-columns:1fr }
+  .site-setting-review .site-setting-row { padding:.65rem .75rem }
+  .site-setting-review .button { min-height:42px; white-space:normal }
+}

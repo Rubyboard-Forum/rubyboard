@@ -1,0 +1,10 @@
+es-ES:
+  earlier_visibility:
+    heading: "Privacidad en tu cuenta anterior · %{engine}"
+    visible: "Tu cuenta anterior permitía mostrar tu estado en línea."
+    hidden: "Tu cuenta anterior ocultaba tu estado en línea."
+    allowed: "La opción de visibilidad del correo estaba activada."
+    private: "La opción de visibilidad del correo estaba desactivada."
+    note: "Guardamos estos ajustes como referencia. RubyBoard mantiene privada tu dirección de correo."
+    link: "Elige si quieres mostrar aquí tu estado en línea."
+    discard: "Eliminar los ajustes anteriores cuando guarde mi perfil"

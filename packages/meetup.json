@@ -1,0 +1,14 @@
+{
+  "api": 2,
+  "slug": "meetup",
+  "name": "Club notice",
+  "kind": "plugin",
+  "version": "1.0.0",
+  "options": {
+    "component": "notice",
+    "hook": "before_forums",
+    "heading": "Welcome to the club",
+    "text": "New here? The FAQ explains how to start a topic and attach a photo.",
+    "audience": "guests"
+  }
+}

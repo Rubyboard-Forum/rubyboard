@@ -1,0 +1,168 @@
+#!/usr/bin/env ruby
+require "optparse"
+require_relative "../ops/board/dependencies"
+
+File.umask(0o077)
+Dir.chdir(Board::Instance::ROOT)
+options = {}
+parser = OptionParser.new do |args|
+  args.banner = "Usage: bin/board [options] preflight | status | init | kamal-init | serve | token | backup | restore FILE NEW_DIRECTORY | move-to-postgresql NEW_DIRECTORY | upgrade | task NAME"
+  args.on("--data PATH", "Use this data directory") { |path| options[:data] = path }
+  args.on("--database BACKEND", Board::Instance::BACKENDS, "postgresql (default for new boards) or sqlite") { |value| options[:backend] = value }
+  args.on("--guided", "Save the hostname and print setup instructions for a guided install") { options[:guided] = true }
+  args.on("--empty", "Omit starter forums during init") { options[:empty] = true }
+  args.on("-h", "--help", "Show this help") do
+    puts args
+    exit
+  end
+end
+
+begin
+  parser.parse!(ARGV)
+  command = ARGV.shift
+  if command == "kamal-init"
+    abort parser.to_s unless options.empty? && ARGV.empty?
+    require_relative "../ops/board/installer"
+    Board::Installer.new.run_kamal
+    exit
+  end
+  abort parser.to_s unless %w[preflight init serve token backup restore move-to-postgresql upgrade task status].include?(command)
+  abort parser.to_s if options[:empty] && command != "init"
+  abort parser.to_s unless ARGV.length == { "restore" => 2, "move-to-postgresql" => 1, "task" => 1 }.fetch(command, 0)
+  abort "External database overrides are disabled. Use RUBYBOARD_DATABASE_URL for PostgreSQL." if ENV["DATABASE_URL"] || ENV["PRIMARY_DATABASE_URL"]
+  database_url = ENV.delete("RUBYBOARD_DATABASE_URL")
+  data = options[:data] || ENV["RUBYBOARD_DATA"]
+  backend = options[:backend] || ENV["RUBYBOARD_DATABASE"]
+  new_board = %w[init preflight].include?(command)
+  abort parser.to_s if options[:guided] && !new_board
+  if new_board
+    abort "Run as an unprivileged user." if Process.uid.zero? || Process.euid.zero?
+    abort "Set RUBYBOARD_DATA to a new absolute directory or run bin/install." unless data
+    backend ||= Board::Instance::DEFAULT_BACKEND
+  end
+  instance = Board::Instance.new(data || Board::Instance.default_data, backend: backend,
+    database_url: %w[restore move-to-postgresql].include?(command) ? nil : database_url)
+  unless new_board
+    if data.nil? && !instance.dir.exist? && !instance.dir.symlink?
+      abort "No board at #{instance.dir}. Run bin/install or select a board with --data PATH."
+    end
+    instance.check_directory!
+    if (host = instance.saved_host)
+      abort "RUBYBOARD_HOST differs from the saved board hostname." if ENV["RUBYBOARD_HOST"] && ENV["RUBYBOARD_HOST"] != host
+      abort "Run bin/board token in a private terminal." if command == "token" && !$stdout.tty?
+      ENV["RUBYBOARD_HOST"] = host
+    end
+  end
+
+  Board::Dependencies.configure!
+  require_relative "../config/boot"
+  require_relative "../ops/board/runtime"
+
+  if new_board
+    Board::Instance.validate_environment!
+    ENV.delete("RUBYBOARD_SMTP_HOST")
+    require_relative "../ops/board/preflight"
+    check = instance.postgresql? ? "PostgreSQL access and client tools" : "SQLite WAL and FTS5"
+    puts "Checking the data volume, #{check}, and photo conversion…" if options[:guided]
+    instance.preflight!
+  end
+  if command == "preflight"
+    if options[:guided]
+      puts "Local checks passed. No board created."
+      exit
+    end
+    puts "Passed local checks for configuration, file locks, hard links, #{check}, and photo conversion."
+    puts "No board created. Run bin/board init when ready."
+    exit
+  end
+
+  if command == "init"
+    if options[:guided]
+      require_relative "../ops/board/installer"
+      host = ENV.fetch("RUBYBOARD_HOST")
+      puts "Preparing the database and selected forum layout…"
+      $stdout.flush
+      # The one-off Kamal container can be logged. Issue its code later via exec.
+      kamal = ENV["RUBYBOARD_KAMAL_HEALTHCHECK"] == "1"
+      token = Board::Runtime.install(instance, empty: options[:empty], save_host: host, issue_code: $stdout.tty? && !kamal)
+      if kamal
+        puts "Board prepared for #{host}. Registration is closed."
+        puts "Next run kamal deploy --skip-push, then kamal app exec --interactive --reuse 'bin/board token'."
+      else
+        Board::Installer.new.next_steps(host, instance.dir, token)
+      end
+      exit
+    end
+    token = Board::Runtime.install(instance, empty: options[:empty])
+  else
+    offline = command == "task" && %w[board:move_in board:move_out board:forget_images board:forget_hidden_file security:reapply_account_closure].include?(ARGV.first)
+    lock = instance.operation_lock(exclusive: command == "upgrade" || offline) unless command == "move-to-postgresql"
+    unless %w[backup restore move-to-postgresql].include?(command)
+      abort "Run bin/board init first." unless instance.postgresql? || instance.database.file?
+      instance.check_schema!(upgrade: command == "upgrade")
+      Board::Runtime.configure(instance)
+    end
+  end
+
+  if command == "move-to-postgresql"
+    abort "Set RUBYBOARD_DATABASE_URL to the separate, empty PostgreSQL destination." unless database_url
+    Board::Instance.validate_environment!
+    require_relative "../ops/board/move_to_postgres"
+    target = Board::Instance.new(ARGV.first, backend: "postgresql", database_url: database_url)
+    result = Board::MoveToPostgres.new(instance, target).run!
+    puts "Copied #{result.fetch(:rows)} rows and verified #{result.fetch(:search_rows)} search entries."
+    puts "Created #{target.dir}. Verify the copy and save its new backup key before switching over."
+    exit
+  end
+
+  if %w[backup restore upgrade].include?(command)
+    snapshot = if instance.postgresql?
+      require_relative "../ops/board/postgres_snapshot"
+      Board::PostgresSnapshot.new(instance)
+    else
+      require_relative "../ops/board/snapshot"
+      Board::Snapshot.new(instance)
+    end
+    if command == "restore"
+      if instance.postgresql? && !database_url
+        abort "Set RUBYBOARD_DATABASE_URL to the separate, empty PostgreSQL restore database."
+      end
+      target = Board::Instance.new(ARGV.last, backend: instance.backend, database_url: database_url)
+      target.backend
+      snapshot.restore(Pathname.new(ARGV.first).expand_path, target)
+      puts "Restored to #{ARGV.last}. Registration is closed. Review the copy and save the new backup key before switching over."
+      exit
+    end
+    if command == "upgrade"
+      warn "Use your previous release's backup for rollback. This safety copy uses the current release's Gemfile.lock."
+    end
+    puts snapshot.create
+    STDOUT.flush
+    exit if command == "backup"
+  end
+
+  case command
+  when "serve"
+    abort "Finish the staged forum move or restore a clean copy before serving." if instance.pending_move?
+    exec Gem.ruby, Gem.bin_path("puma", "puma"), "-C", "config/puma.rb", lock => lock
+  when "upgrade"
+    exec "bin/rails", "db:migrate", "board:prepare_search", lock => lock
+  when "status"
+    exec "bin/rails", "board:status", lock => lock
+  when "task"
+    names = %w[board:archive board:export board:transfer board:import board:move_in board:move_out board:access_review board:verify_access board:compare_readers board:mail_files board:draft_files board:forget_images board:forget_hidden_file board:member_data alerts:deliver alerts:bounce alerts:clear_bounce messages:purge_expired
+      reports:purge_evidence chat:purge security:recover_owner security:promote_owner
+      security:relinquish_owner security:reapply_account_closure]
+    abort "Available tasks: #{names.join(', ')}" unless names.include?(ARGV.first)
+    exec "bin/rails", ARGV.first, lock => lock
+  when "init", "token"
+    puts "Open https://#{ENV.fetch('RUBYBOARD_HOST')}/setup within 30 minutes."
+    puts "One-time setup code: #{token || Board::Runtime.issue_token}"
+  end
+rescue OptionParser::ParseError, ArgumentError, RuntimeError, SystemCallError, LoadError => error
+  abort "Board command stopped. #{error.message}"
+rescue Interrupt
+  raise unless options[:guided] || command == "kamal-init"
+  warn "Setup interrupted. Use bin/board status to check the selected data directory."
+  exit 130
+end

@@ -1,0 +1,28 @@
+en:
+  board_publication:
+    identity: Board identity
+    name: Board name
+    tagline: Tagline
+    announcement: Announcement
+    announcement_hint: Plain text on the board index, up to 1,000 characters. Leave blank to hide it.
+    contact: Independent abuse contact
+    contact_hint: Public email address for concerns involving an owner or when no reviewer is available.
+    reading: Reading
+    topics_per_page: Topics per page
+    posts_per_page: Posts per page
+    search: Let search engines index public discussions
+    search_hint: Includes the index, FAQ, and guest-readable forums and topics. Public posts can include names and quotes. Check guest access first. Turning this off cannot erase copies other sites have made.
+    sitemap: Public sitemap
+    maintenance: Scheduled maintenance
+    window: Schedule one read-only period in UTC. Leave both fields empty to cancel. Emergency read-only mode stays on until you switch it off.
+    maintenance_starts_at: Starts (UTC)
+    maintenance_ends_at: Ends (UTC)
+    clock: Server time when this page opened
+    saved: Board settings saved.
+    invalid_time: must be a valid UTC date and time.
+    conflict: Someone else saved the settings. Review the current values before saving again.
+    rss: Latest public posts
+    resumes_html: "Posting resumes on %{time}."
+  time:
+    formats:
+      maintenance: "%b %-d, %Y at %H:%M UTC"

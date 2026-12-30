@@ -1,0 +1,4 @@
+<% options = local_assigns[:post]&.rendering_options || {} %>
+<div class="body<%= ' no-auto-links' if options[:auto_links_enabled] == false %>"><%= PostMarkup.render(body, markup,
+  smileys: (options[:smileys_enabled] == false ? {} : smiley_shortcuts), inline_photo: local_assigns[:inline_photo],
+  quote_link: citation_renderer(local_assigns[:citations]), **options) %></div>

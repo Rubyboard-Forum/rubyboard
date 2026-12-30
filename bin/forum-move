@@ -1,0 +1,79 @@
+#!/usr/bin/env ruby
+require_relative "../lib/board_transfer"
+require_relative "../lib/board_move"
+require_relative "../lib/board_move/package"
+require_relative "../lib/board_move/inventory"
+
+def offline!
+  abort "Use an offline clone with OFFLINE_COPY=yes" unless ENV["OFFLINE_COPY"] == "yes"
+end
+
+begin
+  case ARGV.first
+  when "history-key"
+    abort "Usage: bin/forum-move history-key /private/keys/history" unless ARGV.length == 2
+    BoardMove::HistoryCipher.generate(ARGV.last)
+    puts "Created a history key. Keep it separate from the transfer and back it up."
+  when "extract-hidden-file"
+    abort "Usage: bin/forum-move extract-hidden-file /private/transfer /private/document.bin" unless ARGV.length == 3
+    offline!
+    require_relative "../lib/board_move/hidden_file_selection"
+    file = BoardMove::HiddenFileSelection.new(ENV["HIDDEN_FILE"])
+    puts JSON.generate(file.extract(ARGV[1], ARGV[2]))
+    puts "Private untrusted file. Keep isolated and remove after review."
+  when "review-cases"
+    unless ARGV.length == 3 || (ARGV.length == 5 && ARGV[3] == "--case")
+      abort "Usage: bin/forum-move review-cases /private/transfer /private/index.jsonl [--case REFERENCE]"
+    end
+    offline!
+    require_relative "../lib/board_move/case_review"
+    puts JSON.generate(cases: BoardMove::CaseReview.write(ARGV[1], ARGV[2], selection: ARGV[4]))
+    puts "Keep the review private. Remove it when finished."
+  when "review-history"
+    abort "Usage: bin/forum-move review-history /private/transfer /private/review.jsonl" unless ARGV.length == 3
+    offline!
+    require_relative "../lib/board_move/history_review"
+    puts JSON.generate(history: BoardMove::HistoryReview.write(ARGV[1], ARGV[2]))
+    puts "Sensitive plaintext. Remove the review file as soon as the check is complete."
+  when "compare-access"
+    unless ARGV.length == 3 || (ARGV.length == 6 && ARGV[3] == "--via")
+      abort "Usage: bin/forum-move compare-access BEFORE RETURNED [--via SOURCE RUBYBOARD_EXPORT]"
+    end
+    offline!
+    require_relative "../lib/board_move/access_snapshot_review"
+    result = BoardMove::AccessSnapshotReview.compare(ARGV[1], ARGV[2], source: ARGV[4], via: ARGV[5])
+    puts JSON.pretty_generate(result)
+    exit 1 unless result.fetch(:ok)
+  when "review-access"
+    abort "Usage: bin/forum-move review-access /private/transfer /private/review.jsonl" unless ARGV.length == 3
+    offline!
+    require_relative "../lib/board_move/access_snapshot_review"
+    puts JSON.generate(BoardMove::AccessSnapshotReview.write(ARGV[1], ARGV[2]))
+    puts "Private historical access records. Remove the plaintext file after review."
+  when "compare-content"
+    abort "Usage: bin/forum-move compare-content /private/before /private/after" unless ARGV.length == 3
+    offline!
+    require_relative "../lib/board_move/content_comparison"
+    result = BoardMove::ContentComparison.compare(ARGV[1], ARGV[2])
+    puts JSON.pretty_generate(result)
+    exit 1 unless result.fetch(:exact_content)
+  when "compare-history"
+    abort "Usage: bin/forum-move compare-history /private/before /private/after" unless ARGV.length == 3
+    offline!
+    require_relative "../lib/board_move/history_comparison"
+    result = BoardMove::HistoryComparison.compare(ARGV[1], ARGV[2])
+    puts JSON.pretty_generate(result)
+    exit 1 unless result.fetch(:ok)
+  when "inspect"
+    abort "Usage: bin/forum-move inspect /private/transfer" unless ARGV.length == 2
+    puts JSON.pretty_generate(BoardMove::Inventory.report(ARGV.last))
+  else
+    %w[database source target command].each { |part| require_relative "../lib/board_transfer/#{part}" }
+    %w[native_preferences native_access_source native_access_target native_accounts native_tree native_media native_source native_target].each do |part|
+      require_relative "../lib/board_move/#{part}"
+    end
+    BoardTransfer::Command.new(ARGV, private_move: true).run
+  end
+rescue BoardTransfer::Invalid, SystemCallError => error
+  abort error.message
+end

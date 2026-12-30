@@ -1,0 +1,18 @@
+es-ES:
+  moderation_filters:
+    forum: "Foro"
+    all_forums: "Todos los foros moderados"
+    signal: "Motivo de revisión"
+    all_signals: "Todos los motivos"
+    unavailable_choice: "Selección no disponible"
+    unavailable: "Este filtro ya no está disponible. Elige otro filtro o bórralo."
+    no_matching: "No hay resultados para estos filtros."
+    pending:
+      one: "%{count} mensaje pendiente"
+      other: "%{count} mensajes pendientes"
+    reports:
+      one: "%{count} denuncia"
+      other: "%{count} denuncias"
+    waiting_now: "Pendientes ahora (todas las fechas)"
+    waiting_count: "%{reason} (%{count})"
+    available: "Denuncias disponibles"

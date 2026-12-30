@@ -1,0 +1,41 @@
+<% content_for :title, t("imported_help.title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("imported_help.title") %></h1>
+  <section class="panel usage-panel">
+    <h2 class="bar"><%= @source %></h2>
+    <p>
+      <% if @has_audit %><%= link_to t("imported_help.audit"), admin_import_audit_path(@source) %> · <% end %>
+      <%= link_to t("admin_navigation.transfer"), admin_transfer_path %>
+    </p>
+    <p><%= t("imported_help.intro") %> <%= t("imported_help.language_help") %></p>
+    <% if @catalog %><p><%= t("imported_help.catalog") %> <code><%= @catalog %></code></p><% end %>
+    <%= form_with url: admin_imported_help_path(@source), method: :get, class: "editor acp-inline help-filter" do |f| %>
+      <%= f.hidden_field :catalog, value: @catalog, id: nil if @catalog %>
+      <div>
+        <%= f.label :kind, t("imported_help.show"), for: "help-kind" %>
+        <%= f.select :kind, options_for_select([
+            [t("imported_help.all", count: @counts.values.sum), ""],
+            [t("imported_help.sections", count: @counts.fetch("section", 0)), "section"],
+            [t("imported_help.documents", count: @counts.fetch("document", 0)), "document"]
+          ], @kind), {}, id: "help-kind" %>
+      </div>
+      <div>
+        <%= f.label :original_id, t("imported_help.original_id"), for: "help-id" %>
+        <%= f.text_field :original_id, id: "help-id", value: @original_id, maxlength: 5, inputmode: "numeric", autocomplete: "off" %>
+      </div>
+      <%= f.button t("imported_help.find"), class: "button", name: nil %>
+      <%= link_to t("imported_help.clear"), admin_imported_help_path(@source) %>
+    <% end %>
+  </section>
+  <% if @items.empty? %>
+    <p class="pad"><%= t("imported_help.no_match") %></p>
+  <% else %>
+    <section class="panel">
+      <h2 class="bar"><%= t("ui.page_position", page: @page, total: @pages) %></h2>
+      <% @items.each do |item| %>
+        <%= render "record", item: item %>
+      <% end %>
+      <%= render "shared/pages", page: @page, pages: @pages, jump_path: admin_imported_help_path(@source), filters: @filters %>
+    </section>
+  <% end %>
+<% end %>

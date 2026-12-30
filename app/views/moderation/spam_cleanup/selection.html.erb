@@ -1,0 +1,32 @@
+<% content_for :title, t("spam_cleanup.confirm") %>
+<% back = spam_cleanup_path(member_id: @member_id, page: @posts_page) %>
+<% deletion = t("spam_cleanup.delete", count: @selection.posts.size) %>
+<div class="heading moderation-heading">
+  <h1><%= t("spam_cleanup.question", action: deletion) %></h1>
+  <%= link_to t("spam_cleanup.back"), back %>
+</div>
+<% @selection.posts.each do |post| %>
+  <section class="panel">
+    <h2 class="bar"><%= post.topic.title %> · <%= t("spam_cleanup.post", id: post.id) %></h2>
+    <div class="pad">
+      <strong><%= post.member.name %> · <%= post.topic.forum.name %></strong> · <%= stamp post %>
+      · <%= link_to t("spam_cleanup.open_post"), post_path(post) %>
+      <%= render "media_counts", post: post %>
+      <%= post_subject(post, post.topic) %>
+      <%= render "posts/body", post: post, body: post.body, markup: post.markup %>
+    </div>
+  </section>
+<% end %>
+<section class="panel">
+  <h2 class="bar"><%= t("spam_cleanup.confirm_posts") %></h2>
+  <%= form_with url: spam_cleanup_path, class: "editor" do |f| %>
+    <%= f.hidden_field :token, value: @selection.token %>
+    <%= f.hidden_field :member_id, value: @member_id %>
+    <%= f.hidden_field :page, value: @posts_page if @posts_page %>
+    <%= f.label :reason, t("spam_cleanup.delete_reason") %>
+    <p class="mod-note"><%= t("spam_cleanup.delete_help") %></p>
+    <%= f.text_area :reason, required: true, maxlength: 500, rows: 3 %>
+    <%= f.submit deletion, class: "button" %>
+    <%= link_to t("ui.cancel"), back %>
+  <% end %>
+</section>

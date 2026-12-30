@@ -1,0 +1,21 @@
+<% content_for :title, t("admin_groups.title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("admin_groups.title") %></h1>
+  <section class="panel">
+    <h2 class="bar"><%= t("admin_groups.list") %></h2>
+    <p class="pad"><%= t("admin_groups.moderator_setup_html", permissions: link_to(t("admin_groups.permissions"), admin_permissions_path)) %></p>
+    <% if @groups.empty? %><p class="pad"><%= t("admin_groups.no_groups") %></p><% end %>
+    <% @groups.each do |group| %>
+      <div class="row acp-group pad">
+        <svg width="16" height="16" aria-hidden="true"><rect width="16" height="16" fill="<%= group.color %>"/></svg>
+        <strong><%= link_to group.name, edit_admin_group_path(group) %></strong>
+        <span><%= t("admin_groups.count", count: @counts.fetch(group.id, 0)) %></span>
+        <%= link_to t("admin_groups.manage"), edit_admin_group_path(group), aria: { label: t("admin_groups.manage_named", name: group.name) } %>
+      </div>
+    <% end %>
+  </section>
+  <section class="panel">
+    <h2 class="bar"><%= t("admin_groups.new") %></h2>
+    <%= render "form" %>
+  </section>
+<% end %>

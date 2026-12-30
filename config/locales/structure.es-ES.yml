@@ -1,0 +1,24 @@
+es-ES:
+  structure:
+    location: Categoría y foro principal
+    location_help: "Elige el primer nivel de una categoría o un foro que contenga este. Se moverán también sus subforos. Podrás revisar el cambio antes de aplicarlo."
+    location_invalid: "Elige un destino fuera de este foro y de sus subforos."
+    review: "Mover %{forum}"
+    from: Desde
+    to: Hasta
+    rename: Nuevo nombre
+    branch: Foros y subforos
+    inheritance: "Se conservan los enlaces. Un foro principal distinto puede cambiar quién lee, publica o modera. La comparación solo muestra visitantes. Revisa también los permisos de miembros y grupos."
+    remove_forum: Eliminar foro sin uso
+    remove_category: Eliminar categoría vacía
+    permanent: Se eliminarán el nombre y su lugar en el foro de forma permanente. No podrás deshacerlo.
+    match: "Escribe «%{name}» exactamente para confirmar."
+    restrict: Revisar los permisos del foro
+    removed: "Se ha eliminado «%{name}»."
+    reasons:
+      name: El nombre no coincide. Comprueba la ortografía y las mayúsculas.
+      changed: La sección ha cambiado o la confirmación ha caducado. Revísala antes de eliminarla.
+      forums: Primero mueve o elimina los foros de esta categoría.
+      children: Mueve los subforos a otro foro principal o elimina los que no estén en uso.
+      topics: Este foro contiene conversaciones. Puedes mover los temas o restringir el acceso al foro.
+      linked: "La sección está en uso. RubyBoard conserva las secciones vinculadas a reglas, permisos, actividad de los miembros, importaciones previas o al historial de moderación."

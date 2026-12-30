@@ -1,0 +1,37 @@
+en:
+  imported_activity:
+    title: "Imported statistics"
+    intro: "Only board owners can review these figures. The import leaves your board’s live counters unchanged."
+    audit: "Back to access review"
+    compare: "Compare saved copies (%{count})"
+    catalog: "Catalog ID for offline restoration"
+    invalid_date: "%{date} (invalid date)"
+    missing_time: "Missing timestamp"
+    download:
+      one: "Download CSV (1 row)"
+      other: "Download CSV (%{count} rows)"
+    engines:
+      smf20: "SMF 2.0"
+      smf21: "SMF 2.1"
+      mybb18: "MyBB 1.8"
+    headings:
+      daily: "Daily activity"
+      totals: "Board totals"
+    latest:
+      daily: "Latest day in each SMF copy"
+      totals: "Latest totals in each MyBB copy"
+    explanation:
+      daily: "Each row covers one day on the original board. Peak online is the highest number online at once that day."
+      totals: "Each snapshot shows the whole board at that moment. Adding the rows would count the same activity more than once."
+    date:
+      daily: "Original date"
+      totals: "Snapshot (UTC)"
+    columns:
+      hits: "Page hits"
+      topics: "New topics"
+      posts: "New posts"
+      registers: "Signups"
+      most_on: "Peak online"
+      numusers: "Members"
+      numthreads: "Topics"
+      numposts: "Posts"

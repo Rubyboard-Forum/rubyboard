@@ -1,0 +1,21 @@
+<% content_for :title, t("notepad.title") %>
+<section class="panel">
+  <h1 class="bar"><%= t("notepad.title") %></h1>
+  <p class="pad"><%= t("notepad.help") %> <%= link_to t("ui.get_data"), personal_export_path %></p>
+  <% if @conflict %>
+    <p class="pad" role="alert"><strong><%= t("notepad.conflict") %></strong></p>
+    <label class="pad" for="current_note"><%= t("notepad.current") %></label>
+    <div class="editor"><%= text_area_tag :current_note, @pad.body, rows: 6, readonly: true %></div>
+  <% end %>
+  <%= form_with url: notepad_path, method: :patch, class: "editor" do |f| %>
+    <%= hidden_field_tag :revision, @pad.revision %>
+    <%= f.label :body, t("notepad.notes") %>
+    <% if @invalid %><p role="alert"><%= t("notepad.invalid") %></p><% end %>
+    <%= f.text_area :body, value: @body, rows: 13, autocomplete: "off", spellcheck: false, aria: { describedby: "note-limit" } %>
+    <small id="note-limit"><%= t("notepad.limit") %></small>
+    <div>
+      <%= f.submit t(@conflict ? "notepad.replace" : "notepad.save"), class: "button" %>
+      <%= link_to t("ui.cancel"), drafts_path %>
+    </div>
+  <% end %>
+</section>

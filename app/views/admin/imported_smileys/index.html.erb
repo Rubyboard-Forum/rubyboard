@@ -1,0 +1,58 @@
+<% content_for :title, t("imported_smileys.title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("imported_smileys.title") %></h1>
+  <section class="panel usage-panel smiley-list">
+    <h2 class="bar"><%= @source %> · <%= @engine %></h2>
+    <p>
+      <% if @has_audit %><%= link_to t("imported_smileys.audit"), admin_import_audit_path(@source) %> · <% end %>
+      <% if @has_artwork %><%= link_to t("artwork.title"), admin_forum_artworks_path(@source) %> · <% end %>
+      <%= link_to t("admin_navigation.transfer"), admin_transfer_path %>
+    </p>
+    <p><%= t("imported_smileys.intro") %></p>
+    <% if @catalogs.many? %>
+      <%= form_with url: admin_imported_smileys_path(@source), method: :get, class: "pad smiley-copies" do |form| %>
+        <%= form.label :catalog, t("imported_smileys.copy") %>
+        <%= form.select :catalog, @catalogs, selected: @catalog %>
+        <%= form.button t("ui.go"), class: "button", name: nil %>
+      <% end %>
+    <% else %>
+      <p><%= t("imported_smileys.copy") %> <code><%= @catalog %></code></p>
+    <% end %>
+    <p><%= link_to t("imported_smileys.download"), admin_download_imported_smileys_path(@source, @catalog) %></p>
+    <p class="smiley-filters">
+      <% @totals.each do |kind, total| %>
+        <% text = "#{t("imported_smileys.#{kind || 'all'}")} (#{total})" %>
+        <% if kind == @kind %>
+          <strong aria-current="page"><%= text %></strong>
+        <% else %>
+          <%= link_to text, admin_imported_smileys_path(@source, catalog: @catalog, kind: kind) %>
+        <% end %>
+      <% end %>
+    </p>
+  </section>
+  <section class="panel smiley-list">
+    <h2 class="bar"><%= t("ui.page_position", page: @page, total: @pages) %></h2>
+    <% if @records.empty? %>
+      <p class="pad"><%= t("imported_smileys.empty") %></p>
+    <% end %>
+    <% @records.each do |record| %>
+      <% fields = record.fields.transform_values do |value|
+           value.is_a?(String) && value.match?(/[[:cntrl:]]/) ? JSON.generate(value) : value
+         end %>
+      <div class="row data pad">
+        <% if record.kind == "definition" %>
+          <b>#<%= fields["id_smiley"] %></b>
+          <code><%= fields["code"] %></code> <%= fields["description"] %>
+          <p><%= t("imported_smileys.position", row: fields["smiley_row"], order: fields["smiley_order"], hidden: fields["hidden"]) %>
+            <% if fields.key?("filename") %> · <code><%= fields["filename"] %></code><% end %></p>
+        <% elsif record.kind == "mapping" %>
+          <b>#<%= fields["id_smiley"] %></b> <%= fields["smiley_set"] %> · <code><%= fields["filename"] %></code>
+        <% else %>
+          <b><%= fields["variable"] %></b>
+          <pre><%= fields["value"] %></pre>
+        <% end %>
+      </div>
+    <% end %>
+    <%= render "shared/pages", page: @page, pages: @pages, jump_path: admin_imported_smileys_path(@source), filters: @filters %>
+  </section>
+<% end %>

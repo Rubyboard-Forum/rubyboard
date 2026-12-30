@@ -1,0 +1,13 @@
+<% content_for :title, t("account_flow.password.email_title") %>
+<section class="panel account-panel">
+  <h1 class="bar"><%= icon :key %><%= t("account_flow.password.email_title") %></h1>
+  <%= render "shared/account_language", path: new_password_path %>
+  <p class="pad"><%= t("account_flow.password.email_help_html", recovery: link_to(t("account_flow.password.code_link"), new_password_recovery_path)) %><% if Rails.env.development? %> <%= t("account_flow.password.development_email") %><% end %></p>
+  <% if Rails.env.development? && flash[:notice] %><p class="pad"><%= link_to t("account_flow.verification.local_open"), local_mail_path %></p><% end %>
+  <%= form_with url: password_path, class: "editor account-form" do |f| %>
+    <%= render "shared/account_field", form: f, name: :email, label: t("account_flow.verification.email"),
+      type: :email_field, options: { autocomplete: "email", required: true, maxlength: 254 } %>
+    <div class="account-actions"><%= f.submit t("account_flow.password.send_link"), class: "button" %></div>
+  <% end %>
+  <nav class="account-links" aria-label="<%= t("ui.signed_in") %>"><%= link_to t("ui.back_signin"), new_session_path %></nav>
+</section>

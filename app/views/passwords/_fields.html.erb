@@ -1,0 +1,5 @@
+<%= render "shared/account_field", form: f, name: :password, label: t("ui.new_password"),
+  type: :password_field, hint: t("ui.password_length"), hint_id: "password-hint",
+  options: { required: true, autocomplete: "new-password", minlength: 12, maxlength: 72 } %>
+<%= render "shared/account_field", form: f, name: :password_confirmation, label: t("ui.confirm_new_password"),
+  type: :password_field, options: { required: true, autocomplete: "new-password", minlength: 12, maxlength: 72 } %>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+<head>
+  <meta charset="utf-8">
+  <title><%= content_for(:title) || t("ui.save_password_codes") %> · <%= board_config.name %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <%= stylesheet_link_tag "application", "recovery_codes" %>
+  <%= javascript_include_tag "printing", defer: true %>
+</head>
+<body class="recovery-print-view">
+  <main><%= yield %></main>
+</body>
+</html>

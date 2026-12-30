@@ -1,0 +1,46 @@
+<% content_for :title, t("admin_reasons.imported") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("admin_reasons.imported") %></h1>
+  <p><%= link_to t("admin_reasons.back"), admin_imported_reasons_path(@listing) %> ·
+    <%= link_to t("admin_reasons.title"), admin_report_reasons_path %></p>
+  <section class="panel reason-archive">
+    <h2 class="bar"><%= t("admin_reasons.original") %> · <%= @entry.engine_name %> #<%= @entry.origin_id %></h2>
+    <div class="pad">
+      <dl>
+        <dt><%= t("admin_reasons.source") %></dt><dd><%= @entry.source %></dd>
+        <dt><%= t("admin_reasons.catalog") %></dt><dd><code><%= @entry.catalog %></code></dd>
+        <dt><%= t("admin_reasons.label") %></dt><dd><%= @entry.original_label %></dd>
+        <% if (description = @entry.original_description) %>
+          <dt><%= t("admin_reasons.description") %></dt><dd><%= description %></dd>
+          <% if @entry.long_description? %>
+            <dt></dt><dd><%= link_to t("admin_reasons.download"), admin_reason_text_path(id: @entry.id), download: true %></dd>
+          <% end %>
+        <% end %>
+        <% if @entry.applies_to %>
+          <dt><%= t("admin_reasons.scope") %></dt><dd><%= @entry.applies_to.presence || t("admin_reasons.no_scope") %></dd>
+        <% end %>
+        <% @entry.fields.slice("extra", "disporder", "reason_order", "enabled", "require_details", "position").each do |field, value| %>
+          <dt><%= t("admin_reasons.original_fields.#{field}") %></dt>
+          <% if %w[extra enabled require_details].include?(field) %>
+            <dd><%= t(value.zero? ? "admin_reasons.no_value" : "admin_reasons.yes_value") %> (<%= value %>)</dd>
+          <% else %>
+            <dd><%= value %></dd>
+          <% end %>
+        <% end %>
+      </dl>
+      <% unless @entry.engine == "rubyboard" %><p><%= t("admin_reasons.languages") %></p><% end %>
+    </div>
+  </section>
+  <section class="panel">
+    <h2 class="bar"><%= t("admin_reasons.board") %></h2>
+    <% if @adopted %>
+      <p class="pad"><%= link_to @adopted.label, edit_admin_report_reason_path(@adopted) %> ·
+        <%= t(@adopted.enabled? ? "admin_reasons.enabled" : "admin_reasons.disabled") %></p>
+    <% elsif @reason %>
+      <%= render "admin/report_reasons/form", path: adopt_admin_imported_reason_path(@entry, @listing),
+        cancel_path: admin_imported_reasons_path(@listing), entry: @entry %>
+    <% else %>
+      <p class="pad"><%= t("admin_reasons.ineligible") %></p>
+    <% end %>
+  </section>
+<% end %>

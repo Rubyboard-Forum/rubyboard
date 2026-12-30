@@ -1,0 +1,19 @@
+<% content_for :title, t("spam_staff.center.receipts") %>
+<div class="heading moderation-heading">
+  <h1><%= t("spam_staff.center.receipts") %></h1>
+  <%= link_to t("spam_staff.center.title"), moderation_center_path %>
+</div>
+<section class="panel">
+  <h2 class="bar"><%= t("spam_cleanup.scope") %></h2>
+  <% if @batches.empty? %><p class="pad"><%= t("spam_cleanup.empty") %></p><% end %>
+  <% @batches.each do |batch| %>
+    <div class="row mod-tool">
+      <div>
+        <strong><%= link_to t("spam_cleanup.batch", id: batch.id), spam_cleanup_batch_path(batch, page: (@page if @page > 1)) %></strong> · <%= batch.member.name %>
+        <p><%= t("spam_cleanup.posts", count: batch.items.size) %> · <%= t("spam_cleanup.by", name: batch.actor.name) %> · <%= stamp batch %></p>
+      </div>
+      <strong><%= t(batch.undone_at? ? "spam_cleanup.restored" : "spam_cleanup.recorded") %></strong>
+    </div>
+  <% end %>
+</section>
+<%= render "shared/pages", page: @page, pages: @pages, jump_path: spam_cleanup_batches_path %>

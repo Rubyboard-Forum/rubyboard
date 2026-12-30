@@ -1,0 +1,52 @@
+services:
+  board:
+    platform: linux/amd64
+    build: .
+    image: rubyboard:0.5.0-alpha.2
+    pull_policy: never
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 35s
+    environment:
+      - RUBYBOARD_HOST=${RUBYBOARD_HOST:?Set RUBYBOARD_HOST to the public hostname}
+      - RUBYBOARD_DATA=/data/board
+      - RUBYBOARD_ADDONS
+      - RUBYBOARD_MEDIA_MIB
+      - RUBYBOARD_MAIL_LIMIT
+      - RUBYBOARD_SMTP_HOST
+      - RUBYBOARD_SMTP_USER
+      - RUBYBOARD_MAIL_FROM
+    ports:
+      - "127.0.0.1:3418:3000"
+    volumes:
+      - board-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:uid=10001,gid=10001,mode=0700,size=192m
+      - /app/tmp:uid=10001,gid=10001,mode=0700,size=64m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test:
+        - CMD
+        - ruby
+        - -rnet/http
+        - -e
+        - >-
+          http = Net::HTTP.new("127.0.0.1", 3000, nil);
+          http.open_timeout = 2;
+          http.read_timeout = 3;
+          response = http.get("/up", "Host" => ENV.fetch("RUBYBOARD_HOST"), "X-Forwarded-Proto" => "https");
+          exit(response.code == "200")
+      interval: 30s
+      timeout: 7s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  board-data:

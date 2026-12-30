@@ -1,0 +1,5 @@
+#!/usr/bin/env ruby
+require_relative "../lib/board_transfer"
+%w[database source target command].each { |part| require_relative "../lib/board_transfer/#{part}" }
+
+BoardTransfer::Command.new(ARGV, private_move: false).run

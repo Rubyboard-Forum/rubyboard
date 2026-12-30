@@ -1,0 +1,31 @@
+<% content_for :title, t("ui.edit_history") %>
+<section class="panel">
+  <h1 class="bar"><%= t("ui.edit_history") %></h1>
+  <div class="row pad">
+    <p><%= link_to @post.topic.title, post_path(@post) %> · <%= t("ui.history_privacy") %></p>
+    <h2><%= t("ui.current_post") %></h2>
+    <%= render "posts/body", post: @post, body: @post.body, markup: @post.markup %>
+    <%= link_to t("ui.edit_post"), edit_post_path(@post) if @post.editable_by?(current_member) %>
+  </div>
+  <% @revisions.each do |revision| %>
+    <div class="row pad">
+      <strong><%= t("ui.previous_edit") %> <%= stamp revision %></strong>
+      <p><%= t("ui.editor") %> · <%= revision.editor ? author_link(revision.editor) : t("ui.editor_unknown") %></p>
+      <%= render "posts/body", post: @post, body: revision.body, markup: revision.markup %>
+    </div>
+  <% end %>
+  <% @imported_versions.each do |version| %>
+    <div class="row pad">
+      <strong><%= t("imported_mail.earlier_version") %> · <%= edit_stamp(version.occurred_at) %></strong>
+      <p class="private-body"><%= version.fields["body"] %></p>
+    </div>
+  <% end %>
+  <% @historical_edits.each do |edit| %>
+    <div class="row pad">
+      <strong><%= t("ui.imported_edit", count: edit.edit_count) %> · <%= edit_stamp(edit.edited_at) %></strong>
+      <p><%= t("ui.editor") %> · <%= edit.editor ? author_link(edit.editor) : t("ui.editor_unknown") %></p>
+      <% if edit.reason.present? %><p><%= t("ui.source_edit_reason") %> · <%= edit.reason %></p><% end %>
+    </div>
+  <% end %>
+  <% if @revisions.empty? && @imported_versions.empty? %><p class="row pad"><%= t("ui.no_versions") %></p><% end %>
+</section>

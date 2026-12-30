@@ -1,0 +1,27 @@
+<% content_for :title, t("access_rehearsal.title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("access_rehearsal.title") %></h1>
+  <section class="panel usage-panel">
+    <h2 class="bar"><%= @source %></h2>
+    <p><%= link_to t("access_rehearsal.back"), admin_import_access_path(@source) %></p>
+    <p><%= t("access_rehearsal.explanation") %></p>
+    <% if @plan.hold %>
+      <p role="status"><strong><%= t("access_rehearsal.hold.#{@plan.hold}") %></strong></p>
+    <% else %>
+      <p><%= t("access_rehearsal.coverage", **@plan.coverage) %></p>
+      <p><%= t("access_rehearsal.ready_count", count: @plan.entries.count(&:ready?)) %> · <%= t("access_rehearsal.matched_count", count: @plan.entries.count { |entry| entry.status == :already }) %></p>
+    <% end %>
+  </section>
+  <% unless @plan.hold %>
+    <section class="panel">
+      <h2 class="bar"><%= t("access_rehearsal.forums") %></h2>
+      <% if @entries.empty? %><p class="pad"><%= t("access_rehearsal.empty") %></p><% end %>
+      <%= form_with url: admin_preview_import_access_rehearsal_path(@source), method: :post do |f| %>
+        <%= hidden_field_tag :page, @page, id: nil %>
+        <%= render partial: "entry", collection: @entries, as: :entry, locals: { selectable: true } %>
+        <% if @entries.any?(&:ready?) %><div class="pad"><%= f.submit t("access_rehearsal.preview"), class: "button" %></div><% end %>
+      <% end %>
+      <%= render "shared/pages", page: @page, pages: @pages, jump_path: admin_import_access_rehearsal_path(@source) %>
+    </section>
+  <% end %>
+<% end %>

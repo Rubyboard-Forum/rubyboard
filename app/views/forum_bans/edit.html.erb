@@ -1,0 +1,18 @@
+<% content_for :title, t("moderation_forms.review_ban") %>
+<section class="panel">
+  <h1 class="bar"><%= t("moderation_forms.posting_ban") %> · <%= @ban.member.name %></h1>
+  <div class="pad">
+    <strong><%= @ban.forum.name %></strong> · <%= @ban.expires_at ? t("moderation_forms.ends", date: l(@ban.expires_at.in_time_zone, format: :board)) : t("moderation_forms.permanent") %>
+    <p><%= t("moderation_forms.applied_by", name: @ban.moderation_event.actor.name) %> · <%= stamp @ban.moderation_event %></p>
+    <p class="moderation-reason"><%= @ban.moderation_event.reason %></p>
+    <% if forum_access.owner? && @ban.member.password_digest.present? && !@ban.member.staff? %>
+      <%= link_to t("moderation_forms.board_restrictions"), admin_sanction_path(@ban.member) %>
+    <% end %>
+  </div>
+  <%= form_with url: forum_ban_path(@ban), method: :patch, class: "editor" do |f| %>
+    <%= f.hidden_field :revision, value: @ban.moderation_event_id %>
+    <%= render "reason", f: f %>
+    <%= f.submit t("moderation_forms.lift_ban"), class: "button" %>
+    <%= link_to t("moderation_forms.cancel"), forum_bans_path %>
+  <% end %>
+</section>

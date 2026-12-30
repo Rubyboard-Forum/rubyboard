@@ -1,0 +1,149 @@
+es-ES:
+  extensions:
+    banners:
+      coast: Muelle
+      sunset: Ocaso de neón
+      radio: Onda corta
+      airmail: Correo aéreo
+      film: Cámara de 35 mm
+      fuji: Montañas y pinos
+    artwork:
+      category: Símbolo de categoría
+      topic: Tema leído
+      newtopic: Tema sin leer
+      locked: Tema cerrado
+      pinned: Tema fijado
+      poll: Encuesta
+  design:
+    see: "Ver el diseño %{name}"
+    layout: Distribución
+    appearance: Letras e ilustraciones
+    create: Crear un tema
+    name: Nuevo tema
+    create_help: Elige la distribución y pruébala en tus propios foros. No hace falta un archivo.
+    unsupported: Elige una opción válida para cada parte del tema.
+    jump: Ir a una sección
+    home: Índice de foros
+    forum: Foro
+    topic: Tema
+    private: Esta vista es privada. Los enlaces normales vuelven a la vista habitual.
+    changes: Los cambios se verán juntos al guardar.
+    colours: Usar una paleta
+    keep: Mantener los colores
+    icon_hint: Iconos de lectura
+    examples: Leído|Sin leer|Cerrado|Fijado|Encuesta
+    priority: Cada archivo sustituye una imagen del tema.
+    start: Punto de partida
+    trial: Solo para la vista previa
+    sample_page: Página que se muestra en el dibujo
+    try: Probar un diseño
+    current: Selección actual
+    reset: Recuperar los ajustes guardados
+    switch: Usa la distribución, los colores y los iconos de otro tema. Se conservan las imágenes propias y el
+      nombre del paquete.
+    full: Ver el foro completo
+    more: Más iconos
+    entries: Entradas del complemento
+    labels:
+      index: Índice de foros
+      topics: Temas
+      authors: Datos del autor
+      sidebar: Paneles del índice
+      width: Ancho de página
+      density: Espaciado
+      navigation: Navegación
+      masthead: Altura de la cabecera
+      wordmark: Letras del nombre
+      backing: Fondo del nombre
+      headings: Títulos de sección
+      icons: Iconos de foro y tema
+      categories: Iconos de categoría
+      paper: Textura de página
+    choices:
+      index:
+        table: Tabla clásica
+        letters: Correspondencia
+        tiles: Tarjetas por parejas
+        gallery: Tres por fila
+        gazette: Dos columnas
+        terminal: Lista numerada
+      topics:
+        table: Tabla clásica
+        stream: Conversaciones
+        compact: Compacta
+      authors:
+        left: A la izquierda
+        right: A la derecha
+        top: Sobre el mensaje
+      sidebar:
+        inline: Bajo los foros
+        left: Columna izquierda
+        right: Columna derecha
+      width:
+        standard: Normal
+        narrow: Estrecha
+        wide: Ancho completo
+      density:
+        normal: Normal
+        tight: Ajustado
+        spacious: Amplio
+      navigation:
+        standard: Barra clásica
+        tabs: Pestañas
+        top: Sobre el encabezado
+        flat: Enlaces de texto
+      masthead:
+        original: Original
+        strip: Franja estrecha
+        tall: Panorámica alta
+      wordmark:
+        original: Original
+        print: Imprenta
+        italic: Cursiva
+        mono: Monoespaciada
+        pixel: Recreativa
+        sans: Palo seco
+      backing:
+        none: Mostrar la cabecera
+        panel: Color liso
+      headings:
+        original: Original
+        line: Subrayados
+        stamp: Cinta
+        squared: Sólidos
+      icons:
+        folders: Carpetas
+        disks: Disquetes
+        supply: Cajas
+        vinyl: Discos de vinilo
+        nature: Hojas
+        news: Periódicos
+        radio: Señales
+        seaside: Salvavidas
+        arcade: Joysticks
+        camera: Cámaras
+        postal: Sobres
+        blossom: Flores
+      categories:
+        original: Conservar iconos
+        matching: A juego con el tema
+        plain: Sin iconos
+      paper:
+        plain: Ninguna
+        dots: Puntos
+        grid: Cuadrícula
+        cloth: Lino
+        diagonal: Rayas diagonales
+  library:
+    start: Abre una imagen para verla en grande. Instala el tema para probarlo en privado en tus propios foros.
+    top: Paquetes instalados
+    categories: Grupos de complementos
+    groups:
+      conversation: Conversaciones
+      club: Información del club
+      collection: Del archivo
+      personal: Atajos personales
+    add: Añadir entradas para empezar
+    empty: Añade al menos una entrada antes de activar este complemento.
+    empty_active: Desactiva el complemento antes de quitar la última entrada.
+    enable_thanks: Activa los agradecimientos en la configuración del foro para usar esta lista.

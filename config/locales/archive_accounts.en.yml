@@ -1,0 +1,55 @@
+en:
+  archive_accounts:
+    title: Imported accounts
+    find_account: Find an account
+    verification: Verify the member on the original board using its account number. Anyone who receives a claim code can read that account’s private messages. A matching name or email alone is insufficient.
+    back_to_transfer: Back to import & export
+    source: Source board
+    all_sources: All sources
+    original_id: Original account number
+    handle: Original or current member name
+    find: Find
+    clear: Clear filters
+    no_match: No matching imported accounts found.
+    no_unclaimed: No unclaimed accounts found.
+    no_reference: Original account number unavailable
+    invalid_lookup: Choose a valid source name and a positive original account number.
+    review_source: Review source access
+    issued_by: "Code issued by %{name}."
+    expires: "Expires %{date}."
+    changed_since_review: The account changed since review. Cancel the code and check the account before issuing another.
+    cancel_code: Cancel code
+    proof: "I verified control of account #%{id} on %{source}."
+    standing: I checked the original bans and staff list. This account can return as a regular member.
+    password: Your password
+    issue_code: Issue a 30-minute code
+    code_title: Claim code
+    send_code: Send this code privately to the verified member on the original board. It works once and expires in 30 minutes.
+    enter_code: The member can enter it at
+    shown_once: The code is shown only once.
+    claim_unavailable: Check your password, both confirmations and the account status.
+    cancelled: Claim code cancelled.
+    on_hold: Claim unavailable
+    current_groups: "Current groups:"
+    review_groups: Review groups
+    review_permissions: Review permissions
+    review_restrictions: Review account restrictions
+    review_forum_bans: Review active posting bans
+    holds:
+      claimed: This account has already been claimed.
+      guest: The original identity was anonymous or a guest and cannot be claimed.
+      source_restricted: The original account is on hold for staff or restriction review. Check the original board and imported access evidence.
+      source_unknown: The original account status is unknown. Verify its standing on the original board.
+      closed: The local account has been closed.
+      not_disabled: The local account is no longer in the disabled state required for a claim.
+      local_owner: The local account has owner privileges.
+      existing_password: The local account already has a password.
+      existing_email: The local account has an email or verification record.
+      existing_email_less: The local account has an email-less sign-in record.
+      dated_restriction: A dated account restriction is recorded.
+      sanction_history: Local account restriction history requires review, even if a restriction has ended.
+      forum_ban_history: Local posting-ban history requires review, even if a ban has ended.
+      missing_reference: A positive original account number is missing.
+      ambiguous_reference: Multiple original account references point to this account. Resolve the conflicting identities before a claim.
+      outside_groups: The account belongs to a group outside this import.
+      group_grants: A group assigned to this account already has forum grants.

@@ -1,0 +1,14 @@
+en:
+  imported_notices:
+    title: "Contact page notices"
+    audit: "Back to import review"
+    intro: "These private copies show up to 800 characters of the original text, including formatting codes. Download the full text before adapting it. An import never turns on a contact form or publishes this wording."
+    enabled: "Form enabled at source"
+    disabled: "Form disabled at source"
+    unknown: "Form status unknown"
+    copy: "Copy"
+    download: "Download original text"
+    formatting: "Original formatting"
+    uid: "BBCode UID"
+    bitfield: "BBCode bitfield"
+    flags: "Formatting flags"

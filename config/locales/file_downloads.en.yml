@@ -1,0 +1,7 @@
+en:
+  file_downloads:
+    count:
+      one: "%{formatted} download"
+      other: "%{formatted} downloads"
+    photo: "Download photo"
+    photo_named: "Download photo · %{description}"

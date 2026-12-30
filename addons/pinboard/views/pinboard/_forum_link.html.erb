@@ -1,0 +1,3 @@
+<% if Pinboard::Shelf.for(current_member).where(forum_id: forum.id).exists? %>
+  <p class="pinboard-forum"><%= link_to t("pinboard.in_forum"), addon_pinboard_topics_path(forum: forum.id) %></p>
+<% end %>

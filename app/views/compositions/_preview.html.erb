@@ -1,0 +1,12 @@
+<div id="preview" class="preview" <%= "hidden" unless @preview %>>
+  <h3><%= t("ui.preview") %></h3>
+  <strong class="preview-title"><%= local_assigns[:subject] %></strong>
+  <span class="preview-state" role="status"></span>
+  <%= render "posts/body", post: local_assigns[:post], body: @preview ? body : "", markup: markup, inline_photo: local_assigns[:inline_photo] %>
+  <% if local_assigns[:attachment] %>
+    <figure class="preview-photo" data-thumbnail="<%= current_member.show_images? %>" hidden>
+      <canvas hidden aria-hidden="true"></canvas>
+      <figcaption></figcaption>
+    </figure>
+  <% end %>
+</div>

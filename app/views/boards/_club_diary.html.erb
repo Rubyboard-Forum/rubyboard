@@ -1,0 +1,23 @@
+<% entries = plugin.options.fetch("entries").sort_by { |entry| entry.fetch("date") } %>
+<% if entries.empty? %>
+  <p class="pad"><%= t("club_plugins.club_diary.empty") %></p>
+<% else %>
+  <ol class="club-list club-diary">
+    <% entries.each do |entry| %>
+      <% date = ClubPluginEntries.date(entry.fetch("date")) %>
+      <li>
+        <div class="club-event-date">
+          <%= time_tag date, l(date, format: :long) %>
+          <span><%= t("club_plugins.club_diary.all_day") %></span>
+        </div>
+        <div class="club-item-text">
+          <h3><%= entry.fetch("title") %></h3>
+          <% if entry["place"].present? %><p class="club-place"><%= entry["place"] %></p><% end %>
+          <% if entry["note"].present? %><p><%= entry["note"] %></p><% end %>
+        </div>
+        <%= link_to t("club_plugins.club_diary.calendar"), club_event_calendar_path(plugin, ClubEventCalendar.key(entry)),
+          class: "club-calendar", aria: { label: t("club_plugins.club_diary.calendar_name", title: entry.fetch("title")) } %>
+      </li>
+    <% end %>
+  </ol>
+<% end %>

@@ -1,0 +1,42 @@
+<% content_for :title, "Imported history" %>
+<%= render layout: "administration/shell" do %>
+  <h1>Imported history</h1>
+  <section class="panel usage-panel">
+    <h2 class="bar"><%= @source %></h2>
+    <p><%= link_to "Back to access review", admin_import_audit_path(@source) %> · Expired records are omitted.</p>
+    <% if @counts.key?("report") %><p><%= link_to t("historical_reports.title"), admin_historical_reports_path(@source) %></p><% end %>
+    <p>To read a record privately, run <code>bin/forum-move review-history</code> offline. See <code>docs/imports/protected-history.md</code> for instructions.</p>
+    <% if @counts.key?(BoardMove::HiddenFile::HEAD) %>
+      <p>Each archived file is listed once. Use the private review to check file names and sizes. Files stay offline.</p>
+    <% end %>
+    <p><%= link_to "All (#{@total})", admin_imported_histories_path(@source), aria: { current: ("page" unless @kind) } %>
+      <% BoardMove::HistoryRecord::KINDS.each do |kind| %>
+        <% next unless @counts.key?(kind) || @kind == kind %>
+        · <%= link_to "#{imported_history_label(kind)} (#{@counts.fetch(kind, 0)})", admin_imported_histories_path(@source, kind: kind),
+              aria: { current: ("page" if @kind == kind) } %>
+      <% end %>
+    </p>
+  </section>
+  <section class="panel">
+    <h2 class="bar"><%= @kind ? imported_history_label(@kind) : "All records" %> · Page <%= @page %> of <%= @pages %></h2>
+    <% if @records.empty? %><p class="pad">No records in this view.</p><% end %>
+    <% @records.each do |record| %>
+      <article class="row mod-tool">
+        <div>
+          <strong><%= imported_history_label(record.kind) %> · Record #<%= record.id %></strong> ·
+          <% if record.occurred_at %>
+            <%= time_tag record.occurred_at, l(record.occurred_at, format: :board), title: Time.zone.name %>
+          <% else %>
+            Date unknown
+          <% end %>
+          <p>Original · <%= record.engine %> · <code><%= record.original_table %></code> #<%= record.original_id %></p>
+        </div>
+        <% if @post_ids.include?(record.post_id) %>
+          <%= link_to "Post ##{record.post_id}", post_path(record.post_id) %>
+        <% end %>
+      </article>
+    <% end %>
+    <%= render "shared/pages", page: @page, pages: @pages, jump_path: admin_imported_histories_path(@source),
+          filters: (@kind ? { kind: @kind } : {}) %>
+  </section>
+<% end %>

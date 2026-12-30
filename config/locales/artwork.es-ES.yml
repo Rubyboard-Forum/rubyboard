@@ -1,0 +1,24 @@
+es-ES:
+  artwork:
+    back: "Volver a la revisión de la importación"
+    title: "Emoticonos e iconos de mensajes"
+    review: "Revisa las imágenes y sus permisos de uso antes de mostrarlas. Los iconos de cada foro se ven solo allí."
+    archive: "La exportación privada conserva los archivos originales y los conjuntos adicionales. El foro muestra imágenes fijas y respeta los atajos existentes."
+    picker: "Selector y mensajes"
+    in_text: "Solo mensajes"
+    smiley: "Emoticono"
+    icon: "Icono de mensaje"
+    scoped: "Solo en %{forum}"
+    pack: "Foro"
+    show: "Mostrar en el foro"
+    hide: "Ocultar"
+    saved: "Se ha guardado la visibilidad de la imagen."
+    kept: "Solo en el archivo"
+    taken: "Otro emoticono ya usa este atajo."
+    full: "El foro ya tiene 256 emoticonos personalizados."
+    references:
+      one: "Se usa una vez"
+      other: "Se usa %{count} veces"
+    sets:
+      one: "Un conjunto adicional"
+      other: "%{count} conjuntos adicionales"

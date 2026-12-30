@@ -1,0 +1,72 @@
+<% content_for :title, t("ui.private_messages") %>
+<div class="mailbox">
+  <div class="heading">
+    <h1><%= t("ui.private_messages") %></h1>
+    <%= link_to t("ui.inbox"), conversations_path, aria: { current: ("page" unless @archived) } %>
+    <%= link_to t("ui.archive"), conversations_path(archived: 1), aria: { current: ("page" if @archived) } %>
+    <% if @has_imported_drafts %>
+      <%= link_to t("imported_mail.drafts"), imported_mail_drafts_path %>
+    <% end %>
+    <% if @has_inbox_records %>
+      <%= link_to t("earlier_inbox.title"), imported_inbox_records_path %>
+    <% end %>
+    <% if @has_imported_mail %>
+      <%= link_to t("imported_mail.title"), imported_messages_path %>
+    <% end %>
+    <%= link_to t("ui.my_message_reports"), mine_message_reports_path %>
+    <%= link_to t("ui.blocked_members"), message_blocks_path %>
+    <%= link_to t("contacts.title"), member_contacts_path %>
+    <%= link_to t("ui.get_data"), personal_export_path %>
+    <% if current_member.staff? %>
+      <%= link_to t("private_account_flow.report.pending_count", count: @pending), message_reports_path %>
+    <% end %>
+    <%= link_to t("ui.new_message"), new_conversation_path, class: "button" unless board_config.read_only? || first_post_review_required? %>
+  </div>
+  <% if @expiring_reports.positive? %>
+    <p class="notice"><%= link_to t("private_account_flow.report.expiring_count", count: @expiring_reports), mine_message_reports_path %>.</p>
+  <% end %>
+  <%= form_with url: conversations_path, method: :get, class: "inbox-filter" do |form| %>
+    <%= form.hidden_field :archived, value: "1" if @archived %>
+    <%= form.label :name, t("ui.member") %>
+    <%= form.search_field :name, value: @name, maxlength: 24, placeholder: t("ui.find_conversation"), autocomplete: "off" %>
+    <label><%= form.check_box :unread, checked: @unread_only, include_hidden: false %> <%= t("ui.unread_only") %></label>
+    <%= form.submit t("ui.filter"), class: "button" %>
+    <%= link_to t("ui.clear"), conversations_path(archived: ("1" if @archived)) if @name.present? || @unread_only %>
+  <% end %>
+  <section class="panel">
+    <h2 class="bar"><%= @archived ? t("ui.archived_conversations") : t("ui.inbox") %></h2>
+    <% if @messages.empty? && @filters.present? %>
+      <p class="pad"><%= @archived && @name.blank? && !@unread_only ? t("ui.no_archived") : t("ui.no_conversations") %> <%= link_to t("ui.show_all_messages"), conversations_path(archived: ("1" if @archived)) %></p>
+    <% elsif @messages.empty? && @has_imported_mail %>
+      <p class="pad"><%= t("imported_mail.no_direct") %> <%= link_to t("imported_mail.back"), imported_messages_path %></p>
+    <% elsif @messages.empty? && board_config.read_only? %>
+      <p class="pad"><%= t("ui.no_messages_readonly") %></p>
+    <% elsif @messages.empty? && first_post_review_required? %>
+      <p class="pad"><%= t("ui.first_post_message") %></p>
+    <% elsif @messages.empty? %>
+      <p class="pad"><%= t("ui.no_messages") %> <%= t("ui.choose_member_start") %> <%= link_to t("ui.directory"), members_path %> <%= t("ui.start_conversation") %></p>
+    <% end %>
+    <% @messages.each do |message| %>
+      <% peer = message.peer_for(current_member) %>
+      <div class="row subject">
+        <%= member_avatar(peer) %>
+        <div>
+          <strong><%= link_to peer.name, conversation_path(peer) %></strong>
+          <% if @ignored_peers.include?(peer.id) %>
+            <p><%= t("ui.ignored_conversation") %> · <%= link_to t("ui.show_once"), conversation_path(peer, show_once: 1) %></p>
+          <% else %>
+            <% if (unread = @unread_by_sender[peer.id]) %>
+              <%= link_to t("ui.unread_count", count: unread[:count]), conversation_path(peer, anchor: "message-#{unread[:first]}"),
+                class: "alert-new", aria: { label: t("ui.first_unread_from", name: peer.name) } %>
+            <% end %>
+            <% if message.has_subject? %><p class="private-subject"><strong><%= message.subject %></strong></p><% end %>
+            <p><%= t("ui.sender_you") if message.sender_id == current_member.id %><%= message.body.squish.truncate(100) %></p>
+          <% end %>
+        </div>
+        <%= stamp message %>
+      </div>
+    <% end %>
+  </section>
+  <%= render "shared/pages", page: @page, pages: @pages, jump_path: conversations_path, filters: @filters %>
+  <p class="message-note"><%= t("ui.message_expiry") %></p>
+</div>

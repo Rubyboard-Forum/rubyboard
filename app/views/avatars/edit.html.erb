@@ -1,0 +1,32 @@
+<% content_for :title, t("ui.change_avatar") %>
+<section class="panel avatar-settings">
+  <h1 class="bar"><%= t("ui.change_avatar") %></h1>
+  <div class="subject avatar-preview">
+    <%= member_avatar(current_member) %>
+    <div>
+      <strong><%= current_member.name %></strong>
+      <p><%= t("ui.avatar_public") %></p>
+      <% if !current_member.show_avatars? && current_member.avatar_version? %>
+        <%= link_to t("reading.open_avatar"), member_avatar_path(current_member, version: current_member.avatar_version) %>
+      <% end %>
+    </div>
+  </div>
+  <% if board_config.read_only? %>
+    <p class="pad"><%= t("ui.uploads_readonly") %></p>
+  <% else %>
+    <%= form_with url: avatar_path, method: :patch, class: "editor" do |f| %>
+      <%= f.label :avatar_upload, t("ui.choose_picture") %>
+      <p id="avatar-rules"><%= t("ui.avatar_crop") %></p>
+      <%= f.file_field :avatar_upload, accept: "image/jpeg,image/png", required: true,
+        aria: { describedby: "avatar-rules" } %>
+      <%= f.submit current_member.avatar_version? ? t("ui.replace_picture") : t("ui.upload_picture"), class: "button" %>
+    <% end %>
+  <% end %>
+  <div class="pad avatar-classic">
+    <% if current_member.avatar_version? %>
+      <%= pixel current_member.avatar if current_member.show_avatars? %>
+      <%= button_to t("ui.remove_picture"), avatar_path, method: :delete, class: "button secondary" %>
+    <% end %>
+    <%= link_to t("ui.choose_classic_avatar"), edit_profile_path(anchor: "member_avatar_#{current_member.avatar}") %>
+  </div>
+</section>

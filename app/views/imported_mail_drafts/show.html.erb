@@ -1,0 +1,38 @@
+<% content_for :title, t("imported_mail.drafts") %>
+<div class="mailbox">
+  <div class="heading">
+    <h1><%= t("imported_mail.unsent") %></h1>
+    <%= link_to t("imported_mail.drafts"), imported_mail_drafts_path(page: @draft_page) %>
+    <%= link_to t("ui.all_messages"), conversations_path %>
+  </div>
+  <section class="panel imported-letter">
+    <h2 class="bar"><%= @draft.subject.presence || t("imported_mail.no_subject") %></h2>
+    <article class="row pad">
+      <%= stamp @draft %>
+      <% @recipients.each do |kind, recipients| %>
+        <% if recipients.any? %>
+          <p><b><%= t(kind == "bcc" ? "imported_mail.blind" : "imported_mail.to") %></b>
+            <%= recipients.pluck(:name).join(", ") %></p>
+        <% end %>
+      <% end %>
+      <p class="private-body"><%= @draft.body %></p>
+      <p class="message-note"><%= t("imported_mail.draft_expires", date: l(@draft.expires_at.to_date, format: :long)) %></p>
+      <% unless board_config.read_only? || first_post_review_required? || @draft.body.blank? %>
+        <% if @draft.body.length <= PrivateMessage::LENGTH_LIMIT %>
+          <%= link_to t("imported_mail.copy_draft"), new_conversation_path(draft_id: @draft.id), class: "button" %>
+        <% else %>
+          <p class="message-note"><%= t("imported_mail.draft_long", limit: PrivateMessage::LENGTH_LIMIT) %></p>
+        <% end %>
+      <% end %>
+    </article>
+  </section>
+  <details class="panel disclosure" <%= "open" if @confirm_error %>>
+    <summary class="bar"><%= t("imported_mail.discard_draft") %></summary>
+    <%= form_with url: imported_mail_draft_path(@draft, page: @draft_page), method: :delete, class: "editor" do |form| %>
+      <p class="message-note"><%= t("imported_mail.discard_draft_help") %></p>
+      <% if @confirm_error %><p role="alert" class="notice"><%= t("imported_mail.discard_draft_error") %></p><% end %>
+      <label class="lock-topic"><%= form.check_box :confirm, include_hidden: false, required: true %> <%= t("imported_mail.discard_draft_confirm") %></label>
+      <%= form.submit t("imported_mail.discard_draft_button"), class: "button" %>
+    <% end %>
+  </details>
+</div>

@@ -1,0 +1,55 @@
+<% content_for :title, t("earlier_inbox.title") %>
+<div class="mailbox">
+  <div class="heading">
+    <h1><%= t("earlier_inbox.title") %></h1>
+    <%= link_to t("earlier_inbox.saved"), imported_inbox_records_path %>
+    <%= link_to t("ui.all_messages"), conversations_path %>
+  </div>
+  <section class="panel imported-letter earlier-inbox">
+    <h2 class="bar"><%= earlier_inbox_title(@record) %></h2>
+    <article class="row pad">
+      <p><strong><%= @record.engine_name %></strong> · <%= t("earlier_inbox.#{@record.kind}", number: @record.origin_id) %></p>
+      <% fields = @record.fields %>
+      <% if @record.request? %>
+        <% if fields["date"].positive? %>
+          <% sent_at = Time.zone.at(fields["date"]) %>
+          <p><%= time_tag sent_at, l(sent_at, format: :board), title: Time.zone.name %></p>
+        <% else %>
+          <p><%= t("earlier_inbox.no_date") %></p>
+        <% end %>
+        <p><%= t("earlier_inbox.pending") %></p>
+      <% else %>
+        <p class="message-note"><%= t("earlier_inbox.inactive") %></p>
+        <% if @record.engine.start_with?("phpbb") %>
+          <dl>
+            <dt><%= t("earlier_inbox.match") %></dt>
+            <dd><%= inbox_code(:checks, fields["rule_check"]) %> · <%= phpbb_condition(fields) %></dd>
+            <dt><%= t("earlier_inbox.action") %></dt>
+            <dd><%= phpbb_action(fields) %></dd>
+            <dt><%= t("earlier_inbox.previous") %></dt>
+            <dd><%= inbox_code(:enabled, fields["user_message_rules"]) %></dd>
+          </dl>
+        <% else %>
+          <p><%= inbox_code(:conditions, fields["is_or"]) %> · <%= inbox_code(:deletion, fields["delete_pm"]) %></p>
+        <% end %>
+        <details>
+          <summary><%= t("earlier_inbox.original") %></summary>
+          <p class="message-note"><%= t("earlier_inbox.references") %></p>
+          <dl>
+            <% fields.each do |key, value| %>
+              <dt><%= key %></dt>
+              <dd class="private-body"><%= value.nil? ? t("earlier_inbox.unknown") : inbox_text(value.to_s) %></dd>
+            <% end %>
+          </dl>
+        </details>
+      <% end %>
+    </article>
+    <%= form_with url: imported_inbox_record_path(@record), method: :delete, class: "row pad" do |form| %>
+      <% if @confirm_error %>
+        <p role="alert" class="notice"><%= t("earlier_inbox.error") %></p>
+      <% end %>
+      <label><%= form.check_box :confirm, include_hidden: false %> <%= t("earlier_inbox.confirm") %></label>
+      <%= form.submit t("earlier_inbox.discard"), class: "button" %>
+    <% end %>
+  </section>
+</div>

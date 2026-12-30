@@ -1,0 +1,40 @@
+<section class="club-entry-editor" aria-labelledby="club-entry-heading">
+  <h3 id="club-entry-heading"><%= t("club_plugins.#{type}.heading") %></h3>
+  <p><%= t("club_plugins.editor_help", count: ClubPluginEntries::LIMIT) %></p>
+  <% if type == "club_diary" %><p><%= t("club_plugins.club_diary.date_help") %></p><% end %>
+  <% ClubPluginEntries::LIMIT.times do |index| %>
+    <% entry = entries[index] || {} %>
+    <% title = entry[fields.keys.first].presence || t("club_plugins.#{type}.new_entry") %>
+    <details class="club-entry disclosure"<% if index <= entries.length %> open<% end %>>
+      <summary><%= t("club_plugins.entry", row: index + 1, title: title) %></summary>
+      <fieldset>
+        <legend class="sr"><%= t("club_plugins.entry", row: index + 1, title: title) %></legend>
+        <% fields.each do |field, limit| %>
+          <% name = "club_entries[#{index}][#{field}]" %>
+          <% id = "club_entries_#{index}_#{field}" %>
+          <%= label_tag id do %>
+            <%= t("club_plugins.#{type}.#{field}") %>
+            <% if ClubPluginEntries::OPTIONAL.include?(field) %>
+              <span class="club-optional"><%= t("club_plugins.optional") %></span>
+            <% end %>
+          <% end %>
+          <% case field
+             when "date" %>
+            <%= date_field_tag name, entry[field], id: id, min: "0001-01-01", max: "9999-12-31" %>
+          <% when "answer" %>
+            <%= text_area_tag name, entry[field], id: id, maxlength: limit, rows: 4 %>
+          <% else %>
+            <%= text_field_tag name, entry[field], id: id, maxlength: limit,
+              inputmode: ("url" if field == "url"), spellcheck: (false if field == "url") %>
+          <% end %>
+        <% end %>
+        <% if entry.present? %>
+          <%= label_tag "club_entries_#{index}_remove", class: "club-entry-remove" do %>
+            <%= check_box_tag "club_entries[#{index}][remove]", "1", false, id: "club_entries_#{index}_remove" %>
+            <%= t("club_plugins.#{type}.remove") %>
+          <% end %>
+        <% end %>
+      </fieldset>
+    </details>
+  <% end %>
+</section>

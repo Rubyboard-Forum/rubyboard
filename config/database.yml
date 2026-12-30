@@ -1,0 +1,53 @@
+<%
+  # Do not let a shell's production connection become the target of a test reset.
+  test_url = ENV["RUBYBOARD_TEST_DATABASE_URL"] if Rails.env.test?
+  if Rails.env.test? || Rails.env.development?
+    # Some offline fixture scripts supply an isolated SQLite file. Server
+    # databases must always pass the explicit test-name check below.
+    sqlite_fixture = Rails.env.test? && !test_url && ENV["DATABASE_URL"]&.start_with?("sqlite3:/")
+    if ENV["PRIMARY_DATABASE_URL"] || (ENV["DATABASE_URL"] && !sqlite_fixture)
+      raise "Unset external database overrides. Use RUBYBOARD_TEST_DATABASE_URL for PostgreSQL tests."
+    end
+  end
+  if test_url
+    uri = URI.parse(test_url)
+    unless %w[postgres postgresql].include?(uri.scheme) && uri.path.match?(%r{\A/[a-z0-9_]+_test\z}) &&
+        URI.decode_www_form(uri.query.to_s).all? { |key, _| %w[host port sslmode].include?(key) }
+      raise "Choose a dedicated PostgreSQL database ending in _test."
+    end
+  end
+%>
+default: &sqlite
+  adapter: sqlite3
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS", 5).to_i %>
+  timeout: 5000
+
+development:
+  <<: *sqlite
+  database: storage/development.sqlite3
+
+test:
+  seeds: false
+<% if test_url %>
+  adapter: postgresql
+  url: <%= test_url.to_json %>
+  schema_dump: postgresql_schema.rb
+<% else %>
+  <<: *sqlite
+  database: storage/test.sqlite3
+<% end %>
+
+production:
+<% if ENV["RUBYBOARD_DATABASE"] == "sqlite" %>
+  <<: *sqlite
+  database: <%= File.join(ENV.fetch("RUBYBOARD_DATA", "storage/production"), "board.sqlite3").to_json %>
+<% else %>
+  adapter: postgresql
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS", 5).to_i %>
+  schema_dump: postgresql_schema.rb
+  url: <%= ENV["RUBYBOARD_DATABASE_URL"].to_json %>
+<% end %>
+
+staging:
+  <<: *sqlite
+  database: <%= File.join(ENV.fetch("RUBYBOARD_STAGE_DIR", "storage/staging"), "board.sqlite3").to_json %>

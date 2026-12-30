@@ -1,0 +1,31 @@
+es-ES:
+  custom_post_reasons:
+    standard: Motivos generales
+    custom: Motivos del foro
+    details: "Detalles (obligatorios si eliges Otro en Motivos generales)"
+    details_required: "Si el motivo lleva un asterisco (*), escribe al menos 3 caracteres en Detalles."
+    changed: "Ese motivo ha cambiado o ya no está disponible. Vuelve a elegir un motivo."
+  activerecord:
+    attributes:
+      report:
+        details: El campo de detalles
+      report_reason:
+        label: Nombre
+        position: Orden
+        imported_reason_record_id: Motivo importado
+    errors:
+      models:
+        report_reason:
+          attributes:
+            label:
+              plain_text: "debe ser texto sin formato en una sola línea"
+            position:
+              not_a_number: "debe ser un número"
+              not_an_integer: "debe ser un número entero"
+              in: "debe estar entre 0 y 65535"
+            imported_reason_record_id:
+              unavailable: "no está disponible para denunciar mensajes del foro"
+        report:
+          attributes:
+            details:
+              reason_minimum: "debe contener al menos 3 caracteres para este motivo"

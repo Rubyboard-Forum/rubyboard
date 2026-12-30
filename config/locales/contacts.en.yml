@@ -1,0 +1,12 @@
+en:
+  contacts:
+    title: "My contacts"
+    saved: "Saved contacts"
+    help: "Save members you want to find again from their profiles. Your contacts are private to you. Nobody is notified when you add or remove a contact."
+    empty: "You haven't saved any contacts yet. Visit a member's profile to add one."
+    add: "Add to contacts"
+    remove: "Remove contact"
+    remove_named: "Remove %{name} from contacts"
+    added: "Contact saved."
+    removed: "Contact removed."
+    profile_unavailable: "Profile unavailable"

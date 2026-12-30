@@ -1,0 +1,76 @@
+<svg viewBox="0 0 1240 210" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <title>Field book endpaper</title>
+  <defs>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0H0V30" fill="none" stroke="#90b99d" stroke-width=".8" opacity=".27"/>
+      <path d="M13 15h4m-2 -2v4" stroke="#90b99d" stroke-width=".6" opacity=".35"/>
+    </pattern>
+    <linearGradient id="wash" x1="0" x2="1" y1="0" y2=".1">
+      <stop stop-color="#1b4034"/><stop offset="1" stop-color="#345b47"/>
+    </linearGradient>
+    <g id="leaf" stroke="currentColor">
+      <path d="M0 0Q20 -23 52 -7L63 -5Q47 -2 39 5Q15 16 0 0Z" fill="currentColor" fill-opacity=".09"/>
+      <path d="M0 0Q26 -4 57 -5M10 -1L21 -10M17 -2L31 -11M24 -3L41 -9M33 -4L48 -7M9 0L23 7M17 -2L31 5M27 -3L37 2" fill="none" stroke-width=".8"/>
+    </g>
+    <g id="branch" fill="none">
+      <path d="M0 0Q25 -69 12 -174" stroke="currentColor" stroke-width="2"/>
+      <use xlink:href="#leaf" transform="translate(6 -19) rotate(-17) scale(1.07)"/>
+      <use xlink:href="#leaf" transform="translate(9 -28) rotate(199) scale(1.1 -1)"/>
+      <use xlink:href="#leaf" transform="translate(13 -43) rotate(-24)"/>
+      <use xlink:href="#leaf" transform="translate(14 -53) rotate(204) scale(.96 -.91)"/>
+      <use xlink:href="#leaf" transform="translate(16 -66) rotate(-33) scale(.95 .85)"/>
+      <use xlink:href="#leaf" transform="translate(17 -77) rotate(201) scale(.92 -.87)"/>
+      <use xlink:href="#leaf" transform="translate(18 -87) rotate(-30) scale(.83)"/>
+      <use xlink:href="#leaf" transform="translate(18 -99) rotate(210) scale(.8 -.72)"/>
+      <use xlink:href="#leaf" transform="translate(18 -112) rotate(-38) scale(.72 .68)"/>
+      <use xlink:href="#leaf" transform="translate(17 -122) rotate(216) scale(.74 -.67)"/>
+      <use xlink:href="#leaf" transform="translate(16 -131) rotate(-39) scale(.65)"/>
+      <use xlink:href="#leaf" transform="translate(15 -141) rotate(228) scale(.61 -.59)"/>
+      <use xlink:href="#leaf" transform="translate(14 -151) rotate(-46) scale(.53 .47)"/>
+      <use xlink:href="#leaf" transform="translate(13 -161) rotate(233) scale(.49 -.42)"/>
+      <use xlink:href="#leaf" transform="translate(12 -170) rotate(-91) scale(.48 .4)"/>
+    </g>
+    <g id="wing" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M4 -16Q17 -33 48 -48Q73 -62 92 -60Q101 -44 95 -29Q94 -17 84 -12L86 -8L74 -4L76 0L59 3L60 7L42 9L25 6L5 3Z" fill="#d0bc7e"/>
+      <path d="M5 -14Q32 -37 57 -45Q83 -50 93 -57Q92 -35 80 -24Q58 -11 4 -8ZM7 -3L43 -9Q66 -14 89 -28Q76 -1 39 1L11 1Z" fill="#39624c" stroke="#17352f"/>
+      <path d="M8 3Q44 12 62 3Q72 20 57 32L56 40L46 41L42 49L32 45L23 50Q6 42 5 15Z" fill="#e1cf9f"/>
+      <path d="M7 6Q40 15 57 10Q51 22 53 26L44 32L40 40L33 36L24 42Q11 36 7 6" fill="#527963"/>
+      <g fill="none" stroke-width="1" stroke="#e0d4a9">
+        <path d="M9 -12Q48 -36 84 -39M11 -10Q43 -24 72 -21M10 -12L60 -44M18 -3L64 -5M12 9L44 34M14 9L29 37M14 10L50 21"/>
+      </g>
+      <g fill="#e7d8af" stroke="#203e33" stroke-width="2">
+        <circle cx="61" cy="-29" r="11"/><circle cx="35" cy="21" r="9"/>
+      </g>
+      <g fill="#17382e" stroke="none">
+        <circle cx="61" cy="-29" r="7"/><circle cx="35" cy="21" r="5"/>
+        <path d="M54 -49l16 -5L52 -38M78 -55l11 -2L75 -46M85 -18l-3 5 -5 1M71 -10l-2 4 -6 1M57 -4l-3 4 -7 0"/>
+      </g>
+      <path d="M60 -33l2 5m-29 5v0m0 43l3 2" stroke="#fdf2d4" stroke-width="3"/>
+      <path d="M4 -21Q11 -34 26 -41" fill="none" stroke="#f0e2ba"/>
+    </g>
+    <g id="moth" stroke="#203c30" stroke-width="2">
+      <use xlink:href="#wing"/>
+      <use xlink:href="#wing" transform="scale(-1 1)"/>
+      <path d="M0 -21Q-13 -21 -5 5Q-4 33 0 40Q4 33 5 5Q13 -21 0 -21" fill="#bba670"/>
+      <path d="M-6 2h12m-10 6h8m-8 6h8m-7 6h6m-5 5h4" stroke="#315440"/>
+      <circle cy="-23" r="5" fill="#e4d7ad"/>
+    </g>
+  </defs>
+  <rect width="1240" height="210" fill="url(#wash)"/>
+  <rect width="1240" height="210" fill="url(#grid)"/>
+  <g stroke="#c5c993" opacity=".35" fill="none">
+    <path d="M0 12h1240M0 198h1240M0 16h1240M0 194h1240"/>
+    <circle cx="913" cy="108" r="144"/><circle cx="913" cy="108" r="139" stroke-dasharray="1 9"/>
+    <path d="M748 108h330M913 0v210"/>
+  </g>
+  <g color="#93af7e" opacity=".62">
+    <use xlink:href="#branch" transform="translate(762 252) rotate(-59) scale(1.35)"/>
+    <use xlink:href="#branch" transform="translate(1095 -55) rotate(133) scale(1.45)"/>
+  </g>
+  <g color="#c6ce91">
+    <use xlink:href="#branch" transform="translate(746 257) rotate(-15) scale(1.38)"/>
+    <use xlink:href="#branch" transform="translate(1160 268) rotate(-34) scale(1.17)"/>
+    <use xlink:href="#branch" transform="translate(1211 253) rotate(-5) scale(1.45)"/>
+  </g>
+  <use xlink:href="#moth" transform="translate(918 112) rotate(-12) scale(1.28)"/>
+</svg>

@@ -1,0 +1,25 @@
+en:
+  custom_post_reasons:
+    standard: Standard reasons
+    custom: Board reasons
+    details: "Details (required for Other under Standard reasons)"
+    details_required: "For reasons marked with an asterisk (*), enter at least 3 characters in Details."
+    changed: "That reason has changed or is no longer available. Choose a reason again."
+  activerecord:
+    attributes:
+      report_reason:
+        label: Label
+        position: Display order
+        imported_reason_record_id: Imported reason
+    errors:
+      models:
+        report_reason:
+          attributes:
+            label:
+              plain_text: "must be plain text on one line"
+            imported_reason_record_id:
+              unavailable: "is unavailable for post reports"
+        report:
+          attributes:
+            details:
+              reason_minimum: "must contain at least 3 characters for this reason"

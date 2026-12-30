@@ -1,0 +1,88 @@
+<% content_for :title, t("ui.report_id", id: @report.id) %>
+<div class="report-page">
+  <div class="report-line">
+    <h1><%= t("ui.report_id", id: @report.id) %></h1>
+    <%= link_to t("moderation_queue.title"), moderation_reports_path(**@case_filters.slice(:queue, :sort, :page, :forum_id)) %>
+    <%= link_to t("post_removal.log.back_to_log"), @log_return_path if @log_return_path %>
+  </div>
+  <section class="panel">
+    <h2 class="bar"><%= @report.forum.name %> · <%= @report.reason_name %></h2>
+    <div class="pad">
+      <div class="report-line">
+        <p><%= t("moderation_case.reported_by_html", member: tag.strong(@report.reporter.name)) %> · <%= stamp @report %></p>
+        <% if @report.closed? %>
+          <b><%= t("ui.closed") %></b>
+        <% elsif @report.assignee_id == current_member.id %>
+          <div class="report-line">
+            <%= link_to t(@report.pending_appeal? ? "moderation_case.review_appeal" : "moderation_case.resolve_report"), "#report-decision" %>
+            <%= button_to t("moderation_case.release"), release_moderation_report_path(@report, **@case_filters), method: :patch, class: "button secondary" %>
+          </div>
+        <% elsif @report.claimable?(current_member) %>
+          <% label = @report.assignee ? t("moderation_case.take_over", member: @report.assignee.name) : t(@report.pending_appeal? ? "moderation_case.claim_appeal" : "moderation_case.claim") %>
+          <%= button_to label, claim_moderation_report_path(@report, **@case_filters), method: :patch, class: "button" %>
+        <% elsif @report.assignee %>
+          <p><%= t("moderation_case.assigned_to_html", member: tag.strong(@report.assignee.name)) %></p>
+        <% else %>
+          <p><%= t("moderation_case.other_reviewer") %></p>
+        <% end %>
+      </div>
+      <% if @report.historical_reopening %><p class="report-hint"><%= t("historical_reports.live_explanation") %></p><% end %>
+      <% if @report.details.present? %><p class="report-copy"><%= @report.details %></p><% end %>
+    </div>
+    <div class="pad report-evidence">
+      <div class="report-line">
+        <strong><%= t("moderation_case.post_by_html", author: link_to(@report.author.name, member_path(@report.author))) %></strong>
+        <% if @source %>
+          <%= link_to t("ui.view_post"), post_path(@source) unless @source.removed? %>
+          <% if !@source.topic.board_pin? || current_member.staff? %>
+            <% if @source.removed? %>
+              <%= link_to t("post_removal.restore_title"), edit_post_removal_path(@source, report_id: @report.id, **@case_filters) %>
+            <% else %>
+              <%= link_to t("post_removal.delete_title"), new_post_removal_path(@source, report_id: @report.id, **@case_filters) %>
+            <% end %>
+          <% end %>
+        <% end %>
+      </div>
+      <% if (evidence = @report.evidence) %>
+        <p><strong><%= evidence.title %></strong> · <%= t("moderation_case.revision", revision: evidence.revision) %></p>
+        <blockquote class="report-copy"><%= evidence.body %></blockquote>
+        <p class="report-hint"><%= t("moderation_case.snapshot_expires") %> <%= time_tag evidence.expires_at, l(evidence.expires_at.to_date, format: :long) %>.</p>
+      <% else %>
+        <p><%= t("moderation_case.snapshot_expired") %></p>
+      <% end %>
+    </div>
+  </section>
+  <% if @report.resolution %>
+    <section class="panel">
+      <h2 class="bar"><%= t("moderation_case.decision") %></h2>
+      <div class="pad">
+        <strong><%= t("moderation_case.dispositions.#{@report.resolution.disposition}") %></strong> · <%= @report.resolution.resolver.name %>
+        <p class="report-copy"><%= @report.resolution.reason %></p>
+      </div>
+      <% if @report.appeal %>
+        <div class="pad report-evidence">
+          <strong><%= t("moderation_case.appeal") %></strong>
+          <p class="report-copy"><%= @report.appeal.statement %></p>
+          <% if @report.appeal.reviewed_at? %>
+            <strong><%= t("moderation_case.appeal_decisions.#{@report.appeal.outcome}") %></strong> · <%= @report.appeal.reviewer.name %>
+            <p class="report-copy"><%= @report.appeal.review_reason %></p>
+          <% end %>
+        </div>
+      <% end %>
+    </section>
+  <% end %>
+  <% if @events.any? %>
+    <section class="panel">
+      <h2 class="bar"><%= t("moderation_case.staff_history") %></h2>
+      <% @events.each do |event| %>
+        <div class="row pad">
+          <strong><%= t("moderation_case.events.#{event.kind}") %></strong> · <%= event.actor.name %> · <%= stamp event %>
+          <% if event.staff_note? %><p class="report-copy"><%= event.staff_note %></p><% end %>
+        </div>
+      <% end %>
+    </section>
+  <% end %>
+  <% if @report.assignee_id == current_member.id && !@report.closed? %>
+    <%= render "actions" %>
+  <% end %>
+</div>

@@ -1,0 +1,19 @@
+<% format_unit = ->(n) { bytes ? number_to_human_size(n) : number_with_delimiter(n) } %>
+<div class="usage-meter">
+  <strong><%= label %></strong>
+  <span>
+    <% if limit.positive? %>
+      <%= t("usage.used", amount: format_unit.call(used), limit: format_unit.call(limit)) %>
+    <% else %>
+      <%= t("usage.unlimited", amount: format_unit.call(used)) %>
+    <% end %>
+  </span>
+  <% if limit.positive? %>
+    <meter min="0" max="<%= limit %>" value="<%= [used, limit].min %>" aria-label="<%= label %>" high="<%= limit * 0.9 %>" optimum="0"></meter>
+    <% if used >= limit %>
+      <b><%= t("usage.full") %></b>
+    <% elsif used * 10 >= limit * 9 %>
+      <b><%= t("usage.near_limit") %></b>
+    <% end %>
+  <% end %>
+</div>

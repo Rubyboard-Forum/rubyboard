@@ -1,0 +1,50 @@
+<% content_for :title, t("admin_permissions.named", name: @forum.name) %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("admin_permissions.named", name: @forum.name) %></h1>
+  <section class="panel">
+    <h2 class="bar"><%= t("admin_permissions.forum_access") %></h2>
+    <%= form_with url: admin_permission_path(@forum), method: :patch, class: "editor acp-editor" do |f| %>
+      <%= f.hidden_field :revision, value: @revision %>
+      <%= f.label :access_mode, t("admin_permissions.access_question") %>
+      <%= f.select :access_mode, Admin::PermissionsController::MODE_NAMES.keys.map { |mode| [t("admin_permissions.modes.#{mode}"), mode] }, selected: @mode %>
+      <% if @forum.parent %>
+        <p class="acp-note"><%= t("admin_permissions.inherit_parent_html", parent: link_to(@forum.parent.name, edit_admin_permission_path(@forum.parent))) %></p>
+      <% else %>
+        <p class="acp-note"><%= t("admin_permissions.inherit_top") %></p>
+      <% end %>
+      <div class="acp-matrix">
+        <p class="acp-note"><%= t("admin_permissions.matrix_help") %></p>
+        <% if @rows.size == 2 %><p class="acp-note acp-no-groups"><%= t("admin_permissions.groups_empty_html", create_group: link_to(t("admin_permissions.create_group"), admin_groups_path)) %></p><% end %>
+        <div class="acp-grid acp-rights-head" aria-hidden="true">
+          <strong><%= t("admin_permissions.audience") %></strong>
+          <% Admin::PermissionsController::RIGHTS.each_key do |right| %><strong><%= t("admin_permissions.rights.#{right}") %></strong><% end %>
+        </div>
+        <% @rows.each do |key, row| %>
+          <% audience = row[:group]&.name || t("admin_permissions.audiences.#{row[:audience]}") %>
+          <div class="acp-grid acp-rights acp-<%= row[:audience] %>" role="group" aria-label="<%= audience %>">
+            <strong><% if row[:group] %><%= icon :members %><% end %><%= audience %></strong>
+            <% Admin::PermissionsController::RIGHTS.each_key do |right| %>
+              <% label = t("admin_permissions.rights.#{right}") %>
+              <% allowed = row[:audience] == "group" || row[:default][right] %>
+              <% field = "rules[#{key}][#{right}]" %>
+              <%= hidden_field_tag field, "0", id: nil %>
+              <% if allowed %>
+                <label>
+                  <%= check_box_tag field, "1", row[:rights][right], id: "rules_#{key}_#{right}", aria: { label: "#{audience} · #{label}" } %>
+                  <span><%= label %></span>
+                </label>
+              <% else %>
+                <span class="acp-unavailable" aria-hidden="true">–</span>
+              <% end %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+      <p class="acp-note acp-staff"><%= t("admin_permissions.staff_only") %></p>
+      <p class="acp-note acp-selected"><%= t("admin_permissions.selected_groups") %></p>
+      <p class="acp-note"><%= t("admin_permissions.save_help") %></p>
+      <%= f.submit t("admin_permissions.save"), class: "button" %>
+      <%= link_to t("ui.cancel"), admin_permissions_path %>
+    <% end %>
+  </section>
+<% end %>

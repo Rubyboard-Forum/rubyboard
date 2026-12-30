@@ -1,0 +1,151 @@
+#!/usr/bin/env bash
+# Guided installation of a new, isolated Compose project.
+set +x
+set -euo pipefail
+umask 077
+
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
+cd "$root"
+host= project= database=postgresql check=no yes=no
+fail() { printf 'Setup stopped. %s\n' "$*" >&2; exit 1; }
+usage() {
+  cat <<'EOF'
+Usage: bin/install-docker [--host DNS-NAME] [--project NAME]
+                          [--database postgresql|sqlite] [--check] [--yes]
+
+Install a new local Compose project. PostgreSQL is the default.
+--check  Inspect local prerequisites and unused names without creating anything.
+--yes    Skip the confirmation. Requires --host and --project.
+Actual installation requires a private interactive terminal.
+EOF
+}
+while (($#)); do
+  case "$1" in
+    --host|--project|--database)
+      (($# >= 2)) || fail "Missing value for $1."
+      case "$1" in
+        --host) host=$2 ;;
+        --project) project=$2 ;;
+        --database) database=$2 ;;
+      esac
+      shift 2 ;;
+    --check) check=yes; shift ;;
+    --yes) yes=yes; shift ;;
+    -h|--help) usage; exit 0 ;;
+    *) fail "Unknown option. See bin/install-docker --help." ;;
+  esac
+done
+if [[ $check == no && $yes == no ]]; then
+  [[ -t 0 && -t 1 ]] || fail "Use a private terminal, or --check for a read-only check."
+  if [[ -z $host ]]; then read -r -p 'Public DNS hostname (for HTTPS): ' host; fi
+  if [[ -z $project ]]; then read -r -p 'New Compose project name: ' project; fi
+fi
+[[ $database == postgresql || $database == sqlite ]] || fail "Choose postgresql or sqlite."
+[[ $project =~ ^[a-z][a-z0-9_-]{2,39}$ ]] || fail "Use a new 3–40 character project name beginning with a lowercase letter."
+[[ ${#host} -le 253 && $host =~ ^[a-z0-9.-]+$ && $host == *.* && $host != .* && $host != *. ]] || fail "Supply a DNS hostname without a scheme, path or port."
+IFS=. read -r -a labels <<< "$host"
+for label in "${labels[@]}"; do
+  [[ ${#label} -le 63 && $label =~ ^[a-z0-9]([a-z0-9-]*[a-z0-9])?$ ]] || fail "Use lowercase DNS labels."
+done
+[[ ${labels[-1]} =~ ^[a-z]{2,63}$ && $host != *.localhost ]] || fail "Use a DNS hostname, not a local name or IP address."
+[[ $(uname -s) == Linux && $(uname -m) == x86_64 ]] || fail "This installer targets Linux x86-64."
+for tool in docker realpath stat od tr; do command -v "$tool" >/dev/null || fail "Install $tool first."; done
+[[ ${HOME:-} == /* && $HOME =~ ^/[a-zA-Z0-9_./-]+$ ]] || fail "Use an absolute home path without spaces or shell characters."
+base="$HOME/.local/share/rubyboard-compose"
+state="$base/$project"
+[[ $(realpath -m "$state") == "$state" && $state != "$root" && $state != "$root/"* ]] || fail "The private state path must be canonical and outside the source tree."
+[[ ! -e $state && ! -L $state ]] || fail "State already exists at $state. Use a new project name."
+if [[ -e $base ]]; then
+  [[ -d $base && $(stat -c %u "$base") == "$(id -u)" && $(stat -c %a "$base") == 700 ]] ||
+    fail "Existing $base must be owned by you and mode 0700."
+fi
+[[ -z ${DOCKER_HOST:-} || ${DOCKER_HOST} == unix://* ]] || fail "Use a local Unix Docker endpoint."
+endpoint=$(docker context inspect --format '{{.Endpoints.docker.Host}}' 2>/dev/null) ||
+  fail "Cannot inspect the Docker context."
+[[ $endpoint == unix://* ]] || fail "Use a local Unix Docker context."
+engine=$(docker info --format '{{.OSType}}/{{.Architecture}}' 2>/dev/null) ||
+  fail "Cannot reach Docker. Check the local daemon and your permissions."
+[[ $engine == linux/x86_64 || $engine == linux/amd64 ]] || fail "A Linux x86-64 Docker engine is required."
+docker compose version >/dev/null 2>&1 || fail "Docker Compose v2 is required."
+docker compose up --help 2>/dev/null | grep -- '--wait' >/dev/null || fail "Compose must support up --wait."
+image="rubyboard-${project}:local"
+containers=$(docker ps -aq --filter "label=com.docker.compose.project=$project") || fail "Cannot inspect containers."
+volumes=$(docker volume ls -q --filter "label=com.docker.compose.project=$project") || fail "Cannot inspect volumes."
+networks=$(docker network ls -q --filter "label=com.docker.compose.project=$project") || fail "Cannot inspect networks."
+[[ -z $containers ]] || fail "This Compose project already has containers."
+[[ -z $volumes ]] || fail "This project already has volumes."
+[[ -z $networks ]] || fail "This project already has networks."
+all_volumes=$(docker volume ls --format '{{.Name}}') || fail "Cannot inspect volume names."
+all_networks=$(docker network ls --format '{{.Name}}') || fail "Cannot inspect network names."
+all_images=$(docker image ls --format '{{.Repository}}:{{.Tag}}') || fail "Cannot inspect image names."
+for volume in board-data postgres-data postgres-socket; do
+  if grep -Fx -- "${project}_${volume}" <<< "$all_volumes" >/dev/null; then fail "A project volume already exists."; fi
+done
+if grep -Fx -- "${project}_default" <<< "$all_networks" >/dev/null; then fail "The project network already exists."; fi
+if grep -Fx -- "$image" <<< "$all_images" >/dev/null; then fail "The project image tag already exists."; fi
+published=$(docker ps -q --filter publish=3418) || fail "Cannot inspect published ports."
+[[ -z $published ]] || fail "Docker already publishes port 3418."
+if command -v ss >/dev/null; then
+  [[ -z $(ss -H -ltn 'sport = :3418') ]] || fail "Local port 3418 is in use."
+fi
+export RUBYBOARD_HOST="$host" RUBYBOARD_COMPOSE_IMAGE="$image" RUBYBOARD_COMPOSE_STATE="$state"
+unset COMPOSE_FILE COMPOSE_PROFILES COMPOSE_PROJECT_NAME COMPOSE_ENV_FILES COMPOSE_REMOVE_ORPHANS
+unset DATABASE_URL PRIMARY_DATABASE_URL RUBYBOARD_DATABASE_URL
+unset RUBYBOARD_ADDONS RUBYBOARD_MEDIA_MIB RUBYBOARD_MAIL_LIMIT RUBYBOARD_SMTP_HOST RUBYBOARD_SMTP_USER RUBYBOARD_MAIL_FROM
+files=(-f "$root/compose.yaml" -f "$root/compose.install.yaml")
+if [[ $database == postgresql ]]; then files+=(-f "$root/compose.postgresql.yaml"); fi
+compose() { docker compose --env-file /dev/null -p "$project" "${files[@]}" "$@"; }
+compose config --quiet || fail "Compose configuration is invalid."
+printf 'Board: https://%s\nProject: %s\nDatabase: %s\nPrivate state: %s\n' "$host" "$project" "$database" "$state"
+if [[ $check == yes ]]; then
+  printf 'Read-only checks passed. No image, volume or board was created.\n'
+  exit 0
+fi
+[[ -t 0 && -t 1 ]] || fail "Installation requires a private interactive terminal."
+if [[ $yes == no ]]; then
+  read -r -p 'Build and install this new board? Type yes: ' answer
+  [[ $answer == yes ]] || { printf 'Cancelled.\n'; exit 0; }
+fi
+
+mkdir -p "$base"
+[[ $(realpath -m "$base") == "$base" && $(stat -c %u "$base") == "$(id -u)" && $(stat -c %a "$base") == 700 ]] ||
+  fail "The private state parent changed or has unsafe permissions."
+mkdir "$state" || fail "Could not reserve the new state directory."
+printf 'RUBYBOARD_HOST=%s\nRUBYBOARD_COMPOSE_IMAGE=%s\nRUBYBOARD_COMPOSE_STATE=%s\n' "$host" "$image" "$state" > "$state/compose.env"
+printf 'COMPOSE_PROJECT_NAME=%s\n' "$project" >> "$state/compose.env"
+printf '%s\n' "$database" > "$state/database"
+compose build board || fail "Image build failed. Inspect $state before retrying with a new project."
+if [[ $database == postgresql ]]; then
+  random_hex() { od -An -N32 -tx1 /dev/urandom | tr -d ' \n'; }
+  bootstrap=$(random_hex)
+  app_password=$(random_hex)
+  [[ ${#bootstrap} == 64 && ${#app_password} == 64 && $bootstrap != "$app_password" ]] || fail "Could not generate database credentials."
+  printf '%s\n' "$bootstrap" > "$state/postgres-password"
+  printf 'postgresql://rubyboard:%s@/rubyboard?host=%%2Fvar%%2Frun%%2Fpostgresql\n' "$app_password" > "$state/database-url"
+  compose up -d --wait postgres || fail "PostgreSQL did not become healthy. Preserve the private state and inspect the project."
+  # Pass both credentials over stdin. Neither appears in command arguments.
+  if ! {
+    printf '%s\n' "$bootstrap"
+    printf "CREATE ROLE rubyboard LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION PASSWORD '%s';\n" "$app_password"
+    printf 'CREATE DATABASE rubyboard OWNER rubyboard;\nREVOKE CONNECT ON DATABASE rubyboard FROM PUBLIC;\n'
+  } | compose exec -T postgres sh -c 'IFS= read -r PGPASSWORD; export PGPASSWORD; exec psql -X -v ON_ERROR_STOP=1 --no-password -U postgres -d postgres' >/dev/null 2>&1; then
+    fail "Could not create the dedicated database role. Preserve the project for inspection."
+  fi
+  unset bootstrap app_password
+  board_command() {
+    compose run --rm -T --entrypoint /bin/sh board -c 'IFS= read -r RUBYBOARD_DATABASE_URL; export RUBYBOARD_DATABASE_URL; exec /app/bin/board --database postgresql --guided "$1"' sh "$1" < "$state/database-url"
+  }
+else
+  board_command() { compose run --rm -T board --database sqlite --guided "$1"; }
+fi
+printf 'Checking the new board volume and database…\n'
+board_command preflight || fail "Preflight failed. Preserve the project for inspection."
+printf 'Initializing the board…\n'
+# Guided init suppresses the code when stdout is not a terminal.
+board_command init >/dev/null || fail "Initialization failed. Preserve the project for inspection."
+compose up -d --wait board || fail "The board did not become healthy. Preserve the project for inspection."
+printf '\nThe board is running on 127.0.0.1:3418. Configure HTTPS for %s first.\n' "$host"
+printf 'Open https://%s/setup and enter the private code below within 30 minutes.\n' "$host"
+compose exec board bin/board token || fail "Get a new code using the commands in docs/container.md."
+printf 'Enrol an authenticator and save the recovery codes offline. Registration starts closed.\n'
+printf 'Management settings are in %s/compose.env. See docs/container.md for commands.\n' "$state"

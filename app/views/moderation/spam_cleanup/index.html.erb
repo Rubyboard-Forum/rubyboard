@@ -1,0 +1,39 @@
+<% content_for :title, t("spam_cleanup.title") %>
+<div class="heading moderation-heading">
+  <h1><%= t("spam_cleanup.title") %></h1>
+  <%= link_to t("spam_staff.center.title"), moderation_center_path %>
+</div>
+<section class="panel">
+  <h2 class="bar"><%= t("spam_cleanup.find") %></h2>
+  <%= form_with url: spam_cleanup_path, method: :get, class: "editor" do |f| %>
+    <%= f.label :member_name, t("ui.member_name") %>
+    <%= f.text_field :member_name, required: true, value: @member&.name || @member_name, maxlength: 100 %>
+    <%= f.submit t("spam_staff.center.find_posts"), class: "button" %>
+    <%= link_to t("spam_cleanup.past"), spam_cleanup_batches_path %>
+  <% end %>
+</section>
+<% if @posts.present? %>
+  <section class="panel">
+    <h2 class="bar"><%= t("spam_cleanup.recent", name: @member.name) %></h2>
+    <%= form_with url: spam_cleanup_selection_path, id: "spam-selection", class: "batch-review" do |f| %>
+      <%= f.hidden_field :list_token, value: @list_token %>
+      <%= f.hidden_field :member_id, value: @member.id, id: nil %>
+      <%= f.hidden_field :page, value: @page, id: nil if @page > 1 %>
+      <p><%= t("spam_cleanup.select", max: SpamCleanup::MAX) %></p>
+      <%= f.submit t("spam_cleanup.review"), class: "button" %>
+    <% end %>
+    <% @posts.each do |post| %>
+      <div class="row pad cleanup-post">
+        <label>
+          <%= check_box_tag "ids[]", post.id, false, id: dom_id(post, :cleanup), form: "spam-selection" %>
+          <strong><%= post.topic.title %> · <%= t("spam_cleanup.post", id: post.id) %></strong>
+        </label>
+        <p><%= post.topic.forum.name %> · <%= stamp post %> · <%= link_to t("spam_cleanup.open_post"), post_path(post) %></p>
+        <%= render "media_counts", post: post %>
+        <%= post_subject(post, post.topic) %>
+        <p class="cleanup-excerpt"><%= PostMarkup.excerpt(post.body, post.markup, **post.rendering_options).truncate(500) %></p>
+      </div>
+    <% end %>
+  </section>
+  <%= render "shared/pages", page: @page, pages: @pages, jump_path: spam_cleanup_path, filters: { member_id: @member.id } %>
+<% end %>

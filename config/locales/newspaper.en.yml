@@ -1,0 +1,9 @@
+en:
+  design:
+    choices:
+      index:
+        edition: Pinned story and forum index
+      navigation:
+        masthead: Newspaper masthead
+  paper:
+    dateline: "%A, %B %-d, %Y"

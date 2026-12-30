@@ -1,0 +1,63 @@
+<% moderator = current_member.staff? || forum_access.ids_for(:moderate).any? %>
+<% warnings = Report.unread_warnings_for(current_member).count %>
+<details class="account">
+  <summary aria-label="<%= t("navigation.menu") %>" aria-describedby="member-status">
+    <%= member_avatar(current_member) || icon(:members) %><span><%= current_member.name %></span>
+    <% unread = unread_alert_count + unread_message_count %>
+    <% if unread.positive? %>
+      <b class="alert-badge" aria-hidden="true"><%= unread > 99 ? "99+" : unread %></b>
+    <% end %>
+    <%= icon :down %>
+  </summary>
+  <span id="member-status" hidden><%= current_member.name %> · <%= t("ui.unread_alert_count", count: unread_alert_count) %> · <%= t("ui.unread_message_count", count: unread_message_count) %></span>
+  <div class="member-panel">
+    <div class="member-heading">
+      <%= link_to current_member, class: "member-identity" do %>
+        <%= member_avatar(current_member) %>
+        <span><strong><%= current_member.name %></strong><small><%= t("navigation.my_profile") %> ›</small></span>
+      <% end %>
+      <%= member_shortcut :pencil, t("navigation.edit_profile"), edit_profile_path %>
+    </div>
+    <div class="member-links">
+      <%= member_shortcut :mail, t("ui.messages"), conversations_path, unread_message_count %>
+      <%= render "layouts/following" %>
+      <%= member_shortcut :draft, t("ui.drafts"), drafts_path %>
+      <%= member_shortcut :pencil, t("notepad.title"), edit_notepad_path %>
+      <%= member_shortcut :flag, warnings.positive? ? t("ui.warnings") : t("ui.my_reports"), reports_path, warnings %>
+      <%= member_shortcut :computer, t("ui.devices"), sessions_path %>
+      <%= member_shortcut :papers, t("ui.get_data"), personal_export_path %>
+      <% if PostReview.status_for(current_member).exists? %>
+        <%= member_shortcut :papers, t("ui.my_submissions"), my_submissions_path %>
+      <% end %>
+    </div>
+    <% if moderator %>
+      <%= link_to moderation_center_path, class: "member-section admin-shortcut" do %>
+        <span><%= t("ui.moderation") %></span><span aria-hidden="true"><%= menu_picture(:tools) %></span>
+      <% end %>
+      <div class="member-links">
+        <%= member_shortcut :queue, t("ui.report_queue"), moderation_reports_path %>
+        <%= member_shortcut :checklist, t("ui.pending_posts"), post_reviews_path %>
+        <%= member_shortcut :ledger, t("ui.moderation_log"), moderation_log_path %>
+        <%= member_shortcut :stop, t("ui.posting_bans"), forum_bans_path %>
+      </div>
+    <% end %>
+    <% if current_member.staff? %>
+      <%= link_to administration_path, class: "member-section admin-shortcut" do %>
+        <span><%= t("ui.administration") %></span>
+        <span aria-hidden="true"><%= menu_picture(:tools) %><%= t("profile_panel.control_panel") %> ›</span>
+      <% end %>
+      <div class="member-links">
+        <%= member_shortcut :register, t("ui.registration"), registration_settings_path, Member.pending_registration.count %>
+        <% if RegistrationSetting::MAIL_ENABLED.include?(Member.registration_mode) %>
+          <%= member_shortcut :ticket, t("ui.invitations"), invitations_path %>
+        <% end %>
+      </div>
+    <% end %>
+    <div class="member-bottom">
+      <small><%= t("ui.joined") %> <%= l(current_member.created_at.in_time_zone.to_date, format: "%b %Y") %></small>
+      <%= button_to session_path, method: :delete do %>
+        <span class="menu-icon exit" aria-hidden="true"></span><%= t("navigation.sign_out") %>
+      <% end %>
+    </div>
+  </div>
+</details>

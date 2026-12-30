@@ -1,0 +1,5 @@
+<%= f.hidden_field :revision, value: @revision %>
+<%= f.hidden_field :operation, value: operation %>
+<%= f.label :reason, t("moderation_forms.log_reason") %>
+<%= f.text_field :reason, maxlength: 400, required: true, value: (params[:reason] if params[:operation] == operation) %>
+<%= f.submit label, class: "button" %>

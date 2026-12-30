@@ -1,0 +1,6 @@
+<% if @page > 1 || rows.size > 25 %>
+  <div class="pages">
+    <%= link_to t("moderation_forms.previous"), url_for(page: @page - 1), rel: "prev" if @page > 1 %>
+    <%= link_to t("moderation_forms.next"), url_for(page: @page + 1), rel: "next" if rows.size > 25 %>
+  </div>
+<% end %>

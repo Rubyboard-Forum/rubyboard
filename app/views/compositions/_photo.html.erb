@@ -1,0 +1,12 @@
+<%= tag.details class: "post-photo-add compose-photo", open: @composition.photo? do %>
+  <summary><%= t("ui.add_photo") %></summary>
+  <div class="pad">
+    <%= f.label :image, t("ui.photo_format") %>
+    <%= f.file_field :image, accept: "image/jpeg,image/png", aria: { describedby: "photo-help" } %>
+    <%= f.label :alt_text, t("ui.photo_alt") %>
+    <%= f.text_field :alt_text, value: @composition.alt_text, maxlength: PostImage::ALT_LIMIT %>
+    <button type="button" class="text-action" hidden><%= t("ui.clear_photo") %></button>
+    <small id="photo-help"><%= t("ui.photo_draft_help") %></small>
+    <% if @composition.photo? %><small><%= t("ui.choose_photo_again") %></small><% end %>
+  </div>
+<% end %>

@@ -1,0 +1,27 @@
+<% title = t(@restore ? "post_removal.restore_title" : "post_removal.delete_title") %>
+<% content_for :title, title %>
+<section class="panel removal-review">
+  <h1 class="bar"><%= title %></h1>
+  <div class="pad">
+    <strong><%= @post.topic.title %></strong>
+    <p><%= t("post_removal.post_by", id: @post.id, member: @post.member.name) %> · <%= stamp @post %></p>
+    <%= post_subject(@post, @post.topic) %>
+    <%= render "posts/body", post: @post, body: @post.body, markup: @post.markup %>
+    <% if @restore %>
+      <% event = @post.removal_event %>
+      <p><%= t("post_removal.deleted_by_html", member: tag.strong(event.actor.name)) %> · <%= stamp event %></p>
+      <p class="moderation-reason"><%= event.reason %></p>
+      <p><%= t("post_removal.restore_explanation") %></p>
+    <% else %>
+      <p><%= t("post_removal.delete_explanation") %></p>
+    <% end %>
+  </div>
+  <%= form_with url: post_removal_path(@post, **@context_params), method: (@restore ? :patch : :post), class: "editor" do |f| %>
+    <%= f.hidden_field :revision, value: PostRemoval.revision(@post) %>
+    <%= f.label :reason, t("post_removal.reason") %>
+    <small id="reason-help"><%= t("post_removal.reason_help") %></small>
+    <%= f.text_area :reason, value: @reason, required: true, rows: 3, maxlength: 500, aria: { describedby: "reason-help" } %>
+    <%= f.submit title, class: "button" %>
+    <%= link_to t("ui.cancel"), @return_path || (@restore ? moderation_log_path : post_path(@post)) %>
+  <% end %>
+</section>

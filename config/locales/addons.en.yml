@@ -1,0 +1,7 @@
+en:
+  addons:
+    title: "Available on this server"
+    help: "The server operator has installed the code. Add a theme or plugin to this board to review its settings before switching it on."
+    managed: "The server operator manages the source files."
+    install: "Add to board"
+    conflict: "That package name is already in use. Check the installed packages."

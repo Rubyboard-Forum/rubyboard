@@ -1,0 +1,13 @@
+es-ES:
+  notepad:
+    title: "Mi bloc de notas"
+    help: "Guarda enlaces, ideas o cosas que quieras consultar. Solo tú puedes abrir esta página. Tus notas se incluyen en la descarga de tus datos."
+    notes: "Notas"
+    limit: "Texto sin formato, hasta 65 535 bytes. Para vaciar el bloc, guárdalo sin texto."
+    invalid: "Reduce las notas a 65 535 bytes o menos y elimina los caracteres nulos."
+    save: "Guardar notas"
+    replace: "Reemplazar las notas guardadas"
+    saved: "Notas guardadas."
+    cleared: "Bloc de notas vacío."
+    conflict: "El bloc ha cambiado en otra ventana. Compara la copia guardada con tus cambios antes de volver a guardar."
+    current: "Copia guardada"

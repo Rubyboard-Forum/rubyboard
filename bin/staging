@@ -1,0 +1,59 @@
+#!/usr/bin/env ruby
+require_relative "../config/boot"
+require_relative "../ops/staging/instance"
+require "io/console"
+
+File.umask(0o077)
+stage = Staging::Instance.new
+command = ARGV.shift
+if command == "rehearse"
+  require_relative "../ops/staging/rehearsal"
+  exit Staging::Rehearsal.new.run
+end
+
+usage = "Usage: bin/staging init | owner | serve | backup | restore SNAPSHOT NEW_DIRECTORY | rehearse"
+abort usage unless %w[init owner serve backup restore].include?(command)
+abort usage unless ARGV.length == (command == "restore" ? 2 : 0)
+begin
+  Staging::Instance.check_environment!
+rescue RuntimeError => error
+  abort error.message
+end
+if command == "restore"
+  require_relative "../ops/staging/snapshot"
+  Staging::Snapshot.new(stage).restore(Pathname.new(ARGV.first).expand_path, Staging::Instance.new(ARGV.last))
+  puts "Restored to a new directory. Check it in isolation before using it."
+  exit
+end
+stage.provision! if command == "init"
+abort "Run bin/staging init in a new directory first." unless stage.key("rails").file?
+stage.activate!
+Dir.chdir(Staging::Instance::ROOT)
+case command
+when "init"
+  abort "Staging database setup failed." unless system("bin/rails", "db:prepare", "db:seed")
+  puts "Private staging created in #{stage.dir}. Use bin/staging owner to set up the first owner."
+when "owner"
+  console = IO.console
+  abort "Use an interactive console." unless console
+  require_relative "../config/environment"
+  abort "An owner already exists." if Member.exists?(role: "owner")
+  console.print "Fictional owner name: "
+  name = console.gets.to_s.strip
+  password = console.getpass("New staging password: ")
+  confirmation = console.getpass("Repeat password: ")
+  Member.transaction do
+    abort "An owner already exists." if Member.exists?(role: "owner")
+    member = Member.new(name: name, email: "owner@example.test", verified_at: Time.current,
+      role: "owner", password: password, password_confirmation: confirmation)
+    abort member.errors.full_messages.to_sentence unless member.save
+  end
+  puts "Owner created. Set up an authenticator at first sign-in."
+when "serve"
+  abort "Missing staging database." unless stage.database.file?
+  puts "Private staging at #{stage.origin} (pilot). Certificate at #{stage.certificate}."
+  exec Gem.ruby, Gem.bin_path("puma", "puma"), "-C", "config/puma_staging.rb"
+when "backup"
+  require_relative "../ops/staging/snapshot"
+  puts Staging::Snapshot.new(stage).create
+end

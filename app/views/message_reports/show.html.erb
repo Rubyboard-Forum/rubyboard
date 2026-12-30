@@ -1,0 +1,26 @@
+<% content_for :title, t("private_account_flow.report.review_title") %>
+<div class="mailbox">
+  <div class="heading">
+    <h1><%= t("private_account_flow.report.heading", id: @report.id) %></h1>
+    <%= link_to t("private_account_flow.report.reports"), message_reports_path %>
+  </div>
+  <section class="panel">
+    <h2 class="bar"><%= t("ui.report_categories.#{@report.category}") %></h2>
+    <div class="row pad">
+      <p><%= t("private_account_flow.report.sent_html", author: link_to(@report.author.name, @report.author), reporter: @report.reporter.name, date: time_tag(@report.sent_at, l(@report.sent_at, format: :long))) %></p>
+      <p class="private-body"><%= @report.body %></p>
+    </div>
+    <% if @report.resolved_at? %>
+      <p class="row pad"><%= t("private_account_flow.report.resolved_html", outcome: t("ui.report_outcomes.#{@report.outcome}"), reviewer: @report.reviewer.name, date: time_tag(@report.resolved_at, l(@report.resolved_at, format: :long))) %></p>
+    <% else %>
+      <%= form_with url: message_report_path(@report), method: :patch, class: "editor row" do |form| %>
+        <p class="message-note"><%= t("ui.expires") %> <%= time_tag @report.expires_at.in_time_zone, l(@report.expires_at.in_time_zone.to_date, format: :long) %>.
+          <% if @report.expiring? %><strong><%= t("private_account_flow.report.review_expiring") %></strong><% end %></p>
+        <%= form.label :outcome, t("private_account_flow.report.outcome") %>
+        <%= form.select :outcome, MessageReport::OUTCOMES.keys.map { |key| [t("ui.report_outcomes.#{key}"), key] }, { prompt: t("private_account_flow.report.choose_outcome") }, required: true %>
+        <p class="message-note"><%= t("private_account_flow.report.action_help") %></p>
+        <%= form.submit t("private_account_flow.report.close"), class: "button" %>
+      <% end %>
+    <% end %>
+  </section>
+</div>

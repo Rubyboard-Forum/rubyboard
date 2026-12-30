@@ -1,0 +1,28 @@
+es-ES:
+  board_publication:
+    identity: Identidad del foro
+    name: Nombre del foro
+    tagline: Lema
+    announcement: Anuncio
+    announcement_hint: Texto sin formato que se muestra en el índice. Admite hasta 1.000 caracteres. Déjalo en blanco para ocultarlo.
+    contact: Contacto independiente para denuncias
+    contact_hint: Dirección pública de correo para denuncias que afecten a un administrador o cuando nadie pueda revisarlas.
+    reading: Lectura
+    topics_per_page: Temas por página
+    posts_per_page: Mensajes por página
+    search: Permitir que los buscadores indexen los debates públicos
+    search_hint: Incluye el índice, las preguntas frecuentes y los foros y temas que pueden leer los visitantes. Los mensajes pueden incluir nombres y citas. Comprueba primero el acceso como visitante. Desactivar esta opción no elimina las copias guardadas por otras páginas.
+    sitemap: Mapa del sitio público
+    maintenance: Mantenimiento programado
+    window: Programa un periodo de solo lectura en UTC. Deja ambos campos vacíos para cancelarlo. El modo de solo lectura de emergencia seguirá activo hasta que lo desactives.
+    maintenance_starts_at: Inicio (UTC)
+    maintenance_ends_at: Fin (UTC)
+    clock: Hora del servidor al abrir esta página
+    saved: Se han guardado los ajustes del foro.
+    invalid_time: debe ser una fecha y una hora válidas en UTC.
+    conflict: Otra persona ha guardado los ajustes. Revisa los valores actuales antes de volver a guardar.
+    rss: Últimos mensajes públicos
+    resumes_html: "Se podrá volver a publicar a partir del %{time}."
+  time:
+    formats:
+      maintenance: "%-d %b %Y a las %H:%M UTC"

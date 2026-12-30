@@ -1,0 +1,32 @@
+<% edition = BoardEdition.new(current_member) %>
+<% if (lead = edition.lead) %>
+  <section class="board-edition">
+    <div class="cover-story">
+      <div class="story-section">
+        <%= link_to lead.topic.forum.name, lead.topic.forum %>
+        <span><%= t(lead.topic.board_pin? ? "ui.board_announcement" : "ui.pinned") %></span>
+      </div>
+      <h2><%= link_to lead.topic.title, lead.topic %></h2>
+      <% if (text = reply_excerpt(lead, length: 270)).present? %>
+        <p><%= text %></p>
+      <% end %>
+      <div class="story-author">
+        <%= member_avatar(lead.member) %>
+        <%= author_link(lead.member) %>
+        <%= directory_stamp(lead) %>
+      </div>
+    </div>
+    <% headlines = edition.headlines %>
+    <% if headlines.any? %>
+      <div class="paper-headlines">
+        <h2><%= t("discussions.recent") %></h2>
+        <% headlines.each do |topic| %>
+          <div>
+            <%= link_to topic.title, topic %>
+            <span><%= topic.forum.name %></span>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </section>
+<% end %>

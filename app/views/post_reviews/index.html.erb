@@ -1,0 +1,75 @@
+<% content_for :title, t("ui.pending_posts") %>
+<div class="heading">
+  <h1><%= t("ui.pending_posts") %></h1>
+  <div class="feed-links" role="navigation" aria-label="<%= t("review_queue.filters") %>">
+    <% @totals.each do |filter, count| %>
+      <%= link_to t("review_queue.#{filter || 'all'}", total: number_with_delimiter(count)),
+        post_reviews_path(@review_filters.forum.params.merge(filter: filter).compact), aria: { current: ("page" if filter == @filter) } %>
+    <% end %>
+  </div>
+  <%= link_to t("spam_staff.center.title"), moderation_center_path %>
+  <% if forum_access.owner? %>
+    <%= link_to t("administration.posting.controls"), admin_board_settings_path(anchor: "posting-controls") %>
+  <% end %>
+</div>
+<% if @forums.many? || @review_filters.specified? || @filter == "flagged" %>
+  <%= form_with url: post_reviews_path, method: :get, class: "editor panel queue-filters" do |f| %>
+    <%= f.hidden_field :filter, value: @filter if @filter %>
+    <%= render "moderation/shared/forum_filter", f: f, forums: @forums, filter: @review_filters.forum %>
+    <% if @filter == "flagged" || @review_filters.signal %>
+      <% choices = Moderation::PendingFilters::SIGNALS.map { |signal| [t("spam_staff.signals.#{signal}"), signal] } %>
+      <% choices << [t("moderation_filters.unavailable_choice"), @review_filters.signal] if @review_filters.signal == "unavailable" %>
+      <div class="queue-filter-field">
+        <%= f.label :signal, t("moderation_filters.signal") %>
+        <%= f.select :signal, options_for_select(choices, @review_filters.signal), include_blank: t("moderation_filters.all_signals") %>
+      </div>
+    <% end %>
+    <div class="queue-filter-actions">
+      <%= f.submit t("ui.filter"), class: "button" %>
+      <%= link_to t("ui.clear"), post_reviews_path(filter: @filter) if @review_filters.specified? %>
+    </div>
+  <% end %>
+<% end %>
+<% if @review_filters.specified? && !@review_filters.invalid? %>
+  <p class="queue-summary"><strong><%= t("moderation_filters.pending", count: @total) %></strong>
+    <% if @oldest_waiting %> · <%= t("moderation_queue.oldest_waiting") %> <%= time_tag @oldest_waiting.in_time_zone, l(@oldest_waiting.in_time_zone, format: :board), title: Time.zone.name %><% end %>
+  </p>
+<% end %>
+<% if @reviews.empty? %>
+  <section class="panel">
+    <h2 class="bar"><%= t("ui.awaiting_review") %></h2>
+    <p class="pad"><% if @review_filters.invalid? %><%= t("moderation_filters.unavailable") %>
+      <% elsif @review_filters.specified? %><%= t("moderation_filters.no_matching") %>
+      <% else %><%= t(@filter ? "review_queue.empty_#{@filter}" : "spam_staff.queue.empty") %><% end %></p>
+  </section>
+<% end %>
+<% if @reviews.any? %>
+  <% if board_config.read_only? %><p class="queue-summary"><%= t("spam_staff.queue.approval_paused") %></p><% end %>
+  <%= form_with url: selection_post_reviews_path(@queue_params), id: "batch-review", class: "panel batch-review" do |f| %>
+    <strong><%= t("spam_staff.queue.selected") %></strong>
+    <% unless board_config.read_only? %>
+      <%= f.button t("spam_staff.queue.review_approval"), name: "decision", value: "approved", class: "button" %>
+    <% end %>
+    <%= f.button t("spam_staff.queue.review_rejection"), name: "decision", value: "declined", class: "button secondary" %>
+    <small><%= t("spam_staff.queue.selection_hint") %></small>
+  <% end %>
+<% end %>
+<% @reviews.each do |review| %>
+  <section class="panel">
+    <h2 class="bar review-heading">
+      <label><%= check_box_tag "ids[]", review.id, false, id: dom_id(review, :select), form: "batch-review" %>
+        <%= review.member.name %> · <%= review.forum.name %> <small>#<%= review.id %></small>
+      </label>
+    </h2>
+    <%= render "submission", review: review %>
+    <%= form_with url: post_review_path(review, @queue_params), method: :patch, namespace: dom_id(review), class: "editor" do |f| %>
+      <%= f.label :reason, t("spam_staff.queue.reason") %>
+      <%= f.text_field :reason, required: true, maxlength: 500 %>
+      <% unless board_config.read_only? %>
+        <%= f.button t("spam_staff.queue.approve"), name: "decision", value: "approved", class: "button" %>
+      <% end %>
+      <%= f.button t("spam_staff.queue.decline"), name: "decision", value: "declined", class: "button secondary" %>
+    <% end %>
+  </section>
+<% end %>
+<%= render "shared/pages", page: @page, pages: @pages, filters: @queue_params.except(:page), jump_path: post_reviews_path %>

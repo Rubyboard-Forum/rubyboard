@@ -1,0 +1,9 @@
+<% if @invite %>
+<%= t("account_flow.mail.invitation", board: @board_name) %>
+<% else %>
+<%= t("account_flow.mail.verification", board: @board_name) %>
+<% end %>
+
+<%= @link %>
+
+<%= t("account_flow.mail.link_private") %>

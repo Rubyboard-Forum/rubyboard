@@ -1,0 +1,8 @@
+<% content_for :title, t("ui.add_photo") %>
+<section class="panel">
+  <h1 class="bar"><%= t("ui.add_photo") %></h1>
+  <div class="pad">
+    <%= render "posts/images", post: @post, retry_upload: true %>
+    <p><%= link_to t("ui.back_post"), post_link(@post) %></p>
+  </div>
+</section>

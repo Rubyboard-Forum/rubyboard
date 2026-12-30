@@ -1,0 +1,37 @@
+<% content_for :title, t("ui.edit_post") %>
+<section class="panel">
+  <h1 class="bar"><%= t("ui.edit_post") %></h1>
+  <div class="pad">
+    <strong><%= link_to @post.topic.title, post_path(@post) %></strong>
+    <p><%= t("ui.edit_deadline") %> <%= time_tag @post.edit_deadline, l(@post.edit_deadline.in_time_zone, format: :deadline) %>.</p>
+    <% if @conflict %>
+      <h2><%= t("ui.currently_saved") %></h2>
+      <%= render "posts/body", post: @post, body: @post.body, markup: @post.markup %>
+    <% end %>
+  </div>
+  <%= render "compositions/preview", post: @post, body: @body, markup: @markup, inline_photo: inline_photo_renderer(@post, @photos, []) %>
+  <%= form_with url: post_path(@post), method: :patch, class: "editor", id: "composer",
+    data: { messages: t("editor.js").to_json, preview_url: preview_path(post_id: @post.id), preview_post: @post.id } do |f| %>
+    <%= f.hidden_field :revision_number, value: @post.revision_number %>
+    <%= f.label :body, @conflict ? t("ui.your_draft") : t("ui.message") %>
+    <%= render "compositions/formatting", post: @post, f: f, source: @body, markup: @markup %>
+    <%= f.text_area :body, value: @body, required: true, maxlength: 10000, rows: 8 %>
+    <%= render "post_edits/inline_photos" %>
+    <div class="compose-actions">
+      <%= f.submit t("ui.save_changes"), class: "button" %>
+      <%= f.button t("ui.preview"), name: "intent", value: "preview", class: "button secondary", formnovalidate: true, aria: { controls: "preview" } %>
+      <%= link_to t("ui.cancel"), post_path(@post) %>
+    </div>
+  <% end %>
+  <div class="pad">
+    <% if @post.has_edit_history? %><p><%= link_to t("ui.edit_history"), history_post_path(@post) %></p><% end %>
+    <% if !@post.other_posts? %>
+      <p><%= t("ui.cannot_remove_only_post") %></p>
+    <% elsif @post.removable_by?(current_member, has_other_posts: true) %>
+      <%= link_to t("ui.remove_post"), remove_post_path(@post) %>
+    <% else %>
+      <p><%= t("ui.removal_closed") %></p>
+    <% end %>
+  </div>
+</section>
+<%= javascript_include_tag "/visual.js?v=48", "/composer.js?v=52", skip_pipeline: true, defer: true %>

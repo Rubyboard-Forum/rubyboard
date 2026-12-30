@@ -1,0 +1,14 @@
+<% content_for :title, t("member_forms.edit_forum") %>
+<section class="account-page panel">
+  <h1 class="bar"><%= t("member_forms.edit_forum") %></h1>
+  <%= form_with model: @forum, class: "editor" do |f| %>
+    <%= render "fields", f: f %>
+    <%= f.label :location, t("structure.location") %>
+    <%= f.select :location, grouped_options_for_select(@placement.options, @placement.selection),
+      {}, required: true, aria: { describedby: "forum-location-help" } %>
+    <small id="forum-location-help"><%= t("structure.location_help") %></small>
+    <%= f.submit t("member_forms.save_forum"), class: "button" %>
+    <%= link_to t("ui.cancel"), @forum %>
+  <% end %>
+  <p class="pad"><%= link_to t("structure.remove_forum"), admin_forum_removal_path(@forum) %></p>
+</section>

@@ -1,0 +1,38 @@
+<% design = ThemeDesign::DEFAULTS.merge(values.fetch("design", {})) %>
+<%= stylesheet_link_tag "theme_studio" %>
+<div class="studio-example" id="studio-example" tabindex="-1" hidden>
+  <%= render "miniature" %>
+  <div class="studio-choices" data-looks="<%= design_starters.to_json %>" data-saved="<%= @package.editable_options.to_json %>">
+    <label for="try-layout"><%= t("design.try") %></label>
+    <select id="try-layout">
+      <option value="" selected disabled><%= t("design.current") %></option>
+      <option value="saved"><%= t("design.reset") %></option>
+      <% design_starters.each_key do |slug| %>
+        <%= tag.option t("extensions.samples.themes.#{slug}").first, value: slug %>
+      <% end %>
+    </select>
+    <small><%= t("design.switch") %></small>
+    <div class="studio-states">
+      <% t("design.examples").split("|").each_with_index do |description, index| %>
+        <% state = %w[read unread locked pinned poll].fetch(index) %>
+        <span><i class="pixel <%= index == 1 ? "unread" : "read" %>" aria-hidden="true"><canvas data-picture="<%= state %>" hidden></canvas></i><%= description %></span>
+      <% end %>
+    </div>
+  </div>
+</div>
+<%= f.fields_for :design do |group| %>
+  <% ThemeDesign::GROUPS.each_with_index do |fields, index| %>
+    <fieldset class="design-switches" id="<%= index.zero? ? "theme-layout" : "theme-lettering" %>" tabindex="-1">
+      <legend><%= t(index.zero? ? "design.layout" : "design.appearance") %></legend>
+      <div class="package-fields">
+        <% fields.each do |field| %>
+          <div>
+            <%= group.label field, t("design.labels.#{field}") %>
+            <%= group.select field, ThemeDesign::CHOICES.fetch(field).map { |id| [t("design.choices.#{field}.#{id}"), id] },
+              { selected: design[field] }, data: { part: field } %>
+          </div>
+        <% end %>
+      </div>
+    </fieldset>
+  <% end %>
+<% end %>

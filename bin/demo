@@ -1,0 +1,11 @@
+#!/usr/bin/env ruby
+require_relative "../ops/board/demo"
+
+begin
+  Board::Demo.new.run(ARGV)
+rescue OptionParser::ParseError, ArgumentError, RuntimeError, SystemCallError, LoadError => error
+  abort "Demo stopped. #{error.message}"
+rescue Interrupt
+  warn "Demo stopped. The temporary preview was discarded."
+  exit 130
+end

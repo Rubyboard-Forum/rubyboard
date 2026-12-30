@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+<head>
+  <meta charset="utf-8">
+  <title>RubyBoard · <%= t("installer.title") %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/ruby.svg" type="image/svg+xml">
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <%= stylesheet_link_tag "installer" %>
+  <%= javascript_include_tag "installer", defer: true %>
+</head>
+<body>
+  <main>
+    <div class="masthead">
+      <span class="gem" aria-hidden="true"></span>
+      <div>
+        <b id="board-preview">RubyBoard</b>
+        <span id="tagline-preview"><%= t("installer.headline") %></span>
+      </div>
+    </div>
+    <header>
+      <h1><%= t("account_flow.setup.title") %></h1>
+      <%= render "shared/account_language", path: owner_setup_path %>
+    </header>
+    <%= yield %>
+  </main>
+  <footer>RubyBoard &middot; <%= t("installer.signoff") %></footer>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<% content_for :title, t("ui.drafts") %>
+<section class="panel">
+  <h1 class="bar"><%= t("ui.drafts") %></h1>
+  <% if @drafts.empty? %>
+    <p class="pad"><%= t("ui.no_drafts") %></p>
+  <% end %>
+  <% @drafts.each do |draft| %>
+    <% target = draft.destination %>
+    <% new_topic = target.is_a?(Forum) %>
+    <% locked = !new_topic && target.locked? %>
+    <% writable = new_topic ? forum_access.allowed?(target, :create_topic) : forum_access.allowed?(target.forum_id, :reply) %>
+    <div class="row pad imported-letter">
+      <strong>
+        <% if draft.imported? %>
+          <%= link_to draft.label.truncate(150), draft_path(draft) %>
+          · <%= t("post_drafts.imported") %>
+          <% if @original_files[draft.id] %> · <%= t("ui.attachments") %> (<%= @original_files[draft.id] %>)<% end %>
+        <% elsif new_topic %>
+          <%= link_to draft.label, writable ? new_forum_topic_path(target) : forum_path(target) %>
+        <% else %>
+          <%= link_to draft.label, topic_path(target, anchor: ("reply" if writable && !locked)) %>
+        <% end %>
+      </strong>
+      <% if draft.imported? && draft.subject.present? %><p><%= new_topic ? target.name : target.title %></p><% end %>
+      <p class="draft-time"><%= t("post_drafts.saved", date: l(draft.updated_at.in_time_zone, format: :board)) %></p>
+      <% if locked %>
+        <p><%= t("ui.topic_locked_draft") %></p>
+      <% elsif !writable %>
+        <p><%= t("ui.posting_revoked_draft") %></p>
+      <% end %>
+      <% if draft.imported? %>
+        <p class="private-body"><%= draft.body.truncate(180) %></p>
+      <% else %>
+        <%= render "posts/body", body: draft.body, markup: draft.markup %>
+      <% end %>
+      <% if draft.poll_question.present? %><p><strong><%= t("ui.poll") %></strong> · <%= draft.poll_question %></p><% end %>
+      <details>
+        <summary><%= t("ui.discard_draft") %></summary>
+        <p><%= t("ui.discard_explanation") %></p>
+        <% if draft.imported? %><p><%= t("post_drafts.discard_files") %></p><% end %>
+        <%= button_to t("ui.confirm_discard"), draft_path(draft), method: :delete, params: { draft_version: draft.version }, class: "button" %>
+      </details>
+    </div>
+  <% end %>
+</section>
+<%= render "shared/pages", page: @page, pages: @pages, jump_path: drafts_path %>

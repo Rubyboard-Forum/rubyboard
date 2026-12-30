@@ -1,0 +1,14 @@
+es-ES:
+  imported_notices:
+    title: "Avisos de la página de contacto"
+    audit: "Volver a la revisión de la importación"
+    intro: "Estas copias privadas muestran hasta 800 caracteres del texto original, incluidos los códigos de formato. Descarga el texto completo antes de adaptarlo. La importación nunca activa el formulario ni publica el aviso."
+    enabled: "Formulario activado en origen"
+    disabled: "Formulario desactivado en origen"
+    unknown: "Estado del formulario desconocido"
+    copy: "Copia"
+    download: "Descargar el texto original"
+    formatting: "Formato original"
+    uid: "Identificador BBCode"
+    bitfield: "Campo de bits BBCode"
+    flags: "Opciones de formato"

@@ -1,0 +1,12 @@
+<% field_options = local_assigns.fetch(:options, {}).dup %>
+<% hint_id = local_assigns[:hint_id] || "#{form.field_id(name)}-hint" %>
+<% if local_assigns[:hint] %>
+  <% field_options[:aria] = (field_options[:aria] || {}).merge(describedby: hint_id) %>
+<% end %>
+<div class="account-row">
+  <div class="account-label"><%= form.label name, label %></div>
+  <div class="account-control">
+    <%= form.public_send(local_assigns.fetch(:type, :text_field), name, **field_options) %>
+    <% if local_assigns[:hint] %><p class="account-hint" id="<%= hint_id %>"><%= hint %></p><% end %>
+  </div>
+</div>

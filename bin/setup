@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")/.."
+case "${RAILS_ENV:-development}" in
+  development|test) ;;
+  *) echo "Use bin/install to create a production board." >&2; exit 1 ;;
+esac
+if [[ -n "${DATABASE_URL:-}${PRIMARY_DATABASE_URL:-}${RUBYBOARD_DATABASE_URL:-}" ]]; then
+  echo "Unset external database URLs before preparing a development copy." >&2
+  exit 1
+fi
+
+bundle check || bundle install
+bin/rails db:prepare
+if [[ "${RAILS_ENV:-development}" == development ]]; then
+  bin/rails db:seed
+fi

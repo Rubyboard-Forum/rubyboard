@@ -1,0 +1,82 @@
+<% content_for :title, t("admin_groups.manage_group") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= @group.name_in_database %></h1>
+  <% if @pages > 1 %>
+    <p>
+      <%= link_to t("admin_groups.permissions"), "#group-permissions" %> ·
+      <%= link_to t("admin_groups.settings"), "#group-settings" %>
+    </p>
+  <% end %>
+  <section class="panel">
+    <h2 class="bar"><%= t("admin_groups.members", total: @total) %></h2>
+    <%= form_with url: admin_group_memberships_path(@group, @listing), class: "editor acp-inline" do |f| %>
+      <div>
+        <%= f.label :member_name, t("ui.member_name") %>
+        <%= f.text_field :member_name, maxlength: 24, list: "member-names", autocomplete: "off", required: true %>
+        <datalist id="member-names">
+          <% @suggestions.each do |name| %><option value="<%= name %>"></option><% end %>
+        </datalist>
+      </div>
+      <%= f.submit t("admin_groups.add"), class: "button" %>
+    <% end %>
+    <% if @total.positive? || @query %>
+      <%= form_with url: edit_admin_group_path(@group), method: :get, html: { role: "search" }, class: "editor acp-inline" do |f| %>
+        <div>
+          <%= f.label :q, t("admin_groups.find"), for: "group-filter" %>
+          <%= f.text_field :q, id: "group-filter", value: @query, maxlength: 24, autocomplete: "off" %>
+        </div>
+        <%= f.button t("navigation.search"), class: "button", name: nil %>
+      <% end %>
+    <% end %>
+    <% if @query %>
+      <div class="row pad">
+        <%= @matched.zero? ? t("admin_groups.no_matches") : t("admin_groups.matches", count: @matched) %>
+        · <%= link_to t("admin_groups.clear"), edit_admin_group_path(@group) %>
+      </div>
+    <% elsif @total.zero? %>
+      <p class="pad"><%= t("admin_groups.empty") %></p>
+    <% end %>
+    <% @memberships.each do |membership| %>
+      <% member = membership.member %>
+      <div class="row acp-group pad">
+        <%= member_avatar(member) %>
+        <strong><%= link_to member.name, member %></strong>
+        <% if member.login_allowed? %>
+          <%= link_to t("admin_groups.preview"), admin_preview_path(member_name: member.name),
+            aria: { label: t("admin_groups.preview_named", name: member.name) } %>
+        <% else %><%= t("admin_groups.inactive") %><% end %>
+        <%= button_to t("admin_groups.remove"), admin_group_membership_path(@group, membership, @listing),
+          method: :delete, class: "acp-remove", aria: { label: t("admin_groups.remove_named", name: member.name) } %>
+      </div>
+    <% end %>
+    <%= render "shared/pages", page: @page, pages: @pages, jump_path: edit_admin_group_path(@group), filters: @filters %>
+  </section>
+  <section class="panel" id="group-permissions">
+    <h2 class="bar"><%= t("admin_groups.permissions") %></h2>
+    <div class="pad">
+      <% if @grants.empty? %>
+        <p><%= t("admin_groups.no_grants") %></p>
+      <% else %>
+        <ul class="acp-grants">
+          <% @grants.each do |grant| %>
+            <li><%= link_to grant.forum.name, edit_admin_permission_path(grant.forum) %></li>
+          <% end %>
+        </ul>
+      <% end %>
+      <%= link_to t("admin_groups.manage_permissions"), admin_permissions_path %>
+    </div>
+  </section>
+  <section class="panel" id="group-settings">
+    <h2 class="bar"><%= t("admin_groups.settings") %></h2>
+    <%= render "form" %>
+  </section>
+  <details class="panel">
+    <summary class="bar"><%= t("admin_groups.delete") %></summary>
+    <%= form_with url: admin_group_path(@group, @listing), method: :delete, class: "editor" do |f| %>
+      <p class="acp-note"><%= t("admin_groups.delete_help") %></p>
+      <%= f.label :confirm_name, t("admin_groups.confirm", name: @group.name_in_database) %>
+      <%= f.text_field :confirm_name, required: true, autocomplete: "off", maxlength: 48 %>
+      <%= f.submit t("admin_groups.delete"), class: "button acp-delete" %>
+    <% end %>
+  </details>
+<% end %>

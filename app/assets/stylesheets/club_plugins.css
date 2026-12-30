@@ -1,0 +1,172 @@
+.club-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.club-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  padding: .6rem 1rem;
+  gap: .45rem 1rem;
+}
+
+.club-list li:nth-child(even),
+.club-questions details:nth-child(even) {
+  background: var(--tint);
+}
+
+.club-list li + li,
+.club-questions details + details {
+  border-top: 1px solid var(--line);
+}
+
+.club-item-text {
+  min-width: 0;
+  flex: 1 1 12rem;
+  overflow-wrap: anywhere;
+}
+
+.club-item-text h3 {
+  margin: 0;
+  font-size: 1em;
+  color: var(--navy);
+}
+
+.club-item-text p {
+  margin: .15em 0;
+}
+
+.club-event-date {
+  flex: 0 1 12rem;
+}
+
+.club-event-date time {
+  display: block;
+  font-weight: bold;
+}
+
+.club-event-date span,
+.club-place,
+.club-site-domain,
+.club-optional {
+  color: var(--quiet);
+  font-size: .9em;
+}
+
+.club-site-domain {
+  font-family: monospace;
+}
+
+.club-calendar {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+}
+
+.club-questions summary {
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+  padding: .7rem 1rem;
+  color: var(--link);
+  font-weight: bold;
+}
+
+.club-questions summary::before {
+  content: "+";
+  text-align: center;
+  width: 1rem;
+  flex: none;
+  font-family: monospace;
+}
+
+.club-questions details[open] summary::before {
+  content: "−";
+}
+
+.club-questions summary:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  outline-offset: -3px;
+}
+
+.club-questions p {
+  padding: 0 1rem .75rem 2.6rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.club-entry-editor {
+  margin: .7rem 0 1.15rem;
+}
+
+.club-entry-editor h3 {
+  margin: 0;
+  color: var(--navy);
+}
+
+.club-entry {
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.club-entry + .club-entry {
+  margin-top: .5rem;
+}
+
+.club-entry summary {
+  display: list-item;
+  padding: .65rem .8rem;
+  color: var(--link);
+  font-weight: bold;
+}
+
+.club-entry fieldset {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: .65rem .8rem;
+}
+
+.package-editor .club-entry :is(input[type=date], textarea) {
+  margin: 0 0 .85rem;
+  max-width: 100%;
+  width: min(100%, 42rem);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: .42rem;
+  background: var(--surface);
+  color: inherit;
+}
+
+.package-editor .club-entry textarea {
+  display: block;
+  resize: vertical;
+}
+
+.package-editor .club-entry :is(input, textarea):focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.package-editor .club-entry-remove {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  width: fit-content;
+  min-height: 2.4rem;
+  cursor: pointer;
+}
+
+.club-optional {
+  font-weight: normal;
+}
+
+@media (max-width: 44rem) {
+  .club-event-date, .club-item-text { flex-basis: 100% }
+  .club-event-date time { display: inline }
+  .club-event-date span { margin-inline-start: .4em }
+  .club-calendar { min-height: 2.75rem }
+  .package-editor .club-entry textarea { font-size: 16px }
+}

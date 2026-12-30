@@ -1,0 +1,9 @@
+<a class="banner" href="/">
+  <%= pixel "ruby" %>
+  <%= tag.span(class: class_names("long-name": board_config.name.length > 12)) do %>
+    <%= board_config.name %>
+    <% if board_config.tagline.present? %>
+      <%= tag.small board_config.tagline, class: class_names("long-tagline": board_config.tagline.length > 24) %>
+    <% end %>
+  <% end %>
+</a>

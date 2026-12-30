@@ -1,0 +1,137 @@
+/* These variables come from the validated palette served by BoardThemesController. */
+:root[data-skin] {
+  --navy:#172337; --tint:var(--skin-stripe); --link:var(--skin-link);
+  --surface:var(--skin-surface); --line:color-mix(in srgb,var(--skin-highlight) 44%,var(--surface));
+  --bar:linear-gradient(var(--skin-highlight),var(--skin-accent));
+  --quiet:var(--skin-note, var(--navy));
+  --focus:var(--link);
+  font-family:var(--skin-font),Verdana,sans-serif;
+  color:#121923; background:var(--skin-page)
+}
+html[data-skin][data-theme=midnight] {
+  color:#eef3fa; --navy:#eef3fa; --online:#a2e8a4; --danger:#ffbdb4;
+  --line:color-mix(in srgb,var(--skin-highlight) 70%,#fff);
+  --field:var(--skin-accent); --edge:var(--line)
+}
+html[data-skin] body {
+  background:color-mix(in srgb,var(--skin-surface) 70%,var(--skin-stripe)); border-color:var(--line)
+}
+html[data-skin] .panel { background:var(--surface); border-color:var(--line) }
+html[data-skin] :is(.row:nth-child(odd),article:nth-child(odd),.stats,.trail,footer,aside,.acp-index,.acp-menu h3) { background:var(--tint) }
+html[data-skin] .board-nav { background:var(--skin-accent); border-color:var(--skin-highlight) }
+html[data-skin] .board-nav > a:is(.active,:hover) { background:var(--skin-highlight); color:white }
+html[data-skin] :is(.bar,.button:not(.secondary)) {
+  border-color:var(--skin-accent); box-shadow:inset 0 1px 1px #ffffff38; text-shadow:0 1px 2px #10151b
+}
+html[data-skin] .button:not(.secondary):hover { background:var(--skin-highlight); color:white }
+html[data-skin] :is(.row .last,.posthead,.signature,.presence p) { color:var(--quiet) }
+html[data-skin] :is(.trail,.stats) .icon:not(.star),
+html[data-skin] :is(.acp-menu a,.acp-menu a .icon,.posthead a,.post-actions a,.member-panel a,.member-links a) { color:var(--link) }
+html[data-skin] :is(.member-bottom,.acp-menu a:is([aria-current],:hover),.member-panel a:hover:not(.member-identity)) {
+  background:var(--tint); box-shadow:none
+}
+html[data-skin] .acp-menu a[aria-current] { box-shadow:inset 4px 0 var(--link) }
+html[data-skin] .member-panel .member-heading { background:var(--bar); border-color:var(--line) }
+html[data-skin] .member-panel a.member-identity { color:white }
+html[data-skin] .member-panel .member-bottom { border-color:var(--line) }
+html[data-skin] .stats span + span { border-color:var(--line) }
+html[data-skin] .banner { width:100%; color:var(--skin-lettering) }
+html[data-skin] .banner small { color:inherit }
+html[data-mark=none] .banner .ruby { display:none }
+html:is([data-banner=plain],[data-banner=field_book]) .banner {
+  min-height:6rem; aspect-ratio:9; align-items:center; background:var(--skin-accent) center 52% / cover no-repeat;
+  padding:.65% 3.75%; position:relative
+}
+html[data-banner=field_book] .banner { background-image:url("field-book.svg") }
+html[data-banner=field_book] .banner small { font: bold 1.12cqw/2 Verdana,sans-serif; letter-spacing:.54cqw }
+html[data-banner=plain] .banner .ruby { margin-top:0 }
+html[data-banner=plain] .banner > span:last-child { line-height:1; text-shadow:1px 2px 2px #14233466 }
+html[data-banner=plain] .banner small { font: bold 1.12cqw/2 Verdana,sans-serif; letter-spacing:.54cqw }
+html[data-banner=orbit] .banner {
+  background:#080934 url("orbit.svg") repeat-x center; background-size:auto 100%;
+  align-items:center; padding:0 2%; aspect-ratio:10
+}
+[data-banner=orbit] .banner .ruby { margin:0; width:8cqw }
+[data-banner=orbit] .banner > span:last-child { font:bold italic 5.2cqw/1 Georgia,serif; letter-spacing:-.15cqw; text-shadow:2px 2px #bf3935,4px 4px #000 }
+html[data-banner=orbit] .banner small { color:white; font:bold 1.15cqw/1.6 monospace; letter-spacing:.55cqw; text-shadow:1px 1px #000 }
+
+/* A narrow late-nineties bulletin board. */
+html[data-skin=bevel] body { margin:12px auto; width:96%; max-width:1100px; padding:4px; background:#c0c0c0; color:#101020 }
+html[data-skin=bevel][data-theme=midnight] body { background:var(--surface); color:inherit }
+[data-skin=bevel] :is(body,.panel,.button,.board-nav,.trail,.banner,.bar,footer,.board-nav>a) { border-radius:0; box-shadow:none; text-shadow:none }
+html[data-skin=bevel] :is(body,.panel,.board-nav>a,.button:not(.secondary)) { border:2px solid; border-color:white #333 #333 white }
+html[data-skin=bevel] :is(.button:not(.secondary),.board-nav>a) {
+  color:#000; background:#c0c0c0; padding:.32em .8em; font-weight:bold; text-shadow:none
+}
+html[data-skin=bevel] :is(.board-nav>a.active,.button:not(.secondary):active,.board-nav>a:active) { background:#e6e6e6; border-color:#333 white white #333; color:#000 }
+html[data-skin=bevel] :is(.board-nav>a:hover,.button:not(.secondary):hover) { text-decoration:underline; background:#eee; color:#08083b }
+html[data-skin=bevel] .board-nav { border-top:3px solid #ccc; padding:.3em .5em; font-size:1rem }
+[data-skin=bevel] main { padding:.65rem .15rem }
+[data-skin=bevel] .panel + .panel { margin-top:.75rem }
+[data-skin=bevel] .bar { font-size:1rem; letter-spacing:.01em }
+[data-skin=bevel] .row > div { border:1px solid; border-color:#fff #999 #999 #fff }
+[data-skin=bevel] .row { border:none; font-size:.94rem }
+[data-skin=bevel] .row .pixel { width:2.7rem }
+[data-skin=bevel] .row a:hover { text-decoration:underline }
+[data-skin=bevel] .trail { border:1px inset #fff; padding:.45em }
+[data-skin=bevel] :is(input:not([type=submit]),textarea,select,.visual-editor) { border-radius:0 }
+[data-skin=bevel] .board-nav > a:focus-visible { outline-color:var(--focus); outline-offset:-4px }
+
+/* A clan board and a club journal use different type and rhythm. */
+html[data-skin=compact] :is(body,.panel,.banner,.button,.board-nav>a) { border-radius:1px; box-shadow:none }
+html[data-skin=compact] .banner { aspect-ratio:6; background-position:50% 46% }
+html[data-skin=compact] .banner > span:last-child { font:900 5.2cqw/1 'DejaVu Sans',Arial,sans-serif; letter-spacing:-.3cqw; text-shadow:2px 3px 1px #15160e }
+html[data-skin=compact] .banner small { font-family:monospace; letter-spacing:.6cqw; font-size:1.55cqw }
+html[data-skin=compact] .bar { font-family:monospace; letter-spacing:.04em; font-size:1.04rem }
+html[data-skin=compact] .bar strong { text-transform:uppercase; font-size:1em }
+html[data-skin=compact] .panel + .panel { margin-top:.9rem }
+html[data-skin=compact] .row { font-size:.96em }
+html[data-skin=compact] .row .subject { gap:.6rem }
+html[data-skin=compact] .pixel.read { opacity:.78 }
+html[data-skin=journal] .banner { aspect-ratio:6.25; background-position:50% 56% }
+html[data-skin=journal] .banner > span:last-child { font:italic 900 5.5cqw/1 Georgia,'DejaVu Serif',serif; letter-spacing:-.28cqw; text-shadow:1px 2px 0 var(--skin-highlight),3px 4px 1px #0f151c }
+html[data-skin=journal] .banner small { text-shadow:1px 1px 3px #110c14; letter-spacing:.57cqw }
+html[data-skin=journal] :is(h1,.bar,.subject strong) { font-family:Georgia,'DejaVu Serif',serif }
+html[data-skin=journal] .row .subject { padding-block:.64rem }
+html[data-skin=journal] :is(.board-nav,.bar) { border-color:var(--skin-accent) }
+html[data-skin=journal] .row > div + div { border-left-style:dotted }
+html[data-skin=journal] .subject strong { font-size:1.12em }
+
+/* Small Press keeps the paper flat and leaves space for long subject lines. */
+html[data-skin=press] body { max-width:1080px; margin-block:1rem }
+html[data-skin=press] :is(body,.panel,.banner,.button,.bar,.board-nav>a) { border-radius:0; box-shadow:none; text-shadow:none }
+html[data-skin=press] .banner { aspect-ratio:12; min-height:5rem; border-bottom:3px double var(--surface); padding-left:1.3rem }
+html[data-skin=press] .banner > span:last-child { font:900 4cqw/1 Georgia,serif; letter-spacing:-.14cqw; text-shadow:none }
+html[data-skin=press] .banner small { font:normal 1.25cqw/1.8 Tahoma,sans-serif; letter-spacing:.28cqw; margin:0 }
+html[data-skin=press] :is(.bar,.button:not(.secondary)) { background:var(--skin-accent) }
+html[data-skin=press] .panel { border:0; border-bottom:2px solid var(--skin-accent) }
+html[data-skin=press] .row > div + div { border-left:0 }
+html[data-skin=press] .row .pixel { width:2.5rem }
+html[data-skin=press] .row .subject { gap:.6em; padding-block:.52rem }
+html[data-skin=press] .row .subject strong { font:700 1.2em Georgia,serif }
+html[data-skin=press] .row + .row { border-top:1px dotted var(--line) }
+html[data-skin=press] .bar { font:700 1rem/1.45 Tahoma,sans-serif; letter-spacing:.03em }
+html[data-skin=press] .bar i { border:1px solid; color:white; background:transparent }
+html[data-skin=press] .panel + .panel { margin-top:1.1rem }
+
+html[data-skin] .banner > span.long-name { font-size:2.7cqw; letter-spacing:-.08cqw; line-height:1.1 }
+html[data-skin] .banner small.long-tagline { font-size:1.22cqw; letter-spacing:.12cqw; line-height:1.45; margin-top:.5em }
+@media (max-width:730px) {
+  html[data-skin] body { margin:0; width:100%; border-radius:0 }
+  html[data-skin] .banner { border-radius:0 }
+  html:is([data-banner=plain],[data-banner=field_book]) .banner { aspect-ratio:4; background-position:65% 53% }
+  html[data-banner=field_book] .banner { background-position:84% center }
+  html[data-banner=orbit] .banner { aspect-ratio:5; background-position:88% center }
+  html[data-skin] .banner > span:last-child { font-size:7.6cqw }
+  html[data-skin] .banner small { font-size:2.25cqw; letter-spacing:.53cqw }
+  html[data-skin] .banner > span.long-name { font-size:4cqw }
+  html[data-skin] .banner small.long-tagline { font-size:2.55cqw; letter-spacing:.04cqw }
+  html[data-skin=press] .banner { aspect-ratio:6 }
+  html[data-skin=bevel] body { padding:2px }
+  html[data-skin=bevel] .board-nav { gap:.2em; padding:.25em }
+  html[data-skin=bevel] .board-nav>a { padding:.45em .35em; gap:.3em; font-size:.93em }
+  [data-skin=bevel] .row .subject { border-bottom:none }
+  [data-skin=bevel] .row .last { border-top:none }
+  [data-skin=bevel] .row.directory-row > div { border:0 }
+  [data-skin=bevel] .row.directory-row + .row { border-top:1px solid #999 }
+}

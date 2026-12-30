@@ -1,0 +1,88 @@
+<% content_for :title, t("faq.title") %>
+<div class="board-faq">
+  <h1><%= t("faq.title") %></h1>
+  <section class="panel">
+    <h2 class="bar"><%= icon :members %> <%= t("faq.accounts") %></h2>
+    <details class="row">
+      <summary><%= t("faq.data_question") %></summary>
+      <p><%= t("faq.data_html", link: current_member ? link_to(t("ui.get_data"), personal_export_path) : t("ui.get_data"),
+                recovery: link_to(t("faq.password_question"), faq_path(help: "password", anchor: "password-help"))) %></p>
+    </details>
+    <details class="row" open>
+      <summary><%= t("faq.join", board: board_config.name) %></summary>
+      <p>
+        <% if board_config.read_only? %>
+          <%= t("faq.registration_paused") %>
+        <% elsif @registration == "closed" %>
+          <%= t("faq.registration_closed") %>
+        <% elsif RegistrationCount.full? %>
+          <%= t("faq.registration_full") %>
+        <% elsif @registration == "invite" %>
+          <%= t("faq.invitation") %>
+        <% else %>
+          <%= t("faq.choose_registration_html", link: current_member ? t("navigation.register") : link_to(t("navigation.register"), new_registration_path)) %>
+          <% if @registration == "open" %>
+            <%= t("faq.register_email") %>
+          <% else %>
+            <%= t("faq.register_no_email") %>
+            <%= t(@registration == "approval" ? "faq.registration_approval" : "faq.registration_immediate") %>
+          <% end %>
+        <% end %>
+      </p>
+    </details>
+    <%= tag.details class: "row", id: "password-help", open: params[:help] == "password" do %>
+      <summary><%= t("faq.password_question") %></summary>
+      <%= render "shared/account_recovery_help" %>
+    <% end %>
+    <details class="row">
+      <summary><%= t("faq.leave_question") %></summary>
+      <p><%= t("faq.leave") %> <%= link_to(t("ui.close_account"), account_closure_path) if current_member %></p>
+    </details>
+    <details class="row">
+      <summary><%= t("faq.profile_question") %></summary>
+      <p><%= t("faq.profile_html", link: current_member ? link_to(t("ui.edit_profile"), edit_profile_path) : t("ui.edit_profile")) %></p>
+    </details>
+    <details class="row">
+      <summary><%= t("faq.message_question") %></summary>
+      <p><%= t("faq.message_html", directory: link_to(t("faq.member_list"), members_path), messages: current_member ? link_to(t("ui.messages"), conversations_path) : t("ui.messages")) %></p>
+    </details>
+    <details class="row">
+      <summary><%= t("faq.owner_question") %></summary>
+      <p><%= t("faq.owner_report") %></p>
+      <%= render "message_reports/fallback" %>
+    </details>
+  </section>
+  <section class="panel">
+    <h2 class="bar"><%= icon :search %> <%= t("faq.finding") %></h2>
+    <details class="row">
+      <summary><%= t("faq.find_question") %></summary>
+      <p><%= t("faq.find_html", link: link_to(t("faq.advanced_search"), search_path)) %>
+        <%= link_to(t("faq.saved_searches"), saved_searches_path) if current_member %></p>
+      <p><%= t("faq.feed_html") %></p>
+      <p><%= t("faq.print_html") %></p>
+    </details>
+    <details class="row">
+      <summary><%= t("faq.bookmark_question") %></summary>
+      <p><%= t("faq.bookmark_answer") %></p>
+    </details>
+    <details class="row">
+      <summary><%= t("faq.mute_question") %></summary>
+      <p><%= t("faq.mute_html", link: current_member ? link_to(t("ui.subscriptions"), subscriptions_path) : t("ui.subscriptions")) %></p>
+    </details>
+  </section>
+  <section class="panel">
+    <h2 class="bar"><%= icon :posts %> <%= t("faq.posting") %></h2>
+    <details class="row">
+      <summary><%= t("faq.photo_question") %></summary>
+      <p><%= t("faq.photo_answer") %></p>
+    </details>
+    <details class="row">
+      <summary><%= t("faq.missing_question") %></summary>
+      <p><%= t("faq.missing_html", link: current_member ? link_to(t("ui.drafts"), drafts_path) : t("ui.drafts")) %></p>
+    </details>
+    <details class="row">
+      <summary><%= t("faq.report_question") %></summary>
+      <p><%= t("faq.report_html", link: current_member ? link_to(t("ui.my_reports"), reports_path) : t("ui.my_reports")) %></p>
+    </details>
+  </section>
+</div>

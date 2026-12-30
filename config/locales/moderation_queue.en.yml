@@ -1,0 +1,16 @@
+en:
+  moderation_queue:
+    title: "Moderation queue"
+    oldest_waiting: "Oldest waiting since"
+    sort: "Sort cases"
+    newest: "Newest first"
+    oldest: "Oldest first"
+    empty: "No cases in this queue."
+    post_by: "Post by %{author}"
+    appeal_submitted: "Appeal submitted"
+    unassigned: "Unassigned"
+    page: "Page %{page} of %{pages}"
+    find_report: "Find a report"
+    report_number: "Report number"
+    open_report: "Open report"
+    find_unavailable: "No report with that number is available in the selected forums."

@@ -1,0 +1,36 @@
+es-ES:
+  imported_ranks:
+    title: "Revisar rangos importados"
+    audit: "Volver a la revisión de la importación"
+    board: "Rangos del foro"
+    back: "Volver a los rangos importados"
+    review: "Abre un rango para revisarlo. Cada rango necesita tu aprobación antes de aparecer en el foro."
+    limits: "Los rangos no conceden permisos. El número de estrellas y los nombres de las imágenes originales se muestran solo como referencia."
+    outside_limits: "Este rango se conserva en el archivo. Los rangos del foro admiten nombres de hasta 32 caracteres y un umbral de hasta %{maximum} mensajes."
+    edit: "Editar el rango activo «%{name}»"
+    special: "Rango especial"
+    automatic:
+      one: "Automático · Mínimo 1 mensaje"
+      other: "Automático · Mínimo %{count} mensajes"
+    stars:
+      one: "1 estrella"
+      other: "%{count} estrellas"
+    image: "Imagen"
+    current:
+      one: "1 miembro con este rango"
+      other: "%{count} miembros con este rango"
+    pending:
+      one: "1 miembro importado vinculado"
+      other: "%{count} miembros importados vinculados"
+    confirmation: "Confirmar la adopción"
+    special_effect: "Un rango especial sustituye al título automático. Si algún miembro de la lista ya tiene un rango especial, resuelve el conflicto antes de adoptar este."
+    automatic_effect: "Este mínimo se aplica a todo el foro. Cada lector ve el rango más alto que corresponde al número de mensajes que puede leer. Los rangos especiales tienen prioridad."
+    confirm_board: "Añadir «%{name}» como rango automático para todo el foro."
+    confirm_empty: "Crear «%{name}» sin asignárselo a nadie."
+    confirm_members:
+      one: "Crear «%{name}» y asignárselo al miembro de la lista."
+      other: "Crear «%{name}» y asignárselo a los %{count} miembros de todas las páginas de la lista."
+    adopt: "Adoptar rango"
+    adopted: "Se ha adoptado el rango."
+    unconfirmed: "Marca la casilla para confirmar el rango antes de adoptarlo."
+    conflict: "Vuelve a revisar el rango. El rango o sus miembros han cambiado o hay un conflicto con otro rango."

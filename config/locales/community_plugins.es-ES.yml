@@ -1,0 +1,27 @@
+es-ES:
+  date:
+    formats:
+      community_day: "%-d de %B"
+  extensions:
+    samples:
+      plugins:
+        poll-booth: ["Encuestas abiertas", "Encuestas abiertas con fecha de cierre y enlace para votar."]
+        members-picks: ["Selección de la comunidad", "Encuentra los mensajes que han recibido más agradecimientos."]
+        photo-strip: ["Galería de fotos", "Una galería con las últimas fotos publicadas."]
+        on-this-day: ["Tal día como hoy", "Vuelve a los temas que se abrieron en esta fecha en años anteriores."]
+  community_plugins:
+    polls:
+      empty: Ahora mismo no hay encuestas abiertas aquí.
+      no_deadline: Sin fecha de cierre
+      vote: Votar en la encuesta
+      voted: Ver tu voto
+      view: Ver encuesta
+      action: "%{action} · %{question}"
+    picks:
+      disabled: Activa los agradecimientos en la configuración del foro para mostrar aquí la selección de la comunidad.
+      empty: Todavía no hay mensajes con agradecimientos aquí.
+    photos:
+      empty: Todavía no se han compartido fotos aquí.
+    anniversary:
+      opened: "Temas abiertos el %{date} en años anteriores"
+      empty: "Aquí no hay temas abiertos el %{date} en años anteriores."

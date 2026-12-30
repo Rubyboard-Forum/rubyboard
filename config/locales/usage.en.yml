@@ -1,0 +1,38 @@
+en:
+  usage:
+    used: "%{amount} of %{limit}"
+    unlimited: "%{amount} · No board limit"
+    full: Limit reached
+    near_limit: 10% or less remaining
+    title: "Storage & mail"
+    media: "Media storage"
+    all_media: "All media"
+    avatars: "Uploaded avatars"
+    imported_files: "Imported files"
+    includes_held: "including files on hold"
+    originals: "Private original image archive"
+    originals_note_html: "Original image bytes stay private, count against the board’s media allowance and can be removed offline as described in %{guide}."
+    member_quota: "Post photos per member"
+    photo_hint: "Deleted posts still count while they can be restored. Members can check their own photo usage in Edit profile."
+    outgoing: "Outgoing mail · %{period} UTC"
+    attempts: "Delivery attempts"
+    delivery: "Delivery"
+    enabled: "Enabled"
+    test_inbox: "Test inbox"
+    disabled: "Off"
+    alerts_left: "Attempts left for alerts"
+    no_limit: "No board limit"
+    retries: "Alert subscriptions needing retry"
+    unlimited_hint: "Usage is recorded only when the operator sets a monthly limit."
+    mail_hint: "Attempts include retries. The last tenth of the allowance is reserved for account mail."
+    backups: "Database & backup"
+    database: "SQLite database including photos"
+    latest: "Latest local backup"
+    none_found: "None found"
+    production_only: "Production only"
+    backup_hint: "The database size excludes temporary files, logs and backups. Check server free space and off-site recovery separately."
+  time:
+    formats:
+      usage_snapshot: "%d %b %Y, %H:%M UTC"
+  reading:
+    date_example: "Example"

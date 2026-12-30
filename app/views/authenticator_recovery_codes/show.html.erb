@@ -1,0 +1,14 @@
+<% content_for :title, t("account_flow.authenticator_recovery.title") %>
+<section class="panel account-panel">
+  <h1 class="bar"><%= content_for(:title) %></h1>
+  <p class="pad"><strong><%= t("account_flow.authenticator_recovery.remaining", count: @remaining) %></strong>. <%= t("account_flow.authenticator_recovery.purpose_html", password_codes: link_to(t("account_flow.second_factor.password_codes"), password_recovery_codes_path)) %></p>
+  <p class="pad" id="authenticator-rotation-help"><%= t("account_flow.authenticator_recovery.rotation_help") %></p>
+  <%= form_with url: authenticator_recovery_codes_path, class: "editor account-form", aria: { describedby: "authenticator-rotation-help" } do |form| %>
+    <%= render "shared/account_field", form: form, name: :current_password, label: t("ui.current_password"),
+      type: :password_field, options: { required: true, autocomplete: "current-password" } %>
+    <%= render "shared/account_field", form: form, name: :otp_code, label: t("account_flow.authenticator_recovery.code_label"),
+      options: { required: true, autocomplete: "one-time-code", inputmode: "numeric", pattern: "[0-9]{6}", maxlength: 6 } %>
+    <div class="account-actions"><%= form.submit t("account_flow.authenticator_recovery.replace"), class: "button" %></div>
+  <% end %>
+  <nav class="account-links" aria-label="<%= t("ui.cancel") %>"><%= link_to t("ui.cancel"), edit_profile_path %></nav>
+</section>

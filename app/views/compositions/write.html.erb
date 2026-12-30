@@ -1,0 +1,3 @@
+<% content_for :title, @composition.new_topic? ? t("ui.new_topic") : t("ui.post_reply") %>
+<% if @topic %><h1><%= link_to @topic.title, @topic %></h1><% end %>
+<%= render "compositions/form", standalone: true %>

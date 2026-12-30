@@ -1,0 +1,25 @@
+<% content_for :title, t("ui.close_account") %>
+<section class="panel">
+  <h1 class="bar"><%= t("ui.close_your_account") %></h1>
+  <div class="pad">
+    <p><%= t("ui.closure_explanation") %></p>
+    <p><%= t("ui.closure_records") %></p>
+    <p><%= link_to t("ui.download_data_first"), personal_export_path, class: "button secondary" %></p>
+  </div>
+  <% if current_member.staff? %>
+    <p class="notice"><%= t("ui.owner_closure") %></p>
+    <p class="pad"><%= link_to t("ui.back_profile_settings"), edit_profile_path %></p>
+  <% else %>
+    <%= form_with url: account_closure_path, method: :delete, class: "editor" do |f| %>
+      <%= f.label :confirm_name, t("ui.confirm_account_name", name: current_member.name) %>
+      <%= f.text_field :confirm_name, required: true, maxlength: 24, autocomplete: "off" %>
+      <%= f.label :current_password, t("ui.current_password") %>
+      <%= f.password_field :current_password, required: true, autocomplete: "current-password" %>
+      <label class="lock-topic"><%= f.check_box :acknowledge, required: true, include_hidden: false %> <%= t("ui.closure_ack") %></label>
+      <div class="compose-actions">
+        <%= f.submit t("ui.permanent_closure"), class: "button" %>
+        <%= link_to t("ui.cancel"), edit_profile_path %>
+      </div>
+    <% end %>
+  <% end %>
+</section>

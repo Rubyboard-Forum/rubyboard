@@ -1,0 +1,6 @@
+<ul class="post-attachments" aria-label="<%= t("ui.attachments") %>">
+  <% attachments.each do |file| %>
+    <li><%= icon(:posts) %> <%= link_to post_attachment_path(post, file), download: true do %><bdi><%= file.name %></bdi><% end %>
+      · <%= number_to_human_size(file.byte_size) %> · <%= t("ui.binary_download") %> · <%= file_download_count(file) %></li>
+  <% end %>
+</ul>

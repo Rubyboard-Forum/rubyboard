@@ -1,0 +1,88 @@
+.move-heading, .move-route, .move-actions { display:flex; flex-wrap:wrap; gap:.6rem 1rem; align-items:center }
+.move-heading { justify-content:space-between; margin-bottom:1rem }
+.move-route { padding-block:0; align-items:flex-end }
+.move-route > div { min-width:0; flex:1 1 14rem }
+.move-route > div:first-child { flex-basis:19rem }
+.acp .move-route select { font:inherit; margin-bottom:0; height:2.7rem }
+.move-route .button { min-height:2.7rem }
+
+#move-options { margin:.85rem 1rem 1rem; padding:0; min-width:0; border:1px solid var(--line) }
+#move-options legend { margin-inline:.5rem; padding-inline:.35rem; color:var(--navy); font-weight:bold }
+.move-options-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr)) }
+.move-options-list label { display:flex; gap:.55rem; padding:.55rem .75rem; cursor:pointer; min-width:0 }
+.move-options-list input { flex:none; margin:.1rem 0 0; width:1.12rem; height:1.12rem; accent-color:var(--navy); cursor:pointer }
+.move-options-list small { display:block; font-size:.94rem; color:var(--quiet); margin-top:.12em }
+.move-options-list label:is(:hover,:focus-within,:has(:checked)) { background:var(--tint) }
+.move-restore { margin:1rem }
+.move-restore > p { margin:.3rem 0 }
+.move-restore fieldset { margin:.8rem 0 0; padding:.45rem .7rem; border:1px solid var(--line); min-width:0 }
+.move-restore legend { padding:0 .4rem; color:var(--navy); font-weight:bold }
+.move-restore label { display:flex; flex:1; align-items:baseline; gap:.55rem; margin:0; padding:.55rem .1rem; min-width:0; cursor:pointer }
+.move-restore input { flex:none; margin:0; accent-color:var(--navy) }
+.move-copy { display:flex; align-items:center; flex-wrap:wrap; gap:0 .5rem; border-top:1px solid var(--line) }
+.move-copy:has(:checked), .move-restore label:focus-within { background:var(--tint) }
+.move-copy span { min-width:0; overflow-wrap:anywhere }
+.move-copy small { display:block; font-size:.92em; color:var(--quiet) }
+.move-copy a { padding:.65rem .15rem }
+.move-actions { padding:.65rem 1rem; background:var(--tint); border-block:1px solid var(--line) }
+.move-actions a { padding-block:.45rem; font-weight:bold }
+.move-unsaved { display:none; color:var(--quiet) }
+/* A download always corresponds to the last submitted selection. */
+.move-choices:has(input:checked:not([checked]),input[checked]:not(:checked)) .move-actions a { display:none }
+.move-choices:has(input:checked:not([checked]),input[checked]:not(:checked)) .move-unsaved { display:block }
+.move-guide .row h3 { color:var(--navy) }
+.move-guide .row p { margin-block:.45rem }
+.move-guide .row pre { padding:.6rem .75rem; background:var(--tint); border:1px solid var(--line) }
+
+@media (max-width:38rem) {
+  .move-route > div, .move-route .button, .move-actions .button { flex-basis:100% }
+  .move-actions { justify-content:center; text-align:center }
+  .move-options-list label { min-height:44px }
+}
+
+.field-guide-nav { display:flex; flex-wrap:wrap; gap:.45rem 1rem; align-items:center }
+.field-guide-filters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem 1rem; align-items:start }
+.field-guide-filters > div { min-width:0 }
+.acp .field-guide-filters select, .acp .field-guide-filters input[type=text] { margin-bottom:0; width:100%; min-width:0; box-sizing:border-box }
+.field-guide-search { grid-column:1 / -1 }
+.field-guide-actions { display:flex; flex-wrap:wrap; gap:.65rem 1rem; align-items:center; grid-column:1 / -1 }
+.field-guide-totals { margin:0; padding:.65rem 1rem .35rem; color:var(--quiet) }
+.field-guide-count { margin:0; padding:.6rem 1rem; background:var(--tint) }
+.field-guide-rows { list-style:none; margin:0; padding:0 }
+.field-guide-rows li { display:grid; grid-template-columns:minmax(0,28%) minmax(0,8.5rem) minmax(0,1fr); gap:.45rem .8rem; align-items:start; border-top:1px solid var(--line); padding:.75rem 1rem }
+.field-guide-key, .field-guide-handling, .field-guide-detail { min-width:0; overflow-wrap:anywhere }
+.field-guide-detail p { margin:0 0 .4rem }
+.field-guide-detail small { color:var(--quiet) }
+.field-guide-key code, .field-guide-detail code { white-space:normal; overflow-wrap:anywhere }
+
+@media (max-width:48rem) {
+  .field-guide-rows li { grid-template-columns:minmax(0,1fr) }
+}
+@media (max-width:38rem) {
+  .field-guide-filters { grid-template-columns:minmax(0,1fr) }
+  .field-guide-actions .button { flex:1 1 100% }
+}
+
+.transfer-paths .row { display:flex; gap:.75rem; align-items:flex-start }
+.transfer-paths .row p { margin:.25rem 0 0; color:var(--quiet) }
+.transfer-paths .icon { flex:none; margin-top:.15rem }
+.transfer-list { margin:.5rem 1rem; overflow-wrap:anywhere }
+.transfer-list summary { cursor:pointer; padding:.45rem 0; color:var(--navy); font-weight:bold }
+.transfer-preview { border-collapse:collapse; margin:.6rem 1rem; width:calc(100% - 2rem) }
+.transfer-preview caption { text-align:left; font-weight:bold; margin-bottom:.45rem }
+.transfer-preview tbody th { font-weight:normal; overflow-wrap:anywhere; text-align:left }
+.transfer-preview th,.transfer-preview td { text-align:right; padding:.45rem .6rem; border:1px solid var(--line) }
+.transfer-preview th:first-child { text-align:left }
+.transfer-preview tfoot,.transfer-preview thead { font-weight:bold; background:var(--tint) }
+#discussion-import p { overflow-wrap:anywhere }
+#discussion-import .editor input[type=file] { display:block; margin:.45rem 0 1rem }
+#discussion-import .editor input[type=file]::file-selector-button { padding:.35rem .65rem; cursor:pointer }
+#discussion-import .editor [role=status] { display:block; margin-top:.35rem }
+#discussion-import .editor[aria-busy] { cursor:progress }
+#discussion-import :is(input[type=file], small) { max-width:100%; overflow-wrap:anywhere }
+#discussion-import :is(.alert, h2) { scroll-margin-block-start:1rem }
+@media (max-width:30rem) {
+  .transfer-preview { margin-inline:.4rem; width:calc(100% - .8rem); font-size:.94em }
+  .transfer-preview th,.transfer-preview td { padding:.34rem }
+  #discussion-import input[type=submit] { white-space:normal; max-width:100% }
+}

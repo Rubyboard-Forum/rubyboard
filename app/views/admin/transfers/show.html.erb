@@ -1,0 +1,57 @@
+<% content_for :title, t("admin_navigation.transfer") %>
+<%= render layout: "administration/shell" do %>
+  <div class="move-heading">
+    <h1><%= t("admin_navigation.transfer") %></h1>
+    <%= link_to t("discussion_move.my_copy"), personal_export_path %>
+  </div>
+  <section class="panel transfer-paths">
+    <h2 class="bar"><%= t("discussion_move.whole_board") %></h2>
+    <div class="row pad">
+      <%= icon :forums %>
+      <div>
+        <strong><%= link_to t("discussion_move.guide"), guide_admin_transfer_path %></strong>
+        <p><%= t("discussion_move.guide_hint") %></p>
+      </div>
+    </div>
+    <div class="row pad">
+      <%= icon :list %>
+      <div>
+        <strong><%= link_to t("discussion_move.fields"), fields_admin_transfer_path %></strong>
+        <p><%= t("discussion_move.fields_hint") %></p>
+      </div>
+    </div>
+  </section>
+  <%= render "import" %>
+  <section class="panel usage-panel" id="export">
+    <h2 class="bar"><%= t("discussion_move.export") %></h2>
+    <% if @forums.any? %>
+      <p><%= t("discussion_move.export_hint") %></p>
+      <details class="transfer-list">
+        <summary><%= t("discussion_move.public_list", total: @forums.size) %></summary>
+        <ul><% @forums.each do |forum| %><li><%= forum.id %> · <%= forum.name %></li><% end %></ul>
+      </details>
+      <div class="pad"><%= button_to t("discussion_move.download"), download_admin_transfer_path, class: "button" %></div>
+    <% else %>
+      <p><%= t("discussion_move.no_forums") %></p>
+    <% end %>
+  </section>
+  <section class="panel usage-panel">
+    <h2 class="bar"><%= t("discussion_move.imports") %></h2>
+    <p><%= link_to t("discussion_move.accounts"), admin_archive_identities_path %> ·
+      <%= link_to t("discussion_move.files"), admin_attachments_path %></p>
+    <% if @imports.any? %>
+      <p><%= t("discussion_move.review_access") %> · <%= safe_join(@sources.map { |source| link_to(source, admin_import_audit_path(source)) }, " · ") %></p>
+      <ul>
+        <% @imports.each do |item| %>
+          <% if (forum = @destinations[item.local_id]) %>
+            <li><%= item.source %> #<%= item.original_id %> · <%= link_to forum.name, forum %> ·
+              <%= link_to t("discussion_move.access"), edit_admin_permission_path(forum) %></li>
+          <% end %>
+        <% end %>
+      </ul>
+    <% else %>
+      <p><%= t("discussion_move.no_imports") %></p>
+    <% end %>
+  </section>
+<% end %>
+<%= javascript_include_tag "file_review", defer: true %>

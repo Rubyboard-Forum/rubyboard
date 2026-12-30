@@ -1,0 +1,93 @@
+en:
+  personal_archive:
+    contents: "What’s in the ZIP and what stays out?"
+    try_later: "You’ve reached the download limit. Wait ten minutes before trying again."
+    check_password: "Check your current password."
+    unreadable: "Some data could not be read. Ask the board owner to check the installation keys."
+    private_window: "Keep this session open. Visit this board in a private browser window and choose Sign in."
+    code_html: "Choose %{action} and enter your member name and one unused code from your saved sheet."
+    no_codes: "You have no unused password recovery codes."
+    email_html: "If you have a verified email address, choose %{action} to request a reset link."
+    after_reset: "Resetting your password signs you out on all devices. Sign in again with your new password. Owners still need their second factor."
+    support: "If you cannot reset your password or sign in, ask the board owner for a data copy through your community’s usual support channel. They must verify your identity first."
+    contact_html: "If you cannot reach the owner, the independent contact is %{contact}."
+    keep_private: "Never send passwords or recovery codes."
+    report_receipts: Your reports, warnings and appeals in forums you can read, your unexpired private message reports, and your email-alert preference.
+    zip:
+      writing: "Your writing and conversations on %{board}"
+      post: "Post #%{id}"
+      earlier: "Earlier version"
+      imported: "Imported version"
+      draft: "Draft"
+      pending: "Awaiting review · Submission #%{id}"
+      poll: "Poll"
+      poll_days: "Days open for voting"
+      unsent: "Unsent draft"
+      address: "%{sender} to %{recipient}"
+      via_group: "%{name} (via group)"
+      bcc: "Bcc %{name}"
+      group: "Group: %{name}"
+      chat: "Chat"
+      previous: "See previous_text and imported_previous_text for the earlier versions you requested."
+      no_previous: "Previous body snapshots are excluded."
+      file_warning: "The following files failed verification and were omitted. Contact the board owner with these paths."
+      instructions: |
+        RubyBoard account %{member} on %{board}
+        Downloaded %{downloaded}
+
+        Extract the whole ZIP. Open index.html to browse your writing, messages
+        and photos offline. Leave the numbered pages and photos folder together.
+        Open My writing.txt to read your posts, drafts and conversations.
+        profile.json contains your account preferences. If you have a
+        special rank or a pending imported title, see rank or imported_title.
+        data.jsonl contains
+        one UTF-8 JSON object per line, including original message source.
+        Dates are UTC. Photo filenames match the image IDs in data.jsonl.
+        Photos are the copies stored by the board. No network is needed.
+        Released attachments are stored in files/ under their numeric IDs.
+        Available imported mail attachments are in private-files/. Match each
+        mail_file entry to an imported_mail entry using imported_message_id.
+        Each inbox_record holds a prior inbox rule or buddy request you sent.
+        Numbers inside the rule fields refer to the original board.
+        Your original draft downloads are in draft-files/ID.bin. Match the
+        draft_id on a draft_file entry to the id on a draft entry.
+        Check names and SHA-256 values in data.jsonl. Scan files before use.
+        Message participant IDs identify the accounts in your conversations.
+        Blocks, ignored accounts and conversation preferences keep their
+        IDs after messages expire. The name field gives the current display
+        name when the account can be shown to you.
+        Each forum_ban lists a forum where you currently cannot post.
+        An expires_at value of null means there is no scheduled end date.
+        Read times are included only for messages addressed to you.
+        Your own visible imported profile fields are in imported_profile entries.
+        Imported mail includes your own folders and delivery status. Original
+        folder names appear as mail_folder entries, even if they are empty. A sent copy
+        lists direct addresses and group names. It never lists the members of a group.
+        Edit records contain metadata for your own readable posts.
+        Posts and drafts include the current forum name and forum_id.
+        On a draft, destination_name is the topic title for a reply or the
+        forum name for a new topic. A forum-specific search names its forum.
+        For polls you created, days and deadline describe the voting period.
+        A poll can reach its deadline without a separate closed_at time.
+        The historical flag identifies polls imported with past results.
+        Each vote or historical_vote includes the question, your one-based
+        choice number and its choice_label, even on a poll by another member.
+        Each mute entry names the forum. Each read or alert entry includes
+        the current topic title and ID, even if you never posted there.
+        %{previous}
+        report_receipt entries include your own reports in forums you can read.
+        For a custom reason, reason_label and reason_requires_details describe
+        the option you chose when you filed the report.
+        warning entries include warnings addressed to you and your own appeals,
+        with the reasons and decisions shown to you. message_report_receipt
+        entries contain your own unexpired message-report receipts. Evidence,
+        identities of confidential reporters and private staff notes stay out.
+        In profile.json, board_alerts lists your choices for mentions, replies
+        and new topics. Settings in imported_display are from the old board.
+        alert_mail_frequency in profile.json is the setting for your current
+        verified address, or off when there is no matching consent.
+
+        This copy is private and unencrypted. It excludes expired and removed
+        content, inaccessible discussions, staff records and sign-in secrets.
+        Your submission receipts retain their status when forum access is lost.
+        My writing.txt includes your pending posts while you can read the forum.

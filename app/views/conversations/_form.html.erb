@@ -1,0 +1,32 @@
+<section class="panel">
+  <h2 class="bar"><%= peer ? t("ui.reply_to", name: peer.name) : t("ui.new_message") %></h2>
+  <%= form_with url: peer ? reply_conversation_path(peer) : conversations_path, class: "editor" do |form| %>
+    <%= form.hidden_field :submission_key, value: @key %>
+    <% if @recipient %>
+      <%= form.hidden_field :recipient_id, value: @recipient.id %>
+      <p class="message-note"><%= t("ui.recipient_to") %> <%= link_to @recipient.name, @recipient %></p>
+    <% elsif !peer %>
+      <%= form.label :to, t("ui.member_name") %>
+      <p class="message-note"><%= t("private_account_flow.message.recipient_help_html", directory: link_to(t("ui.find_member"), members_path)) %></p>
+      <%= form.text_field :to, value: @to, maxlength: 24, required: true, autocomplete: "off", autocapitalize: "none" %>
+    <% end %>
+    <% unless current_member.receive_private_messages? %>
+      <p class="message-note"><%= t("ui.receive_private_messages_disabled") %> <%= link_to t("ui.edit_profile"), edit_profile_path %></p>
+    <% end %>
+    <% demo = (peer || @recipient)&.demo_inbox? %>
+    <% if demo %>
+      <p class="notice"><%= t("private_account_flow.message.demo") %></p>
+    <% elsif Rails.env.development? && !peer && !@recipient %>
+      <p class="message-note"><%= t("private_account_flow.message.demo_help") %></p>
+    <% end %>
+    <%= form.label :body, t("ui.message") %>
+    <%= form.text_area :body, value: @body, rows: 5, maxlength: PrivateMessage::LENGTH_LIMIT, required: true, aria: { describedby: "message-policy" } %>
+    <% if demo %>
+      <p class="message-note" id="message-policy"><%= t("private_account_flow.message.demo_policy") %></p>
+    <% else %>
+      <p class="message-note" id="message-policy"><%= t("ui.message_policy") %></p>
+    <% end %>
+    <%= form.submit (demo ? t("ui.save_demo_message") : t("ui.send_message")), class: "button" %>
+    <%= link_to t("ui.cancel"), conversations_path unless peer %>
+  <% end %>
+</section>

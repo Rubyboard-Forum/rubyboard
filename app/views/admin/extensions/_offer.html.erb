@@ -1,0 +1,12 @@
+<% if package.offered? %>
+  <details class="offer-theme">
+    <summary><%= t("member_themes.withdraw") %><span class="sr"> <%= package.name %></span></summary>
+    <p><%= t("member_themes.private", theme: package.name) %></p>
+    <%= button_to t("member_themes.withdraw"), offer_admin_extension_path(package),
+          method: :patch, params: { offer: "0", revision: package.revision }, class: "text-action" %>
+  </details>
+<% elsif package.valid_options? %>
+  <%= button_to t("member_themes.offer"), offer_admin_extension_path(package),
+        method: :patch, params: { offer: "1", revision: package.revision },
+        aria: { label: "#{t('member_themes.offer')} #{package.name}" }, class: "text-action" %>
+<% end %>

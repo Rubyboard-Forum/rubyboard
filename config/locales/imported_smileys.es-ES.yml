@@ -1,0 +1,13 @@
+es-ES:
+  imported_smileys:
+    title: "Lista original de emoticonos de SMF"
+    audit: "Revisar la importación"
+    intro: "Puedes consultar los códigos antiguos aunque falten las imágenes. Los nombres de archivo se muestran tal como se guardaron. La lista es privada y no modifica el editor."
+    copy: "Copia guardada"
+    download: "Descargar la lista completa (.jsonl)"
+    all: "Todos"
+    definition: "Emoticonos"
+    mapping: "Archivos asignados"
+    setting: "Ajustes"
+    empty: "Esta copia no contiene entradas de ese tipo."
+    position: "Fila %{row} · Orden %{order} · Valor de ocultación %{hidden}"

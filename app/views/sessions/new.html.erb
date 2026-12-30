@@ -1,0 +1,21 @@
+<% content_for :title, t("ui.signed_in") %>
+<section class="panel account-panel">
+  <h1 class="bar"><%= icon :key %><%= t("ui.signed_in") %></h1>
+  <%= render "shared/account_language", path: new_session_path %>
+  <%= form_with url: session_path, class: "editor account-form" do |f| %>
+    <%= render "shared/account_field", form: f, name: :email, label: t("ui.name_or_email"),
+      options: { autocapitalize: "none", spellcheck: false, value: params[:email].to_s.first(254),
+        required: true, autocomplete: "username", maxlength: 254 } %>
+    <%= render "shared/account_field", form: f, name: :password, label: t("account_flow.session.password"),
+      type: :password_field, options: { required: true, autocomplete: "current-password" } %>
+    <div class="account-actions"><%= f.submit t("ui.signed_in"), class: "button" %></div>
+  <% end %>
+  <nav class="account-links" aria-label="<%= t("ui.signed_in") %>">
+    <%= link_to t("ui.forgot_password"), new_password_path if AccountMailer.perform_deliveries %>
+    <%= link_to t("ui.use_recovery_code"), new_password_recovery_path %>
+    <%= link_to t("ui.claim_imported"), new_archive_claim_path if ArchiveIdentity.pending.exists? %>
+  </nav>
+  <% if %w[open automatic approval].include?(Member.registration_mode) %>
+    <p class="pad account-footer"><%= t("account_flow.session.new_here_html", registration: link_to(t("ui.create_account"), new_registration_path)) %></p>
+  <% end %>
+</section>

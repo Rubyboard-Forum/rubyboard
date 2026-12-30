@@ -1,0 +1,22 @@
+#!/usr/bin/env ruby
+require_relative "../lib/board_transfer"
+require_relative "../lib/board_move"
+require_relative "../lib/board_move/native_backup"
+
+File.umask(0o077)
+begin
+  abort "Use a stopped, dedicated clone and set OFFLINE_COPY=yes" unless ENV["OFFLINE_COPY"] == "yes"
+  action, path, destination = ARGV
+  abort "Usage: bin/forum-backup create ARCHIVE | unpack ARCHIVE NEW_DIRECTORY" unless
+    (action == "create" && ARGV.size == 2) || (action == "unpack" && ARGV.size == 3)
+  backup = BoardMove::NativeBackup.new(ENV.fetch("BACKUP_KEY_FILE"))
+  if action == "create"
+    backup.create(path, ENV.fetch("MEDIA_ROOT"))
+    puts "Recovery archive created. Test unpacking it on a separate private filesystem."
+  else
+    backup.unpack(path, destination)
+    puts "Verified and unpacked. The database and application have not been started."
+  end
+rescue BoardTransfer::Invalid, SystemCallError, KeyError, JSON::ParserError, Gem::Package::TarInvalidError => error
+  abort error.message
+end

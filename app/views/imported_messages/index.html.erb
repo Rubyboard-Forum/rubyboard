@@ -1,0 +1,65 @@
+<% content_for :title, t("imported_mail.title") %>
+<div class="mailbox">
+  <div class="heading">
+    <h1><%= t("imported_mail.title") %></h1>
+    <%= link_to t("ui.all_messages"), conversations_path %>
+  </div>
+  <div class="mail-folders">
+    <% folders = @labels.any? ? %w[all inbox received sent unread] : %w[all received sent unread] %>
+    <% folders.each do |folder| %>
+      <% if @folder == folder && !@label %>
+        <strong aria-current="page"><%= t("imported_mail.#{folder}") %></strong>
+      <% else %>
+        <%= link_to t("imported_mail.#{folder}"), imported_messages_path(folder: folder) %>
+      <% end %>
+    <% end %>
+  </div>
+  <% if @labels.any? %>
+    <%= form_with url: imported_messages_path, method: :get, class: "inbox-filter archived-folders" do |f| %>
+      <%= f.hidden_field :folder, value: @folder unless @folder == "all" %>
+      <%= f.label :label, t("imported_mail.folder") %>
+      <%= f.select :label, @labels.map { |label| [label.name, label.id] }, include_blank: t("imported_mail.all_folders"), selected: @label&.id %>
+      <%= f.submit t("ui.go"), class: "button", name: nil %>
+    <% end %>
+  <% end %>
+  <section class="panel">
+    <h2 class="bar"><%= @label ? @label.name : t("imported_mail.#{@folder}") %></h2>
+    <% if @letters.empty? %>
+      <p class="pad"><%= t("imported_mail.empty") %></p>
+      <% if @label&.declared? && @folder == "all" && @label.filings.exists? %>
+        <p class="pad"><%= t("imported_mail.cleanup_pending") %></p>
+      <% elsif @label&.declared? && @folder == "all" %>
+        <details class="pad remove-mail-folder">
+          <summary><%= t("imported_mail.remove_folder") %></summary>
+          <p><%= t("imported_mail.remove_note") %></p>
+          <%= button_to t("imported_mail.delete_folder"), imported_mail_folder_path(@label), method: :delete, class: "button" %>
+        </details>
+      <% end %>
+    <% end %>
+    <% @letters.each do |letter| %>
+      <% sent = @sent_to&.key?(letter.id) %>
+      <% hidden = !sent && @ignored.include?(letter.sender_id) %>
+      <div class="row subject imported-letter">
+        <%= folder(@unread_ids.include?(letter.id)) %>
+        <div>
+          <% label = hidden ? t("imported_mail.ignored") : (letter.subject.presence || t("imported_mail.no_subject")) %>
+          <% letter_filters = { folder: (@folder unless @folder == "all"), label: @label&.id, page: (@page if @page > 1) }.compact %>
+          <% letter_filters[:copy] = "sent" if @folder == "all" && sent %>
+          <strong><%= link_to label, imported_message_path(letter, **letter_filters) %></strong>
+          <% if @unread_ids.include?(letter.id) && @folder != "sent" %>
+            <% if sent %>
+              <%= link_to t("ui.new"), imported_message_path(letter, folder: "received"), class: "alert-new",
+                aria: { label: t("message_copy.received") } %>
+            <% else %>
+              <b class="alert-new"><%= t("ui.new") %></b>
+            <% end %>
+          <% end %>
+          <p><%= sent ? "#{t("imported_mail.to")} #{@sent_to[letter.id]}" : t("imported_mail.from", name: letter.sender.name) %></p>
+        </div>
+        <%= stamp letter %>
+      </div>
+    <% end %>
+  </section>
+  <%= render "shared/pages", page: @page, pages: @pages, jump_path: imported_messages_path, filters: { folder: @folder, label: @label&.id }.compact %>
+  <p class="message-note"><%= t("imported_mail.explanation") %></p>
+</div>

@@ -1,0 +1,10 @@
+<% if lines.empty? %><p class="empty-chat"><%= t("extensions.chat.empty") %></p><% end %>
+<% lines.each do |line| %>
+  <div data-line="<%= line.id %>">
+    <%= time_tag line.created_at, line.created_at.in_time_zone.strftime("%H:%M") %>
+    <p><strong><%= link_to line.name, member_path(line.member_id) %></strong> <%= line.body %></p>
+    <% if current_member.staff? || line.member_id == current_member.id %>
+      <%= button_to "×", room_line_path(room, line.id), method: :delete, class: "text-action", aria: { label: t("extensions.chat.remove", name: line.name) } %>
+    <% end %>
+  </div>
+<% end %>

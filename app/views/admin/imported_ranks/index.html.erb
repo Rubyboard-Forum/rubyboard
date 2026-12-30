@@ -1,0 +1,34 @@
+<% content_for :title, t("imported_ranks.title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("imported_ranks.title") %></h1>
+  <section class="panel usage-panel">
+    <h2 class="bar"><%= @source %></h2>
+    <p>
+      <% if @has_audit %><%= link_to t("imported_ranks.audit"), admin_import_audit_path(@source) %> · <% end %>
+      <%= link_to t("imported_ranks.board"), admin_ranks_path %>
+    </p>
+    <p><%= t("imported_ranks.review") %> <%= t("imported_ranks.limits") %></p>
+  </section>
+  <section class="panel">
+    <h2 class="bar"><%= t("ui.page_position", page: @page, total: @pages) %></h2>
+    <% @items.each do |item| %>
+      <div class="row rank-row pad" id="<%= dom_id(item) %>">
+        <%= icon :star %>
+        <div>
+          <strong><%= link_to item.label, admin_imported_rank_path(@source, item, list_page: (@page if @page > 1)) %></strong>
+          <% if item.rank %>
+            · <%= link_to t("imported_ranks.edit", name: item.rank.name), edit_admin_rank_path(item.rank) %>
+          <% end %>
+          <br>
+          <%= render "description", item: item %>
+          <% if item.rank&.special? %>
+            · <%= t("imported_ranks.current", count: @current.fetch(item.rank_id, 0)) %>
+          <% elsif !item.rank && item.minimum_posts.nil? %>
+            · <%= t("imported_ranks.pending", count: @pending.fetch(item.id, 0)) %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+    <%= render "shared/pages", page: @page, pages: @pages, jump_path: admin_imported_ranks_path(@source) %>
+  </section>
+<% end %>

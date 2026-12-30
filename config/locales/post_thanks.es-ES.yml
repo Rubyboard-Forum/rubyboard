@@ -1,0 +1,11 @@
+es-ES:
+  post_thanks:
+    setting: "Permitir que los miembros agradezcan mensajes"
+    setting_hint: "Muestra un pequeño recuento de agradecimientos en los mensajes publicados. Al desactivar esta opción, se ocultan los recuentos y los botones. Los agradecimientos no envían alertas ni correos."
+    thank: "Agradecer"
+    undo: "Retirar agradecimiento"
+    thank_label: "Agradecer el mensaje %{number}"
+    undo_label: "Retirar agradecimiento del mensaje %{number}"
+    count:
+      one: "1 agradecimiento"
+      other: "%{count} agradecimientos"

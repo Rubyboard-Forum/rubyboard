@@ -1,0 +1,55 @@
+es-ES:
+  archive_accounts:
+    title: Cuentas importadas
+    find_account: Buscar una cuenta
+    verification: Verifica la identidad del miembro en el foro original mediante su número de cuenta. Quien reciba un código de reclamación podrá leer los mensajes privados de esa cuenta. Coincidir solo en nombre o correo no es suficiente.
+    back_to_transfer: Volver a importar y exportar
+    source: Foro de origen
+    all_sources: Todos los orígenes
+    original_id: Número de cuenta original
+    handle: Nombre original o actual del miembro
+    find: Buscar
+    clear: Borrar filtros
+    no_match: No se han encontrado cuentas importadas que coincidan.
+    no_unclaimed: No se han encontrado cuentas pendientes de reclamación.
+    no_reference: Número de cuenta original no disponible
+    invalid_lookup: Elige un nombre de origen válido y un número de cuenta original positivo.
+    review_source: Revisar permisos de origen
+    issued_by: "Código emitido por %{name}."
+    expires: "Caduca el %{date}."
+    changed_since_review: La cuenta ha cambiado desde la revisión. Cancela el código y comprueba la cuenta antes de emitir otro.
+    cancel_code: Cancelar código
+    proof: "He verificado el control de la cuenta n.º %{id} en %{source}."
+    standing: He comprobado las restricciones y la lista de moderadores y administradores del foro original. Esta cuenta puede volver como miembro ordinario.
+    password: Tu contraseña
+    issue_code: Emitir un código válido durante 30 minutos
+    code_title: Código de reclamación
+    send_code: Envía este código de forma privada al miembro verificado en el foro original. Es de un solo uso y caduca a los 30 minutos.
+    enter_code: El miembro puede introducirlo en
+    shown_once: El código solo se muestra una vez.
+    claim_unavailable: Comprueba tu contraseña, ambas confirmaciones y el estado de la cuenta.
+    cancelled: Código de reclamación cancelado.
+    on_hold: Reclamación no disponible
+    current_groups: "Grupos actuales:"
+    review_groups: Revisar grupos
+    review_permissions: Revisar permisos
+    review_restrictions: Revisar restricciones de cuentas
+    review_forum_bans: Revisar prohibiciones de publicar activas
+    holds:
+      claimed: Esta cuenta ya ha sido reclamada.
+      guest: La identidad original era anónima o de invitado y no se puede reclamar.
+      source_restricted: La cuenta original está pendiente de revisión por su papel de moderación o por restricciones. Comprueba el foro original y los permisos importados.
+      source_unknown: Se desconoce el estado de la cuenta original. Comprueba su situación en el foro original.
+      closed: La cuenta local está cerrada.
+      not_disabled: La cuenta local ya no está desactivada, un requisito para reclamarla.
+      local_owner: La cuenta local tiene privilegios de propietario.
+      existing_password: La cuenta local ya tiene contraseña.
+      existing_email: La cuenta local tiene un correo electrónico o un registro de verificación.
+      existing_email_less: La cuenta local tiene un registro de acceso sin correo electrónico.
+      dated_restriction: Hay una restricción de cuenta con fecha registrada.
+      sanction_history: El historial de restricciones de la cuenta local requiere revisión, aunque una restricción haya terminado.
+      forum_ban_history: El historial de prohibiciones de publicar requiere revisión, aunque una prohibición haya terminado.
+      missing_reference: Falta un número de cuenta original positivo.
+      ambiguous_reference: Varias referencias de cuentas originales apuntan a esta cuenta. Resuelve el conflicto de identidades antes de reclamarla.
+      outside_groups: La cuenta pertenece a un grupo ajeno a esta importación.
+      group_grants: Un grupo asignado a esta cuenta ya tiene permisos en foros.

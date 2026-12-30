@@ -1,0 +1,9 @@
+<% if board_design["topics"] == "extracts" %>
+  <section class="panel topic-list">
+    <h2 class="bar"><%= t("board.topics") %></h2>
+    <%= render "topics/extracts", list: @list %>
+  </section>
+<% else %>
+  <%= render "topics/table" %>
+<% end %>
+<%= render "shared/pages", page: @list.page, pages: @list.pages, jump_path: local_assigns[:list_path] || url_for(only_path: true), filters: @feed&.filters || {} %>

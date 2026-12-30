@@ -1,0 +1,22 @@
+<% content_for :title, t("ui.new_message") %>
+<div class="mailbox">
+  <div class="heading">
+    <h1><%= t("ui.private_messages") %></h1>
+    <%= link_to t("ui.all_messages"), conversations_path %>
+  </div>
+  <% if @draft %>
+    <p class="message-note"><%= t("imported_mail.choose_recipient") %> <%= link_to t("imported_mail.original"), imported_mail_draft_path(@draft) %></p>
+  <% end %>
+  <% if @has_history %>
+    <p class="message-note"><%= link_to t("ui.view_conversation_with", name: @recipient.name), conversation_path(@recipient) %></p>
+  <% end %>
+  <% if first_post_review_required? && @body.blank? %>
+    <p class="notice"><%= t("ui.first_post_message") %> <%= link_to t("ui.browse_forums"), root_path %></p>
+  <% elsif @blocked %>
+    <p class="notice"><%= t("private_account_flow.message.blocked") %> <%= link_to t("ui.manage_blocked"), message_blocks_path %></p>
+  <% elsif board_config.read_only? && @body.blank? %>
+    <p class="notice"><%= t("ui.messages_readonly") %></p>
+  <% else %>
+    <%= render "form", peer: nil %>
+  <% end %>
+</div>

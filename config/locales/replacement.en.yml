@@ -1,0 +1,24 @@
+en:
+  replacement:
+    link: Update from file
+    title: "Update %{name}"
+    requirements: "Installed version %{version}. Choose an update or a saved copy with the same package ID (%{slug})."
+    active: Deactivate this package before updating it.
+    mismatch: "Choose a file for %{slug} with the same type and component."
+    changed: The file or installed package changed, or the review expired. Check the file again.
+    review: Review changes
+    version: Version
+    lines: Rows
+    setting: Setting
+    current: Installed
+    file: From file
+    custom: Custom image
+    new_image: File image
+    default: Theme default
+    empty: None
+    theme: The file replaces all settings and artwork. The theme will stay off until you activate it.
+    plugin: The file replaces all settings. The plugin will stay off until you activate it.
+    chat: The room keeps its messages.
+    backup: Download the installed version
+    confirm: Replace installed version
+    installed: "%{name} updated. Review the settings before activation."

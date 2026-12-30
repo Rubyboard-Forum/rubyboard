@@ -1,0 +1,25 @@
+<% content_for :title, @title %>
+<section class="account-page panel">
+  <h1 class="bar"><%= @title %></h1>
+  <div class="pad">
+    <strong><%= @record.name %></strong>
+    <% if @blocker %>
+      <p class="alert" role="alert"><%= t("structure.reasons.#{@blocker}") %></p>
+      <% if @record.is_a?(Forum) %>
+        <p><%= link_to t("structure.restrict"), edit_admin_permission_path(@record) %></p>
+      <% end %>
+      <%= link_to t("ui.cancel"), @back %>
+    <% else %>
+      <p><%= t("structure.permanent") %></p>
+    <% end %>
+  </div>
+  <% unless @blocker %>
+    <%= form_with url: @action, method: :delete, class: "editor" do |f| %>
+      <%= f.hidden_field :confirmation, value: @confirmation %>
+      <%= f.label :name, t("structure.match", name: @record.name) %>
+      <%= f.text_field :name, required: true, autocomplete: "off", spellcheck: false, autocapitalize: "none" %>
+      <%= f.submit @title, class: "button" %>
+      <%= link_to t("ui.cancel"), @back %>
+    <% end %>
+  <% end %>
+</section>

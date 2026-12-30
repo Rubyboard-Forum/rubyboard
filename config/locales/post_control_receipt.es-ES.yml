@@ -1,0 +1,15 @@
+es-ES:
+  post_controls:
+    receipt:
+      linked:
+        one: "1 respuesta enlazada al mensaje original"
+        other: "%{count} respuestas enlazadas al mensaje original"
+      locked:
+        one: "1 mensaje que el autor no puede editar"
+        other: "%{count} mensajes que los autores no pueden editar"
+      uncounted:
+        one: "1 mensaje excluido del contador del autor"
+        other: "%{count} mensajes excluidos de los contadores de sus autores"
+      signature_hidden:
+        one: "1 mensaje con la firma oculta"
+        other: "%{count} mensajes con la firma oculta"

@@ -1,0 +1,6 @@
+en:
+  pinboard:
+    filter: "Filter titles on this page"
+    all: "All pinned topics"
+    in_forum: "Pinned in this forum"
+    empty: "There are no pinned topics to read yet."

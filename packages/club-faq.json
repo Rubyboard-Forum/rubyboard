@@ -1,0 +1,28 @@
+{
+  "api": 2,
+  "kind": "plugin",
+  "slug": "club-faq",
+  "name": "Club FAQ",
+  "version": "1.0.0",
+  "options": {
+    "component": "club_faq",
+    "hook": "after_forums",
+    "audience": "everyone",
+    "heading": "Club FAQ",
+    "text": "",
+    "entries": [
+      {
+        "question": "How do I catch up on recent conversations?",
+        "answer": "Choose New posts in the navigation to see which discussions have been active lately."
+      },
+      {
+        "question": "Where can I ask a question?",
+        "answer": "Search for a related discussion first. If you still need help, open the most relevant forum and give your new topic a title that describes the question."
+      },
+      {
+        "question": "How do I report a problem with a post?",
+        "answer": "Sign in and use the Report action on the post. Explain what you would like the board owner to review."
+      }
+    ]
+  }
+}

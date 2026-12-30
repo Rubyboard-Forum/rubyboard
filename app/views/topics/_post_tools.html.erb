@@ -1,0 +1,27 @@
+<span class="post-tools" role="group" aria-label="<%= t("post_flags.group", number: number) %>">
+  <% if post.staff_editable_by?(current_member) %>
+    <% unless board_config.read_only? %>
+      <% edit_path = post.editable_by?(current_member) ? edit_post_path(post) : edit_staff_post_path(post) %>
+      <%= post_tool :edit, t("post_flags.edit", name: post.member.name), edit_path %>
+    <% end %>
+    <% label = t(post.edit_locked? ? "post_flags.unlock" : "post_flags.lock") %>
+    <%= link_to edit_post_edit_lock_path(post), class: "post-tool post-edit-lock-action #{post.edit_locked? ? 'unlock' : 'lock'}",
+          aria: { label: label }, title: label do %>
+      <span><%= label %></span>
+    <% end %>
+  <% end %>
+  <% if forum_access.can_moderate_member?(post.member, @forum) %>
+    <% if !@warned_ids.include?(post.id) && PostWarning.allowed?(current_member, post) %>
+      <%= post_tool :warn, t("post_flags.warn", name: post.member.name), new_post_warning_path(post) %>
+    <% end %>
+    <% if (ban = @posting_bans[post.member_id]) %>
+      <%= post_tool :ban, t("post_flags.review_ban", name: post.member.name), edit_forum_ban_path(ban) %>
+    <% else %>
+      <%= post_tool :ban, t("post_flags.ban", name: post.member.name), new_post_forum_ban_path(post) %>
+    <% end %>
+  <% end %>
+  <%= post_tool :hide, t("post_flags.delete"), new_post_removal_path(post) %>
+  <% if number > 1 %>
+    <%= post_tool :split, t("post_flags.split"), new_topic_transfer_path(@topic, post_id: post.id) %>
+  <% end %>
+</span>

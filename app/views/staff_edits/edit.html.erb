@@ -1,0 +1,35 @@
+<% content_for :title, t("moderation_forms.staff_edit") %>
+<section class="panel">
+  <% own_post = @post.member_id == current_member.id %>
+  <h1 class="bar"><%= own_post ? t("moderation_forms.edit_own") : t("moderation_forms.edit_member") %></h1>
+  <div class="pad">
+    <strong><%= link_to @post.topic.title, post_path(@post) %></strong>
+    <% if own_post %>
+      <p><%= t("moderation_forms.own_edit_hint") %></p>
+    <% else %>
+      <p><%= t("moderation_forms.member_edit_hint_html", name: @post.member.name) %></p>
+    <% end %>
+    <% if @conflict %>
+      <h2><%= t("moderation_forms.currently_saved") %></h2>
+      <%= render "posts/body", post: @post, body: @post.body, markup: @post.markup %>
+    <% end %>
+  </div>
+  <%= render "compositions/preview", post: @post, body: @body, markup: @markup, inline_photo: inline_photo_renderer(@post, @photos, []) %>
+  <%= form_with url: staff_post_path(@post), method: :patch, class: "editor", id: "composer",
+    data: { messages: t("editor.js").to_json, preview_url: preview_path(post_id: @post.id), preview_post: @post.id } do |f| %>
+    <%= f.hidden_field :revision, value: PostRemoval.revision(@post) %>
+    <%= f.label :body, @conflict ? t("moderation_forms.your_draft") : t("moderation_forms.message") %>
+    <%= render "compositions/formatting", post: @post, f: f, source: @body, markup: @markup %>
+    <%= f.text_area :body, value: @body, required: true, maxlength: 10000, rows: 8 %>
+    <%= render "post_edits/inline_photos" %>
+    <%= f.label :reason, t("moderation_forms.edit_reason") %>
+    <small id="reason-help"><%= t("moderation_forms.edit_hint") %></small>
+    <%= f.text_field :reason, value: @reason, required: true, maxlength: 500, autocomplete: "off", aria: { describedby: "reason-help" } %>
+    <div class="compose-actions">
+      <%= f.submit t("moderation_forms.save_edit"), class: "button" %>
+      <%= f.button t("moderation_forms.preview"), name: "intent", value: "preview", class: "button secondary", formnovalidate: true, aria: { controls: "preview" } %>
+      <%= link_to t("moderation_forms.cancel"), post_path(@post) %>
+    </div>
+  <% end %>
+</section>
+<%= javascript_include_tag "/visual.js?v=48", "/composer.js?v=52", skip_pipeline: true, defer: true %>

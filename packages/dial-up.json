@@ -1,0 +1,35 @@
+{
+  "api": 2,
+  "slug": "dial-up",
+  "name": "Dial-Up '98",
+  "kind": "theme",
+  "version": "1.1.0",
+  "options": {
+    "layout": "bevel",
+    "banner": "orbit",
+    "font": "Verdana",
+    "accent": "#000080",
+    "highlight": "#2167ac",
+    "surface": "#f0f0f0",
+    "stripe": "#dddded",
+    "link": "#000099",
+    "page": "#006464",
+    "mark": "ruby",
+    "lettering": "#fff9b4",
+    "design": {
+      "index": "table",
+      "topics": "table",
+      "authors": "left",
+      "sidebar": "inline",
+      "width": "standard",
+      "density": "normal",
+      "navigation": "standard",
+      "masthead": "original",
+      "wordmark": "original",
+      "headings": "original",
+      "icons": "disks",
+      "categories": "matching",
+      "paper": "plain"
+    }
+  }
+}

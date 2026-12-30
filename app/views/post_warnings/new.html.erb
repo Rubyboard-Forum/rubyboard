@@ -1,0 +1,22 @@
+<% content_for :title, t("moderation_forms.warn_member") %>
+<section class="panel report-page">
+  <h1 class="bar"><%= t("moderation_forms.warn_name", name: @post.member.name) %></h1>
+  <div class="pad">
+    <strong><%= link_to @post.topic.title, post_path(@post) %></strong> · <%= stamp @post %>
+    <blockquote class="report-copy" tabindex="0"><%= @post.body %></blockquote>
+  </div>
+  <% if @warned %>
+    <p class="pad"><%= t("moderation_forms.already_warned") %> <%= link_to t("moderation_forms.back_post"), post_path(@post) %></p>
+  <% else %>
+    <%= form_with url: post_warning_path(@post), class: "editor" do |f| %>
+      <%= f.hidden_field :revision, value: PostWarning.revision(@post) %>
+      <%= f.label :category, t("moderation_forms.category") %>
+      <%= f.select :category, Report::CATEGORIES.keys.to_h { |key| [t("moderation_forms.category_option.#{key}"), key] }, selected: @category %>
+      <%= f.label :reason, t("moderation_forms.warning_to", name: @post.member.name) %>
+      <%= f.text_area :reason, required: true, maxlength: 1000, value: @reason, rows: 4, aria: { describedby: "warning-help" } %>
+      <p class="report-hint" id="warning-help"><%= t("moderation_forms.warning_hint") %></p>
+      <%= f.submit t("moderation_forms.send_warning"), class: "button" %>
+      <%= link_to t("moderation_forms.cancel"), post_path(@post) %>
+    <% end %>
+  <% end %>
+</section>

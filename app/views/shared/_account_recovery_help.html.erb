@@ -1,0 +1,25 @@
+<% codes = !current_member || current_member.password_recovery_digests.any? %>
+<% email = AccountMailer.perform_deliveries && (!current_member || (current_member.verified? && current_member.email.present?)) %>
+<% if current_member && (codes || email) %>
+  <p><%= t("personal_archive.private_window") %></p>
+<% end %>
+<% if codes %>
+  <p><%= t("personal_archive.code_html", action: current_member ? tag.strong(t("ui.use_recovery_code")) :
+            link_to(t("ui.use_recovery_code"), new_password_recovery_path)) %></p>
+<% else %>
+  <p><%= t("personal_archive.no_codes") %></p>
+<% end %>
+<% if email %>
+  <p><%= t("personal_archive.email_html", action: current_member ? tag.strong(t("ui.forgot_password")) :
+            link_to(t("ui.forgot_password"), new_password_path)) %></p>
+<% end %>
+<% if codes || email %>
+  <p><%= t("personal_archive.after_reset") %></p>
+<% end %>
+<p>
+  <%= t("personal_archive.support") %>
+  <% if board_config.abuse_contact_email.present? %>
+    <%= t("personal_archive.contact_html", contact: mail_to(board_config.abuse_contact_email)) %>
+  <% end %>
+  <%= t("personal_archive.keep_private") %>
+</p>

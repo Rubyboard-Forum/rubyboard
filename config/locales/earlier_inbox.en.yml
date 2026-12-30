@@ -1,0 +1,59 @@
+en:
+  earlier_inbox:
+    title: Earlier inbox settings
+    saved: Saved copies
+    intro: Only you can see these copies. Old message rules stay off and buddy requests are never resent.
+    empty: You have no saved copies.
+    sent: "Buddy request to %{name}"
+    rule: "Rule #%{number}"
+    buddy_request: "Buddy request #%{number}"
+    no_date: The original board did not record a date.
+    pending: This request was pending when the board moved. Nobody was contacted or added to your contacts.
+    inactive: This is a copy from your old inbox. It cannot change or delete any messages here.
+    match: Condition
+    action: Action
+    previous: Rules on the old board
+    original: Original rule fields
+    references: Numbers in these fields refer to the old board. Your data download includes the exact saved values.
+    unknown: Not recorded
+    code: "Unknown code %{number}"
+    to_inbox: Move to inbox
+    to_folder: "Move to folder #%{number}"
+    confirm: Permanently remove this copy from my account.
+    discard: Remove copy
+    error: Tick the box to confirm removal.
+    removed: The saved copy has been removed.
+    checks:
+      n1: Subject
+      n2: Sender
+      n3: Message
+      n4: Status
+      n5: Recipient
+    connections:
+      n1: "Contains “%{value}”"
+      n2: "Does not contain “%{value}”"
+      n3: "Is “%{value}”"
+      n4: "Is not “%{value}”"
+      n5: "Starts with “%{value}”"
+      n6: "Ends with “%{value}”"
+      n7: On my friends list
+      n8: On my foes list
+      n9: "Member #%{value}"
+      n10: "In group #%{value}"
+      n11: Replied to
+      n12: Forwarded
+      n14: Sent to my group
+      n15: Sent to me
+    actions:
+      n2: Mark as read
+      n3: Mark as important
+      n4: Delete message
+    enabled:
+      n0: Disabled
+      n1: Enabled
+    conditions:
+      n0: Match all conditions
+      n1: Match any condition
+    deletion:
+      n0: Apply labels
+      n1: Delete message

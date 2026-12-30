@@ -1,0 +1,10 @@
+<% if @guest_changes.empty? %>
+  <p class="pad"><%= t("admin_permissions.confirm.no_change") %></p>
+<% end %>
+<% @guest_changes.each do |change| %>
+  <div class="row pad access-diff">
+    <strong><%= change[:forum].name %></strong>
+    <span><%= t("admin_permissions.confirm.before", rights: change[:before].map { |right| t("admin_permissions.rights.#{right}") }.join(", ").presence || t("admin_permissions.confirm.hidden")) %></span>
+    <span><%= t("admin_permissions.confirm.after", rights: change[:after].map { |right| t("admin_permissions.rights.#{right}") }.join(", ").presence || t("admin_permissions.confirm.hidden")) %></span>
+  </div>
+<% end %>

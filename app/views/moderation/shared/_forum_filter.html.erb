@@ -1,0 +1,8 @@
+<% if forums.many? || filter.specified? %>
+  <% choices = forums.dup %>
+  <% choices << [t("moderation_filters.unavailable_choice"), filter.value] if filter.invalid? %>
+  <div class="queue-filter-field">
+    <%= f.label :forum_id, t("moderation_filters.forum") %>
+    <%= f.select :forum_id, options_for_select(choices, filter.value), include_blank: t("moderation_filters.all_forums") %>
+  </div>
+<% end %>

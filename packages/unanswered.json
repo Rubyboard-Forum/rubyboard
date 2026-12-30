@@ -1,0 +1,15 @@
+{
+  "api": 2,
+  "slug": "unanswered",
+  "name": "Unanswered topics",
+  "kind": "plugin",
+  "version": "1.0.0",
+  "options": {
+    "component": "unanswered",
+    "hook": "forum_header",
+    "heading": "Waiting for a reply",
+    "text": "",
+    "audience": "members",
+    "lines": 4
+  }
+}

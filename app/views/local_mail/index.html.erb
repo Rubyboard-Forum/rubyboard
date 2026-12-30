@@ -1,0 +1,15 @@
+<% content_for :title, "Local inbox" %>
+<section class="panel">
+  <h1 class="bar">Local inbox</h1>
+  <p class="pad">Development only. Messages stay on this computer and disappear when the server restarts. Anyone with access to this preview can open them. Use test addresses only.</p>
+  <% if AlertMail.eligible?(current_member) %>
+    <div class="pad"><%= button_to "Deliver my due alert email", deliver_notification_mail_path, class: "button" %></div>
+  <% end %>
+  <% @messages.each do |message| %>
+    <div class="row pad">
+      <strong><%= link_to message[:subject], message[:path] %></strong>
+      <div>To <%= message[:email] %></div>
+    </div>
+  <% end %>
+  <% if @messages.empty? %><p class="pad">No local messages yet.</p><% end %>
+</section>

@@ -1,0 +1,8 @@
+<%= link_to root_path, class: "harbour-mast" do %>
+  <%= image_tag "harbour/beacon.svg", alt: "", width: 136, height: 112 %>
+  <span>
+    <strong><%= board_config.name %></strong>
+    <% if board_config.tagline.present? %><small><%= board_config.tagline %></small><% end %>
+  </span>
+  <i aria-hidden="true"></i>
+<% end %>

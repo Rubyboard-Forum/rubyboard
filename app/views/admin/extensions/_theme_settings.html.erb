@@ -1,0 +1,61 @@
+<%= javascript_include_tag "theme_editor", "theme_artwork", defer: true %>
+<nav class="studio-shortcuts" aria-label="<%= t("extensions.theme_settings") %>">
+  <a href="#theme-layout"><%= t("design.layout") %></a>
+  <a href="#theme-lettering"><%= t("design.appearance") %></a>
+  <a href="#theme-colours"><%= t("extensions.colours") %></a>
+  <a href="#theme-artwork"><%= t("extensions.images") %></a>
+  <a href="#package-actions"><%= t("extensions.save_link") %></a>
+</nav>
+<%= render "design", f: f, values: values %>
+<div class="package-fields">
+  <div>
+    <%= f.label :layout, t("extensions.layout") %>
+    <%= f.select :layout, ThemePalette::LAYOUTS.map { |id| [t("extensions.layouts.#{id}"), id] }, selected: values["layout"] %>
+  </div>
+  <div>
+    <%= f.label :font, t("extensions.font") %>
+    <%= f.select :font, ThemePalette::FONTS, selected: values["font"] %>
+  </div>
+  <div>
+    <%= f.label :banner, t("extensions.banner") %>
+    <%= f.select :banner, ThemePalette::BANNERS.map { |id| [t("extensions.banners.#{id}"), id] }, selected: values["banner"] %>
+  </div>
+  <div>
+    <%= f.label :mark, t("extensions.mark") %>
+    <%= f.select :mark, ThemePalette::MARKS.map { |id| [t("extensions.marks.#{id}"), id] }, selected: values["mark"] %>
+  </div>
+</div>
+<fieldset id="theme-colours" tabindex="-1">
+  <legend><%= t("extensions.colours") %></legend>
+  <div class="package-fields colour-well" data-contrast="<%= ThemePalette::CONTRAST.to_json %>"
+       data-help="<%= t("extensions.contrast_help").to_json %>">
+    <% (ThemePalette::COLORS + %w[lettering]).each do |field| %>
+      <div>
+        <% label = t("extensions.palette.#{field}") %>
+        <%= f.label field, label %>
+        <div class="theme-colour">
+          <%= tag.input type: "color", hidden: true, aria: { label: t("extensions.pick_colour", field: label) } %>
+          <%= f.text_field field, value: values[field], required: true, pattern: "#[0-9a-fA-F]{6}",
+            maxlength: 7, spellcheck: false, autocapitalize: "none", autocomplete: "off",
+            title: t("extensions.hex"), aria: { describedby: "colour-hint contrast-notes" } %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+  <div class="contrast-notes" id="contrast-notes" role="status"></div>
+  <p id="colour-hint"><%= t("extensions.hex") %> <%= t("extensions.contrast") %></p>
+</fieldset>
+<fieldset class="theme-artwork" id="theme-artwork" tabindex="-1" data-limit="<%= BoardExtension::MAX_SIZE %>"
+          data-side="<%= BoardImage::MAX_SIDE %>" data-pixels="<%= BoardImage::MAX_PIXELS %>">
+  <legend><%= t("extensions.images") %></legend>
+  <p><%= t("extensions.image_hint") %> <%= t("design.priority") %></p>
+  <p class="artwork-hint" hidden><%= t("extensions.artwork_hint") %> <a href="#studio-example"><%= t("extensions.jump_drawing") %></a></p>
+  <p class="artwork-limit" role="alert" hidden><%= t("extensions.image_limit") %></p>
+  <% images = @package.theme_images.pluck(:slot, :digest).to_h %>
+  <% main, extra = ThemeImage::SLOTS.partition { |slot| %w[banner logo background read unread].include?(slot) } %>
+  <%= render partial: "image_slot", collection: main, as: :slot, locals: { images: images } %>
+  <%= tag.details class: "additional-icons", open: (images.keys & extra).any? do %>
+    <summary><%= t("design.more") %></summary>
+    <%= render partial: "image_slot", collection: extra, as: :slot, locals: { images: images } %>
+  <% end %>
+</fieldset>

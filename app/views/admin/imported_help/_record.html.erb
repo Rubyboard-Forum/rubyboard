@@ -1,0 +1,37 @@
+<% fields = item.fields %>
+<details class="row help-record" id="<%= dom_id(item) %>" <%= "open" if @items.one? %>>
+  <summary>
+    <strong><%= t("imported_help.#{item.kind}", id: item.origin_id) %></strong> ·
+    <%= fields.fetch("name").presence || t("imported_help.untitled") %>
+    <% if item.language_pack? %> · <em><%= t("imported_help.language") %></em><% end %>
+  </summary>
+  <div>
+    <% if @multiple %>
+      <p><%= t("imported_help.catalog") %> <%= link_to item.catalog, admin_imported_help_path(@source, catalog: item.catalog) %></p>
+    <% end %>
+    <% if item.kind == "document" %>
+      <% sid = fields.fetch("sid") %>
+      <p>
+        <% if @sections.include?([item.catalog, sid]) %>
+          <%= link_to t("imported_help.section", id: sid), admin_imported_help_path(@source, catalog: @catalog || (item.catalog if @multiple), kind: "section", original_id: sid) %>
+        <% else %>
+          <%= t("imported_help.missing_section", id: sid) %>
+        <% end %>
+      </p>
+    <% end %>
+    <p class="help-flags">
+      <span><%= t("imported_help.enabled") %> <%= fields.fetch("enabled") %></span> ·
+      <span><%= t("imported_help.display_order") %> <%= fields.fetch("disporder") %></span> ·
+      <span><%= t("imported_help.use_translation") %> <%= fields.fetch("usetranslation") %></span>
+    </p>
+    <% %w[description document].each do |field| %>
+      <% next unless fields.key?(field) %>
+      <h3><%= t("imported_help.fields.#{field}") %></h3>
+      <% if fields[field].empty? %>
+        <p><em><%= t("imported_help.empty") %></em></p>
+      <% else %>
+        <pre><code><%= fields[field] %></code></pre>
+      <% end %>
+    <% end %>
+  </div>
+</details>

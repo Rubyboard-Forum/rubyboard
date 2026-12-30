@@ -1,0 +1,105 @@
+es-ES:
+  admin_permissions:
+    title: "Permisos del foro"
+    index_empty_html: "Añade una categoría y un foro en %{forums}."
+    category_empty: "Aún no hay foros en esta categoría."
+    edit: "Editar"
+    edit_named: "Editar los permisos de %{name}"
+    named: "Permisos de %{name}"
+    forum_access: "Acceso al foro"
+    access_question: "¿Quién puede acceder a este foro?"
+    modes:
+      inherit: "Heredar"
+      public: "Público"
+      members: "Solo miembros"
+      staff: "Solo propietarios"
+      groups: "Grupos seleccionados"
+    rights:
+      view: "Ver"
+      read: "Leer"
+      create_topic: "Nuevo tema"
+      reply: "Responder"
+      edit: "Editar propios"
+      moderate: "Moderar"
+    audiences:
+      guests: "Invitados"
+      members: "Miembros"
+    audience: "Destinatarios"
+    inherit_parent_html: "Heredar aplica las reglas de %{parent}. Otros modos pueden restringir aún más el acceso. Aquí puedes asignar permisos de moderación."
+    inherit_top: "Heredar aplica los permisos públicos predeterminados del foro general cuando el foro está en el nivel superior."
+    matrix_help: "Ver muestra el foro en el listado. Leer permite abrir sus temas. Para publicar, editar y moderar se necesitan ambos permisos. Los permisos de grupo se suman a los del miembro."
+    groups_empty_html: "Aún no hay grupos. %{create_group} para asignar permisos de grupo."
+    create_group: "Crea un grupo"
+    staff_only: "Solo los propietarios del foro pueden acceder a este foro."
+    selected_groups: "Selecciona Ver y Leer para cada grupo que pueda abrir este foro. Deja todos los grupos sin marcar para limitar el acceso a los propietarios."
+    save_help: "Los propietarios siempre tienen acceso completo. Al guardar se eliminan las reglas ocultas por el modo seleccionado."
+    save: "Guardar permisos"
+    saved: "Permisos guardados."
+    stale: "Los permisos o los grupos han cambiado mientras editabas. Revisa los ajustes actuales e inténtalo de nuevo."
+    invalid: "Los ajustes de permisos no son válidos. Vuelve a cargar esta página e inténtalo de nuevo."
+    errors:
+      words_connector: ", "
+      two_words_connector: " y "
+      last_word_connector: " y "
+    preview: "Vista previa del acceso"
+    check: "Comprobar permisos"
+    preview_button: "Vista previa"
+    preview_help: "Deja el nombre en blanco para comprobar el acceso de un invitado. El cierre de temas y los límites de tiempo de edición siguen aplicándose."
+    active_member: "Escribe el nombre de un miembro activo o déjalo en blanco para comprobar el acceso de un invitado."
+    access_for: "Acceso de %{name}"
+    a_guest: "un invitado"
+    allowed: "Sí"
+    denied: "No"
+    explanation:
+      title: "¿Por qué tiene este acceso?"
+      inherited: "Heredado de %{name}."
+      rule_source: "Origen de las reglas: %{name}."
+      baseline: "%{description} (%{rights})."
+      no_rights: "sin permisos"
+      group_html: "El grupo <strong>%{name}</strong> concede %{rights}."
+      parent_html: "La restricción del foro superior <strong>%{name}</strong> elimina los permisos: %{rights}."
+      posting_ban: "La restricción de publicación vigente elimina los permisos: %{rights}."
+      board_owner: "Propietario del foro"
+      top_level: "Permisos predeterminados del nivel superior"
+      excluded: "Este modo excluye al lector"
+      groups_only: "Solo los grupos a los que pertenece el lector pueden concederle permisos"
+      guests_row: "Fila de permisos de invitados"
+      members_row: "Fila de permisos de miembros"
+      defaults: "Permisos predeterminados del foro general"
+    confirm:
+      title: "Revisar el acceso público"
+      named: "Revisar el acceso público de %{name}"
+      guest_diff: "Acceso de invitados antes y después"
+      mode_change_html: "El modo del foro cambia de <strong>%{before}</strong> a <strong>%{after}</strong>."
+      help: "Revisa los foros afectados, incluidos los subforos que heredan los permisos. Al guardar el acceso de lectura público, los invitados podrán ver las conversaciones e imágenes existentes."
+      submit: "Confirmar el cambio de permisos"
+      stale: "Los permisos han cambiado. Revisa la comparación actual."
+      no_change: "Estas reglas no cambiarán el acceso efectivo de los invitados."
+      before: "Antes: %{rights}"
+      after: "Después: %{rights}"
+      hidden: "Oculto"
+  activerecord:
+    attributes:
+      forum_grant:
+        audience: "Destinatarios"
+        group: "Grupo"
+        group_id: "Grupo"
+        forum: "Foro"
+    errors:
+      models:
+        forum_grant:
+          attributes:
+            base:
+              reading_requires_view: "Para leer, también es necesario poder ver el foro."
+              posting_requires_read: "Para publicar y moderar es necesario poder leer el foro."
+              guests_view_read_only: "Los invitados solo pueden ver y leer."
+              group_moderation_only: "Solo se pueden conceder permisos de moderación a un grupo."
+            audience:
+              inclusion: "no es un valor válido"
+            group:
+              blank: "no puede estar en blanco"
+            group_id:
+              present: "debe estar en blanco"
+              taken: "ya tiene permisos asignados"
+            forum:
+              required: "debe existir"

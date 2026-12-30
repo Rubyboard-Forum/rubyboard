@@ -1,0 +1,78 @@
+/* Each sheet has six equal cells. A changed state has a different shape.
+   Uploaded images follow this file and can override one cell at a time. */
+[data-icons=lamps] { --sheet:url("marks-lamps.svg") }
+[data-icons=letters] { --sheet:url("marks-letters.svg") }
+[data-icons=disks] { --sheet:url("marks-disks.svg") }
+[data-icons=supply] { --sheet:url("marks-supply.svg") }
+[data-icons=vinyl] { --sheet:url("marks-vinyl.svg") }
+[data-icons=nature] { --sheet:url("marks-nature.svg") }
+[data-icons=news] { --sheet:url("marks-news.svg") }
+[data-icons=radio] { --sheet:url("marks-radio.svg") }
+[data-icons=seaside] { --sheet:url("marks-seaside.svg") }
+[data-icons=arcade] { --sheet:url("marks-arcade.svg") }
+[data-icons=camera] { --sheet:url("marks-camera.svg") }
+[data-icons=postal] { --sheet:url("marks-postal.svg") }
+[data-icons=blossom] { --sheet:url("marks-blossom.svg") }
+html:where([data-icons]:not([data-icons=folders])) .subject :is(.read,.unread),
+:where([data-icons]:not([data-icons=folders])) .set-symbol {
+  background-image:var(--sheet); background-size:600% 100%; background-position:0 0;
+  background-repeat:no-repeat; image-rendering:auto; opacity:1
+}
+html:where([data-icons]:not([data-icons=folders])) .subject .unread { background-position:20% 0 }
+html:where([data-icons]:not([data-icons=folders])) [data-topic-kind=locked] .subject .pixel { background-position:40% 0 }
+html:where([data-icons]:not([data-icons=folders])) [data-topic-kind=pinned] .subject .pixel { background-position:60% 0 }
+html:where([data-icons]:not([data-icons=folders])) [data-topic-kind=poll] .subject .pixel { background-position:80% 0 }
+:where([data-categories=matching]:not([data-icons=folders])) .category-glyph {
+  display:inline-block; width:1.55rem; height:1.55rem; margin-right:.52em; vertical-align:middle;
+  background:var(--sheet) 100% 0/600% 100% no-repeat
+}
+:where([data-categories=matching]:not([data-icons=folders])) .category-symbol { visibility:hidden }
+:where([data-icons=folders],[data-categories=original]) .category-glyph { display:inline-block; width:1.5rem; height:1.5rem; margin-right:.48em; vertical-align:middle }
+:where([data-icons=folders],[data-categories=original]) .category-glyph img { display:block; margin:0; max-width:100%; height:auto }
+
+@media (min-width:731px) and (max-width:1070px) {
+  .board-content .entry-counts span { display:inline-block; margin-right:.6em }
+  html[data-index=table] .board-columns { display:block }
+  html[data-index=table] .board-sidebar { margin-top:1rem }
+  .board-content .forum-entry .last .pixel { display:none }
+  html:is([data-index=tiles],[data-index=gazette],[data-index=gallery]) .board-columns .forum-entries { grid-template-columns:minmax(0,1fr) }
+  html[data-index=terminal] .board-content .forum-entry { grid-template-columns:minmax(0,1fr) 30% }
+  html[data-index=terminal] .board-content .entry-counts { grid-column:1; grid-row:2; padding:0 .6rem .5rem; border:0 }
+  html[data-index=terminal] .board-content .last { grid-column:2; grid-row:1/3 }
+}
+@media (max-width:860px) {
+  html[data-sidebar] .board-columns { display:block }
+  .board-sidebar { margin-top:1.1rem }
+  .board-sidebar .section-links { display:none }
+}
+@media (max-width:730px) {
+  html[data-skin][data-width] body { width:100%; padding:0; margin:0; border:0 }
+  html[data-skin][data-navigation] .board-nav { padding:.28rem .4rem; gap:.3em }
+  html[data-skin][data-navigation] .board-nav > a { font-size:.96rem; padding:.63em .42em; gap:.32em }
+  html[data-skin] .board-nav .search-form { margin:0 }
+  html[data-skin][data-masthead] .banner { aspect-ratio:4; min-height:4.7rem; background-size:cover; background-position:61% 50% }
+  html[data-banner=mountains][data-masthead] .banner { aspect-ratio:5.35; background-position:82% 55% }
+  html[data-banner=orbit][data-masthead] .banner { background-size:auto 100% }
+  html[data-skin][data-masthead] .banner { padding-left:3.6% }
+  html[data-skin]:is([data-banner=coast],[data-banner=film],[data-banner=fuji],[data-banner=radio],[data-banner=sunset],[data-banner=airmail]) .banner { background-size:cover; background-position:56% 50%; aspect-ratio:5.2; min-height:4.1rem }
+  html[data-skin][data-wordmark] .banner > span:last-child { font-size:6.25cqw; letter-spacing:-.27cqw }
+  html[data-skin][data-wordmark] .banner > span.long-name { font-size:3.94cqw; letter-spacing:-.045cqw }
+  html[data-skin][data-wordmark] .banner small { font-size:1.84cqw; letter-spacing:.38cqw }
+  html[data-skin][data-wordmark] .banner small.long-tagline { font-size:2cqw; letter-spacing:0 }
+  html[data-skin][data-index] .forum-entries, html[data-topics] .row.list { grid-template-columns:minmax(0,1fr) }
+  html[data-index] .forum-entries .forum-entry { display:block }
+  html[data-index] .forum-entry .subject { padding:.75rem .68rem .35rem; gap:.7rem; flex-direction:row; text-align:left; align-items:flex-start }
+  html[data-index] .entry-art .pixel { width:2.6rem }
+  html[data-index] .entry-art { width:auto; gap:.25rem }
+  html[data-index] .entry-art:before, html[data-index] .entry-art:after { display:none }
+  html[data-index] .entry-no { display:none }
+  html[data-skin] .bar strong .category-glyph { display:inline-block }
+  html[data-index] .entry-body h3 { font-size:1.22rem }
+  html[data-index] .forum-entry .entry-counts { display:flex; flex-wrap:wrap; gap:.8em; padding:0 .68rem .45rem 4rem; font-size:.88rem; border:0 }
+  html[data-index] .forum-entry .entry-counts span { display:inline-block; margin:0 }
+  html[data-index] .forum-entries .forum-entry .last { padding:.52rem .68rem .64rem; border-left:0; border-top:1px dotted var(--line); font-size:.91rem }
+  html[data-index] .forum-entry .last .pixel { display:none }
+  html[data-density=spacious] .message { padding:.7rem }
+  html[data-skin][data-topics] .topic-list .row.list .subject { padding:.68em .7em .25em }
+  html[data-skin][data-topics] .topic-list .row.list .last { padding:.25em .62em .7em 4.1em }
+}

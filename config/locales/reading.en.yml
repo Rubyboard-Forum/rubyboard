@@ -1,0 +1,94 @@
+en:
+  time:
+    formats:
+      board: "%b %-d, %Y at %-I:%M %P"
+      deadline: "%b %-d, %Y at %-I:%M %P %Z"
+  navigation:
+    skip: Skip to content
+    main: Main
+    index: Board index
+    forums: Forums
+    posts: New posts
+    members: Members
+    search: Search
+    search_forums: Search forums
+    advanced: Advanced search
+    mark_read: Mark forums read
+    menu: Member menu
+    my_profile: My profile
+    edit_profile: Edit profile
+    unread: Unread topics
+    register: Register
+    sign_in: Sign in
+    sign_out: Sign out
+  board:
+    announcement: Announcement
+    empty: No forums have been added yet.
+    empty_category: No forums in this category yet.
+    topics: Topics
+    replies: Replies
+    views: Views
+    posts: Posts
+    latest: Last post
+    stats: Board statistics
+    newest: Newest member
+    online: Who’s online
+    recently_active: "Members active in the last %{minutes} minutes"
+    all_members: All members
+    online_badge: Online
+    activity_label: "Active in the last %{minutes} minutes"
+  reading:
+    show_images: Show photos in posts
+    show_videos: Show video players
+    show_signatures: Show signatures
+    show_avatars: Show avatars
+    media_help: These settings affect only your view. Hidden photos and videos stay available as links.
+    photo_link: "Photo · %{description}"
+    open_avatar: Open my photo
+    fixed_offset: "This offset stays the same all year. Choose a city to follow its daylight saving changes."
+    heading: Reading preferences
+    theme: Theme
+    themes:
+      classic: Board default
+      blue: Classic Blue
+      midnight: Midnight
+    locale: Language and date format
+    formats:
+      en: "English (US)"
+      en-GB: "English (UK)"
+      es-ES: "Español (España)"
+    presence: Show when I’m online
+    privacy: "Other signed-in members can see your name on the board index and an Online label on your profile and in the member list for up to %{minutes} minutes after a visit. Your location and exact activity time stay private."
+  members:
+    index:
+      find: Find a member
+      name: Member name
+      sort: Sort by
+      sorts:
+        name: Name (A–Z)
+        newest: Newest members
+        posts: Most posts
+      clear: Clear
+      initial: First letter of member name
+      all: All
+      joined: Joined
+      no_match: No members match this search.
+      empty: No members yet.
+      no_posts: No posts yet
+      post_count:
+        one: "%{count} post"
+        other: "%{count} posts"
+      pages: Member pages
+      previous: Previous
+      next: Next
+      position: "Page %{page} of %{total}"
+    show:
+      title: Member profile
+      directory: Member list
+      joined: Joined
+      topics: Topics posted in
+      message: Send message
+      find_posts: Find all posts
+      signature: Signature
+      recent: Recent posts
+      empty: No posts found.

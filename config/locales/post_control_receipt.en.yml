@@ -1,0 +1,15 @@
+en:
+  post_controls:
+    receipt:
+      linked:
+        one: "1 reply linked to its parent"
+        other: "%{count} replies linked to their parents"
+      locked:
+        one: "1 post locked against author edits"
+        other: "%{count} posts locked against author edits"
+      uncounted:
+        one: "1 post excluded from member totals"
+        other: "%{count} posts excluded from member totals"
+      signature_hidden:
+        one: "1 post with its signature hidden"
+        other: "%{count} posts with their signatures hidden"

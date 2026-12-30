@@ -1,0 +1,32 @@
+<% if pages > 1 %>
+  <% filters = local_assigns.fetch(:filters, {}) %>
+  <% base = local_assigns[:jump_path] || url_for(only_path: true) %>
+  <% page_key = local_assigns.fetch(:page_key, :page) %>
+  <% page_url = ->(n) { "#{base}?#{filters.merge(page_key => n).to_query}" } %>
+  <div class="pages" role="navigation" aria-label="<%= local_assigns[:navigation_label] || t("ui.pages") %>">
+    <% if local_assigns[:jump_path] %>
+      <% jump_id = local_assigns.fetch(:jump_id, "jump-page") %>
+      <%= form_with url: jump_path, method: :get, class: "page-jump" do |form| %>
+        <% filters.each do |name, value| %><%= form.hidden_field name, value: value, id: nil %><% end %>
+        <%= form.label page_key, t("ui.jump_to_page"), for: jump_id %>
+        <%= form.number_field page_key, id: jump_id, min: 1, max: pages, required: true,
+          inputmode: "numeric", value: page, aria: { describedby: "#{jump_id}-limit" } %>
+        <span id="<%= jump_id %>-limit"><%= t("ui.of_pages", total: pages) %></span>
+        <%= form.button t("ui.go"), name: nil, class: "button" %>
+      <% end %>
+    <% end %>
+    <% if page > 1 %><%= link_to t("ui.previous"), page_url.call(page - 1), rel: "prev" %><% end %>
+    <% numbers = ([1, pages] + ((page-2)..(page+2)).to_a).select { |n| n.between?(1, pages) }.uniq.sort %>
+    <% numbers.each_with_index do |n, i| %>
+      <% if i > 0 && n > numbers[i-1] + 1 %><span class="wide-pages">…</span><% end %>
+      <% if n == page %>
+        <% if page > 2 %><span class="narrow-pages" aria-hidden="true">…</span><% end %>
+        <strong aria-current="page"><%= n %></strong>
+        <% if page < pages - 1 %><span class="narrow-pages" aria-hidden="true">…</span><% end %>
+      <% else %>
+        <%= link_to n, page_url.call(n), class: ("wide-pages" unless n == 1 || n == pages), aria: { label: t("ui.page_number", number: n) } %>
+      <% end %>
+    <% end %>
+    <% if page < pages %><%= link_to t("ui.next"), page_url.call(page + 1), rel: "next" %><% end %>
+  </div>
+<% end %>

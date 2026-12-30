@@ -1,0 +1,49 @@
+<% content_for :title, t("imported_ranks.title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("imported_ranks.title") %></h1>
+  <section class="panel usage-panel">
+    <h2 class="bar"><%= @item.label %></h2>
+    <p>
+      <%= link_to t("imported_ranks.back"), admin_imported_ranks_path(@source, page: @filters[:list_page], anchor: dom_id(@item)) %>
+      · <%= @source %> #<%= @item.original_id %>
+    </p>
+    <p><%= render "description", item: @item %></p>
+    <p><%= t("imported_ranks.limits") %></p>
+    <% if @item.rank %>
+      <p><%= link_to t("imported_ranks.edit", name: @item.rank.name), edit_admin_rank_path(@item.rank) %></p>
+    <% elsif @outside_limits %>
+      <p class="notice"><%= t("imported_ranks.outside_limits", maximum: number_with_delimiter(Rank::MAX_POSTS)) %></p>
+    <% end %>
+  </section>
+  <% if @special %>
+    <section class="panel">
+      <h2 class="bar"><%= t(@item.rank ? "imported_ranks.current" : "imported_ranks.pending", count: @count) %></h2>
+      <% @names.each do |name| %>
+        <div class="row rank-row pad"><%= icon :members %><strong><%= name %></strong></div>
+      <% end %>
+      <%= render "shared/pages", page: @page, pages: @pages, jump_path: admin_imported_rank_path(@source, @item), filters: @filters %>
+    </section>
+  <% end %>
+  <% if @revision %>
+    <section class="panel">
+      <h2 class="bar"><%= t("imported_ranks.confirmation") %></h2>
+      <%= form_with url: admin_imported_rank_path(@source, @item), method: :patch, class: "editor" do |f| %>
+        <%= f.hidden_field :revision, value: @revision %>
+        <%= f.hidden_field :list_page, value: @filters[:list_page] if @filters[:list_page] %>
+        <%= f.hidden_field :page, value: @page if @page && @page > 1 %>
+        <p class="acp-note"><%= t(@special ? "imported_ranks.special_effect" : "imported_ranks.automatic_effect") %></p>
+        <label class="lock-topic">
+          <%= check_box_tag :confirm, "1", false, required: true %>
+          <% if !@special %>
+            <%= t("imported_ranks.confirm_board", name: @item.label) %>
+          <% elsif @count.zero? %>
+            <%= t("imported_ranks.confirm_empty", name: @item.label) %>
+          <% else %>
+            <%= t("imported_ranks.confirm_members", name: @item.label, count: @count) %>
+          <% end %>
+        </label>
+        <p><%= f.submit t("imported_ranks.adopt"), class: "button" %></p>
+      <% end %>
+    </section>
+  <% end %>
+<% end %>

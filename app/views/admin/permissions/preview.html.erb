@@ -1,0 +1,59 @@
+<% content_for :title, t("admin_permissions.preview") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("admin_permissions.preview") %></h1>
+  <section class="panel">
+    <h2 class="bar"><%= t("admin_permissions.check") %></h2>
+    <%= form_with url: admin_preview_path, method: :get, class: "editor" do |f| %>
+      <div class="acp-inline">
+        <%= render "administration/member_field", f: f, name: params[:member_name].to_s, required: false %>
+        <%= f.submit t("admin_permissions.preview_button"), class: "button" %>
+      </div>
+      <p class="acp-note"><%= t("admin_permissions.preview_help") %></p>
+    <% end %>
+  </section>
+  <% if @access %>
+    <h2 class="acp-subheading"><%= t("admin_permissions.access_for", name: @member&.name || t("admin_permissions.a_guest")) %></h2>
+    <% @categories.each do |category, rows| %>
+      <% next if rows.empty? %>
+      <section class="panel">
+        <h3 class="bar"><%= category.name %></h3>
+        <div class="acp-grid acp-rights-head" aria-hidden="true">
+          <strong><%= t("ui.forum") %></strong>
+          <% Admin::PermissionsController::RIGHTS.each_key do |right| %><strong><%= t("admin_permissions.rights.#{right}") %></strong><% end %>
+        </div>
+        <% rows.each do |forum, level| %>
+          <div class="acp-grid acp-rights" id="<%= dom_id(forum) %>">
+            <strong><%= "↳ " if level.positive? %><%= link_to forum.name, edit_admin_permission_path(forum) %></strong>
+            <% Admin::PermissionsController::RIGHTS.each_key do |right| %>
+              <% allowed = @access.allowed?(forum, right) %>
+              <div class="<%= allowed ? "acp-yes" : "acp-no" %>">
+                <span><%= t("admin_permissions.rights.#{right}") %></span><b><%= t(allowed ? "admin_permissions.allowed" : "admin_permissions.denied") %></b>
+              </div>
+            <% end %>
+          </div>
+          <% if (explanation = @access.explanation(forum)) %>
+            <details class="permission-why">
+              <summary><%= t("admin_permissions.explanation.title") %></summary>
+              <p>
+                <% if explanation[:inherited_from] %>
+                  <%= t("admin_permissions.explanation.inherited", name: @forum_names.fetch(explanation[:inherited_from])) %>
+                <% end %>
+                <%= t("admin_permissions.explanation.rule_source", name: @forum_names.fetch(explanation[:source_id])) %>
+                <%= t("admin_permissions.explanation.baseline", description: explanation[:baseline], rights: explanation[:baseline_rights].map { |right| t("admin_permissions.rights.#{right}") }.join(", ").presence || t("admin_permissions.explanation.no_rights")) %>
+              </p>
+              <% explanation[:groups].each do |group_id, rights| %>
+                <p><%= t("admin_permissions.explanation.group_html", name: @group_names.fetch(group_id), rights: rights.map { |right| t("admin_permissions.rights.#{right}") }.join(", ").presence || t("admin_permissions.explanation.no_rights")) %></p>
+              <% end %>
+              <% if explanation[:restricted_rights].present? %>
+                <p><%= t("admin_permissions.explanation.parent_html", name: @forum_names.fetch(explanation[:restricted_by]), rights: explanation[:restricted_rights].map { |right| t("admin_permissions.rights.#{right}") }.join(", ")) %></p>
+              <% end %>
+              <% if explanation[:posting_ban].present? %>
+                <p><%= t("admin_permissions.explanation.posting_ban", rights: explanation[:posting_ban].map { |right| t("admin_permissions.rights.#{right}") }.join(", ")) %></p>
+              <% end %>
+            </details>
+          <% end %>
+        <% end %>
+      </section>
+    <% end %>
+  <% end %>
+<% end %>

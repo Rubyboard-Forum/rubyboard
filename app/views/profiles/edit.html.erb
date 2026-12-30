@@ -1,0 +1,112 @@
+<% content_for :title, t("ui.edit_profile") %>
+<div class="profile-settings">
+  <%= render "navigation" %>
+  <section class="panel profile-form">
+    <h1 class="bar"><%= t("ui.edit_profile") %> <%= link_to t("navigation.my_profile"), member_path(current_member) %></h1>
+    <%= form_with model: @member, url: profile_path, id: "profile-settings", class: "editor",
+      data: { invalid: @member.errors.any? } do |f| %>
+      <% if @member.errors.any? %>
+        <p class="alert" role="alert"><%= @member.errors.full_messages.to_sentence %></p>
+      <% end %>
+      <%= f.label :name, t("ui.member_name") %>
+      <small id="name-rules"><%= t("ui.profile_name_rules") %></small>
+      <%= f.text_field :name, required: true, minlength: 2, maxlength: 24, autocomplete: "nickname", aria: { describedby: "name-rules" } %>
+
+      <p class="profile-picture">
+        <%= member_avatar(@member) %>
+        <%= link_to @member.avatar_version? ? t("ui.change_picture") : t("ui.upload_avatar"), edit_avatar_path %>
+      </p>
+      <fieldset class="avatar-picker">
+        <legend><%= t("ui.classic_avatar") %><%= t("ui.avatar_fallback") if @member.avatar_version? %></legend>
+        <% Member::AVATARS.each do |avatar| %>
+          <label>
+            <%= f.radio_button :avatar, avatar %>
+            <% if current_member.show_avatars? %>
+              <%= pixel avatar %>
+              <span class="sr"><%= avatar.capitalize %></span>
+            <% else %>
+              <%= avatar.capitalize %>
+            <% end %>
+          </label>
+        <% end %>
+      </fieldset>
+
+      <%= f.label :signature, t("ui.public_signature") %>
+      <%= f.text_area :signature, rows: 3, maxlength: 160 %>
+      <div class="signature-preview" hidden>
+        <strong><%= t("profile_panel.preview") %></strong>
+        <p></p>
+      </div>
+
+      <% if @has_archived_signature %>
+        <small id="archived-signature-help"><%= t("archived_signature.profile") %></small>
+        <label>
+          <%= check_box_tag :discard_archived_signature, "1", request.request_parameters["discard_archived_signature"] == "1",
+            aria: { describedby: "archived-signature-help" } %>
+          <%= t("archived_signature.discard") %>
+        </label>
+      <% end %>
+
+      <%= f.label :time_zone, t("ui.post_time_zone") %>
+      <%= f.select :time_zone, member_zone_options(@member.time_zone) %>
+      <% if MemberClock.fixed_minutes(@member.time_zone) %>
+        <small><%= t("reading.fixed_offset") %></small>
+      <% end %>
+
+      <fieldset class="reading-preferences">
+        <legend><%= t("reading.heading") %></legend>
+        <%= f.label :theme, t("reading.theme") %>
+        <%= f.select :theme, theme_choices %>
+        <%= f.label :locale, t("reading.locale") %>
+        <%= f.select :locale, ReadingPreferences::LOCALES.map { |locale| [t("reading.formats.#{locale}"), locale] },
+          {}, aria: { describedby: "date-example" } %>
+        <% example = Time.current %>
+        <small id="date-example" aria-live="polite">
+          <%= t("reading.date_example") %> ·
+          <% ReadingPreferences::LOCALES.each do |locale| %>
+            <span lang="<%= locale %>"><%= l(example, format: :board, locale: locale) %></span>
+          <% end %>
+        </small>
+        <div class="media-choices">
+          <% ReadingPreferences::MEDIA_FIELDS.each do |field| %>
+            <%= f.label field do %>
+              <%= f.check_box field, aria: { describedby: "media-help" } %>
+              <%= t("reading.#{field}") %>
+            <% end %>
+          <% end %>
+        </div>
+        <small id="media-help"><%= t("reading.media_help") %></small>
+        <% if (previous = @earlier_visibility) %>
+          <div id="earlier-visibility">
+            <strong><%= t("earlier_visibility.heading", engine: BoardMove::Guide::PROFILES.fetch(previous.engine)) %></strong>
+            <p><%= t(previous.online ? "earlier_visibility.visible" : "earlier_visibility.hidden") %>
+              <% unless previous.email.nil? %><%= t(previous.email ? "earlier_visibility.allowed" : "earlier_visibility.private") %><% end %></p>
+            <small><%= t("earlier_visibility.note") %> <%= link_to t("earlier_visibility.link"), "#member_show_online" %></small>
+            <label><%= check_box_tag :discard_earlier_visibility, previous.id %> <%= t("earlier_visibility.discard") %></label>
+          </div>
+        <% end %>
+        <%= f.label :show_online do %>
+          <%= f.check_box :show_online, aria: { describedby: "presence-help" } %>
+          <%= t("reading.presence") %>
+        <% end %>
+        <small id="presence-help"><%= t("reading.privacy", minutes: ReadingPreferences::ONLINE_WINDOW.in_minutes.to_i) %></small>
+      </fieldset>
+
+      <fieldset class="reading-preferences">
+        <legend><%= t("ui.messaging_preferences") %></legend>
+        <%= f.label :receive_private_messages do %>
+          <%= f.check_box :receive_private_messages, aria: { describedby: "receive-messages-help" } %>
+          <%= t("ui.receive_private_messages") %>
+        <% end %>
+        <small id="receive-messages-help"><%= t("ui.receive_private_messages_help") %></small>
+      </fieldset>
+
+      <%= f.submit t("ui.save_profile"), class: "button", id: "save-profile" %>
+      <%= link_to t("ui.cancel"), member_path(current_member) %>
+      <p class="unsaved-profile" role="status" hidden>
+        <%= t("profile_panel.unsaved") %>
+      </p>
+    <% end %>
+  </section>
+  <%= render "account" %>
+</div>

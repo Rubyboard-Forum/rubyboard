@@ -1,0 +1,24 @@
+es-ES:
+  extensions:
+    samples:
+      plugins:
+        watch-desk: ["Conversaciones seguidas sin leer", "Abre las publicaciones sin leer de tus suscripciones."]
+        draft-shelf: ["Mis borradores", "Continúa tus borradores de temas y respuestas."]
+        search-book: ["Mis búsquedas guardadas", "Ejecuta tus búsquedas guardadas desde el índice."]
+        last-visit: ["Puntos de lectura", "Vuelve a las posiciones guardadas en conversaciones activas."]
+  personal_plugins:
+    new_topic: Borrador de tema
+    reply: Borrador de respuesta
+    all_forums: Todos los foros accesibles
+    places_note: "Las posiciones incluyen las acciones de marcar foros o todo el sitio como leídos. Los temas se ordenan por actividad reciente."
+    empty:
+      watch_desk: "No hay publicaciones sin leer en tus conversaciones suscritas."
+      draft_shelf: "No hay borradores de trabajo disponibles para continuar aquí."
+      search_book: "No tienes búsquedas guardadas disponibles aquí. Guarda una desde la página de búsqueda."
+      last_visit: "No hay posiciones de lectura guardadas disponibles aquí. Abre una conversación para guardar una posición."
+    links:
+      open_search: Abrir la búsqueda del foro
+      subscriptions: Ver suscripciones
+      drafts: Ver todos los borradores
+      searches: Ver búsquedas guardadas
+      unread: Explorar temas sin leer

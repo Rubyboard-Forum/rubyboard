@@ -1,0 +1,35 @@
+#!/usr/bin/env ruby
+# Production workload on one private, disposable PostgreSQL database.
+abort "Usage: bin/qualify-postgresql POSTGRESQL_URL (use a disposable local rbload_*_test database)" unless ARGV.one?
+url = ARGV.shift
+File.umask(0o077)
+ENV.delete_if { |key, _| key.start_with?("RUBYBOARD_", "SECRET_KEY_BASE") }
+%w[DATABASE_URL PRIMARY_DATABASE_URL RAILS_MASTER_KEY].each { |key| ENV.delete(key) }
+ENV.update("RUBYBOARD_HOST" => "load.example.test", "RAILS_ENV" => "production",
+  "RACK_ENV" => "production", "RUBYBOARD_DATABASE" => "postgresql", "RAILS_MAX_THREADS" => "5")
+
+require_relative "../config/boot"
+require_relative "../ops/board/runtime"
+require_relative "../ops/qualification/postgres_target"
+
+begin
+  target = Qualification::PostgresTarget.new(url)
+  target.check!
+  Dir.chdir(Board::Instance::ROOT)
+  Dir.mktmpdir("rubyboard-pg-load-") do |tmp|
+    site = Board::Instance.new(File.join(tmp, "board"), backend: "postgresql", database_url: url)
+    Board::Runtime.install(site, empty: false, issue_code: false)
+    Board::Runtime.configure(site)
+    require_relative "../config/environment"
+    abort "Unexpected qualification database." unless Rails.env.production? &&
+      Member.connection_db_config.adapter == "postgresql" && Member.connection_db_config.database == target.name &&
+      !ActionMailer::Base.perform_deliveries && Member.none?
+    site.postgres.versions(site.database_identity)
+    require_relative "../ops/qualification/workload"
+    Qualification::Workload.new.run
+  ensure
+    ActiveRecord::Base.connection_pool.disconnect! if defined?(ActiveRecord::Base)
+  end
+rescue ArgumentError, RuntimeError => error
+  abort "Qualification stopped. #{error.message}"
+end

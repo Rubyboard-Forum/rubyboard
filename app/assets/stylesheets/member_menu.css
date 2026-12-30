@@ -1,0 +1,98 @@
+/* A compact two-column version of the board's forum list. */
+.account[open] .down { transform:rotate(180deg) }
+.member-panel {
+  position:absolute; z-index:5; right:0; top:calc(100% + 2px);
+  width:min(24.5rem, calc(100vw - 1.5rem)); max-height:72vh;
+  font-size:1rem; color:var(--navy); background:var(--surface);
+  border:1px solid #264f7f; border-radius:5px;
+  overflow:auto; overscroll-behavior:contain; box-shadow:0 4px 10px #0e29524d
+}
+.member-panel a, .member-panel button {
+  display:flex; align-items:center; gap:.58rem; color:var(--link);
+  text-align:left; text-decoration:none; line-height:1.25; min-width:0;
+  padding:.42rem .75rem; min-height:2.35rem
+}
+.member-panel .member-heading, .member-bottom {
+  display:flex; align-items:center; justify-content:space-between; gap:.55rem
+}
+.member-heading {
+  background:linear-gradient(90deg,#10305ef7,#1a497dbd 55%,#14386750),url("mountains.png") 74% center / cover;
+  border-bottom:1px solid #15396b; box-shadow:inset 0 1px #ffffff57;
+  padding:.52rem .7rem
+}
+.member-heading a.member-identity {
+  color:white; padding:0; text-shadow:0 1px 2px #122541; gap:.65rem; flex:1
+}
+.member-identity > span:last-child { min-width:0 }
+.member-identity strong { display:block; font-size:1.16rem; overflow-wrap:anywhere }
+.member-identity small { display:block; color:#e7f2ff; font-size:.88rem; margin-top:.08rem }
+.member-panel .member-identity .pixel {
+  width:3.1rem; flex:none; background-color:#f0f7ff; border:1px solid white;
+  box-shadow:0 0 0 1px #17385a; border-radius:3px
+}
+.member-heading .member-shortcut {
+  color:#112f57; background:linear-gradient(#fff,#eaf4ff 53%,#d1e4fa 54%,#e0ecfc);
+  border:1px solid #1b385c; box-shadow:inset 0 0 0 1px #fff9;
+  border-radius:3px; min-height:2rem; padding:.32rem .56rem; gap:.4rem;
+  font-size:.92rem; font-weight:bold; flex:none
+}
+.member-links {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:.22rem 0;
+  background:linear-gradient(90deg,transparent calc(50% - .5px),var(--line) calc(50% - .5px),var(--line) calc(50% + .5px),transparent calc(50% + .5px))
+}
+.member-links a:only-child, .member-links a:last-child:nth-child(odd) { grid-column:1/-1; background:var(--surface) }
+.member-section, .member-bottom, .member-panel .admin-shortcut {
+  background:linear-gradient(var(--surface),var(--tint)); color:var(--navy);
+  font-weight:bold; font-size:.93rem; padding:.26rem .72rem;
+  border-block:1px solid var(--line)
+}
+.member-panel .admin-shortcut { justify-content:space-between; min-height:2.1rem }
+.admin-shortcut span:last-child { display:flex; align-items:center; gap:.4rem; color:var(--link); font-weight:normal }
+.admin-shortcut:is(:hover,:focus-visible) span:last-child { text-decoration:underline }
+.member-bottom { padding:0 0 0 .75rem; border-bottom:none; color:var(--quiet); font-weight:normal }
+.member-bottom small { font-size:.9rem }
+.member-bottom button { color:var(--danger); font-weight:bold }
+.member-panel .member-links a:is(:hover,:focus-visible,[aria-current]), .member-bottom button:is(:hover,:focus-visible) {
+  background:var(--tint); color:var(--navy); box-shadow:inset 3px 0 var(--link)
+}
+.member-panel .member-heading a.member-identity:is(:hover,:focus-visible) { color:white; outline-color:white }
+.member-identity:is(:hover,:focus-visible) small { text-decoration:underline }
+.member-panel .member-heading .member-shortcut:is(:hover,:focus-visible) { background:#fff4ce; color:#5f350b; outline-color:#773800 }
+.menu-count { font-size:.91em; color:var(--danger); margin-left:-.18rem; white-space:nowrap }
+.menu-icon {
+  display:inline-block; flex:none; width:16px; height:16px;
+  background:url("member-menu.svg") no-repeat
+}
+.menu-icon.bell { background-position:-16px 0 }
+.menu-icon.bookmark { background-position:-32px 0 }
+.menu-icon.draft { background-position:-48px 0 }
+.menu-icon.flag { background-position:-64px 0 }
+.menu-icon.papers { background-position:-80px 0 }
+.menu-icon.queue { background-position:-96px 0 }
+.menu-icon.checklist { background-position:-112px 0 }
+.menu-icon.ledger { background-position:-128px 0 }
+.menu-icon.register { background-position:-144px 0 }
+.menu-icon.ticket { background-position:-160px 0 }
+.menu-icon.exit { background-position:-176px 0 }
+.menu-icon.pencil { background-image:url("post-tools.svg") }
+.menu-icon.stop { background:url("post-tools.svg") -32px 0 no-repeat }
+img.menu-icon { background:none }
+.menu-icon.folder { background:url("pixels.png") 50% 0 / 300% no-repeat }
+[data-theme=midnight] .member-panel { border-color:var(--edge) }
+[data-skin=bevel] .member-panel { border:2px solid; border-color:white #333 #333 white; border-radius:0 }
+[data-skin=bevel] .member-heading { background:var(--bar) }
+[data-skin=bevel] .member-heading .member-shortcut { background:#c0c0c0; color:#111; border:2px solid; border-color:#fff #444 #444 white; border-radius:0 }
+@media (max-width:730px) {
+  .account summary { outline-offset:-1px }
+  .member-panel { max-height:clamp(8rem, 100dvh - 19vw - 4.25rem, 40rem); font-size:.95rem }
+  .member-panel .admin-shortcut { min-height:2.6rem }
+  .member-panel .member-links a, .member-panel .member-bottom button { min-height:2.9rem; padding-inline:.62rem; gap:.48rem }
+}
+@media (max-width:360px) {
+  .member-panel { font-size:.92rem }
+  .member-panel .member-links a { padding-inline:.48rem; gap:.4rem }
+}
+@media (max-width:285px) {
+  .member-links { grid-template-columns:1fr; background:none }
+  .member-heading { flex-wrap:wrap }
+}

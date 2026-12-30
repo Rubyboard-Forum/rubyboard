@@ -1,0 +1,19 @@
+<div class="pad">
+  <strong><%= t("archive_accounts.on_hold") %></strong>
+  <ul>
+    <% holds.each do |reason| %>
+      <li><%= t("archive_accounts.holds.#{reason}") %></li>
+    <% end %>
+  </ul>
+  <% if (holds & %i[outside_groups group_grants]).any? %>
+    <p><%= t("archive_accounts.current_groups") %> <%= safe_join(member.groups.sort_by(&:name).map { |group| link_to(group.name, edit_admin_group_path(group)) }, " · ") %></p>
+    <p><%= link_to t("archive_accounts.review_groups"), admin_groups_path %> ·
+      <%= link_to t("archive_accounts.review_permissions"), admin_permissions_path %></p>
+  <% end %>
+  <% if (holds & %i[dated_restriction sanction_history]).any? %>
+    <p><%= link_to t("archive_accounts.review_restrictions"), admin_sanctions_path %></p>
+  <% end %>
+  <% if holds.include?(:forum_ban_history) %>
+    <p><%= link_to t("archive_accounts.review_forum_bans"), forum_bans_path %></p>
+  <% end %>
+</div>

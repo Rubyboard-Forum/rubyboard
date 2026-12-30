@@ -1,0 +1,8 @@
+es-ES:
+  imported_mail:
+    discard_draft: "Descartar este borrador sin enviar"
+    discard_draft_help: "El texto y los destinatarios guardados se eliminarán definitivamente de tus borradores importados y de futuras descargas personales y traslados. No se enviará ningún mensaje."
+    discard_draft_confirm: "Quiero descartar este borrador guardado."
+    discard_draft_button: "Eliminar borrador"
+    discard_draft_error: "Confirma que quieres eliminar este borrador."
+    draft_discarded: "Borrador sin enviar eliminado."

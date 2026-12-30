@@ -1,0 +1,60 @@
+<% content_for :title, "Imported files" %>
+<%= render layout: "administration/shell" do %>
+  <h1>Imported files</h1>
+  <section class="panel usage-panel">
+    <h2 class="bar">Review attachments</h2>
+    <p>Every imported file starts on hold. Scan the download in isolation and check the post’s audience before you release it. Files download as <code>.bin</code> and keep their display names on the post. Known active and executable files must stay on hold.</p>
+    <p><%= link_to "On hold (#{@held_count})", admin_attachments_path, aria: { current: ("page" unless @released || @hidden) } %> ·
+      <%= link_to "Released (#{@released_count})", admin_attachments_path(filter: "released"), aria: { current: ("page" if @released) } %> ·
+      <%= link_to "On deleted posts (#{@hidden_count})", admin_attachments_path(filter: "hidden"), aria: { current: ("page" if @hidden) } %> ·
+      <%= link_to "Back to import & export", admin_transfer_path %></p>
+  </section>
+  <section class="panel">
+    <h2 class="bar"><%= @hidden ? "Files on deleted posts" : (@released ? "Released files" : "Files on hold") %></h2>
+    <% if @attachments.empty? %>
+      <p class="pad"><%= @hidden ? "No files on deleted posts." : (@released ? "No files released." : "No files waiting for review.") %></p>
+    <% end %>
+    <% @attachments.each do |file| %>
+      <% post = @posts[file.post_id] %>
+      <% next unless post %>
+      <article class="row pad attachment-review">
+        <h3><%= icon(:posts) %> <bdi><%= file.name %></bdi> · <%= number_to_human_size(file.byte_size) %></h3>
+        <p><%= post.topic.forum.name %> · <%= post.removed? ? post.topic.title : link_to(post.topic.title, post_path(post)) %> · Post #<%= post.id %></p>
+        <% if post.removed? %>
+          <p><strong>Post deleted. Downloads are unavailable to readers.</strong> · <%= file.released_at? ? "Previously released" : "On hold" %></p>
+        <% else %>
+          <p><strong><%= @guests.allowed?(post.topic.forum_id, :read) ? "Guests can read this post" : "Hidden from guests" %></strong> · <%= link_to "Check permissions", edit_admin_permission_path(post.topic.forum_id) %> · <%= link_to "Preview access", admin_preview_path %></p>
+        <% end %>
+        <p>File #<%= file.id %> · SHA-256 · <code><%= file.sha256 %></code></p>
+        <%= button_to "Download for inspection", inspect_file_admin_attachment_path(file), class: "button secondary" %>
+        <% if file.released_at? || !post.removed? %>
+          <%= form_with url: admin_attachment_path(file), method: :patch do |form| %>
+            <%= form.hidden_field :review, value: file.review_token(entry: post, policy: @policy), id: nil %>
+            <%= form.hidden_field :page, value: @page, id: nil %>
+            <%= form.hidden_field :filter, value: params[:filter], id: nil %>
+            <% unless file.released_at? %>
+              <label><%= form.check_box :verified, required: true, id: nil %> I checked this file and everyone who can read the post may download it.</label>
+            <% end %>
+            <%= form.button file.released_at? ? "Return to hold" : "Release file", name: "decision", value: file.released_at? ? "hold" : "release", class: "button" %>
+          <% end %>
+        <% end %>
+        <% unless file.released_at? %>
+          <details class="discard-held-file">
+            <summary>Discard held file</summary>
+            <%= form_with url: admin_attachment_path(file), method: :delete, namespace: "discard_#{file.id}", class: "editor" do |form| %>
+              <p>Permanently remove this file from the board. The post and other files remain. Existing backups and downloads may still contain copies.</p>
+              <%= form.hidden_field :discard_review, value: file.discard_token(entry: post, policy: @policy), id: nil %>
+              <%= form.hidden_field :page, value: @page, id: nil %>
+              <%= form.hidden_field :filter, value: params[:filter], id: nil %>
+              <%= form.label :reason, "Private moderation reason" %>
+              <%= form.text_area :reason, rows: 3, required: true, maxlength: PostAttachment::DISCARD_REASON_LIMIT %>
+              <label><%= form.check_box :confirmed, required: true, id: nil %> Permanently discard this held file.</label>
+              <%= form.submit "Discard file", class: "button" %>
+            <% end %>
+          </details>
+        <% end %>
+      </article>
+    <% end %>
+    <%= render "shared/pages", page: @page, pages: @pages, jump_path: admin_attachments_path, filters: (@hidden ? { filter: "hidden" } : (@released ? { filter: "released" } : {})) %>
+  </section>
+<% end %>

@@ -1,0 +1,15 @@
+{
+  "api": 2,
+  "slug": "draft-shelf",
+  "name": "My draft shelf",
+  "kind": "plugin",
+  "version": "1.0.0",
+  "options": {
+    "component": "draft_shelf",
+    "hook": "before_forums",
+    "heading": "My draft shelf",
+    "text": "",
+    "audience": "members",
+    "lines": 5
+  }
+}

@@ -1,0 +1,27 @@
+<% content_for :title, t("photos.manage") %>
+<section class="panel photo-edit">
+  <h1 class="bar"><%= t("photos.manage") %></h1>
+  <div class="pad">
+    <strong><%= link_to @post.topic.title, post_path(@post) %></strong>
+    <% if current_member.show_images? %>
+      <%= image_tag post_image_path(@post, @image), alt: @image.alt_text %>
+    <% else %>
+      <p><%= link_to @image.alt_text, post_image_path(@post, @image) %></p>
+    <% end %>
+    <% if @conflict %>
+      <p class="alert" role="alert"><%= t("photos.changed", current: @image.alt_text) %></p>
+    <% end %>
+  </div>
+  <%= form_with url: post_image_path(@post, @image), method: :patch, class: "editor" do |f| %>
+    <%= f.hidden_field :version, value: @image.description_version %>
+    <% @return_options.each do |key, value| %><%= hidden_field_tag key, value, id: nil %><% end %>
+    <%= f.label :alt_text, t("ui.photo_alt") %>
+    <%= f.text_field :alt_text, value: @description, required: true, maxlength: PostImage::ALT_LIMIT, aria: { describedby: "description-help" } %>
+    <small id="description-help"><%= t("photos.description_help", limit: PostImage::ALT_LIMIT) %></small>
+    <%= f.submit t("photos.save"), class: "button" %>
+    <%= link_to t("ui.cancel"), @return_path %>
+  <% end %>
+  <div class="pad">
+    <%= render "post_images/removal", post: @post, photo: @image, options: @return_options %>
+  </div>
+</section>

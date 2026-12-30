@@ -1,0 +1,20 @@
+es-ES:
+  photos:
+    title: Mis fotos
+    explanation: Solo se muestran las fotos de tus mensajes que aún puedes leer. Las fotos de mensajes ocultos siguen ocupando espacio. Puedes cambiar o quitar una foto mientras puedas editar el mensaje.
+    sort: Ordenar por
+    newest: Más recientes
+    largest: Mayor tamaño
+    none: No hay fotos que mostrar. Elige «Añadir una foto» al escribir un tema o una respuesta.
+    manage: Gestionar foto
+    edit: Editar descripción
+    description_help: "Describe lo que se perdería quien no pudiera ver la foto. Usa una sola línea de hasta %{limit} caracteres."
+    save: Guardar descripción
+    updated: Descripción guardada.
+    changed: "La descripción ha cambiado. Revisa tu versión antes de guardarla. Descripción actual — %{current}"
+    changed_remove: La foto ha cambiado. Revísala antes de eliminarla.
+    confirm: "¿Quitar «%{description}» de este mensaje de forma permanente? Esta acción no se puede deshacer."
+    delete: Sí, eliminar foto
+    added: Foto añadida.
+    removed: Foto eliminada.
+    invalid: Escribe una descripción de entre 1 y 250 caracteres en una sola línea.

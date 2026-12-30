@@ -1,0 +1,46 @@
+en:
+  imported_mail:
+    important: "Marked important"
+    last_replied: "Replied"
+    last_forwarded: "Forwarded"
+    title: Imported mail
+    drafts: Imported drafts
+    unsent: Unsent messages
+    empty_drafts: No imported drafts.
+    draft_expires: "Only you can see this draft. Available until %{date}."
+    copy_draft: Copy text to a new message
+    choose_recipient: "Only the text was copied. Choose a recipient before sending."
+    original: View original draft
+    draft_long: "This draft exceeds the %{limit} character limit. Copy the part you want to send."
+    file_safety: "Scan attachments before opening them. Reporting a message shares the text only."
+    file_unavailable: "An attachment could not be read. Contact the board owner."
+    earlier_version: Previous version from the old board
+    all: All
+    inbox: Inbox
+    folder: Folder
+    all_folders: All folders
+    cleanup_pending: You can remove this folder after the next mail cleanup clears its expired messages.
+    remove_folder: Remove empty folder
+    remove_note: This will permanently remove the empty folder from your mailbox and future downloads.
+    delete_folder: Delete folder
+    folder_removed: Empty folder removed.
+    group: "Group · %{name}"
+    via_group: Delivered through a group on the old board.
+    replied: The old board marked this as answered or forwarded.
+    forwarded: You forwarded this message on the old board.
+    forwarded_message: This message was forwarded to you on the old board.
+    back: All imported mail
+    no_direct: No direct conversations yet.
+    received: Received
+    sent: Sent
+    unread: Unread
+    empty: No messages in this folder.
+    ignored: Message from an ignored conversation
+    no_subject: (No subject)
+    from: "From %{name}"
+    to: To
+    unknown_recipient: Recipient not recorded
+    blind: Bcc
+    write_to_sender: Write to sender
+    review: "Anyone addressed on the original message is excluded from reviewing it. Your report may expire without review. If you need help now, use the independent contact if available."
+    explanation: "Filed mail, group messages and copies kept by only one person appear here. Ordinary conversations are in Messages."

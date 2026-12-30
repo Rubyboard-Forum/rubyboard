@@ -1,0 +1,24 @@
+<% content_for :title, t("forum_rules.title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("forum_rules.title") %></h1>
+  <section class="panel">
+    <h2 class="bar"><%= @source || t("forum_rules.manage") %></h2>
+    <p class="pad"><%= t("forum_rules.review_help") %></p>
+    <p class="pad"><%= link_to t("forum_rules.choose_forum"), administration_path %>
+      <% if @source %> · <%= link_to t("forum_rules.all_rules"), admin_forum_rules_path %><% end %>
+    </p>
+    <% if @items.empty? %><p class="pad"><%= t("forum_rules.none") %></p><% end %>
+    <% @items.each do |rule| %>
+      <div class="row rank-row pad">
+        <%= icon :posts %>
+        <div>
+          <strong><%= link_to(rule.forum&.name || rule.label.presence || "##{rule.origin_id}", edit_admin_forum_rule_path(rule)) %></strong><br>
+          <%= t("forum_rules.status.#{rule.public? ? 'published' : rule.pending? ? 'pending' : 'private'}") %>
+          <% if rule.source %> · <%= rule.source %> · <%= rule.engine %><% end %>
+          <% unless rule.editable? %> · <%= t("forum_rules.scopes.#{rule.scope}") %><% end %>
+        </div>
+      </div>
+    <% end %>
+    <%= render "shared/pages", page: @page, pages: @pages, jump_path: admin_forum_rules_path, filters: { source: @source }.compact %>
+  </section>
+<% end %>

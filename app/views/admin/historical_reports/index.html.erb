@@ -1,0 +1,42 @@
+<% content_for :title, t("historical_reports.title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("historical_reports.title") %></h1>
+  <section class="panel usage-panel">
+    <h2 class="bar"><%= @source %></h2>
+    <p><%= link_to t("historical_reports.back"), admin_imported_histories_path(@source, kind: "report") %> · <%= link_to t("moderation_queue.title"), moderation_reports_path %></p>
+    <p><%= t("historical_reports.explanation") %></p>
+    <p><%= t("historical_reports.offline") %> <code>bin/forum-move review-history</code>.</p>
+  </section>
+  <section class="panel">
+    <h2 class="bar"><%= t("historical_reports.selection") %></h2>
+    <% if @entries.empty? %>
+      <p class="pad"><%= t("historical_reports.none") %></p>
+    <% else %>
+      <%= form_with url: admin_preview_historical_reports_path(@source), method: :post do |f| %>
+        <%= hidden_field_tag :page, @page, id: nil %>
+        <% @entries.each do |entry| %>
+          <article class="row pad">
+            <% if entry.ready? %>
+              <label>
+                <%= check_box_tag "records[]", entry.history.id, false, id: "historical_report_#{entry.history.id}" %>
+                <strong><%= t("historical_reports.record", id: entry.history.id) %></strong> · <%= t("historical_reports.status.ready") %>
+              </label>
+            <% else %>
+              <strong><%= t("historical_reports.record", id: entry.history.id) %></strong> · <%= t("historical_reports.status.#{entry.status}") %>
+            <% end %>
+            <p><%= entry.history.engine %> · <code><%= entry.history.original_table %></code> #<%= entry.history.original_id %>
+              <% if entry.history.occurred_at %> · <%= time_tag entry.history.occurred_at, l(entry.history.occurred_at, format: :board) %><% end %></p>
+            <% if entry.ready? %>
+              <p><%= link_to entry.post.topic.title, post_path(entry.post) %> · <%= entry.post.topic.forum.name %></p>
+              <p><%= t("historical_reports.people", reporter: entry.reporter.name, author: entry.author.name) %></p>
+            <% end %>
+          </article>
+        <% end %>
+        <% if @entries.any?(&:ready?) %>
+          <div class="pad"><%= f.submit t("historical_reports.preview"), class: "button" %></div>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= render "shared/pages", page: @page, pages: @pages, jump_path: admin_historical_reports_path(@source) %>
+  </section>
+<% end %>

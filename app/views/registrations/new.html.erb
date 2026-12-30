@@ -1,0 +1,66 @@
+<% content_for :title, t("account_flow.registration.title") %>
+<section class="panel account-panel">
+  <h1 class="bar"><%= icon :register %><%= t("account_flow.registration.title") %></h1>
+  <%= render "shared/account_language", path: new_registration_path(token: (@invitation ? params[:token] : nil)) %>
+  <% mode = Member.registration_mode %>
+  <% if board_config.read_only? %>
+    <p class="pad"><%= t("spam_members.registration_paused") %></p>
+  <% elsif mode != "closed" && RegistrationCount.full? %>
+    <p class="pad"><%= t("spam_members.registration_daily_limit") %>
+      <% if @invitation %><%= t("spam_members.registration_reopen_link") %><% end %>
+    </p>
+  <% elsif @invitation || RegistrationSetting::EMAIL_LESS.include?(mode) %>
+    <% if @invitation %>
+      <p class="pad"><%= t("account_flow.registration.invitation_html", email: tag.strong(@invitation.email)) %></p>
+    <% else %>
+      <p class="pad"><strong><%= t("account_flow.registration.no_email") %></strong>
+        <%= t(mode == "approval" ? "account_flow.registration.approval" : "account_flow.registration.immediate") %>
+        <%= t("account_flow.registration.recovery_help") %></p>
+    <% end %>
+    <%= form_with url: registration_path, class: "editor account-form" do |f| %>
+      <%= f.hidden_field :token, value: params[:token] if @invitation %>
+      <%= render "registrations/spam_field", f: f %>
+      <%= render "shared/account_field", form: f, name: :name, label: t("ui.member_name"),
+        hint: t("account_flow.registration.name_hint"), hint_id: "name-hint",
+        options: { value: @name, autocomplete: "username", autocapitalize: "none", spellcheck: false,
+          required: true, minlength: 2, maxlength: 24 } %>
+      <% if !@invitation && (question = RegistrationSetting.question_for(mode)) %>
+        <% revision = RegistrationAnswer.revision_for(question) %>
+        <% submitted = request.request_parameters %>
+        <% previous = submitted["application_answer"] if submitted["question_revision"] == revision %>
+        <%= f.hidden_field :question_revision, value: revision %>
+        <%= render "shared/account_field", form: f, name: :application_answer, label: question,
+          type: :text_area, hint: t("signup_review.answer_hint", max: RegistrationAnswer::MAX_LENGTH), hint_id: "answer-hint",
+          options: { value: (previous if previous.is_a?(String)), rows: 3, required: true,
+            maxlength: RegistrationAnswer::MAX_LENGTH, autocomplete: "off" } %>
+      <% end %>
+      <%= render "passwords/fields", f: f %>
+      <div class="account-row">
+        <div class="account-label"><%= t("ui.recovery_codes") %></div>
+        <div class="account-control">
+          <label class="account-check"><%= f.check_box :save_recovery_codes, aria: { describedby: "recovery-hint" },
+            checked: params.fetch(:save_recovery_codes, "1") == "1" %> <%= t("account_flow.registration.create_codes") %></label>
+          <p class="account-hint" id="recovery-hint"><%= t("account_flow.registration.save_codes") %></p>
+        </div>
+      </div>
+      <div class="account-actions"><%= f.submit (mode == "approval" ? t("account_flow.registration.request") : t("account_flow.registration.title")), class: "button" %></div>
+    <% end %>
+  <% elsif mode == "open" %>
+    <% if Rails.env.development? %>
+      <p class="pad"><%= t("account_flow.registration.local_email_html", example: tag.b("river@example.test")) %></p>
+    <% else %>
+      <p class="pad"><%= t("account_flow.registration.send_email") %></p>
+    <% end %>
+    <%= form_with url: verification_path, class: "editor account-form" do |f| %>
+      <%= render "registrations/spam_field", f: f %>
+      <%= render "shared/account_field", form: f, name: :email, label: t("account_flow.verification.email"),
+        type: :email_field, options: { autocomplete: "email", required: true, maxlength: 254 } %>
+      <div class="account-actions"><%= f.submit t("account_flow.registration.send_link"), class: "button" %></div>
+    <% end %>
+  <% elsif mode == "invite" %>
+    <p class="pad"><%= t("account_flow.registration.invite_only") %></p>
+  <% else %>
+    <p class="pad"><%= t("account_flow.registration.closed") %></p>
+  <% end %>
+  <p class="pad account-footer"><%= t("account_flow.registration.already_html", signin: link_to(t("ui.signed_in"), new_session_path)) %></p>
+</section>

@@ -1,0 +1,53 @@
+<% content_for :title, t("access_comparison.title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("access_comparison.title") %></h1>
+  <section class="panel">
+    <h2 class="bar"><%= @source %></h2>
+    <div class="permission-why"><%= link_to t("access_comparison.back"), admin_import_audit_path(@source) %></div>
+    <% if @unavailable %>
+      <p class="pad" role="alert"><%= t("access_comparison.incomplete") %></p>
+    <% else %>
+      <% engine = BoardMove::Guide::PROFILES.fetch(@comparison.engine) %>
+      <% target = admin_import_access_comparison_path(@source) %>
+      <%= form_with url: target, method: :get, class: "editor" do |f| %>
+        <div class="acp-inline">
+          <div>
+            <%= f.label :reader, t("access_comparison.reader") %>
+            <%= f.text_field :reader, value: @reader_query, maxlength: 24, autocomplete: "off", aria: { describedby: "reader-help" } %>
+          </div>
+          <%= f.button t("access_comparison.compare"), name: nil, class: "button" %>
+        </div>
+        <p id="reader-help" class="acp-note"><%= t("access_comparison.hint") %>
+          <%= link_to t("admin_permissions.audiences.guests"), target %> ·
+          <%= link_to t("access_comparison.accounts"), admin_archive_identities_path %></p>
+        <% if @unknown_reader %>
+          <p role="alert"><%= t("access_comparison.unknown_reader") %></p>
+        <% else %>
+          <p><strong><%= @reader.guest? ? t("admin_permissions.audiences.guests") : "#{@reader.member.name} · ##{@reader.original_id}" %></strong> ·
+            <%= t("access_comparison.caption", engine: engine) %></p>
+          <% if @reader.disabled? %><p role="status"><%= t("access_comparison.disabled") %></p><% end %>
+          <% if @reader.access.owner? %><p role="status"><%= t("access_comparison.owner") %></p><% end %>
+          <p class="acp-note"><%= t("access_comparison.limit") %></p>
+          <details class="permission-scope">
+            <summary><%= t("access_comparison.meanings") %></summary>
+            <p><%= t("access_comparison.scope.#{@comparison.family}") %></p>
+            <p><%= t("access_comparison.legend") %></p>
+          </details>
+          <div role="navigation" class="permission-filters" aria-label="<%= t("access_comparison.filters") %>">
+            <% { "all" => @total, "review" => @review, "wider" => @wider }.each do |filter, count| %>
+              <%= link_to t("access_comparison.filter.#{filter}", total: count),
+                admin_import_access_comparison_path(@source, reader: @reader_query.presence, filter: filter),
+                aria: { current: filter == @filter ? "page" : nil } %>
+            <% end %>
+          </div>
+        <% end %>
+      <% end %>
+    <% end %>
+  </section>
+  <% if @entries %>
+    <% if @entries.empty? %><p role="status" class="pad"><%= t("access_comparison.empty") %></p><% end %>
+    <%= render partial: "forum", collection: @entries, as: :entry %>
+    <%= render "shared/pages", page: @page, pages: @pages, jump_path: target,
+      filters: { reader: @reader_query.presence, filter: @filter }.compact %>
+  <% end %>
+<% end %>

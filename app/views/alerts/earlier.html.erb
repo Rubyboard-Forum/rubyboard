@@ -1,0 +1,28 @@
+<% content_for :title, t("earlier_alerts.title") %>
+<div class="heading">
+  <h1><%= t("earlier_alerts.title") %></h1>
+  <div class="topic-following"><%= link_to t("ui.all_alerts"), alerts_path %></div>
+</div>
+<section class="panel">
+  <h2 class="bar"><%= t("earlier_alerts.heading") %></h2>
+  <p class="pad"><%= t("earlier_alerts.intro") %></p>
+  <% @earlier_alerts.each do |entry| %>
+    <div class="row subject board-alert">
+      <%= pixel("read") %>
+      <div>
+        <strong><%= t("earlier_alerts.kind.#{entry.category}") %></strong>
+        · <%= t(entry.read ? "earlier_alerts.read" : "earlier_alerts.unread") %>
+        <div>
+          <%= entry.engine %> ·
+          <% if entry.occurred_at %>
+            <% local = entry.occurred_at.in_time_zone %>
+            <%= time_tag local, l(local, format: :board), title: Time.zone.name %>
+          <% else %>
+            <%= t("earlier_alerts.undated") %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</section>
+<%= render "shared/pages", page: @page, pages: @pages, jump_path: earlier_alerts_path, filters: {} %>

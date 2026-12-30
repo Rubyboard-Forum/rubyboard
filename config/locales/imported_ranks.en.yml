@@ -1,0 +1,36 @@
+en:
+  imported_ranks:
+    title: "Review imported ranks"
+    audit: "Back to import review"
+    board: "Board ranks"
+    back: "Back to imported ranks"
+    review: "Open a rank to review it. Each rank needs your approval before it appears on the board."
+    limits: "Ranks grant no permissions. The old star counts and image names are for reference only."
+    outside_limits: "This rank stays in the archive. Board ranks allow up to 32 characters in the name and a threshold of up to %{maximum} posts."
+    edit: "Edit active rank “%{name}”"
+    special: "Special rank"
+    automatic:
+      one: "Automatic · Minimum 1 post"
+      other: "Automatic · Minimum %{count} posts"
+    stars:
+      one: "1 star"
+      other: "%{count} stars"
+    image: "Image"
+    current:
+      one: "1 current holder"
+      other: "%{count} current holders"
+    pending:
+      one: "1 linked imported member"
+      other: "%{count} linked imported members"
+    confirmation: "Confirm adoption"
+    special_effect: "A special rank replaces the automatic title. If a listed member already holds a special rank, resolve that conflict before adopting this one."
+    automatic_effect: "This threshold applies across the whole board. Each reader sees the highest rank earned from posts they can read. Special ranks take priority."
+    confirm_board: "Add “%{name}” as an automatic rank for the whole board."
+    confirm_empty: "Create “%{name}” without assigning it to anyone."
+    confirm_members:
+      one: "Create “%{name}” and assign it to the listed member."
+      other: "Create “%{name}” and assign it to all %{count} listed members across all pages."
+    adopt: "Adopt rank"
+    adopted: "Rank adopted."
+    unconfirmed: "Tick the box to confirm this rank before adopting it."
+    conflict: "Review this rank again. The rank or its membership changed, or it conflicts with an existing rank."

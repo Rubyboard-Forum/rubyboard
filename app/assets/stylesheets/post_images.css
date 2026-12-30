@@ -1,0 +1,68 @@
+.post-photos { display:flex; flex-wrap:wrap; gap:.75rem; margin:.8rem 0 }
+.post-photos figure { margin:0; max-width:100%; min-width:0; overflow-wrap:anywhere }
+.post-attachments { list-style:none; background:var(--tint); padding:.55rem .8rem; border:1px solid var(--line); margin:.8rem 0; font-size:.94rem }
+.post-attachments li, .attachment-review { overflow-wrap:anywhere }
+.post-attachments li + li { margin-top:.4rem }
+.attachment-review h3 { font-size:1.04rem; margin:.1rem 0 .4rem }
+.attachment-review p { margin:.3rem 0 }
+.attachment-review form { margin-top:.75rem }
+.attachment-review label { display:block; margin-bottom:.55rem }
+.attachment-review code { font-size:.9em }
+.attachment-review .discard-held-file { margin-top:.75rem }
+.discard-held-file summary { color:var(--danger); cursor:pointer; text-decoration:underline; width:fit-content; max-width:100% }
+.discard-held-file summary::before { content:"+ "; font-weight:bold }
+.discard-held-file[open] summary::before { content:"− " }
+.discard-held-file .editor { background:var(--tint); border:1px solid var(--line); padding:.75rem; min-width:0 }
+.discard-held-file textarea { width:100%; min-width:0 }
+.attachment-review .button { max-width:100%; white-space:normal }
+.post-photos img {
+  display:block; max-width:100%; max-height:24rem; width:auto; height:auto;
+  padding:3px; border:1px solid var(--line); background:white; border-radius:3px;
+}
+.post-photos a:hover img { border-color:var(--link) }
+.body .inline-photo { display:block; margin:.8rem 0; max-width:100%; }
+.body .inline-photo img { display:block; max-width:100%; max-height:24rem; width:auto; height:auto; }
+.inline-photo-options { font-size:.9em; margin:.75rem 0 }
+.inline-photo-options ul { padding-left:1.2rem }
+.inline-photo-options code { white-space:nowrap }
+.post-photos .button_to { margin:.25rem 0 0; font-size:.9em }
+.post-photo-add { margin:.8em 0; max-width:35rem }
+.post-photo-add summary { color:var(--link); width:fit-content; font-size:.95em }
+.post-photo-add summary::before { content:"+ "; font-weight:bold }
+.post-photo-add[open] summary::before { content:"− " }
+.post-photo-add summary:hover { text-decoration:underline }
+.post-photo-add .editor { background:var(--tint); margin-top:.4rem; border:1px solid var(--line); border-radius:3px }
+.post-photo-add input[type=file] { display:block; max-width:100%; margin:.5em 0 1em }
+.post-photo-add small { display:block; margin-top:.6em }
+@media (max-width:640px) {
+  .post-photo-add input { font-size:16px }
+}
+.compose-photo .pad { margin-top:.4rem; border:1px solid var(--line); background:var(--tint) }
+.compose-photo canvas { max-width:100%; height:auto; margin-bottom:.75rem; border:1px solid var(--line) }
+
+.photo-download { display:block; font-size:.9em; color:var(--quiet); margin:.3em 0; overflow-wrap:anywhere }
+
+.photo-library .usage-meter { margin-bottom:.8rem; border:1px solid var(--line) }
+.photo-links, .photo-order { display:flex; flex-wrap:wrap; align-items:center; gap:.2rem 1rem; font-size:.95rem }
+.photo-links a, .photo-order a, .photo-remove summary { display:inline-flex; min-height:26px; align-items:center }
+.photo-order { padding:.35rem 1rem; border-block:1px solid var(--line); background:var(--tint) }
+.photo-order a[aria-current] { color:inherit; font-weight:bold; text-decoration:none }
+.photo-item { display:flex; gap:1.2rem; padding:.85rem 1rem; align-items:center; overflow-wrap:anywhere }
+.photo-item h2 { font-size:1.08rem; margin:0 }
+.photo-item p { margin:.25em 0; line-height:1.5 }
+.photo-item h2 + p { color:var(--quiet); font-size:.95em }
+.photo-thumb { flex:none; width:8rem }
+.photo-thumb img { display:block; max-width:100%; max-height:7rem; margin:auto; padding:2px; border:1px solid var(--line); background:white }
+.photo-edit { max-width:46rem; margin-inline:auto }
+.photo-edit img { display:block; margin-top:.8rem; max-width:100%; max-height:24rem }
+.photo-edit small { display:block; margin-bottom:1em }
+.photo-remove { max-width:36rem; overflow-wrap:anywhere }
+.photo-remove summary { color:var(--danger); cursor:pointer; text-decoration:underline }
+.photo-remove[open] { background:var(--tint); border:1px solid var(--line); padding:.5rem }
+.photo-remove p { margin:.3em 0 .55em }
+@media (max-width:40rem) {
+  .photo-item { flex-direction:column; gap:.6rem; align-items:start }
+  .photo-thumb { width:auto; max-width:100% }
+  .photo-links a, .photo-order a, .photo-remove summary { min-height:34px }
+  .photo-edit input[type=text] { font-size:16px }
+}

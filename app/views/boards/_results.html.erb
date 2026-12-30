@@ -1,0 +1,20 @@
+<section class="panel">
+  <h2 class="bar"><%= title %></h2>
+  <% collapsed_ids = MemberIgnore.collapsed_post_ids(current_member, @posts.to_a) %>
+  <% @posts.each do |post| %>
+    <div class="row pad">
+      <strong><%= link_to post.topic.title, post_path(post) %></strong>
+      <%= t("ui.by_author") %> <%= author_link(post.member) %> · <%= stamp post %> ·
+      <%= link_to post.topic.forum.name, post.topic.forum %>
+      <% if collapsed_ids.include?(post.id) %>
+        <div><%= t("reading_discovery.collapsed_result") %>
+          <%= link_to t("ui.show_once"), post_path(post, show_post: post.id) %>
+        </div>
+      <% else %>
+        <%= post_subject(post, post.topic) %>
+        <div><%= search_excerpt(post, @query) %></div>
+      <% end %>
+    </div>
+  <% end %>
+  <% if @posts.empty? %><p class="pad"><%= t("ui.no_posts_found") %></p><% end %>
+</section>

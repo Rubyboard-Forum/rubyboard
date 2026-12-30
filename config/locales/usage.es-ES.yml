@@ -1,0 +1,45 @@
+es-ES:
+  usage:
+    used: "%{amount} de %{limit}"
+    unlimited: "%{amount} · Sin límite del foro"
+    full: Límite alcanzado
+    near_limit: Queda un 10 % o menos
+    title: "Almacenamiento y correo"
+    media: "Almacenamiento multimedia"
+    all_media: "Todos los archivos multimedia"
+    avatars: "Avatares subidos"
+    imported_files: "Archivos importados"
+    includes_held: "(incluidos los retenidos)"
+    originals: "Archivo privado de imágenes originales"
+    originals_note_html: "Los archivos de imagen originales se mantienen privados, cuentan para la cuota multimedia del foro y se pueden eliminar sin conexión siguiendo las instrucciones de %{guide}."
+    member_quota: "Fotos de mensajes por miembro"
+    photo_hint: "Las fotos de mensajes eliminados siguen contando mientras se puedan restaurar. Cada miembro puede consultar el espacio que ocupan sus fotos en Editar perfil."
+    outgoing: "Correo saliente · %{period} UTC"
+    attempts: "Intentos de envío"
+    delivery: "Envío"
+    enabled: "Activado"
+    test_inbox: "Buzón de pruebas"
+    disabled: "Desactivado"
+    alerts_left: "Intentos disponibles para alertas"
+    no_limit: "Sin límite del foro"
+    retries: "Suscripciones a alertas con reintentos pendientes"
+    unlimited_hint: "El consumo solo se registra si el responsable del servidor establece un límite mensual."
+    mail_hint: "Los intentos incluyen los reintentos. El último 10 % de la cuota se reserva para los correos de gestión de cuentas."
+    backups: "Base de datos y copias de seguridad"
+    database: "Base de datos SQLite con fotos"
+    latest: "Última copia de seguridad local"
+    none_found: "No se ha encontrado ninguna"
+    production_only: "Solo en producción"
+    backup_hint: "El tamaño de la base de datos excluye los archivos temporales, los registros y las copias de seguridad. Comprueba por separado el espacio libre del servidor y la recuperación desde copias externas."
+  time:
+    formats:
+      usage_snapshot: "%d %b %Y, %H:%M UTC"
+  reading:
+    date_example: "Ejemplo"
+  number:
+    human:
+      storage_units:
+        units:
+          byte:
+            one: byte
+            other: bytes

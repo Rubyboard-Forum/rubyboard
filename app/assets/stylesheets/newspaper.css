@@ -1,0 +1,128 @@
+/* The date and board name are set separately, so a long name can wrap. */
+.paper-top,.paper-top div { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.3em 1.15em }
+.paper-top { font:normal .9rem/1.5 Tahoma,Arial,sans-serif; margin-inline:1.55rem; padding:.44rem 0; border-bottom:1px solid var(--navy) }
+.paper-top a { display:inline-flex; align-items:center; min-height:24px; text-decoration:none }
+.paper-top a:hover { text-decoration:underline }
+.paper-top .paper-sign-in,html[data-navigation=masthead] .board-nav .paper-search { display:none }
+html[data-navigation=masthead][data-banner=paper] .banner { justify-content:center; padding:1.2rem 1rem 1.45rem }
+html[data-navigation=masthead][data-banner=paper] .banner > span:last-child {
+  text-align:center; font-size:clamp(2.72rem,6.65vw,5.2rem); letter-spacing:-.061em; line-height:1;
+  max-width:calc(100% - 5.2rem)
+}
+html[data-navigation=masthead][data-banner=paper] .banner > span.long-name { font-size:clamp(1.7rem,4vw,3.8rem) }
+html[data-navigation=masthead][data-banner=paper] .banner small {
+  margin:.37rem 0 0; font:italic 1.16rem/1.28 Georgia,serif; color:inherit; letter-spacing:.04em
+}
+html[data-navigation=masthead][data-banner=paper] .banner small.long-tagline { max-width:none; font-size:1.1rem }
+html[data-navigation=masthead] .board-nav {
+  background:var(--surface); padding:.23rem 0; margin-inline:1.55rem;
+  color:var(--navy); font:bold .99rem/1.4 Tahoma,Arial,sans-serif;
+  border-top:3px double var(--navy); border-bottom:2px solid var(--navy)
+}
+html[data-navigation=masthead] .board-nav > a,
+html[data-navigation=masthead] .board-nav :is(.account summary,.guest-links a) {
+  color:var(--navy); background:none; box-shadow:none; padding:.46em .92em; border:none; font-weight:bold
+}
+html[data-navigation=masthead] .board-nav > a:first-child { padding-left:0 }
+html[data-navigation=masthead] .board-nav > a .icon { display:none }
+html[data-navigation=masthead] .board-nav > a:is(:hover,.active) { background:none; color:var(--link); text-decoration:underline; text-underline-offset:.25em }
+html[data-navigation=masthead] .board-nav .guest-links { margin-left:.55rem; gap:.33rem }
+html[data-navigation=masthead] .board-nav .guest-links a { padding-inline:.65em }
+html[data-navigation=masthead] .board-nav .guest-links a:last-child { padding-right:0; color:var(--link) }
+html[data-navigation=masthead] .board-nav .account:before { border-left-color:var(--line) }
+html[data-navigation=masthead] .board-nav .account { margin-left:.4rem; padding-left:.2rem }
+html[data-navigation=masthead] .board-nav .account summary { padding-right:0 }
+html[data-navigation=masthead] .board-nav .member-panel { font-weight:normal }
+html[data-navigation=masthead] .board-nav .search-form {
+  background:var(--tint); color:var(--navy); font:normal .94rem/1.4 Tahoma,Arial,sans-serif;
+  height:2.22rem; border:1px solid var(--line); border-radius:0
+}
+html[data-navigation=masthead] .board-nav .search-form input { color:inherit }
+html[data-navigation=masthead] .board-nav .search-form input::placeholder { color:var(--quiet); opacity:1 }
+html[data-navigation=masthead] .board-nav .search-form :is(button,.search-filters) { color:var(--navy) }
+html[data-navigation=masthead] .board-nav :focus-visible { outline-color:currentColor }
+html[data-navigation=masthead] .board-nav .search-form:focus-within { border-bottom-color:var(--navy) }
+
+/* A board-wide pin takes precedence. Without a pin, the directory stands alone. */
+.board-edition { display:flex; align-items:start; gap:1.75rem; margin-block:0 1.4rem; padding-block:.45rem 1.3rem; border-bottom:3px double var(--navy) }
+.cover-story { min-width:0; flex:1 }
+.story-section,.story-author,.paper-headlines h2,.paper-headlines span {
+  font:normal .91rem/1.45 Tahoma,Arial,sans-serif; color:var(--quiet)
+}
+.story-section,.story-author { display:flex; flex-wrap:wrap; gap:.3em .85em; align-items:center }
+.story-section a { font-weight:bold }
+.story-section span { padding-left:.85em; border-left:1px solid var(--line) }
+.board-edition a { display:inline-block; min-height:24px; text-decoration:none }
+.board-edition a:hover { text-decoration:underline }
+.cover-story h2 { font:bold 2.45rem/1.1 Georgia,"Liberation Serif",serif; letter-spacing:-.037em; margin:.18rem 0 .45rem }
+.cover-story h2 a { color:var(--navy) }
+.cover-story p { font:normal 1.2rem/1.46 Georgia,"Liberation Serif",serif; max-width:63ch }
+.story-author { margin-top:.7rem; gap:.32em .6em }
+.story-author a { font-weight:bold; line-height:1.96 }
+.story-author .pixel { width:2.15rem }
+.paper-headlines { width:32%; min-width:0; padding-left:1.55rem; border-left:1px solid var(--line) }
+.paper-headlines h2 { font-weight:bold; color:var(--navy); margin-bottom:.2em }
+.paper-headlines div { padding-block:.24rem }
+.paper-headlines div+div { border-top:1px dotted var(--line) }
+.paper-headlines a { font:bold 1.1rem/1.4 Georgia,serif }
+.paper-headlines span { display:block; font-size:.86rem }
+html:root[data-skin=press] { --line:color-mix(in srgb,var(--navy) 28%,var(--surface)); font-size:15px }
+html[data-skin=press][data-index=edition] body { margin-block:1.4rem; border:1px solid var(--line); background:var(--surface); box-shadow:1px 2px 3px #20191426 }
+html[data-skin=press][data-index=edition] main { padding:0 1.55rem 1.55rem }
+html[data-skin=press][data-index=edition] header .trail { padding:.76rem 1.55rem; border:0; background:none; font:normal .91rem/1.4 Tahoma,Arial,sans-serif }
+html[data-skin=press][data-index=edition] .trail .icon.home { display:none }
+html[data-skin=press][data-index=edition] .category-panel { border-bottom:1px solid var(--line) }
+html[data-skin=press][data-index=edition] .category-panel .bar { box-shadow:none; border-bottom:1px solid var(--navy); color:var(--navy); padding-block:.38rem }
+html[data-skin=press][data-index=edition] .category-panel .bar strong { font:italic bold 1.4rem/1.3 Georgia,serif; padding-left:.1em; letter-spacing:-.025em }
+html[data-skin=press][data-index=edition] .category-panel .bar i { border:0; font-size:1.1rem; color:var(--quiet); background:none; right:.3rem }
+html[data-skin=press][data-index=edition] .directory-forum .subject { padding:.67rem .6rem .67rem 0; gap:.6rem }
+html[data-skin=press][data-index=edition] .directory-forum .subject p { font-size:1rem }
+html[data-skin=press][data-index=edition] .directory-forum .subject strong { font-size:1.14rem }
+html[data-skin=press][data-index=edition] .directory-forum .subject .pixel { width:2.1rem }
+html[data-skin=press][data-index=edition] .directory-numbers,
+html[data-skin=press][data-index=edition] .directory-by { font:normal .85rem/1.58 Tahoma,Arial,sans-serif }
+html[data-skin=press] .directory-last { padding-right:.3rem }
+html[data-skin=press] .directory-last .pixel { width:1.95rem }
+html[data-skin=press] .board-totals,html[data-skin=press] .presence { font:normal .92rem/1.5 Tahoma,Arial,sans-serif }
+html[data-skin=press] .stats { font-size:.95rem }
+html[data-skin=press] footer { background:none; padding:1.15rem; font:normal .9rem/1.5 Tahoma,Arial,sans-serif }
+html[data-skin=press] .editor,html[data-skin=press] .message .signature,html[data-skin=press] .posthead { font-family:Tahoma,Arial,sans-serif }
+html[data-skin=press] article .body { font-size:1.13rem; line-height:1.62 }
+html[data-skin=press] article aside { font:normal .92rem/1.5 Tahoma,Arial,sans-serif }
+html[data-skin=press] .heading h1 { font-family:Georgia,serif; font-size:1.8rem }
+@media (max-width:780px) {
+  .paper-top, html[data-navigation=masthead] .board-nav { margin-inline:.78rem }
+  .paper-top { font-size:.84rem }
+  html[data-navigation=masthead][data-banner=paper] .banner { padding:.8rem .35rem; aspect-ratio:auto }
+  html[data-navigation=masthead][data-banner=paper] .banner small { font-size:.98rem }
+  html[data-navigation=masthead] .board-nav { padding-inline:0; font-size:.94rem }
+  html[data-navigation=masthead] .board-nav > a,html[data-navigation=masthead] .board-nav .account summary { padding-inline:.3em }
+  html[data-navigation=masthead] .board-nav .guest-links { margin-left:auto; gap:0 }
+  html[data-navigation=masthead] .board-nav .guest-links a { font-size:.87rem; padding-inline:.4em }
+  html[data-skin=press][data-index=edition] body { width:100%; margin:0; border:0 }
+  html[data-skin=press][data-index=edition] header .trail { padding:.55rem .78rem }
+  html[data-skin=press][data-index=edition] main { padding:0 .78rem 1.1rem }
+  .cover-story h2 { font-size:1.93rem }
+  .cover-story p { font-size:1.09rem }
+  .paper-headlines { padding-left:1rem; width:36% }
+}
+@media (max-width:730px) {
+  .paper-top:has(.paper-sign-in) .paper-links,html[data-navigation=masthead] .board-nav .guest-links,
+  html[data-navigation=masthead] .board-nav .search-form { display:none }
+  .paper-top .paper-sign-in,html[data-navigation=masthead] .board-nav .paper-search { display:flex }
+  .paper-top .paper-sign-in { margin-left:auto; gap:.68rem; font-weight:bold }
+  html[data-skin][data-navigation=masthead] .board-nav { padding:.18rem 0; justify-content:space-between; gap:.1rem }
+  html[data-skin][data-navigation=masthead] .board-nav > a {
+    padding:.56rem 0; font-size:clamp(.83rem,3.55vw,.99rem); text-align:center
+  }
+  html[data-skin][data-navigation=masthead] .board-nav .account { margin-left:0; padding:0 }
+  html[data-skin][data-navigation=masthead] .board-nav .account summary { padding:0 }
+}
+@media (max-width:560px) {
+  .board-edition { display:block; padding-bottom:.58rem; margin-bottom:.67rem }
+  .paper-headlines { margin-top:.75rem; padding:.68rem 0 0; width:auto; border:0; border-top:1px solid var(--line) }
+  .paper-headlines div { padding:.23rem 0 }
+  .paper-headlines a { font-size:1rem }
+  .paper-headlines span { display:inline-block; margin-left:.32rem }
+  html[data-skin=press][data-index=edition] .category-panel .bar strong { font-size:1.28rem }
+}

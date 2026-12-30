@@ -1,0 +1,15 @@
+<% content_for :title, t("ui.recover_with_code") %>
+<section class="panel account-panel">
+  <h1 class="bar"><%= icon :key %><%= t("ui.recover_with_code") %></h1>
+  <%= render "shared/account_language", path: new_password_recovery_path %>
+  <p class="pad"><%= t("ui.recovery_code_help") %></p>
+  <%= form_with url: password_recovery_path, class: "editor account-form" do |f| %>
+    <%= render "shared/account_field", form: f, name: :member_name, label: t("ui.member_name"),
+      options: { value: @member_name, required: true, autocomplete: "username", maxlength: 254 } %>
+    <%= render "shared/account_field", form: f, name: :password_recovery_code, label: t("ui.recovery_code_label"),
+      type: :password_field, options: { required: true, autocomplete: "off", maxlength: 50 } %>
+    <%= render "passwords/fields", f: f %>
+    <div class="account-actions"><%= f.submit t("ui.set_new_password"), class: "button" %></div>
+  <% end %>
+  <nav class="account-links" aria-label="<%= t("ui.signed_in") %>"><%= link_to t("ui.back_signin"), new_session_path %></nav>
+</section>

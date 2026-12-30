@@ -1,0 +1,16 @@
+<% forums = @branches.fetch([category.id, parent&.id], []) %>
+<% if parent.nil? && forums.empty? %><p class="pad"><%= t("administration.structure.no_forums") %></p><% end %>
+<% forums.each_with_index do |forum, i| %>
+  <div class="row admin-forum depth-<%= [level, 3].min %>" id="<%= dom_id(forum) %>">
+    <%= folder false %>
+    <strong><%= link_to forum.name, forum %></strong>
+    <span class="admin-links">
+      <%= link_to t("administration.structure.edit_forum"), edit_forum_path(forum), aria: { label: t("administration.structure.edit_forum_named", name: forum.name) } %>
+      <%= link_to t("forum_rules.title"), new_admin_forum_rule_path(forum_id: forum.id), aria: { label: t("forum_rules.for_forum", name: forum.name) } %>
+      <%= link_to t("administration.structure.access"), edit_admin_permission_path(forum), aria: { label: t("administration.structure.access_named", name: forum.name) } %>
+      <%= link_to t("administration.structure.add_subforum"), new_forum_subforum_path(forum), aria: { label: t("administration.structure.add_subforum_named", name: forum.name) } %>
+    </span>
+    <%= render "moves", record: forum, path: move_forum_path(forum), index: i, count: forums.size %>
+  </div>
+  <%= render "branches", category: category, parent: forum, level: level + 1 if @branches.key?([category.id, forum.id]) %>
+<% end %>

@@ -1,0 +1,65 @@
+<% content_for :title, "Migration field guide" %>
+<%= render layout: "administration/shell" do %>
+  <div class="move-heading">
+    <h1>Migration field guide</h1>
+    <div class="field-guide-nav">
+      <%= link_to "Back to Import & export", admin_transfer_path %>
+      <%= link_to "Move a whole forum", guide_admin_transfer_path %>
+    </div>
+  </div>
+  <section class="panel usage-panel">
+    <h2 class="bar">Example installations</h2>
+    <p>Use these examples to plan a private move. Your installation may have different fields or plugins. Check a stopped copy and keep a full backup.</p>
+    <%= form_with url: fields_admin_transfer_path, method: :get, class: "editor field-guide-filters" do |f| %>
+      <div>
+        <%= f.label :profile, "Example installation" %>
+        <%= f.select :profile, BoardMove::FieldGuide::PROFILES.map { |key, title| [title, key] }, selected: @reference.profile %>
+      </div>
+      <div>
+        <%= f.label :handling, "Handling" %>
+        <%= f.select :handling, BoardMove::FieldGuide::LABELS.map { |key, label| [label, key] }, selected: @reference.handling %>
+      </div>
+      <div class="field-guide-search">
+        <%= f.label :q, "Search fields" %>
+        <%= f.text_field :q, value: @reference.query, maxlength: 120, aria: { describedby: "field-search-hint" } %>
+        <small id="field-search-hint">Search names and notes. Type <code>users.</code> for just the users table.</small>
+      </div>
+      <div class="field-guide-actions">
+        <%= f.submit "Filter", name: nil, class: "button" %>
+        <%= link_to "Clear filters", fields_admin_transfer_path(profile: @reference.profile, handling: "all") %>
+      </div>
+    <% end %>
+    <p>Limited transfer covers conversions, changed IDs and private archives. Lookup fields guide the transfer. Rebuilt fields use destination data. Excluded fields stay behind by design. A field can have a mapping and still need manual work.</p>
+    <p><%= link_to "Download full field guide (JSON)", fields_admin_transfer_path(profile: @reference.profile, format: :json) %> for <%= @reference.title %>.</p>
+  </section>
+  <section class="panel field-guide-results">
+    <h2 class="bar"><%= @reference.title %> · <%= pluralize(@reference.table_count, "table") %></h2>
+    <p class="field-guide-totals"><%= safe_join(BoardMove::FieldGuide::LABELS.except("all").map { |key, label| "#{label} #{number_with_delimiter(@reference.counts.fetch(key, 0))}" }, " · ") %></p>
+    <p class="field-guide-count" role="status">Showing <strong><%= number_with_delimiter(@reference.size) %></strong> of <%= number_with_delimiter(@reference.counts.fetch("all")) %> fields.</p>
+    <% if @fields.any? %>
+      <ul class="field-guide-rows">
+        <% @fields.each do |field| %>
+          <li>
+            <div class="field-guide-key"><code><%= field.table %>.<%= field.column %></code></div>
+            <div class="field-guide-handling"><strong><%= BoardMove::FieldGuide::LABELS.fetch(field.handling) %></strong></div>
+            <div class="field-guide-detail">
+              <p><%= field.note %></p>
+              <% if field.source == "inventory" %>
+                <small>Source table inventory</small>
+              <% else %>
+                <small>See <code><%= field.source %></code></small>
+              <% end %>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+    <% elsif @reference.handling == "unmapped" && @reference.counts.fetch("unmapped", 0).zero? %>
+      <p class="pad">Every field in this example has a recorded decision. Some fields stay behind and others survive only in a private archive.
+        <%= link_to "Review limited transfers", fields_admin_transfer_path(profile: @reference.profile, handling: "partial") %> or
+        <%= link_to "review exclusions", fields_admin_transfer_path(profile: @reference.profile, handling: "excluded") %>.</p>
+    <% else %>
+      <p class="pad">No fields match these filters. <%= link_to "Show all fields for #{@reference.title}", fields_admin_transfer_path(profile: @reference.profile, handling: "all") %> or try another search.</p>
+    <% end %>
+  </section>
+  <%= render "shared/pages", page: @page, pages: @pages, jump_path: fields_admin_transfer_path, filters: @reference.filters %>
+<% end %>

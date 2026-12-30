@@ -1,0 +1,17 @@
+.pinboard-list { margin:0; list-style:none; padding:0 }
+.pinboard-list li { display:grid; grid-template-columns:16px minmax(0,1.8fr) minmax(0,1fr) auto; gap:.3em .65em; padding:.46em .92em; align-items:center }
+.pinboard-list li + li,.pinboard-more { border-top:1px solid var(--line) }
+.pinboard-list li a:first-of-type { font-weight:bold; text-decoration:none }
+.pinboard-list li a:hover { text-decoration:underline }
+.pinboard-list img { image-rendering:pixelated }
+.pinboard-list time { font-size:.9em }
+.pinboard-more,.pinboard-forum { text-align:right; padding:.42em .92em }
+@media (max-width:660px) {
+  .pinboard-list li { grid-template-columns:16px minmax(0,1fr) auto }
+  .pinboard-list li a:first-of-type { grid-column:2/-1 }
+  .pinboard-list li a + a { grid-column:2; font-size:.93em }
+}
+.pinboard-list li[hidden],.pinboard-filter[hidden] { display:none }
+.pinboard-filter { display:flex; flex-wrap:wrap; gap:.4em .8em; padding:.62em .92em; align-items:center; border-bottom:1px solid var(--line) }
+.pinboard-filter input { flex:1 1 11em; width:auto; min-width:0; max-width:100% }
+.pinboard-filter output { font-variant-numeric:tabular-nums }

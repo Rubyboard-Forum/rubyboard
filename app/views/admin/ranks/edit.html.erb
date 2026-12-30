@@ -1,0 +1,67 @@
+<% content_for :title, t("admin_rank_holders.edit_title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= @rank.name_in_database %></h1>
+  <% if @pages.to_i > 1 %>
+    <p><%= link_to t("admin_rank_holders.settings"), "#rank-settings" %></p>
+  <% end %>
+  <% if @members %>
+    <section class="panel">
+      <h2 class="bar"><%= t("admin_rank_holders.title", total: @total) %></h2>
+      <%= form_with url: assign_admin_rank_path(@rank, @listing), class: "editor" do |f| %>
+        <% if @previous_rank %>
+          <p role="alert" class="alert">
+            <% if @previous_rank == @rank %>
+              <%= t("admin_rank_holders.already_assigned", name: @candidate.name) %>
+            <% else %>
+              <%= t("admin_rank_holders.remove_first_html", name: @candidate.name, rank: link_to(@previous_rank.name, edit_admin_rank_path(@previous_rank))) %>
+            <% end %>
+          </p>
+        <% end %>
+        <div class="acp-inline">
+          <%= render "administration/member_field", f: f, name: @candidate&.name, required: true %>
+          <%= f.submit t("admin_rank_holders.assign"), class: "button" %>
+        </div>
+        <p class="acp-note"><%= t("admin_rank_holders.help") %></p>
+      <% end %>
+      <% if @total.positive? || @query %>
+        <%= form_with url: edit_admin_rank_path(@rank), method: :get, html: { role: "search" }, class: "editor acp-inline" do |f| %>
+          <div>
+            <%= f.label :q, t("admin_rank_holders.find"), for: "rank-filter" %>
+            <%= f.text_field :q, id: "rank-filter", value: @query, maxlength: 24, autocomplete: "off" %>
+          </div>
+          <%= f.button t("navigation.search"), class: "button", name: nil %>
+        <% end %>
+      <% end %>
+      <% if @query %>
+        <div class="row pad">
+          <%= @matched.zero? ? t("admin_rank_holders.no_matches") : t("admin_rank_holders.matches", count: @matched) %>
+          · <%= link_to t("admin_rank_holders.clear"), edit_admin_rank_path(@rank) %>
+        </div>
+      <% elsif @total.zero? %>
+        <p class="pad"><%= t("admin_rank_holders.empty") %></p>
+      <% end %>
+      <% @members.each do |member| %>
+        <div class="row rank-row pad">
+          <%= member_avatar(member) %>
+          <strong><%= link_to member.name, member %></strong>
+          <%= button_to t("admin_rank_holders.remove"), remove_admin_rank_path(@rank, member, @listing),
+              method: :delete, class: "rank-remove", aria: { label: t("admin_rank_holders.remove_named", name: member.name) } %>
+        </div>
+      <% end %>
+      <%= render "shared/pages", page: @page, pages: @pages, jump_path: edit_admin_rank_path(@rank), filters: @filters %>
+    </section>
+  <% end %>
+  <section class="panel" id="rank-settings">
+    <h2 class="bar"><%= t("admin_rank_holders.settings") %></h2>
+    <%= render "form" %>
+  </section>
+  <details class="panel">
+    <summary class="bar"><%= t("admin_rank_holders.delete") %></summary>
+    <%= form_with url: admin_rank_path(@rank, @listing || {}), method: :delete, class: "editor" do |f| %>
+      <p class="acp-note"><%= t("admin_rank_holders.delete_help") %></p>
+      <%= f.label :confirm_name, t("admin_rank_holders.confirm_name", name: @rank.name_in_database) %>
+      <%= f.text_field :confirm_name, required: true, maxlength: 32, autocomplete: "off" %>
+      <%= f.submit t("admin_rank_holders.delete"), class: "button acp-delete" %>
+    <% end %>
+  </details>
+<% end %>

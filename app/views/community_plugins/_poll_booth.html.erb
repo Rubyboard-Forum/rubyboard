@@ -1,0 +1,25 @@
+<% ballots = CommunityPlugins.new(plugin, current_member, forum: forum, topic: topic).ballots(read_only: board_config.read_only?) %>
+<% if ballots.empty? %>
+  <p class="community-empty"><%= t("community_plugins.polls.empty") %></p>
+<% else %>
+  <ul class="community-list">
+    <% ballots.each do |ballot| %>
+      <li class="community-item">
+        <div class="community-entry">
+          <strong><%= ballot.question %></strong>
+          <div class="community-context">
+            <%= link_to ballot.title, topic_path(ballot.topic_id) unless ballot.title == ballot.question %>
+            <%= link_to ballot.forum_name, forum_path(ballot.forum_id) unless forum %>
+            <% if ballot.deadline %>
+              <span><%= t("ui.closes") %> <%= time_tag ballot.deadline, l(ballot.deadline.in_time_zone, format: :deadline) %></span>
+            <% else %>
+              <span><%= t("community_plugins.polls.no_deadline") %></span>
+            <% end %>
+          </div>
+        </div>
+        <%= link_to t("community_plugins.polls.#{ballot.status}"), topic_path(ballot.topic_id, anchor: "poll"),
+          class: "community-ballot", aria: { label: t("community_plugins.polls.action", action: t("community_plugins.polls.#{ballot.status}"), question: ballot.question) } %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

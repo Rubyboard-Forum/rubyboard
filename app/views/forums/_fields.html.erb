@@ -1,0 +1,7 @@
+<% if f.object.errors.any? %>
+  <p class="alert" role="alert"><%= f.object.errors.full_messages.to_sentence %></p>
+<% end %>
+<%= f.label :name, t("administration.structure.forum_name") %>
+<%= f.text_field :name, required: true, maxlength: f.object.name_limit %>
+<%= f.label :description, t("administration.structure.description") %>
+<%= f.text_area :description, rows: 3, maxlength: f.object.description_limit %>

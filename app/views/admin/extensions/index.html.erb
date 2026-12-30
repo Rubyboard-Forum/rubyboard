@@ -1,0 +1,113 @@
+<% content_for :title, t("extensions.title") %>
+<%= render layout: "administration/shell" do %>
+  <div class="heading">
+    <h1><%= t("extensions.title") %></h1>
+    <%= button_to t("design.create"), admin_extensions_path, params: { start: "theme" }, class: "button" %>
+  </div>
+  <nav class="library-index">
+    <%= link_to t("extensions.on_board"), "#installed" %>
+    <%= link_to t("extensions.themes"), "#themes" %>
+    <%= link_to t("extensions.plugins"), "#plugins" %>
+    <%= link_to t("extensions.install_package"), "#upload" %>
+  </nav>
+  <%= render "server_addons", addons: Rubyboard::Addons.definitions.except(*@installed).values %>
+  <section class="panel" id="installed">
+    <h2 class="bar"><%= t("extensions.on_board") %></h2>
+    <p class="pad">
+      <% active = @packages.find { |p| p.theme? && p.active? } %>
+      <%= t("extensions.default", name: active&.name || t("reading.themes.blue")) %>
+      <%= t("extensions.preference") %>
+      <%= link_to t("extensions.profile"), edit_profile_path(anchor: "member_theme") %>
+    </p>
+    <% if @packages.any?(&:theme?) %>
+      <p class="acp-note offer-note"><%= t("member_themes.description") %></p>
+    <% end %>
+    <% @packages.each do |package| %>
+      <div class="extension-row pad" id="<%= dom_id(package) %>">
+        <div>
+          <strong><%= package.name %></strong> <%= package.manifest["version"] %>
+          · <%= t("extensions.#{package.kind}") %>
+          <% if package.active? %>
+            <b class="extension-on"><%= t(package.theme? ? "member_themes.board" : "extensions.active") %></b>
+          <% elsif !package.offered? %>
+            <%= t("extensions.inactive") %>
+          <% end %>
+          <% if package.offered? %>
+            <b class="extension-offered"><%= t("member_themes.offered") %></b>
+            <small><%= t("member_themes.users", count: @chosen.fetch(package.preference_key, 0)) %></small>
+          <% end %>
+          <% if package.valid_options? %>
+            <% if package.theme? %>
+              <p><%= package.options["font"] %> · <%= t("extensions.layouts.#{package.options['layout']}") %></p>
+            <% else %>
+              <p><%= package.options["heading"] %> · <%= package_location(package) %> · <%= package_audience(package) %></p>
+              <% if package.component == "members_picks" && !board_config.post_thanks_enabled? %>
+                <p><%= link_to t("library.enable_thanks"), admin_board_settings_path(anchor: "board_setting_post_thanks_enabled") %></p>
+              <% end %>
+            <% end %>
+            <%= link_to t("extensions.edit"), edit_admin_extension_path(package) %> ·
+            <% if package.theme? %><%= link_to t("extensions.preview"), preview_admin_extension_path(package) %> · <% end %>
+          <% else %>
+            <p><%= t("extensions.missing_component") %></p>
+          <% end %>
+          <% if package.server? %>
+            <small><%= t("addons.managed") %></small>
+          <% else %>
+            <%= link_to t("extensions.download"), download_admin_extension_path(package), download: true %>
+            <% unless package.live? %>
+              · <%= link_to t("replacement.link"), admin_extension_replacement_path(package) %>
+            <% end %>
+          <% end %>
+        </div>
+        <div class="package-actions">
+          <% if !package.active? && package.valid_options? && package.needs_entries? %>
+            <%= link_to t("library.add"), edit_admin_extension_path(package, anchor: "club-entry-heading") %>
+          <% elsif package.valid_options? || package.active? %>
+            <% action = t(package.active? ? "extensions.disable" : "extensions.enable") %>
+            <%= button_to action, admin_extension_path(package), aria: { label: "#{action} #{package.name}" },
+              method: :patch, params: { locate: "1", active: package.active? ? "0" : "1" }, class: "button" %>
+          <% end %>
+          <%= render "offer", package: package if package.theme? %>
+          <% unless package.live? %>
+            <details>
+              <summary><%= t("extensions.remove") %><span class="sr"> <%= package.name %></span></summary>
+              <p><%= t(package.chat? ? "extensions.delete_chat" : "extensions.delete_warning") %></p>
+              <%= button_to t("extensions.delete"), admin_extension_path(package), method: :delete, class: "text-action", aria: { label: t("extensions.delete_name", name: package.name) } %>
+            </details>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </section>
+  <section class="panel" id="upload">
+    <h2 class="bar"><%= t("extensions.install_package") %></h2>
+    <%= form_with url: admin_extensions_path, multipart: true, class: "install-package" do |f| %>
+      <%= f.label :package, t("extensions.file") %>
+      <%= f.file_field :package, accept: ".json,.zip,application/json,application/zip", required: true %>
+      <%= f.submit t("extensions.install"), class: "button" %>
+    <% end %>
+    <p class="pad"><%= t("extensions.review") %></p>
+  </section>
+  <section class="panel" id="themes">
+    <h2 class="bar"><%= t("extensions.themes") %></h2>
+    <p class="pad"><%= t("library.start") %>
+      <%= link_to t("library.top"), "#installed" %>
+    </p>
+    <%= render partial: "sample", collection: BoardExtension::SAMPLE_THEMES, as: :slug, locals: { group: "themes" } %>
+  </section>
+  <section class="panel" id="plugins">
+    <h2 class="bar"><%= t("extensions.plugins") %></h2>
+    <nav class="library-index plugin-categories" aria-label="<%= t("extensions.plugins") %>">
+      <% BoardExtension::SAMPLE_PLUGINS.each_key do |group| %>
+        <%= link_to t("library.groups.#{group}"), "#plugins-#{group}" %>
+      <% end %>
+    </nav>
+    <% BoardExtension::SAMPLE_PLUGINS.each do |group, slugs| %>
+      <h3 class="sample-group" id="plugins-<%= group %>">
+        <%= t("library.groups.#{group}") %>
+        <%= link_to t("library.categories"), "#plugins" %>
+      </h3>
+      <%= render partial: "sample", collection: slugs, as: :slug, locals: { group: "plugins" } %>
+    <% end %>
+  </section>
+<% end %>

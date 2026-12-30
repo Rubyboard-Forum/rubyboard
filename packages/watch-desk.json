@@ -1,0 +1,15 @@
+{
+  "api": 2,
+  "slug": "watch-desk",
+  "name": "Unread followed discussions",
+  "kind": "plugin",
+  "version": "1.0.0",
+  "options": {
+    "component": "watch_desk",
+    "hook": "before_forums",
+    "heading": "Unread followed discussions",
+    "text": "",
+    "audience": "members",
+    "lines": 5
+  }
+}

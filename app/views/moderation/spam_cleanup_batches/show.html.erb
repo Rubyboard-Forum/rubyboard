@@ -1,0 +1,43 @@
+<% content_for :title, t("spam_cleanup.receipt") %>
+<div class="heading moderation-heading">
+  <h1><%= t("spam_cleanup.batch_title", id: @batch.id) %></h1>
+  <%= link_to t("spam_cleanup.all"), spam_cleanup_batches_path(page: @receipt_filters[:page]) %>
+  <%= link_to t("post_removal.log.back_to_log"), @log_return_path if @log_return_path %>
+</div>
+<section class="panel">
+  <h2 class="bar"><%= t("spam_cleanup.deleted_posts", count: @events.size) %> · <%= @batch.member.name %></h2>
+  <div class="pad">
+    <p><%= t("spam_cleanup.deleted_by_html", name: tag.strong(@batch.actor.name)) %> · <%= stamp @batch %></p>
+    <p class="moderation-reason"><%= @events.first&.reason %></p>
+    <% if @batch.undone_at? %>
+      <p><%= t("spam_cleanup.restored_by_html", name: @batch.undone_by.name) %> · <%= time_tag @batch.undone_at.in_time_zone %></p>
+    <% end %>
+    <p><%= link_to t("spam_cleanup.back"), spam_cleanup_path(member_id: @batch.member_id, page: @receipt_filters[:posts_page]) %></p>
+  </div>
+  <% @events.each do |event| %>
+    <div class="row mod-tool">
+      <div><strong><%= t("spam_cleanup.post", id: event.target_id) %></strong> · <%= event.forum.name %></div>
+      <% if @restorable_ids.include?(event.id) %>
+        <%= link_to t("spam_cleanup.review_hidden"), edit_post_removal_path(event.target_id, receipt_id: @batch.id, **@receipt_filters),
+          aria: { label: t("spam_cleanup.review_hidden_number", id: event.target_id) } %>
+      <% elsif !@batch.undone_at? %>
+        <p><%= t("spam_cleanup.ineligible") %></p>
+      <% end %>
+    </div>
+  <% end %>
+</section>
+<% unless @batch.undone_at? %>
+  <section class="panel">
+    <h2 class="bar"><%= t("spam_cleanup.restore_batch") %></h2>
+    <% if @restorable_ids.size == @events.size %>
+      <%= form_with url: undo_spam_cleanup_batch_path(@batch, **@receipt_filters), method: :patch, class: "editor" do |f| %>
+        <%= f.label :reason, t("spam_cleanup.restore_reason") %>
+        <%= f.text_area :reason, required: true, maxlength: 500, rows: 3 %>
+        <%= f.submit t("spam_cleanup.restore", count: @events.size), class: "button" %>
+      <% end %>
+    <% else %>
+      <p class="pad"><%= t("spam_cleanup.review_individually_html",
+        log: link_to(t("spam_cleanup.log"), moderation_log_path(filter: "hidden"))) %></p>
+    <% end %>
+  </section>
+<% end %>

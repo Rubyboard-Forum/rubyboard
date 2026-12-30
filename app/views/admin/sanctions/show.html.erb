@@ -1,0 +1,42 @@
+<% content_for :title, t("moderation_forms.account_restrictions") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= @target.name %></h1>
+  <% restricted = @target.suspended? %>
+  <section class="panel">
+    <h2 class="bar"><%= restricted ? t("moderation_forms.lift_restriction") : t("moderation_forms.restrict_account") %></h2>
+    <%= form_with url: (restricted ? lift_admin_sanction_path(@target) : apply_admin_sanction_path(@target)),
+      method: (restricted ? :patch : :post), class: "editor sanction-form" do |f| %>
+      <%= f.hidden_field :revision, value: @revision %>
+      <% if restricted %>
+        <p class="acp-note"><%= t("moderation_forms.signin_since", date: l(@target.suspended_at.in_time_zone, format: :board)) %>.
+          <% if @target.suspended_until %><%= t("moderation_forms.ends", date: l(@target.suspended_until.in_time_zone, format: :board)) %>.<% else %><%= t("moderation_forms.no_expiry") %>.<% end %>
+        </p>
+      <% else %>
+        <p class="acp-note"><%= t("moderation_forms.restrict_hint") %></p>
+        <%= f.label :duration, t("moderation_forms.restriction") %>
+        <%= f.select :duration, restriction_durations, { include_blank: t("moderation_forms.choose_duration"), selected: params[:duration] }, required: true %>
+        <div class="ban-confirm">
+          <%= f.label :confirm_name, t("moderation_forms.confirm_ban", name: @target.name) %>
+          <%= f.text_field :confirm_name, maxlength: 24, autocomplete: "off" %>
+        </div>
+      <% end %>
+      <%= f.label :reason, t("moderation_forms.private_reason") %>
+      <%= f.text_area :reason, value: params[:reason], rows: 3, required: true, maxlength: 1000 %>
+      <%= f.submit (restricted ? t("moderation_forms.lift_restriction") : t("moderation_forms.apply_restriction")), class: restricted ? "button" : "button acp-delete" %>
+      <%= link_to t("moderation_forms.cancel"), admin_sanctions_path %>
+    <% end %>
+  </section>
+  <section class="panel">
+    <h2 class="bar"><%= t("moderation_forms.private_history") %></h2>
+    <% if @events.empty? %><p class="pad"><%= t("moderation_forms.no_changes") %></p><% end %>
+    <% @events.first(25).each do |event| %>
+      <div class="row pad">
+        <strong><%= t("moderation_forms.sanction_kind.#{event.kind}") %></strong>
+        <%= t("moderation_forms.history_by", name: event.actor.name, date: l(event.created_at.in_time_zone, format: :board)) %>
+        <% if event.expires_at %> · <%= t("moderation_forms.scheduled_end", date: l(event.expires_at.in_time_zone, format: :board)) %><% end %>
+        <p class="sanction-reason"><%= event.reason %></p>
+      </div>
+    <% end %>
+  </section>
+  <%= render "pages", rows: @events %>
+<% end %>

@@ -1,0 +1,9 @@
+en:
+  spam_cleanup:
+    open_post: "Open post"
+    photos:
+      one: "%{count} photo"
+      other: "%{count} photos"
+    attachments:
+      one: "%{count} published attachment"
+      other: "%{count} published attachments"

@@ -1,0 +1,6 @@
+es-ES:
+  pinboard:
+    filter: "Filtrar títulos de esta página"
+    all: "Todos los temas fijados"
+    in_forum: "Temas fijados en este foro"
+    empty: "Todavía no hay temas fijados para leer."

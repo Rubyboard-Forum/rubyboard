@@ -1,0 +1,149 @@
+en:
+  extensions:
+    title: Themes & plugins
+    on_board: Installed on this board
+    default: "Board default: %{name}."
+    preference: Members can keep Classic Blue or Midnight.
+    profile: My display settings
+    active: Active
+    inactive: Inactive
+    plugin: Plugin
+    theme: Theme
+    edit: Settings
+    preview: Preview
+    preview_saved: Preview saved theme
+    previewing: "Preview of %{name}."
+    preview_hint: Only you see this preview. Links open the regular board.
+    back: Back to themes & plugins
+    download: Download package
+    enable: Activate
+    disable: Deactivate
+    remove: Remove
+    delete: Delete package
+    delete_name: "Delete package %{name}"
+    delete_chat: This deletes all messages in the room.
+    delete_warning: This deletes your saved changes.
+    install_package: Upload a package
+    file: Theme ZIP up to 5 MB or JSON up to 16 KB
+    install: Install
+    review: Installation leaves the package off. Review its settings before activating it.
+    themes: Included themes
+    plugins: Included plugins
+    format: "Download %{file_type}"
+    download_name: "Download %{file_type} for %{title}"
+    go_to: Installed
+    install_name: "Install %{title}"
+    installed: "%{name} installed. Review its settings before activation."
+    activated: "%{name} activated."
+    deactivated: "%{name} deactivated."
+    saved: "%{name} saved."
+    removed: Package removed.
+    missing_component: The server component is missing or incompatible. Ask your operator to check the installation.
+    choose_file: Choose a package file.
+    image_limit: Choose PNG or JPEG files totalling at most 5 MB.
+    theme_settings: Theme settings
+    plugin_settings: Plugin settings
+    live_hint: Saved changes appear immediately on the board.
+    off_hint: This package is inactive. You can save changes before switching it on.
+    make_copy: Edit an inactive copy
+    copy_name: "Copy of %{name}"
+    copied: You’re editing a separate copy. The original is unchanged.
+    copied_room: The new room has its own settings and starts with an empty chat.
+    pending: Unsaved changes
+    copy_after_save: Save your changes before making a copy.
+    save_link: Save
+    preview_tab: Preview saved theme in a new tab
+    name: Package name
+    save: Save settings
+    cancel: Cancel
+    heading: Heading on the board
+    text: Message
+    location: Display on
+    audience: Visible to
+    lines: "Rows (%{min} to %{max})"
+    locations:
+      before_forums: Above the forum index
+      after_forums: Below the forum index
+      forum_header: Above topics in each forum
+      after_topic: Below each discussion
+    audiences:
+      members: Signed-in members
+      guests: Guests only
+      everyone: Everyone
+    layout: Base style
+    layouts:
+      classic: Classic
+      bevel: Bevelled
+      compact: Compact
+      journal: Journal
+      press: Newspaper
+    font: Typeface
+    banner: Default banner
+    banners:
+      orbit: Orbit
+      field_book: Field book
+      mountains: Mountains
+      plain: Solid colour
+    mark: Default mark
+    marks:
+      ruby: Ruby
+      none: None
+    colours: Colours
+    pick_colour: "Pick a colour for %{field}"
+    hex: "Use six digits after the #, for example #174e67."
+    save_preview: Save and preview
+    palette:
+      accent: Navigation
+      highlight: Header
+      surface: Page
+      stripe: Alternate rows
+      link: Links
+      page: Outer margin
+      lettering: Board name
+    contrast: Check white text on the navigation and header, and links on both row colours.
+    images: Artwork
+    image_hint: Use PNG or JPEG, up to 5 MB in total. Large images shrink to fit. Keep the centre of the banner clear on small screens.
+    contrast_help:
+      accent: Darken Navigation so the white menu text is readable.
+      highlight: Darken Header so the white headings are readable.
+      surface: Choose a lighter or darker Page colour so the post text is readable.
+      stripe: Bring Alternate rows closer to the Page colour so the post text is readable.
+      link_surface: Choose a Links colour that stands out against Page.
+      link_stripe: Choose a Links colour that stands out against Alternate rows.
+      lettering: Change Board name or Default banner so the title is readable.
+    undo_file: Undo selection
+    file_preview: Selected
+    no_preview: No preview. Use PNG or JPEG, up to 20 megapixels and 8,192 pixels per side.
+    jump_drawing: Check the layout
+    artwork_hint: Pictures upload when you save.
+    artwork:
+      banner: Banner
+      logo: Logo
+      background: Background tile
+      read: Read icon
+      unread: Unread icon
+    view_art: "View %{name}"
+    samples:
+      themes:
+        dial-up: ["Dial-Up ’98", "A starfield, grey bevels and the old computer club look."]
+        tactical: ["LAN Party", "Olive tables, amber links and supply crates for unread posts."]
+        vinyl: ["The Crate", "Turntables, warm cream paper and a record beside each new thread."]
+        field-notes: ["Field Notes", "A moth and fern fronds on a green field book cover."]
+        press: ["Small Press", "Pin a story to lead the front page. The three other most recent discussions run beside it."]
+      plugins:
+        live-chat: ["Live chat", "A members-only room. Messages expire after 24 hours."]
+        meetup: ["Club notice", "A short message for visitors. Edit it before activation."]
+        recent-topics: ["Latest discussions", "Recent threads the reader can open. Respects muted forums on the index."]
+        unanswered: ["Unanswered topics", "Open threads still waiting for their first reply."]
+    no_questions: Every open topic here has a reply.
+    chat:
+      scope: Everyone signed in can read the room. Owners can remove messages. History lasts 24 hours.
+      empty: Nobody has spoken yet.
+      label: Chat message
+      prompt: Write a message…
+      send: Send
+      remove: "Remove message from %{name}"
+      sent: Message sent.
+      removed: Message removed.
+      offline: Reconnecting. Messages may be out of date.
+      failed: Could not confirm. Check the room before trying again.

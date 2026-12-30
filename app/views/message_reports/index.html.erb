@@ -1,0 +1,29 @@
+<% content_for :title, t("private_account_flow.report.title") %>
+<div class="mailbox">
+  <div class="heading">
+    <h1><%= t("private_account_flow.report.title") %></h1>
+    <%= link_to t("ui.all_messages"), conversations_path %>
+    <%= link_to @closed ? t("private_account_flow.report.open_reports") : t("private_account_flow.report.closed_reports"), message_reports_path(queue: @closed ? nil : "closed") %>
+  </div>
+  <section class="panel">
+    <h2 class="bar"><%= @closed ? t("private_account_flow.report.closed") : t("ui.awaiting_review") %></h2>
+    <% if @reports.empty? %><p class="pad"><%= t("private_account_flow.report.empty") %></p><% end %>
+    <% @reports.each do |report| %>
+      <div class="row letterhead pad">
+        <strong><%= link_to t("private_account_flow.report.summary", id: report.id, category: t("ui.report_categories.#{report.category}")), message_report_path(report) %></strong>
+        <span><%= t("private_account_flow.report.reported", reporter: report.reporter.name, author: report.author.name) %></span>
+        <span><%= stamp report %> · <%= t("ui.expires") %> <%= time_tag report.expires_at.in_time_zone, l(report.expires_at.in_time_zone.to_date, format: :long) %>
+          <% if !report.resolved_at? && report.expiring? %><strong class="alert-new"><%= t("private_account_flow.report.review_before_expiry") %></strong><% end %></span>
+      </div>
+    <% end %>
+  </section>
+  <% if @pages > 1 %>
+    <div class="pages" role="navigation" aria-label="<%= t("private_account_flow.report.pages") %>">
+      <% queue = @closed ? "closed" : nil %>
+      <%= link_to t("ui.previous"), message_reports_path(queue: queue, page: @page - 1), rel: "prev" if @page > 1 %>
+      <span aria-current="page"><%= t("private_account_flow.report.page", page: @page, pages: @pages) %></span>
+      <%= link_to t("ui.next"), message_reports_path(queue: queue, page: @page + 1), rel: "next" if @page < @pages %>
+    </div>
+  <% end %>
+  <p class="message-note"><%= t("private_account_flow.report.retention") %></p>
+</div>

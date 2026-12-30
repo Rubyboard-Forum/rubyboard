@@ -1,0 +1,33 @@
+<% content_for :title, t("ui.report_message") %>
+<div class="mailbox">
+  <div class="heading">
+    <h1><%= t("ui.report_message") %></h1>
+    <%= link_to t("ui.all_messages"), conversations_path %>
+  </div>
+  <section class="panel">
+    <h2 class="bar"><%= t("ui.from_message") %> <%= @message.sender.name %></h2>
+    <p class="private-body pad"><%= @message.body %></p>
+    <% if @reviewer_available %>
+      <%= form_with url: message_reports_path, class: "editor" do |form| %>
+        <% if @message.is_a?(ImportedMessage) %>
+          <%= form.hidden_field :imported_recipient_id, value: @reference.fetch(:imported_recipient_id) %>
+        <% else %>
+          <%= form.hidden_field :message_id, value: @message.id %>
+        <% end %>
+        <%= form.label :category, t("ui.reason") %>
+        <%= form.select :category, Report::CATEGORIES.keys.to_h { |category| [t("ui.report_categories.#{category}"), category] }, { prompt: t("ui.choose_reason") }, required: true %>
+        <p class="message-note"><%= t("ui.report_availability") %> <%= link_to t("ui.block_messages_lower"), message_blocks_path %>.</p>
+        <% if @message.is_a?(ImportedMessage) %><p class="message-note"><%= t("imported_mail.review") %></p><% end %>
+        <%= form.submit t("ui.send_report"), class: "button" %>
+        <%= link_to t("ui.cancel"), @back_path %>
+        <%= render "fallback" if @message.is_a?(ImportedMessage) || @message.sender.staff? %>
+      <% end %>
+    <% else %>
+      <div class="pad">
+        <p class="notice"><%= t("ui.no_reviewer") %></p>
+        <%= render "fallback" %>
+        <p><%= link_to t("ui.block_messages"), message_blocks_path %> · <%= link_to t("ui.return_conversation"), @back_path %></p>
+      </div>
+    <% end %>
+  </section>
+</div>

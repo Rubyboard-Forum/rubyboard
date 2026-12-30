@@ -1,0 +1,16 @@
+<% content_for :title, t("ui.claim_imported") %>
+<section class="panel account-panel">
+  <h1 class="bar"><%= icon :key %><%= t("ui.claim_imported") %></h1>
+  <%= render "shared/account_language", path: new_archive_claim_path %>
+  <p class="pad"><%= t("private_account_flow.claim.help") %></p>
+  <p class="pad"><%= t("archived_signature.claim") %></p>
+  <%= form_with url: archive_claim_path, class: "editor account-form" do |f| %>
+    <%= render "shared/account_field", form: f, name: :claim_code, label: t("private_account_flow.claim.code"),
+      options: { required: true, maxlength: 32, autocomplete: "one-time-code", autocapitalize: "none", spellcheck: false } %>
+    <%= render "shared/account_field", form: f, name: :password, label: t("ui.new_password"), type: :password_field,
+      hint: t("private_account_flow.claim.password_policy"), options: { required: true, minlength: 12, maxlength: 72, autocomplete: "new-password" } %>
+    <%= render "shared/account_field", form: f, name: :password_confirmation, label: t("account_flow.setup.repeat"),
+      type: :password_field, options: { required: true, minlength: 12, maxlength: 72, autocomplete: "new-password" } %>
+    <div class="account-actions"><%= f.submit t("private_account_flow.claim.submit"), class: "button" %></div>
+  <% end %>
+</section>

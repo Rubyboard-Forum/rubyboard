@@ -1,0 +1,113 @@
+<% content_for :title, "Review imported access" %>
+<%= render layout: "administration/shell" do %>
+  <h1>Review imported access</h1>
+  <section class="panel usage-panel">
+    <h2 class="bar"><%= @source %></h2>
+    <p><%= pluralize @totals.fetch("forum", 0), "forum" %> · <%= pluralize @totals.fetch("topic", 0), "topic" %> · <%= pluralize @totals.fetch("post", 0), "post" %></p>
+    <% if @has_historical_reports %><p><%= link_to t("historical_reports.title"), admin_historical_reports_path(@source) %></p><% end %>
+    <% if BoardMove::Guide::PROFILES.key?(@receipt&.engine) %>
+      <p><%= link_to t("access_comparison.open", engine: BoardMove::Guide::PROFILES.fetch(@receipt.engine)), admin_import_access_comparison_path(@source) %></p>
+    <% else %>
+      <p><%= link_to t("access_rehearsal.open"), admin_import_access_rehearsal_path(@source) %></p>
+    <% end %>
+    <p>These are the current guest permissions.
+      <%= link_to "Compare guest and member access", admin_import_access_path(@source) %> before opening the board.</p>
+    <% if @access_snapshot_counts.any? %>
+      <p class="access-snapshot-audit">
+        <%= link_to t("access_snapshots.audit_link", count: @access_snapshot_counts.values.sum),
+          admin_import_access_path(@source, anchor: "archived-permissions") %> · <%= access_snapshot_engines(@access_snapshot_counts) %>
+      </p>
+    <% end %>
+    <% if @case_counts.any? %>
+      <p class="case-audit">
+        <strong><%= t("case_audit.heading") %></strong> ·
+        <%= safe_join(@case_counts.sort.map { |kind, total| t("case_audit.#{kind}", count: total) }, " · ") %>.
+        <%= t("case_audit.review") %> <code>bin/forum-move review-cases</code>.
+      </p>
+    <% end %>
+    <% if @staff_history_counts.any? %>
+      <p class="staff-history-audit"><strong>Private staff history</strong> ·
+        <%= safe_join({ "admin_action" => "control panel action", "promotion_event" => "promotion event",
+          "scheduled_moderation" => "scheduled moderation entry", "mass_mail_content" => "broadcast draft or message" }.filter_map do |kind, label|
+          count = @staff_history_counts.fetch(kind, 0)
+          pluralize(count, label) if count.positive?
+        end, " · ") %>. Review privately offline with <code>bin/forum-move review-history</code>.
+        No scheduled action, promotion or email is activated by these copies.</p>
+    <% end %>
+    <ul>
+      <% @forums.each do |forum| %>
+        <li><%= link_to forum.name, edit_admin_permission_path(forum) %> ·
+          <%= @guest.allowed?(forum, :read) ? "Guests can read" : @guest.allowed?(forum, :view) ? "Guests can see the name" : "Hidden from guests" %></li>
+      <% end %>
+    </ul>
+    <% if @has_smileys %>
+      <p><%= link_to t("imported_smileys.title"), admin_imported_smileys_path(@source) %></p>
+    <% end %>
+    <% if @has_artwork %>
+      <p><%= link_to t("artwork.title"), admin_forum_artworks_path(@source) %></p>
+    <% end %>
+    <% if @has_rules %>
+      <p><%= link_to t("forum_rules.review_imported"), admin_forum_rules_path(source: @source) %></p>
+    <% end %>
+    <% if @has_activity %>
+      <p><%= link_to t("imported_activity.title"), admin_imported_activity_path(@source) %></p>
+    <% end %>
+    <% if @has_calendar %>
+      <p><%= link_to t("imported_calendar.title"), admin_imported_calendar_path(@source) %></p>
+    <% end %>
+    <% if @has_help %>
+      <p><%= link_to t("imported_help.title"), admin_imported_help_path(@source) %></p>
+    <% end %>
+    <% if @has_notices %>
+      <p><%= link_to t("imported_notices.title"), admin_imported_notices_path(@source) %></p>
+    <% end %>
+    <% if @has_reasons %>
+      <p><%= link_to t("admin_reasons.imported"), admin_imported_reasons_path(source: @source) %></p>
+    <% end %>
+    <% if @has_ranks %>
+      <p><%= link_to t("imported_ranks.title"), admin_imported_ranks_path(@source) %></p>
+    <% end %>
+    <% if @has_site_settings %>
+      <p><%= link_to t("imported_site_settings.review_link"), admin_imported_site_setting_path(@source) %></p>
+    <% end %>
+    <p><%= link_to "Preview access by member", admin_preview_path %> · <%= link_to "Imported accounts", admin_archive_identities_path %> ·
+      <%= link_to "Imported history (#{@history_count})", admin_imported_histories_path(@source) %></p>
+  </section>
+  <%= render "receipt", receipt: @receipt if @receipt %>
+  <% if @earlier_links.any? %>
+    <details class="panel usage-panel pad earlier-links">
+      <summary>Check earlier addresses</summary>
+      <p>These are sample links from earlier boards. Check each destination as a member and as a guest. A private discussion should stay hidden from guests.</p>
+      <ul>
+        <% @earlier_links.each do |link| %>
+          <li><%= link_to "#{link.source} · #{link.kind.humanize} ##{link.original_id}",
+            imported_link_path(link.source, link.kind, link.original_id) %></li>
+        <% end %>
+      </ul>
+    </details>
+  <% end %>
+  <section class="panel usage-panel">
+    <h2 class="bar">Original rules</h2>
+    <p>The original rules are kept for comparison. They grant no access here. Check the private package for detailed evidence.</p>
+    <p><%= link_to "All", admin_import_audit_path(@source) %>
+      <% import_types.each do |kind, label| %>
+        · <%= link_to "#{label} (#{@counts.fetch(kind, 0)})", admin_import_audit_path(@source, kind: kind) %>
+      <% end %>
+    </p>
+    <% if @evidence.empty? %><p>No records in this view.</p><% end %>
+    <% @evidence.each do |record| %>
+      <% fields = record.fields %>
+      <div class="row mod-tool">
+        <div>
+          <strong><%= import_types[record.kind] %> · <%= fields["table"] %></strong>
+          <% if fields["forum"].to_i.positive? %> · Forum #<%= fields["forum"] %><% end %>
+          <% if (member = @members[record.local_member_id]) %> · <%= member.name %><% end %>
+          <% if (group = @groups[record.local_group_id]) %> · <%= group.name %><% end %>
+          <% if record.kind == "access_ban" %> · <%= fields["active"] ? "Active at import" : "Review history" %><% end %>
+          <% if (summary = rule_description(fields)).present? %><p><%= summary %></p><% end %>
+        </div>
+      </div>
+    <% end %>
+    <%= render "shared/pages", page: @page, pages: @pages, jump_path: admin_import_audit_path(@source), filters: { kind: @kind } %>
+  </section>
+<% end %>

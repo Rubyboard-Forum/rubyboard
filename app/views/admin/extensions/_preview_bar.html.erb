@@ -1,0 +1,12 @@
+<% sample_topic = @topic || Topic.visible_to(current_member).then { |s| @forum ? s.where(forum_id: @forum.id) : s }.recent.first %>
+<% sample_forum = @forum || sample_topic&.forum || Forum.visible_to(current_member).first %>
+<div class="notice package-preview">
+  <strong><%= t("extensions.previewing", name: package.name) %></strong> <%= t("design.private") %>
+  <div class="preview-pages">
+    <%= link_to t("design.home"), preview_admin_extension_path(package) %>
+    <% if sample_forum %><%= link_to t("design.forum"), forum_path(sample_forum, theme_preview: package.id) %><% end %>
+    <% if sample_topic %><%= link_to t("design.topic"), topic_path(sample_topic, theme_preview: package.id) %><% end %>
+    <%= link_to t("extensions.edit"), edit_admin_extension_path(package) %>
+    <%= link_to t("extensions.back"), admin_extensions_path %>
+  </div>
+</div>

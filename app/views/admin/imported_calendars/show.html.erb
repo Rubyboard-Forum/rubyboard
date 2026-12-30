@@ -1,0 +1,49 @@
+<% content_for :title, t("imported_calendar.title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("imported_calendar.title") %></h1>
+  <section class="panel usage-panel">
+    <h2 class="bar"><%= @source %> · <%= t("imported_calendar.engines.#{@engine}") %></h2>
+    <p>
+      <% if @has_audit %><%= link_to t("imported_calendar.audit"), admin_import_audit_path(@source) %> · <% end %>
+      <%= link_to t("admin_navigation.transfer"), admin_transfer_path %>
+    </p>
+    <% if @catalogs.many? %>
+      <p class="calendar-snapshots">
+        <%= t("imported_calendar.snapshots") %>
+        <% @catalogs.each_with_index do |(catalog, engine), index| %>
+          · <%= link_to "#{index + 1}. #{t("imported_calendar.engines.#{engine}")}", admin_imported_calendar_path(@source, catalog: catalog),
+                aria: { current: ("page" if catalog == @catalog) } %>
+        <% end %>
+      </p>
+    <% end %>
+    <p><%= t("imported_calendar.intro") %></p>
+    <dl class="calendar-counts">
+      <div>
+        <dt><%= t("imported_calendar.status") %></dt>
+        <dd><%= t("imported_calendar.states.#{@status}") %></dd>
+      </div>
+      <% %w[setting calendar policy event holiday].each do |kind| %>
+        <div>
+          <dt><%= t("imported_calendar.counts.#{kind}") %></dt>
+          <dd><%= @counts.fetch(kind, 0) %></dd>
+        </div>
+      <% end %>
+    </dl>
+  </section>
+  <% if @holidays.any? %>
+    <section class="panel">
+      <h2 class="bar"><%= t("imported_calendar.counts.holiday") %> · <%= t("ui.page_position", page: @page, total: @pages) %></h2>
+      <p class="calendar-key"><%= t("imported_calendar.date_key", year: ImportedCalendarsHelper::ANNUAL_YEARS.fetch(@engine)) %></p>
+      <% @holidays.each do |holiday| %>
+        <% fields = holiday.fields %>
+        <div class="row calendar-holiday">
+          <span>#<%= holiday.origin_id %></span>
+          <strong><%= fields.fetch("title").presence || t("imported_calendar.untitled") %></strong>
+          <code><%= fields.fetch("event_date") %></code>
+          <span><%= holiday_schedule(fields.fetch("event_date"), @engine) %></span>
+        </div>
+      <% end %>
+      <%= render "shared/pages", page: @page, pages: @pages, jump_path: admin_imported_calendar_path(@source), filters: { catalog: @catalog } %>
+    </section>
+  <% end %>
+<% end %>

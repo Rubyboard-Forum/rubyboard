@@ -1,0 +1,16 @@
+es-ES:
+  case_audit:
+    heading: "Historial privado de incidencias"
+    review: "Revisa estos registros sin conexión. No se ha abierto ni resuelto ningún caso. Usa"
+    private_message_report:
+      one: "1 denuncia de mensaje"
+      other: "%{count} denuncias de mensajes"
+    private_message_flag:
+      one: "1 marca sin denuncia"
+      other: "%{count} marcas sin denuncia"
+    smf_approval_queue:
+      one: "1 solicitud de aprobación"
+      other: "%{count} solicitudes de aprobación"
+    smf_warning_notice:
+      one: "1 aviso de advertencia"
+      other: "%{count} avisos de advertencia"

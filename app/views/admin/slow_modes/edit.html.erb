@@ -1,0 +1,15 @@
+<% content_for :title, "Slow mode" %>
+<%= render layout: "administration/shell" do %>
+  <h1>Slow mode</h1>
+  <section class="panel">
+    <h2 class="bar"><%= @forum.name %></h2>
+    <%= form_with url: admin_slow_mode_path(@forum), method: :patch, class: "editor sanction-form" do |f| %>
+      <%= f.hidden_field :previous, value: @forum.slow_mode_seconds %>
+      <%= f.label :slow_mode_seconds, "Seconds between posts" %>
+      <%= f.number_field :slow_mode_seconds, min: 0, max: Forum::SLOW_MODE_RANGE.max, step: 1, value: @forum.slow_mode_seconds, required: true %>
+      <p class="acp-note">Use 0 for no delay. New topics and replies share one timer per account in this forum, including staff. Subforums have their own settings. Members can still preview and save drafts.</p>
+      <%= f.submit "Save slow mode", class: "button" %>
+      <%= link_to "Cancel", admin_sanctions_path %>
+    <% end %>
+  </section>
+<% end %>

@@ -1,0 +1,16 @@
+<div class="last">
+  <% if post %>
+    <%= member_avatar(post.member) %>
+    <div>
+      <% if local_assigns[:brief] %>
+        <%= link_to stamp(post), post_path(post) %><br>
+      <% else %>
+        <b><%= link_to post.topic.title, post_path(post) %></b><br>
+        <%= stamp post %>
+      <% end %>
+      <%= t("ui.by_author") %> <span class="latest-author"><%= author_link(post.member) %></span>
+    </div>
+  <% else %>
+    <%= t("ui.no_posts_yet") %>
+  <% end %>
+</div>

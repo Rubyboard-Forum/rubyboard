@@ -1,0 +1,9 @@
+es-ES:
+  spam_cleanup:
+    open_post: "Abrir mensaje"
+    photos:
+      one: "%{count} foto"
+      other: "%{count} fotos"
+    attachments:
+      one: "%{count} archivo adjunto publicado"
+      other: "%{count} archivos adjuntos publicados"

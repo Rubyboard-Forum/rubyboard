@@ -1,0 +1,25 @@
+<% forums.each do |forum| %>
+  <% unless @tree.readable?(forum) %>
+    <div class="row grid">
+      <div class="subject">
+        <%= pixel "read" %>
+        <div><strong><%= forum.name %></strong><div><%= t("ui.restricted_access") %></div></div>
+      </div>
+    </div>
+    <% next %>
+  <% end %>
+  <% summary = @tree.summary(forum) %>
+  <div class="row grid">
+    <div class="subject">
+      <%= folder summary.unread %>
+      <div>
+        <strong><%= link_to forum.name, forum %></strong>
+        <div><%= forum.description %></div>
+        <%= render "forums/children", forum: forum %>
+      </div>
+    </div>
+    <div class="count"><%= summary.topics %><span class="sr"> <%= t("board.topics").downcase %></span></div>
+    <div class="count"><%= summary.posts %><span class="sr"> <%= t("board.posts").downcase %></span></div>
+    <%= render "boards/last_post", post: summary.latest %>
+  </div>
+<% end %>

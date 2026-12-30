@@ -1,0 +1,39 @@
+<% content_for :title, t("artwork.title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("artwork.title") %></h1>
+  <section class="panel usage-panel">
+    <h2 class="bar"><%= @source %></h2>
+    <p><%= link_to t("artwork.back"), admin_import_audit_path(@source) %></p>
+    <p><%= t("artwork.review") %></p>
+    <p><%= t("artwork.archive") %></p>
+  </section>
+  <section class="panel">
+    <h2 class="bar"><%= t("ui.page_position", page: @page, total: @pages) %></h2>
+    <% @items.each do |art| %>
+      <div id="art-<%= art.id %>" class="row art-review">
+        <%= tag.img src: preview_admin_forum_artwork_path(art), alt: "" %>
+        <div>
+          <strong><%= art.label.presence || t("artwork.#{art.kind}") %></strong>
+          <% if art.kind == "smiley" %>
+            <div><code><%= art.codes.join("  ") %></code></div>
+            <% if @sets[art.id] %><small><%= t("artwork.sets", count: @sets[art.id]) %></small><% end %>
+            <% if art.publishable? %>
+              <small><%= art.visible? ? t("artwork.picker") : t("artwork.in_text") %> <%= art.shortcuts.join(" ") %></small>
+            <% end %>
+          <% else %>
+            <div><%= t("artwork.references", count: @linked.fetch(art.id, 0)) %></div>
+            <% if art.forum_id %><small><%= t("artwork.scoped", forum: @forums.fetch(art.forum_id)) %></small><% end %>
+          <% end %>
+        </div>
+        <% if art.publishable? %>
+          <%= button_to t(art.enabled_at ? "artwork.hide" : "artwork.show"),
+            admin_forum_artwork_path(art), method: :patch, class: "button",
+            params: { visibility: art.enabled_at ? "hide" : "show", page: @page } %>
+        <% else %>
+          <small><%= t("artwork.kept") %></small>
+        <% end %>
+      </div>
+    <% end %>
+    <%= render "shared/pages", page: @page, pages: @pages, jump_path: admin_forum_artworks_path(@source) %>
+  </section>
+<% end %>

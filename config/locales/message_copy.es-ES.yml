@@ -1,0 +1,14 @@
+es-ES:
+  message_copy:
+    title: Eliminar mi copia
+    direct: Mensaje de la conversación
+    sent: Copia enviada
+    received: Copia recibida
+    remove: Eliminar mi copia
+    remove_sent: Eliminar copia enviada
+    remove_received: Eliminar copia recibida
+    confirm: Entiendo que no puedo deshacer esta acción.
+    explain: Esta copia desaparecerá de tu buzón y de la descarga de tus datos. Las demás copias y las denuncias existentes se conservarán.
+    retention: El foro conserva un registro protegido hasta su caducidad habitual para aplicar los límites de envío y evitar entregas duplicadas.
+    error: Marca la casilla para confirmar que quieres eliminar la copia.
+    removed: Se ha eliminado tu copia.

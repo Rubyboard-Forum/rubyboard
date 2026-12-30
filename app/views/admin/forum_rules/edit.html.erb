@@ -1,0 +1,63 @@
+<% content_for :title, t("forum_rules.title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("forum_rules.for_forum", name: @rule.forum&.name || @rule.label.presence || "##{@rule.origin_id}") %></h1>
+  <p class="pad"><%= link_to t("forum_rules.all_rules"), admin_forum_rules_path(source: @rule.source) %>
+    <% if @rule.forum %> · <%= link_to t("forum_rules.visit_forum"), forum_path(@rule.forum) %><% end %>
+  </p>
+  <% if @rule.source %>
+    <details class="panel forum-rule-original">
+      <summary class="bar"><%= t("forum_rules.original") %></summary>
+      <div class="editor">
+        <p><%= t("forum_rules.original_help") %></p>
+        <dl>
+          <dt><%= t("forum_rules.source") %></dt><dd><%= @rule.source %> · <%= @rule.engine %> #<%= @rule.origin_id %></dd>
+          <dt><%= t("forum_rules.scope") %></dt><dd><%= t("forum_rules.scopes.#{@rule.scope}") %></dd>
+          <dt><%= t("forum_rules.original_name") %></dt><dd><%= @rule.label %></dd>
+          <% @rule.original.each do |key, value| %>
+            <dt><%= key %></dt><dd><pre class="forum-rule-text"><%= value %></pre></dd>
+          <% end %>
+        </dl>
+      </div>
+    </details>
+  <% end %>
+  <% if @rule.editable? %>
+    <% if @rule.public? %>
+      <section class="panel">
+        <h2 class="bar"><%= t("forum_rules.current") %></h2>
+        <div class="pad">
+          <%= render "presentation", presentation: @rule.published_presentation %>
+          <p><%= link_to t("forum_rules.view_rule"), forum_rules_path(@rule.forum) %></p>
+        </div>
+      </section>
+    <% end %>
+    <% if @rule.pending_presentation && @rule.prepared_presentation %>
+      <%= render "review", presentation: @rule.pending_presentation, imported: true %>
+    <% end %>
+    <% if @rule.candidate && @rule.candidate != @rule.published_presentation %>
+      <%= render "review", presentation: @rule.candidate, imported: false %>
+    <% end %>
+    <%= render "form", path: admin_forum_rule_path(@rule), method: :patch %>
+    <% if @rule.public? || @rule.pending_presentation %>
+      <details class="panel">
+        <summary class="bar"><%= t("forum_rules.withdraw") %></summary>
+        <%= form_with url: withdraw_admin_forum_rule_path(@rule), class: "editor" do |f| %>
+          <%= hidden_field_tag :version, @rule.lock_version, id: nil %>
+          <p class="acp-note"><%= t("forum_rules.withdraw_help") %></p>
+          <label><%= check_box_tag :confirm, "1", false, id: "withdraw-confirm", required: true %> <%= t("forum_rules.withdraw_confirm") %></label>
+          <%= f.submit t("forum_rules.withdraw"), class: "button" %>
+        <% end %>
+      </details>
+    <% end %>
+  <% else %>
+    <p class="pad"><%= t("forum_rules.detached_help") %></p>
+  <% end %>
+  <details class="panel">
+    <summary class="bar"><%= t("forum_rules.clear") %></summary>
+    <%= form_with url: admin_forum_rule_path(@rule), method: :delete, class: "editor" do |f| %>
+      <%= hidden_field_tag :version, @rule.lock_version, id: nil %>
+      <p class="acp-note"><%= t("forum_rules.clear_help") %></p>
+      <label><%= check_box_tag :confirm, "1", false, id: "clear-confirm", required: true %> <%= t("forum_rules.clear_confirm") %></label>
+      <%= f.submit t("forum_rules.clear"), class: "button acp-delete" %>
+    <% end %>
+  </details>
+<% end %>

@@ -1,0 +1,14 @@
+{
+  "api": 1,
+  "slug": "live-chat",
+  "name": "Live chat",
+  "kind": "plugin",
+  "version": "1.0.0",
+  "options": {
+    "hook": "after_forums",
+    "component": "chat",
+    "heading": "The shoutbox",
+    "text": "",
+    "lines": 30
+  }
+}

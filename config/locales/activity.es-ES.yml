@@ -1,0 +1,30 @@
+es-ES:
+  extensions:
+    layouts:
+      desk: Escritorio
+    samples:
+      themes:
+        night-shift:
+        - Night Shift
+        - Lee las últimas respuestas sin salir de la portada. Las lámparas se encienden cuando hay mensajes nuevos en el foro.
+  design:
+    choices:
+      index:
+        activity: Últimas respuestas y lista de foros
+      navigation:
+        toolbar: Una fila con el nombre del foro
+      topics:
+        extracts: Extracto de la última respuesta
+      icons:
+        lamps: Lámparas
+  discussions:
+    recent: Conversaciones recientes
+    more: Todos los temas recientes
+    boards: Ver foros
+    replies:
+      one: 1 respuesta
+      other: "%{count} respuestas"
+    read: "Último mensaje en %{title}"
+    unread: Nuevo
+    last: Último mensaje
+    started: "Tema de %{author}"

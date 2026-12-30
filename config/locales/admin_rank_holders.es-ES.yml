@@ -1,0 +1,70 @@
+es-ES:
+  admin_rank_holders:
+    title: "Miembros con este rango especial (%{total})"
+    find: "Buscar un miembro con este rango"
+    matches:
+      one: "%{count} coincidencia"
+      other: "%{count} coincidencias"
+    no_matches: "Ningún miembro con este rango coincide con ese nombre."
+    clear: "Borrar búsqueda"
+    empty: "Ningún miembro tiene este rango todavía."
+    settings: "Ajustes del rango"
+    assign: "Asignar rango"
+    remove: "Quitar"
+    remove_named: "Quitar el rango a %{name}"
+    help: "Un rango especial sustituye al título automático y no concede permisos. Quita el rango especial que tiene el miembro antes de asignarle otro."
+    already_assigned: "%{name} ya tiene este rango."
+    remove_first_html: "Quita a %{name} el rango %{rank} antes de asignarle este."
+    active_required: "Escribe el nombre de un miembro activo."
+    assigned: "Se ha asignado el rango %{rank} a %{name}."
+    removed: "%{name} vuelve a utilizar los rangos automáticos."
+    index_title: "Rangos"
+    automatic: "Rangos automáticos"
+    automatic_help: "Cada lector ve el rango más alto que corresponde a los mensajes que puede leer."
+    no_automatic: "Todavía no hay rangos automáticos. Añade uno a continuación para empezar."
+    posts:
+      one: "%{count} mensaje"
+      other: "%{count} mensajes"
+    edit: "Editar"
+    edit_named: "Editar %{name}"
+    edit_title: "Editar rango"
+    special: "Rangos especiales"
+    no_special: "Todavía no hay rangos especiales. Cada miembro puede tener uno a la vez."
+    members:
+      one: "%{count} miembro"
+      other: "%{count} miembros"
+    manage: "Gestionar"
+    manage_named: "Gestionar %{name}"
+    new_rank: "Nuevo rango"
+    rank_name: "Nombre del rango"
+    minimum_posts: "Mínimo de mensajes"
+    threshold_help: "Introduce 0 para un rango inicial. Deja en blanco el número de mensajes para asignar el rango especial manualmente."
+    create_rank: "Crear rango"
+    save_rank: "Guardar rango"
+    all_ranks: "Todos los rangos"
+    delete: "Eliminar rango"
+    delete_help: "Los miembros que pierdan este título tendrán el rango automático más alto que les corresponda, si existe."
+    confirm_name: "Escribe %{name} para confirmar"
+    created: "Se ha creado el rango."
+    saved: "Se ha guardado el rango."
+    deleted: "Se ha eliminado el rango. Las cuentas de los miembros se conservan."
+    name_required: "Escribe el nombre exacto del rango para eliminarlo."
+  activerecord:
+    attributes:
+      rank:
+        name: "Nombre del rango"
+        minimum_posts: "Mínimo de mensajes"
+    errors:
+      models:
+        rank:
+          attributes:
+            name:
+              plain_text: "debe ser texto sin formato"
+            minimum_posts:
+              whole_number_or_blank: "debe ser un número entero o estar en blanco"
+              not_a_number: "debe ser un número"
+              not_an_integer: "debe ser un número entero"
+              in: "debe estar entre 0 y 1000000"
+            base:
+              name_or_threshold_taken: "Ese nombre de rango o mínimo de mensajes ya está en uso."
+              assigned_conversion: "Quita el rango a todos los miembros que lo tienen antes de convertirlo en un rango automático."

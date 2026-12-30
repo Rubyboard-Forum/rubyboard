@@ -1,0 +1,10 @@
+<% active_plugins.each do |plugin| %>
+  <% next unless plugin.options["hook"] == hook %>
+  <details class="panel board-widget" id="room-<%= plugin.id %>" data-fold="<%= plugin.revision %>" open>
+    <summary class="bar"><h2><%= plugin.options["heading"] %><i aria-hidden="true"></i></h2></summary>
+    <% if plugin.component != "notice" && plugin.options["text"].present? %>
+      <%= render "boards/notice", plugin: plugin %>
+    <% end %>
+    <%= render plugin.plugin.partial, plugin: plugin, forum: local_assigns[:forum], topic: local_assigns[:topic] %>
+  </details>
+<% end %>

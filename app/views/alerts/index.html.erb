@@ -1,0 +1,42 @@
+<% content_for :title, t("ui.alerts") %>
+<div class="heading">
+  <h1><%= t("ui.alerts") %></h1>
+  <div class="topic-following">
+    <% if @unread_only %>
+      <%= link_to t("ui.all_alerts"), alerts_path %>
+    <% elsif unread_alert_count.positive? %>
+      <%= link_to t("ui.unread_only"), alerts_path(unread: 1) %>
+    <% end %>
+    <%= link_to t("earlier_alerts.title"), earlier_alerts_path if @earlier %>
+    <%= link_to t("ui.alert_settings"), alert_settings_path %>
+    <% if AlertMail.eligible?(current_member) %>
+      <%= link_to t("ui.email_settings"), notification_mail_path %>
+    <% end %>
+    <% if unread_alert_count.positive? %>
+      <%= button_to t("ui.mark_all_read"), read_all_alerts_path, method: :patch, class: "text-action" %>
+    <% end %>
+  </div>
+</div>
+<section class="panel">
+  <h2 class="bar"><%= t("ui.alert_types") %></h2>
+  <% @alerts.each do |alert| %>
+    <% post = alert.post %>
+    <div class="row subject board-alert">
+      <%= member_avatar(post.member) %>
+      <div>
+        <% unless alert.read_at %><strong class="alert-new"><%= t("ui.new") %></strong><% end %>
+        <%= link_to post.member.name, post.member %> <%= { "mention" => t("ui.mentioned_you"), "reply" => t("ui.replied_to"), "new_topic" => t("ui.started") }.fetch(alert.reason) %>
+        <strong><%= link_to post.topic.title, post_path(post) %></strong>
+        <div><%= stamp post %></div>
+      </div>
+    </div>
+  <% end %>
+  <% if @alerts.empty? %>
+    <% if @unread_only %>
+      <p class="pad"><%= t("ui.view_all_alerts") %> <%= link_to t("ui.show_all_alerts"), alerts_path %></p>
+    <% else %>
+      <p class="pad"><%= t(current_member.alert_choices.value?(true) ? "ui.alert_help" : "ui.alerts_off") %></p>
+    <% end %>
+  <% end %>
+</section>
+<%= render "shared/pages", page: @page, pages: @pages, jump_path: alerts_path, filters: (@unread_only ? { unread: 1 } : {}) %>

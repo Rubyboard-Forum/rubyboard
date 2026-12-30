@@ -1,0 +1,72 @@
+.community-list, .community-contact-sheet {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.community-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .3em 1rem;
+  align-items: center;
+  padding: .62rem 1rem;
+}
+.community-item:nth-child(even) { background: var(--tint) }
+.community-item + .community-item { border-top: 1px solid var(--line) }
+.community-entry { overflow-wrap: anywhere }
+.community-entry a, .community-contact-links li > a:first-child {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.community-context {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .15em .85em;
+  margin-top: .16em;
+  color: var(--quiet);
+  font-size: .92em;
+}
+.community-ballot, .community-count, .community-year {
+  padding: .22em .55em;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: .92em;
+  text-align: center;
+}
+.community-ballot { font-weight: bold }
+.community-count { font-variant-numeric: tabular-nums }
+.community-anniversary { grid-template-columns: auto minmax(0, 1fr) }
+.community-year { font-family: monospace; color: var(--quiet) }
+.community-empty, .community-date { margin: 0; padding: .65rem 1rem; color: var(--quiet) }
+.community-date { background: var(--tint); border-bottom: 1px solid var(--line) }
+.community-contact-sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
+  gap: .65rem;
+  padding: .75rem 1rem;
+  background: var(--tint);
+}
+.community-contact-sheet li {
+  min-width: 0;
+  padding: .3rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.community-photo-frame { display: block; background: var(--tint) }
+.community-photo-frame img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover }
+.community-photo-topic { display: block; min-height: 24px; padding: .3em .18rem .12em; font-size: .94em }
+.community-contact-links { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)) }
+.community-contact-links li { padding: .5rem }
+.community-contact-links .community-photo-topic { padding-inline: 0 }
+@media (max-width: 28rem) {
+  .community-item:not(.community-anniversary) { grid-template-columns: minmax(0, 1fr) }
+  .community-ballot, .community-count { justify-self: start }
+  .community-ballot { padding: .45em .65em }
+  .community-contact-sheet { grid-template-columns: repeat(auto-fill, minmax(min(100%, 7rem), 1fr)) }
+  .community-contact-links { grid-template-columns: minmax(0, 1fr) }
+}

@@ -1,0 +1,25 @@
+<% if !board_config.post_thanks_enabled? %>
+  <p class="community-empty"><%= t("community_plugins.picks.disabled") %></p>
+<% else %>
+  <% picks = CommunityPlugins.new(plugin, current_member, forum: forum, topic: topic).picks %>
+  <% if picks.empty? %>
+    <p class="community-empty"><%= t("community_plugins.picks.empty") %></p>
+  <% else %>
+    <ul class="community-list">
+      <% picks.each do |pick| %>
+        <li class="community-item">
+          <div class="community-entry">
+            <strong><%= link_to pick.title, post_path(pick.post_id) %></strong>
+            <% if pick.title != pick.topic_title || !forum %>
+              <div class="community-context">
+                <% if pick.title != pick.topic_title %><span><%= pick.topic_title %></span><% end %>
+                <%= link_to pick.forum_name, forum_path(pick.forum_id) unless forum %>
+              </div>
+            <% end %>
+          </div>
+          <span class="community-count"><%= t("post_thanks.count", count: pick.thanks) %></span>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+<% end %>

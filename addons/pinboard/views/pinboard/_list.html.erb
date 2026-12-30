@@ -1,0 +1,14 @@
+<% if pins.empty? %>
+  <p class="pad"><%= t("pinboard.empty") %></p>
+<% else %>
+  <ul class="pinboard-list">
+    <% pins.each do |pin| %>
+      <li>
+        <%= image_tag "pinboard/pin.svg", width: 15, height: 16, alt: "" %>
+        <%= link_to pin.title, pin %>
+        <%= link_to pin.forum.name, pin.forum %>
+        <%= time_tag pin.updated_at, l(pin.updated_at.in_time_zone, format: :board) %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

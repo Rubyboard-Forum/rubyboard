@@ -1,0 +1,24 @@
+<% content_for :title, t("ui.saved_searches") %>
+<div class="heading">
+  <h1><%= t("ui.saved_searches") %></h1>
+  <%= link_to t("ui.new_search"), search_path %>
+</div>
+<section class="panel">
+  <h2 class="bar"><%= t("ui.my_searches") %></h2>
+  <% if @saved_searches.empty? %>
+    <p class="pad"><%= t("member_forms.saved_search_hint_html", action: t("ui.save_search")) %></p>
+  <% end %>
+  <% @saved_searches.each do |saved| %>
+    <div class="row pad saved-search">
+      <% if !saved.forum_id || @readable.key?(saved.forum_id) %>
+        <div>
+          <strong><%= link_to saved.name, saved_search_path(saved) %></strong>
+          <div><%= saved.forum_id ? @readable.fetch(saved.forum_id).name : t("ui.all_forums") %></div>
+        </div>
+      <% else %>
+        <div><%= t("ui.search_unavailable") %></div>
+      <% end %>
+      <%= button_to t("ui.delete"), saved_search_path(saved), method: :delete, class: "text-action" %>
+    </div>
+  <% end %>
+</section>

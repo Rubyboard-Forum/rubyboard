@@ -1,0 +1,12 @@
+<%= tag.details class: "save-search", open: !@search_name.nil? do %>
+  <summary><%= t("ui.save_search") %></summary>
+  <%= form_with url: saved_searches_path, scope: :saved_search, class: "editor" do |f| %>
+    <% @search.filters.each do |filter, value| %>
+      <%= f.hidden_field filter, value: value %>
+    <% end %>
+    <%= f.label :name, t("ui.private_search_name") %>
+    <%= f.text_field :name, value: @search_name, maxlength: SavedSearch::NAME_LIMIT, required: true,
+      placeholder: t("ui.search_placeholder"), autocomplete: "off" %>
+    <%= f.submit t("ui.save_search_button"), class: "button" %>
+  <% end %>
+<% end %>

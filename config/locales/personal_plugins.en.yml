@@ -1,0 +1,24 @@
+en:
+  extensions:
+    samples:
+      plugins:
+        watch-desk: ["Unread followed discussions", "Jump to unread posts in subscribed discussions."]
+        draft-shelf: ["My draft shelf", "Continue your working topic and reply drafts."]
+        search-book: ["My saved searches", "Run your saved forum searches from the index."]
+        last-visit: ["Reading places", "Return to saved reading positions in active discussions."]
+  personal_plugins:
+    new_topic: New topic draft
+    reply: Reply draft
+    all_forums: All accessible forums
+    places_note: "Positions include forum and board catch-up actions. Discussions are ordered by recent activity."
+    empty:
+      watch_desk: "No unread posts in your subscribed discussions."
+      draft_shelf: "No working drafts are available to continue here."
+      search_book: "You have no available saved searches here. Save a search from the search page."
+      last_visit: "No saved reading positions are available here. Open a discussion to save a position."
+    links:
+      open_search: Open forum search
+      subscriptions: View subscriptions
+      drafts: View all drafts
+      searches: View saved searches
+      unread: Browse unread topics

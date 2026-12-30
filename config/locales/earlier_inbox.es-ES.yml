@@ -1,0 +1,59 @@
+es-ES:
+  earlier_inbox:
+    title: Ajustes del buzón anterior
+    saved: Copias guardadas
+    intro: Solo tú puedes ver estas copias. Las reglas están desactivadas y las solicitudes de amistad no se vuelven a enviar.
+    empty: No tienes copias guardadas.
+    sent: "Solicitud de amistad a %{name}"
+    rule: "Regla n.º %{number}"
+    buddy_request: "Solicitud de amistad n.º %{number}"
+    no_date: El foro anterior no guardó la fecha.
+    pending: La solicitud estaba pendiente al trasladar el foro. Nadie recibió un aviso ni se añadió a tus contactos.
+    inactive: Esta copia de tu buzón anterior no puede cambiar ni borrar mensajes en este foro.
+    match: Condición
+    action: Acción
+    previous: Reglas en el foro anterior
+    original: Campos de la regla original
+    references: Los números de estos campos corresponden al foro anterior. La descarga de tus datos incluye los valores originales.
+    unknown: Sin datos
+    code: "Código desconocido %{number}"
+    to_inbox: Mover a la bandeja de entrada
+    to_folder: "Mover a la carpeta n.º %{number}"
+    confirm: Quiero eliminar esta copia de mi cuenta de forma permanente.
+    discard: Eliminar copia
+    error: Marca la casilla para confirmar que quieres eliminar la copia.
+    removed: Se ha eliminado la copia guardada.
+    checks:
+      n1: Asunto
+      n2: Remitente
+      n3: Mensaje
+      n4: Estado
+      n5: Destinatario
+    connections:
+      n1: "Contiene «%{value}»"
+      n2: "No contiene «%{value}»"
+      n3: "Es «%{value}»"
+      n4: "No es «%{value}»"
+      n5: "Empieza por «%{value}»"
+      n6: "Termina en «%{value}»"
+      n7: En mi lista de amigos
+      n8: En mi lista de ignorados
+      n9: "Miembro n.º %{value}"
+      n10: "En el grupo n.º %{value}"
+      n11: Respondido
+      n12: Reenviado
+      n14: Enviado a mi grupo
+      n15: Enviado a mí
+    actions:
+      n2: Marcar como leído
+      n3: Marcar como importante
+      n4: Borrar mensaje
+    enabled:
+      n0: Desactivadas
+      n1: Activadas
+    conditions:
+      n0: Cumplir todas las condiciones
+      n1: Cumplir alguna condición
+    deletion:
+      n0: Aplicar etiquetas
+      n1: Borrar mensaje

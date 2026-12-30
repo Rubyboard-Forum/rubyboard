@@ -1,0 +1,24 @@
+es-ES:
+  replacement:
+    link: Actualizar desde un archivo
+    title: "Actualizar %{name}"
+    requirements: "Versión instalada %{version}. Elige una actualización o una copia guardada con el mismo identificador de paquete (%{slug})."
+    active: Desactiva este paquete antes de actualizarlo.
+    mismatch: "Elige un archivo de %{slug} con el mismo tipo y componente."
+    changed: Ha cambiado el archivo o el paquete instalado, o ha caducado la revisión. Vuelve a comprobar el archivo.
+    review: Revisar cambios
+    version: Versión
+    lines: Filas
+    setting: Ajuste
+    current: Instalado
+    file: Del archivo
+    custom: Imagen personalizada
+    new_image: Imagen del archivo
+    default: Por defecto
+    empty: Ninguno
+    theme: El archivo sustituye todos los ajustes y todas las imágenes. El tema seguirá desactivado hasta que lo actives.
+    plugin: El archivo sustituye todos los ajustes. El complemento seguirá desactivado hasta que lo actives.
+    chat: Se conservarán los mensajes de la sala.
+    backup: Descargar la versión instalada
+    confirm: Sustituir versión instalada
+    installed: "Se ha actualizado %{name}. Revisa los ajustes antes de activarlo."

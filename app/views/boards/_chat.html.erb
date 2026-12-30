@@ -1,0 +1,17 @@
+<% transcript = ChatTranscript.new(plugin, current_member) %>
+<div class="chat-log" data-room="<%= room_lines_path(plugin) %>" data-etag="<%= transcript.etag %>"
+     role="log" tabindex="0" aria-label="<%= plugin.name %>">
+  <%= render "chat_lines/log", room: plugin, lines: transcript.lines %>
+</div>
+<% if first_post_review_required? %>
+  <p class="pad"><%= t("spam_members.first_post_chat_hint") %></p>
+<% elsif !board_config.read_only? %>
+  <%= form_with url: room_lines_path(plugin), class: "chat-compose" do |f| %>
+    <%= f.text_field :body, id: dom_id(plugin, :line), maxlength: 400, required: true, autocomplete: "off", placeholder: t("extensions.chat.prompt"), aria: { label: t("extensions.chat.label") } %>
+    <%= f.submit t("extensions.chat.send"), class: "button" %>
+  <% end %>
+<% end %>
+<p class="chat-note"><%= t("extensions.chat.scope") %></p>
+<p class="chat-status" role="status" data-sent="<%= t("extensions.chat.sent") %>"
+  data-removed="<%= t("extensions.chat.removed") %>" data-failed="<%= t("extensions.chat.failed") %>"
+  data-offline="<%= t("extensions.chat.offline") %>"></p>

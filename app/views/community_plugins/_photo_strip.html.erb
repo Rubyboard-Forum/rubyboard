@@ -1,0 +1,21 @@
+<% photos = CommunityPlugins.new(plugin, current_member, forum: forum, topic: topic).photos %>
+<% if photos.empty? %>
+  <p class="community-empty"><%= t("community_plugins.photos.empty") %></p>
+<% else %>
+  <% show_images = !current_member || current_member.show_images? %>
+  <ul class="community-contact-sheet<%= " community-contact-links" unless show_images %>">
+    <% photos.each do |photo| %>
+      <li>
+        <% if show_images %>
+          <%= link_to post_image_path(photo.post_id, photo.id), class: "community-photo-frame" do %>
+            <%= image_tag thumbnail_post_image_path(photo.post_id, photo.id, plugin_id: plugin.id),
+              alt: photo.alt_text, width: 256, height: 192, loading: "lazy", decoding: "async" %>
+          <% end %>
+        <% else %>
+          <%= link_to t("reading.photo_link", description: photo.alt_text), post_image_path(photo.post_id, photo.id) %>
+        <% end %>
+        <%= link_to photo.topic_title, post_path(photo.post_id), class: "community-photo-topic" %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

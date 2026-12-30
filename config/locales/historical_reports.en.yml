@@ -1,0 +1,41 @@
+en:
+  historical_reports:
+    title: "Review historical reports for reopening"
+    back: "Imported reports"
+    explanation: "Select only unresolved source reports whose mapped accounts and current posts are clear. A reopened case enters the normal moderation queue. Closed, ambiguous and changed cases stay in the archive."
+    offline: "Read the original reports privately offline before proceeding with"
+    selection: "Archived post reports"
+    none: "No archived reports in this import."
+    record: "Record #%{id}"
+    people: "Reported by %{reporter} · Post by %{author}"
+    status:
+      ready: "Eligible for preview"
+      already_reopened: "Already reopened"
+      superseded: "Superseded by a later historical case"
+      ambiguous: "Multiple or uncertain source cases"
+      closed: "Closed, ignored or uncertain status"
+      untrusted: "Identity or source mapping unavailable"
+      unavailable_target: "Current post unavailable"
+      changed_target: "Post or destination changed"
+      independent: "Independent reviewer unavailable"
+      duplicate: "A local report already exists for this reporter and post"
+    preview: "Preview selected reports"
+    preview_title: "Confirm reopening historical reports"
+    selected:
+      one: "1 selected report"
+      other: "%{count} selected reports"
+    preview_explanation: "Review the current posts and original private archive. The selected cases will be unassigned, with a new 90-day snapshot of the current post. Original private statements will stay archived. No notifications, warnings or decisions will be replayed."
+    confirm: "I reviewed the original reports offline and the current mapped posts. Reopen these selected cases."
+    apply: "Reopen selected reports"
+    reopened:
+      one: "1 historical report reopened."
+      other: "%{count} historical reports reopened."
+    changed: "The selection changed or the preview expired. Review it again."
+    invalid_selection: "Choose eligible archived reports from this import."
+    duplicate_selection: "Choose only one case for each reporter and post."
+    confirm_required: "Confirm your private review before reopening the reports."
+    live_reason: "Reopened historical report"
+    live_explanation: "The owner reopened this report after reviewing original archived evidence. The snapshot shows the current post. Original private statements, assignments and decisions remain archived."
+  moderation_case:
+    events:
+      reopened: "Reopened historical report"

@@ -1,0 +1,17 @@
+es-ES:
+  post_drafts:
+    original: Borrador original
+    reply: "Respuesta a %{title}"
+    topic: "Tema nuevo en %{name}"
+    imported: Importado
+    saved: "Guardado el %{date}"
+    expires: "Disponible hasta el %{date}"
+    copy: Copiar texto al editor
+    copied: El borrador original sigue en Borradores. Los archivos se quedan con el original.
+    working: Ya tienes un borrador en este editor.
+    open: Abrir borrador actual
+    long: Este original no cabe en el editor. Copia la parte que quieras usar.
+    files: Los archivos siguen siendo privados al copiar el texto. Analízalos antes de abrirlos.
+    conflict: El borrador ha cambiado. Revisa tus borradores antes de continuar.
+    discarded: Borrador descartado.
+    discard_files: Al descartar el original también se eliminan sus archivos.

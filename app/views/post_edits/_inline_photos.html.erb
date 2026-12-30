@@ -1,0 +1,16 @@
+<% if @photos.any? %>
+  <div class="inline-photo-options">
+    <p><%= t("editor.inline_photos.help", default: "Insert a photo on its own line. Only photos attached to this post can be placed inline.") %></p>
+    <ul>
+      <% @photos.each do |photo| %>
+        <% marker = "{{photo:#{photo.id}}}" %>
+        <li>
+          <%= tag.button t("editor.inline_photos.insert", description: photo.alt_text, default: "Insert %{description}"),
+            type: "button", class: "text-action", data: { inline_photo: marker }, hidden: true %>
+          <code><%= marker %></code>
+          <span><%= photo.alt_text %></span>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

@@ -1,0 +1,33 @@
+<% content_for :title, t("ui.get_data") %>
+<section class="panel personal-export">
+  <h1 class="bar"><%= t("ui.get_data") %></h1>
+  <div class="pad">
+    <p><%= t("ui.private_copy_intro") %> <strong><%= current_member.name %></strong>. <%= t("ui.private_copy_access") %></p>
+    <p><%= t("reading_copy.open") %> <%= t("ui.export_safe") %></p>
+  </div>
+  <details class="permission-why">
+    <summary><%= t("personal_archive.contents") %></summary>
+    <ul>
+      <li><%= t("ui.personal_export_profile") %></li>
+      <li><%= t("ui.personal_export_reading") %></li>
+      <li><%= t("ui.personal_export_messages") %></li>
+      <li><%= t("personal_archive.report_receipts") %></li>
+    </ul>
+    <p><%= t("ui.personal_export_limits") %></p>
+  </details>
+  <%= form_with url: personal_export_path, class: "editor" do |f| %>
+    <%= f.label :current_password, t("ui.confirm_password") %>
+    <%= f.password_field :current_password, required: true, autocomplete: "current-password" %>
+    <label class="lock-topic">
+      <%= f.check_box :previous_text, checked: @previous_text == true %>
+      <%= t("ui.personal_export_versions") %>
+    </label>
+    <%= f.submit t("ui.download_zip"), class: "button", data: { turbo: false } %>
+    <%= link_to t("ui.back_profile"), edit_profile_path %>
+  <% end %>
+  <%= tag.details class: "permission-why", open: @show_recovery_help do %>
+    <summary><%= t("faq.password_question") %></summary>
+    <%= render "shared/account_recovery_help" %>
+  <% end %>
+  <p class="pad"><%= link_to t("ui.close_account"), account_closure_path %> <%= t("ui.after_copy") %></p>
+</section>

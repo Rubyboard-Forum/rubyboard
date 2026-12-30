@@ -1,0 +1,16 @@
+en:
+  member_themes:
+    board: Board default
+    offered: Available in profiles
+    offer: Offer to members
+    withdraw: Stop offering
+    description: Members can choose an extra theme in Edit profile. Guests still see the board default.
+    private: "Remove %{theme} from profiles? Members using it will return to the board default."
+    enabled: "%{name} is now a choice in Edit profile."
+    disabled: "%{name} was removed from profiles. Members using it now follow the board default."
+    active: Deactivate this theme and remove it from member profiles first.
+    changed: This theme has changed. Check its current settings and try again.
+    invalid: Choose a valid theme to offer to members.
+    users:
+      one: "1 member chose this theme."
+      other: "%{count} members chose this theme."

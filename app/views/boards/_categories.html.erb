@@ -1,0 +1,22 @@
+<% if @categories.empty? %>
+  <section class="panel">
+    <h2 class="bar"><%= t("navigation.forums") %></h2>
+    <p class="pad"><%= t("board.empty") %></p>
+  </section>
+<% end %>
+<% @categories.each do |category| %>
+  <details class="panel category-panel" id="<%= dom_id(category) %>" data-fold open>
+    <summary class="bar grid">
+      <strong><%= category_symbol(category) %><%= category.name %></strong>
+      <% if %w[directory edition].include?(board_design["index"]) %>
+        <span class="directory-latest"><%= t("board.latest") %></span>
+      <% else %>
+        <span><%= t("board.topics") %></span><span><%= t("board.posts") %></span><span><%= t("board.latest") %></span>
+      <% end %>
+      <i aria-hidden="true"></i>
+    </summary>
+    <% roots = @tree.roots(category) %>
+    <% if roots.empty? %><p class="pad"><%= t("board.empty_category") %></p><% end %>
+    <%= render "forums/rows", forums: roots %>
+  </details>
+<% end %>

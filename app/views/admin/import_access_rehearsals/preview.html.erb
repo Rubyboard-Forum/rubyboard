@@ -1,0 +1,15 @@
+<% content_for :title, t("access_rehearsal.preview_title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("access_rehearsal.preview_title") %></h1>
+  <section class="panel usage-panel">
+    <h2 class="bar"><%= t("access_rehearsal.selected", count: @entries.size) %></h2>
+    <p><%= t("access_rehearsal.preview_explanation") %></p>
+    <%= render partial: "entry", collection: @entries, as: :entry %>
+    <%= form_with url: admin_import_access_rehearsal_path(@source), method: :post, class: "editor reason-editor" do |f| %>
+      <%= hidden_field_tag :approval, @approval, id: nil %>
+      <%= label_tag :confirmed do %><%= check_box_tag :confirmed, "1", false, required: true %> <%= t("access_rehearsal.confirm") %><% end %>
+      <%= f.submit t("access_rehearsal.apply"), class: "button" %>
+      <%= link_to t("ui.cancel"), admin_import_access_rehearsal_path(@source, page: @page) %>
+    <% end %>
+  </section>
+<% end %>

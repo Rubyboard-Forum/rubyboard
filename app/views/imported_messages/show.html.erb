@@ -1,0 +1,80 @@
+<% content_for :title, t("imported_mail.title") %>
+<div class="mailbox">
+  <div class="heading">
+    <h1><%= t("imported_mail.title") %></h1>
+    <%= link_to t("imported_mail.back"), imported_messages_path(**@return_filters) %>
+    <%= link_to t("ui.all_messages"), conversations_path %>
+  </div>
+  <section class="panel imported-letter">
+    <% if @addresses.nil? %>
+      <h2 class="bar"><%= t("imported_mail.ignored") %></h2>
+      <div class="pad"><%= link_to t("ui.show_once"), imported_message_path(@letter, **@return_filters, show_once: 1) %></div>
+    <% else %>
+      <h2 class="bar"><%= @letter.subject.presence || t("imported_mail.no_subject") %></h2>
+      <article class="row pad">
+        <div class="letterhead">
+          <strong><%= t("imported_mail.from", name: @letter.sender.name) %></strong>
+          <%= stamp @letter %> · #<%= @letter.id %>
+          <% if @sent %>
+            <%= link_to t("message_copy.remove_sent"), message_copy_path(side: "sent", id: @letter.id) %>
+          <% end %>
+          <% if @delivery %>
+            <%= link_to t("message_copy.remove_received"), message_copy_path(side: "received", id: @letter.id) %>
+          <% end %>
+          <% if @delivery && @letter.sender_id != current_member.id %>
+            <%= link_to t("ui.report"), new_message_report_path(imported_recipient_id: @delivery.id) %>
+          <% end %>
+        </div>
+        <% if @delivery&.via_group? %>
+          <p><%= t("imported_mail.via_group") %></p>
+        <% end %>
+        <% @addresses.reject { |address| address[:via_group] }.group_by { |address| address[:blind] }.each do |blind, addresses| %>
+          <p><b><%= t(blind ? "imported_mail.blind" : "imported_mail.to") %></b>
+            <%= addresses.map { |address| address[:name] }.join(", ") %></p>
+        <% end %>
+        <% @groups.group_by { |group| group[:blind] }.each do |blind, groups| %>
+          <p><b><%= t(blind ? "imported_mail.blind" : "imported_mail.to") %></b>
+            <%= groups.map { |group| t("imported_mail.group", name: group[:name]) }.join(", ") %></p>
+        <% end %>
+        <% @folders.each do |side, names| %>
+          <% next if names.empty? || (side == :received && !@delivery) %>
+          <p><b><%= t("imported_mail.#{side}") %> · <%= t("imported_mail.folder") %></b> <%= names.join(", ") %></p>
+        <% end %>
+        <% if @sent && !%w[inbox received unread].include?(params[:folder]) && (status = @letter.sent_state_for(current_member)) %>
+          <%= render "copy_status", status: status, side: :sent %>
+        <% end %>
+        <% if @delivery %>
+          <% if @delivery.copy_state %>
+            <%= render "copy_status", status: @delivery.copy_state, side: :received %>
+          <% end %>
+          <% %w[replied forwarded forwarded_message].each do |state| %>
+            <% next if state == @delivery.copy_state&.fetch("action", nil) %>
+            <% if @delivery[state] %><p class="message-note"><%= t("imported_mail.#{state}") %></p><% end %>
+          <% end %>
+        <% end %>
+        <% if @mail_thread_root %>
+          <p class="message-note"><%= link_to t("mail_thread_links.open"), mail_thread_root_path(kind: "mail_item", id: @letter.id), class: "mail-thread-link" %></p>
+        <% end %>
+        <p class="private-body"><%= @letter.body %></p>
+        <% if @mail_files.any? %>
+          <ul class="post-attachments" aria-label="<%= t("ui.attachments") %>">
+            <% @mail_files.each do |file| %>
+              <li>
+                <%= icon(:posts) %>
+                <%= link_to imported_message_mail_file_path(@letter, file[:id]), download: true do %><bdi><%= file[:name] %></bdi><% end %>
+                · <%= number_to_human_size(file[:byte_size]) %> · <%= t("ui.binary_download") %>
+                <% if file[:comment].present? %><div dir="auto"><%= file[:comment] %></div><% end %>
+              </li>
+            <% end %>
+          </ul>
+          <p class="message-note"><%= t("imported_mail.file_safety") %></p>
+        <% end %>
+        <% if @file_unavailable %><p class="message-note"><%= t("imported_mail.file_unavailable") %></p><% end %>
+        <p class="message-note"><%= t("ui.imported_message_expires", date: l(@letter.expires_at.to_date, format: :long)) %></p>
+        <% if @can_reply %>
+          <%= link_to t("imported_mail.write_to_sender"), new_conversation_path(recipient_id: @letter.sender_id), class: "button" %>
+        <% end %>
+      </article>
+    <% end %>
+  </section>
+</div>

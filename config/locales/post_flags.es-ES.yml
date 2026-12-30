@@ -1,0 +1,31 @@
+es-ES:
+  spam_staff:
+    events:
+      lock_post_edit: "Bloquear edición del autor"
+      unlock_post_edit: "Desbloquear edición del autor"
+  post_removal:
+    log:
+      actions:
+        lock_post_edit: "Bloquear edición del autor"
+        unlock_post_edit: "Desbloquear edición del autor"
+  post_flags:
+    group: "Moderar mensaje %{number}"
+    edit: "Editar mensaje de %{name}"
+    warn: "Advertir a %{name}"
+    review_ban: "Revisar la restricción de publicación de %{name}"
+    ban: "Impedir que %{name} publique"
+    delete: "Eliminar mensaje"
+    split: "Dividir aquí"
+    lock: "Bloquear edición del autor"
+    unlock: "Desbloquear edición del autor"
+    locked_marker: "Edición del autor bloqueada"
+    lock_explanation: "El autor no podrá editar ni eliminar este mensaje ni cambiar sus fotos. El personal autorizado podrá seguir moderándolo."
+    unlock_explanation: "Se restablecen los permisos habituales del autor para editar o eliminar el mensaje, según los plazos y las reglas del foro y del tema."
+    locked: "Se ha bloqueado la edición de este mensaje por el autor."
+    unlocked: "Se ha desbloqueado la edición de este mensaje por el autor."
+    unchanged: "El bloqueo de edición ya estaba en ese estado."
+    changed: "El mensaje ha cambiado o se ha movido. Revísalo de nuevo antes de confirmar."
+    invalid_choice: "Elige si deseas bloquear o desbloquear la edición del autor."
+    reason_required: "Indica un motivo de 1 a 500 caracteres para el registro de moderación."
+    author_locked: "La edición de este mensaje por el autor está bloqueada."
+    author_cannot_change: "Ya no puedes cambiar este mensaje."

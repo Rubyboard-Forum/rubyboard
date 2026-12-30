@@ -1,0 +1,31 @@
+en:
+  spam_staff:
+    events:
+      lock_post_edit: "Lock author edits"
+      unlock_post_edit: "Unlock author edits"
+  post_removal:
+    log:
+      actions:
+        lock_post_edit: "Lock author edits"
+        unlock_post_edit: "Unlock author edits"
+  post_flags:
+    group: "Moderate post %{number}"
+    edit: "Edit post by %{name}"
+    warn: "Warn %{name}"
+    review_ban: "Review posting ban for %{name}"
+    ban: "Ban %{name} from posting"
+    delete: "Delete post"
+    split: "Split here"
+    lock: "Lock author edits"
+    unlock: "Unlock author edits"
+    locked_marker: "Author edits locked"
+    lock_explanation: "The author will be unable to edit, remove or change photos on this post. Authorized staff can still moderate it."
+    unlock_explanation: "This restores the author's usual edit and removal permissions, subject to the applicable deadlines and forum and topic rules."
+    locked: "Author edits locked for this post."
+    unlocked: "Author edits unlocked for this post."
+    unchanged: "The edit lock was already in this state."
+    changed: "The post changed or moved. Review it again before confirming."
+    invalid_choice: "Choose whether to lock or unlock author edits."
+    reason_required: "Give a reason of 1 to 500 characters for the moderation log."
+    author_locked: "Author edits are locked for this post."
+    author_cannot_change: "You can no longer change this post."

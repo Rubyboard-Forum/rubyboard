@@ -1,0 +1,242 @@
+en:
+  member_forms:
+    print_view: Print view
+    topic_settings: Topic settings
+    move_merge: Move or merge
+    placement: Placement
+    normal_topic: Normal topic
+    pin_forum: Pin in this forum
+    announce_board: Announce in every forum
+    lock_topic: Lock topic
+    lock_help: Members can still read a locked topic. Replies and changes to posts are disabled.
+    moderation_reason: Reason for the moderation log
+    save_settings: Save settings
+    reason_required: Give a reason of 1 to 400 characters for the moderation log.
+    settings_saved: Topic settings saved.
+    back_topic: Back to topic
+    hide_photos: Hide photos
+    include_photos: Include photos
+    print_section: Print this section
+    print_topic: Print topic
+    browser_print: Choose Print from your browser menu.
+    section: "Section %{page} of %{pages}"
+    jump_section: Jump to another section
+    post_range: "Posts %{first}–%{last} of %{total}"
+    post_count:
+      one: "%{count} post"
+      other: "%{count} posts"
+    no_posts: No posts remain in this topic.
+    edit_forum: Edit forum
+    parent_forum: Parent forum
+    top_level: "Top level in %{category}"
+    save_forum: Save forum
+    add_subforum: Add subforum
+    slow_mode: Slow mode
+    restricted: restricted
+    review_access: Review public access
+    review_forum: "Review public access for %{forum}"
+    moving_forum_html: "Moving from <strong>%{old}</strong> to <strong>%{new}</strong>."
+    access_warning: The change can expose existing discussions and images to guests. Review the affected forums and inherited subforums before saving.
+    confirm_forum: Confirm forum change
+    initial_access: Initial access
+    inherit: Inherit from parent
+    members_only: Members only
+    groups: Selected groups
+    staff_only: Staff only
+    add_to: "Add a subforum to %{forum}"
+    subforum_help: Subforums follow their parent’s limits. Select groups in Administration after creating a restricted subforum.
+    create_subforum: Create subforum
+    forum_read: "Marked %{forum} as read."
+    forum_updated: Forum updated.
+    structure_changed: The forum structure changed. Review the current comparison.
+    subforum_created: Subforum created.
+    post_removed: That post was removed. The rest of the topic is here.
+    search_saved: Search saved.
+    search_deleted: Saved search deleted.
+    saved_search_hint_html: "Run a search and choose <strong>%{action}</strong> to keep its filters here."
+    remove_photo: Remove photo
+    remove_photo_label: "Remove photo, %{description}"
+    photo_limits: Up to four photos per post and 20 MB per account.
+    private_message_short: "PM"
+    example_label: "label"
+    example_hello: "hello"
+    example_sample: "sample"
+    example_answer: "answer"
+    classic_pack: "Classic"
+    twemoji_credit: "Twemoji by Twitter and contributors"
+    smilies:
+      "Smile": "Smile"
+      "Sad": "Sad"
+      "Wink": "Wink"
+      "Grin": "Grin"
+      "Flutter": "Flutter"
+      "Confused": "Confused"
+      "Lovestruck": "Lovestruck"
+      "Blush": "Blush"
+      "Tongue": "Tongue"
+      "Kiss": "Kiss"
+      "Surprise": "Surprise"
+      "Angry": "Angry"
+      "Smug": "Smug"
+      "Cool": "Cool"
+      "Worried": "Worried"
+      "Devil": "Devil"
+      "Tears": "Tears"
+      "Laugh": "Laugh"
+      "Neutral": "Neutral"
+      "Skeptical": "Skeptical"
+      "Angel": "Angel"
+      "Nerd": "Nerd"
+      "Stop": "Stop"
+      "Sleep": "Sleep"
+      "Eye roll": "Eye roll"
+      "Sick": "Sick"
+      "Secret": "Secret"
+      "Silent": "Silent"
+      "Clown": "Clown"
+      "Goofy": "Goofy"
+      "Yawn": "Yawn"
+      "Drool": "Drool"
+      "Think": "Think"
+      "Facepalm": "Facepalm"
+      "Clap": "Clap"
+      "Pig": "Pig"
+      "Cow": "Cow"
+      "Monkey": "Monkey"
+      "Chicken": "Chicken"
+      "Rose": "Rose"
+      "Clover": "Clover"
+      "Flag": "Flag"
+      "Pumpkin": "Pumpkin"
+      "Coffee": "Coffee"
+      "Idea": "Idea"
+      "Skull": "Skull"
+      "Bunny": "Bunny"
+      "Alien": "Alien"
+      "Frustrated": "Frustrated"
+      "Cowboy": "Cowboy"
+      "Pray": "Pray"
+      "Hypnosis": "Hypnosis"
+      "Money": "Money"
+      "Whistle": "Whistle"
+      "Fib": "Fib"
+      "Black eye": "Black eye"
+      "Peace": "Peace"
+      "Scold": "Scold"
+      "Dance": "Dance"
+      "Hug": "Hug"
+      "Red hero": "Red hero"
+      "Blue hero": "Blue hero"
+      "Pink hero": "Pink hero"
+      "Yin yang": "Yin yang"
+      "Broken heart": "Broken heart"
+      "Relief": "Relief"
+      "Rolling": "Rolling"
+      "Tease": "Tease"
+      "Party": "Party"
+      "Nervous": "Nervous"
+      "Waiting": "Waiting"
+      "Sigh": "Sigh"
+      "Raspberry": "Raspberry"
+      "Challenge": "Challenge"
+      "Giggle": "Giggle"
+      "Chatty": "Chatty"
+      "Bow": "Bow"
+      "Go on": "Go on"
+      "Star": "Star"
+      "Phone": "Phone"
+      "Call me": "Call me"
+      "Furious": "Furious"
+      "Wave": "Wave"
+      "Time out": "Time out"
+      "Dream": "Dream"
+      "Shrug": "Shrug"
+      "Earmuffs": "Earmuffs"
+      "Puppy": "Puppy"
+      "Cover eyes": "Cover eyes"
+      "Hurry": "Hurry"
+      "Rock on": "Rock on"
+      "Thumbs down": "Thumbs down"
+      "Thumbs up": "Thumbs up"
+      "Innocent": "Innocent"
+      "Bee": "Bee"
+      "Cheer": "Cheer"
+      "Dizzy": "Dizzy"
+      "Cook": "Cook"
+      "Eat": "Eat"
+      "Surrender": "Surrender"
+      "Cold": "Cold"
+      "Hot": "Hot"
+      "Music": "Music"
+      "Queasy": "Queasy"
+      "Sing": "Sing"
+      "Catch": "Catch"
+      "Workout": "Workout"
+      "High five": "High five"
+      "Gaming": "Gaming"
+      "Puzzled": "Puzzled"
+      "Spooky": "Spooky"
+      "Study": "Study"
+      "Television": "Television"
+      "Present": "Present"
+      "Bad luck": "Bad luck"
+      "Disappointed": "Disappointed"
+      "Boxing": "Boxing"
+      "Pirate": "Pirate"
+      "Robot": "Robot"
+      "Grinning": "Grinning"
+      "Joy": "Joy"
+      "Rofl": "Rofl"
+      "Melting": "Melting"
+      "Winkwink": "Winkwink"
+      "Angelic": "Angelic"
+      "Hearts": "Hearts"
+      "Dreamy": "Dreamy"
+      "Starstruck": "Starstruck"
+      "Yum": "Yum"
+      "Cheeky": "Cheeky"
+      "Goofyface": "Goofyface"
+      "Hugging": "Hugging"
+      "Thinking": "Thinking"
+      "Shush": "Shush"
+      "Salute": "Salute"
+      "Peek": "Peek"
+      "Straightface": "Straightface"
+      "Sideeye": "Sideeye"
+      "Roll": "Roll"
+      "Sighing": "Sighing"
+      "Sleeping": "Sleeping"
+      "Sob": "Sob"
+      "Scream": "Scream"
+      "Rage": "Rage"
+      "Nerdy": "Nerdy"
+      "Shades": "Shades"
+      "Partyface": "Partyface"
+      "Clownface": "Clownface"
+      "Ghost": "Ghost"
+      "Spaceinvader": "Spaceinvader"
+      "Catgrin": "Catgrin"
+      "Heart": "Heart"
+      "Fire": "Fire"
+      "Hundred": "Hundred"
+      "Thumbsup": "Thumbsup"
+      "Thumbsdown": "Thumbsdown"
+      "Applause": "Applause"
+      "Waving hand": "Waving hand"
+      "Handshake": "Handshake"
+      "Eyes": "Eyes"
+      "Sparkles": "Sparkles"
+      "Popcorn": "Popcorn"
+      "Rocket": "Rocket"
+      "Disk": "Disk"
+      "Headphones": "Headphones"
+      "Gamepad": "Gamepad"
+      "Trophy": "Trophy"
+      "Ruby": "Ruby"
+      "Ruby wink": "Ruby wink"
+      "Ruby love": "Ruby love"
+      "Ruby grin": "Ruby grin"
+      "Ruby cool": "Ruby cool"
+      "Ruby cry": "Ruby cry"
+    example_strike: "strike"
+    add_photo_button: "Add photo"

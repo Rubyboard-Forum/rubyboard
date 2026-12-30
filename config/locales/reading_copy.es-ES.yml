@@ -1,0 +1,20 @@
+es-ES:
+  reading_copy:
+    title: Mis escritos
+    privacy: Copia privada. Conserva todos los archivos en la misma carpeta. Estas páginas muestran el texto original, incluidos los códigos de formato. Funcionan sin conexión.
+    guide: Guía de archivos
+    text: Texto sin formato
+    empty: Esta copia no contiene publicaciones, borradores ni mensajes.
+    posts: Mensajes del foro
+    earlier: Versiones anteriores
+    pending: Pendientes de revisión
+    drafts: Borradores guardados
+    messages: Mensajes privados
+    unsent: Correo sin enviar
+    imported: Buzón anterior
+    chat: Chat
+    previous: Página anterior
+    page: "Página %{number} de %{total}"
+    next: Página siguiente
+    top: Volver arriba
+    open: Descomprime el ZIP y abre index.html para leer y ver tus fotos sin conexión. Start here.txt explica los demás archivos.

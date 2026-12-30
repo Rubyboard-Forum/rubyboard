@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="16" viewBox="0 0 192 16" shape-rendering="crispEdges">
+  <!-- Incoming mail -->
+  <path fill="#fffdf0" stroke="#1b3155" d="M.5 3.5h15v10H.5z"/>
+  <path fill="#a7d8ff" stroke="#385880" d="m1 13 7-6 7 6"/>
+  <path fill="#ffda75" stroke="#684332" d="m1 4 7 6 7-6"/>
+  <path stroke="#fff4b6" d="M3 5h10"/>
+  <!-- Bell -->
+  <g transform="translate(16)">
+    <path fill="#633013" d="M6 3V1h4v2h2v2h1v5h1v1h1v3h-5v2H6v-2H1v-3h1v-1h1V5h1V3z"/>
+    <path fill="#e58a0e" d="M2 13v-1h1v-1h1V5h1V4h6v1h1v6h1v1h1v1zM7 2h2v1H7zm0 12h2v1H7z"/>
+    <path fill="#ffcf28" d="M4 11V5h1V4h5v2h1v5z"/>
+    <path fill="#fff6a4" d="M5 6h1V5h2v2H7v3H5zm-2 6h8v1H3z"/>
+  </g>
+  <!-- Bookmark -->
+  <g transform="translate(32)">
+    <path fill="#fff" stroke="#1f3867" d="M2.5 1.5h11v13h-11z"/>
+    <path fill="#82aed6" d="M4 4h3v1H4zm0 3h7v1H4zm0 3h7v1H4zm0 2h5v1H4z"/>
+    <path fill="#d42a46" stroke="#651729" d="M8.5.5h4v9l-2-2-2 2z"/>
+    <path fill="#ff9790" d="M9 1h1v5H9z"/>
+  </g>
+  <!-- Paper and pencil -->
+  <g transform="translate(48)">
+    <path stroke="#1d3966" fill="#fdffff" d="M1.5 1.5h8l3 3v10h-11Z"/>
+    <path fill="#86add3" d="M9 2v3h3zM3 5h4v1H3zm0 3h5v1H3zm0 3h3v1H3z"/>
+    <path stroke="#563422" fill="#ffbf35" d="m6 14 1-3 7-7 2 2-7 7z"/>
+    <path stroke="#fff293" d="m8 11 5-5"/>
+  </g>
+  <!-- Flag -->
+  <g transform="translate(64)">
+    <path fill="#ec4243" stroke="#5d1b32" d="m3 3 4-2 4 2h4v7h-5L7 8l-4 2z"/>
+    <path fill="#ff8d76" d="M4 4h1V3h3v1h2v1h4v1h-4V5H7V4H6v1H4z"/>
+    <path fill="#20375b" d="M2 1h2v14H2zM1 1h4v2H1z"/>
+    <path stroke="#a9c2da" d="M3 3v11"/>
+  </g>
+  <!-- Two sheets -->
+  <g transform="translate(80)">
+    <path stroke="#1b3252" fill="#dbedff" d="M5.5.5h9v12h-9z"/>
+    <path stroke="#1b3252" fill="#fff" d="M1.5 3.5h10v12h-10z"/>
+    <path fill="#4585c0" d="M3 5h7v2H3zm0 4h6v1H3zm0 3h5v1H3z"/>
+  </g>
+  <!-- Report tray -->
+  <g transform="translate(96)">
+    <path fill="#fcfcff" stroke="#213659" d="M3.5 1.5h9v10h-9z"/>
+    <path fill="#c21b34" d="M7 3h2v4H7zm0 5h2v2H7z"/>
+    <path fill="#ee9b28" stroke="#67381d" d="M.5 9.5h4l1 2h5l1-2h4v5H.5z"/>
+    <path fill="#ffe582" d="M1 12h14v1H1z"/>
+  </g>
+  <!-- Review -->
+  <g transform="translate(112)">
+    <path fill="#c48840" stroke="#503124" d="M2.5 2.5h11v13h-11z"/>
+    <path fill="#fffeef" d="M4 4h8v10H4z"/>
+    <path fill="#a6b9d1" stroke="#203556" d="M5.5 1.5h5v3h-5z"/>
+    <path fill="none" stroke="#007738" stroke-width="2" d="m5 9 2 2 5-5"/>
+  </g>
+  <!-- Bound log -->
+  <g transform="translate(128)">
+    <path fill="#438dd5" stroke="#142d54" d="M2.5 2.5 5 .5h9.5v13H13v2H2.5z"/>
+    <path fill="#d7efff" d="M4 2h10v1H4zm9 1h1v10h-1z"/>
+    <path fill="#113965" d="M3 3h10v1H3zm0 1h2v11H3zm9 0h1v11h-1z"/>
+    <path fill="#fff6c1" d="M6 6h5v3H6z"/>
+    <path fill="#fcb844" d="M3 5h2v1H3zm0 7h2v1H3z"/>
+  </g>
+  <!-- New registration -->
+  <g transform="translate(144)">
+    <path fill="#5b9be0" stroke="#122d60" d="M1 15v-4l3-3h4l3 3v4z"/>
+    <path fill="#ffcd9d" stroke="#553322" d="M3 3h1V2h4v1h1v4H8v1H4V7H3z"/>
+    <path fill="#85441c" d="M3 2h1V1h5v3H5v1H3z"/>
+    <path fill="#40c85e" stroke="#124837" d="M11 7h2v3h3v2h-3v3h-2v-3H8v-2h3z"/>
+  </g>
+  <!-- Ticket -->
+  <g transform="translate(160)">
+    <path fill="#ffce65" stroke="#5c3413" d="M.5 3.5h15v3h-2v3h2v3H.5v-3h2v-3h-2z"/>
+    <path fill="#fff1ab" d="M2 4h12v1H2z"/>
+    <path fill="#a04422" d="M10 4h1v2h-1zm0 3h1v2h-1zm0 3h1v2h-1zM4 6h4v4H4z"/>
+  </g>
+  <!-- Exit -->
+  <g transform="translate(176)">
+    <path fill="#f2bc76" stroke="#522e23" d="M1.5 1.5h8v13h-8z"/>
+    <path fill="#a75828" d="m2 2 5 1v12l-5-1z"/>
+    <path fill="#ffda67" d="M5 8h1v2H5z"/>
+    <path fill="#ee493b" stroke="#69182c" d="M8 7h4V4l4 4-4 4V9H8z"/>
+  </g>
+</svg>

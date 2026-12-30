@@ -1,0 +1,135 @@
+<% content_for :title, t("spam_staff.settings.title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("spam_staff.settings.title") %></h1>
+  <section class="panel">
+    <h2 class="bar"><%= t("spam_staff.settings.overview") %></h2>
+    <div class="pad">
+      <p><strong><%= @settings.enabled? ? t("spam_staff.settings.active") : t("spam_staff.settings.paused") %></strong> <%= t("spam_staff.settings.local") %></p>
+      <% if SpamRule.originals.exists? %>
+        <p><%= link_to t("spam_rules.title"), admin_spam_rules_path %> · <%= t("spam_rules.short") %></p>
+      <% end %>
+      <p><%= link_to t("spam_test.title"), admin_spam_test_path %> ·
+        <%= link_to t("spam_staff.settings.flagged", count: @pending), post_reviews_path(filter: "flagged") %> ·
+        <%= link_to t("review_queue.results.jump"), "#flagged-reviews" %> ·
+        <%= link_to t("spam_staff.settings.registration_policy"), registration_settings_path %> ·
+        <%= link_to t("spam_staff.settings.posting_limits"), admin_board_settings_path(anchor: "posting-controls") %></p>
+    </div>
+  </section>
+  <%= form_with model: @settings, url: admin_spam_settings_path, method: :patch, class: "board-settings" do |f| %>
+    <%= hidden_field_tag :revision, @settings.revision %>
+    <% if @settings.errors.any? %>
+      <p class="alert" role="alert"><%= safe_join(@settings.errors.full_messages, tag.br) %></p>
+    <% end %>
+    <section class="panel">
+      <h2 class="bar"><%= t("ui.registration") %></h2>
+      <div class="editor">
+        <label class="lock-topic"><%= f.check_box :enabled %> <%= t("spam_staff.settings.enable") %></label>
+        <small><%= t("spam_staff.settings.pause_hint") %></small>
+        <label class="lock-topic"><%= f.check_box :signup_honeypot %> <%= t("spam_staff.settings.honeypot") %></label>
+        <small><%= t("spam_staff.settings.honeypot_hint") %></small>
+        <div class="page-sizes">
+          <div>
+            <%= f.label :signup_attempts, t("spam_staff.settings.signup_attempts") %>
+            <%= f.number_field :signup_attempts, in: SpamSetting::RANGES[:signup_attempts], required: true, inputmode: "numeric" %>
+            <small><%= t("spam_staff.settings.signup_hint") %></small>
+          </div>
+        </div>
+        <%= f.label :email_domains, t("spam_staff.settings.email_domains") %>
+        <small id="spam-email-hint"><%= t("spam_staff.settings.email_hint") %></small>
+        <%= f.text_area :email_domains, rows: 4, spellcheck: false, aria: { describedby: "spam-email-hint" } %>
+      </div>
+    </section>
+    <section class="panel">
+      <h2 class="bar"><%= t("spam_staff.settings.safeguards") %></h2>
+      <div class="editor">
+        <p><%= t("spam_staff.settings.safeguards_hint") %></p>
+        <div class="page-sizes">
+          <div>
+            <%= f.label :new_member_days, t("spam_staff.settings.new_member_days") %>
+            <%= f.number_field :new_member_days, in: SpamSetting::RANGES[:new_member_days], required: true, inputmode: "numeric" %>
+            <small><%= t("spam_staff.settings.age_hint") %></small>
+          </div>
+          <div>
+            <%= f.label :new_member_posts, t("spam_staff.settings.new_member_posts") %>
+            <%= f.number_field :new_member_posts, in: SpamSetting::RANGES[:new_member_posts], required: true, inputmode: "numeric" %>
+          </div>
+          <div>
+            <%= f.label :new_member_links, t("spam_staff.settings.new_member_links") %>
+            <%= f.number_field :new_member_links, in: SpamSetting::RANGES[:new_member_links], required: true, inputmode: "numeric" %>
+            <small><%= t("spam_staff.settings.links_hint") %></small>
+          </div>
+          <div>
+            <%= f.label :new_contact_limit, t("spam_staff.settings.new_contact_limit") %>
+            <%= f.number_field :new_contact_limit, in: SpamSetting::RANGES[:new_contact_limit], required: true, inputmode: "numeric" %>
+            <small><%= t("spam_staff.settings.contact_hint") %></small>
+          </div>
+          <div>
+            <%= f.label :new_chat_limit, t("spam_staff.settings.new_chat_limit") %>
+            <%= f.number_field :new_chat_limit, in: SpamSetting::RANGES[:new_chat_limit], required: true, inputmode: "numeric" %>
+            <small><%= t("spam_staff.settings.chat_hint") %></small>
+          </div>
+        </div>
+        <label class="lock-topic"><%= f.check_box :repeat_post_review %> <%= t("spam_staff.settings.repeat_post_review") %></label>
+        <label class="lock-topic"><%= f.check_box :repeated_messages %> <%= t("spam_staff.settings.repeated_messages") %></label>
+      </div>
+    </section>
+    <section class="panel">
+      <h2 class="bar"><%= t("spam_staff.settings.rules") %></h2>
+      <div class="editor">
+        <p><%= t("spam_staff.settings.rules_hint") %></p>
+        <%= f.label :domains, t("spam_staff.settings.domains") %>
+        <small id="spam-domains-hint"><%= t("spam_staff.settings.domains_hint") %></small>
+        <%= f.text_area :domains, rows: 4, spellcheck: false, aria: { describedby: "spam-domains-hint" } %>
+        <%= f.label :phrases, t("spam_staff.settings.phrases") %>
+        <small id="spam-phrases-hint"><%= t("spam_staff.settings.phrases_hint") %></small>
+        <%= f.text_area :phrases, rows: 4, aria: { describedby: "spam-phrases-hint" } %>
+      </div>
+    </section>
+    <%= f.submit t("ui.save_settings"), class: "button" %>
+  <% end %>
+  <section class="panel usage-panel">
+    <h2 class="bar"><%= t("spam_staff.settings.activity", days: SpamActivity::WINDOW) %></h2>
+    <div class="pad">
+      <% if @activity.empty? %>
+        <p><%= t("spam_staff.settings.no_activity") %></p>
+      <% else %>
+        <dl>
+          <% @activity.sort.each do |(surface, signal), count| %>
+            <dt><strong><%= t("spam_staff.surfaces.#{surface}") %></strong> · <%= t("spam_staff.signals.#{signal}") %></dt>
+            <dd><%= number_with_delimiter(count) %></dd>
+          <% end %>
+        </dl>
+      <% end %>
+      <small><%= t("spam_staff.settings.activity_hint") %></small>
+    </div>
+  </section>
+  <section class="panel" id="flagged-reviews">
+    <h2 class="bar"><%= t("review_queue.results.title", days: SpamActivity::WINDOW) %></h2>
+    <% waiting = @waiting_by_signal.slice(*Moderation::PendingFilters::SIGNALS) %>
+    <% if waiting.any? %>
+      <div class="pad">
+        <strong><%= t("moderation_filters.waiting_now") %></strong>
+        <ul class="queue-signal-links">
+          <% waiting.sort.each do |signal, count| %>
+            <li><%= link_to t("moderation_filters.waiting_count", reason: t("spam_staff.signals.#{signal}"), count: number_with_delimiter(count)), post_reviews_path(filter: "flagged", signal: signal) %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+    <% if @outcomes.empty? %>
+      <p class="pad"><%= t("review_queue.results.empty") %></p>
+    <% else %>
+      <% @outcomes.sort.each do |signal, counts| %>
+        <div class="row mod-tool">
+          <div>
+            <strong><%= t("spam_staff.signals.#{signal}") %></strong>
+            <p><%= safe_join(%w[pending approved declined withdrawn].map { |status|
+              t("review_queue.results.#{status}", total: number_with_delimiter(counts[status]))
+            }, " · ") %></p>
+          </div>
+        </div>
+      <% end %>
+      <p class="pad"><small><%= t("review_queue.results.hint") %></small></p>
+    <% end %>
+  </section>
+<% end %>

@@ -1,0 +1,64 @@
+es-ES:
+  signup_review:
+    title: Registro
+    today: Altas de hoy (UTC)
+    unlimited: "%{used} (sin límite)."
+    counted: "%{used} de %{limit}."
+    resumes: Si el registro sigue abierto, se admitirán nuevas altas a medianoche UTC.
+    managed: El servidor fija esta opción mediante RUBYBOARD_REGISTRATION.
+    who: ¿Quién puede registrarse?
+    modes:
+      open: Verificación por correo
+      automatic: Sin correo · Activación inmediata
+      approval: Sin correo · Aprobación de un administrador
+      invite: Solo con invitación
+      closed: Registro cerrado
+    mail_missing: Configura el envío de correo en el servidor para habilitar las invitaciones y la verificación por correo.
+    policy_change: Las solicitudes pendientes se revisan igual. El registro por invitación anula los enlaces de registro público. Al cerrar el registro o pasar al registro sin correo se anulan también las invitaciones.
+    question_label: Pregunta para el registro con aprobación (opcional)
+    question_hint: Solo aparece si se necesita aprobación. Haz una pregunta sencilla, como «¿Qué coleccionas?». Deja el campo en blanco para aceptar solicitudes solo con el nombre. No pidas datos personales.
+    limit: Límite diario de altas
+    limit_hint: Usa 0 si no quieres limitar las altas. La cuenta se reinicia a medianoche UTC. Incluye las invitaciones aceptadas y las solicitudes pendientes, aunque luego las rechaces.
+    save: Guardar ajustes
+    manage_invitations: Enviar o revocar una invitación
+    waiting: "Solicitudes pendientes (%{total})"
+    none: No hay solicitudes pendientes.
+    review_hint: Las más antiguas aparecen primero. Al tomar una decisión se borra la respuesta de esta lista y de la base de datos. Rechazar la solicitud también libera el nombre.
+    approve: Aprobar
+    approve_name: Aprobar a %{name}
+    decline: Rechazar
+    decline_name: Rechazar a %{name}
+    confirm_decline: Borrar la solicitud de %{name}
+    saved: Ajustes del registro guardados.
+    approved: "%{name} ya puede iniciar sesión."
+    declined: Has rechazado la solicitud de %{name}.
+    invalid_mode: Elige una de las opciones de registro.
+    invalid_limit: El límite diario debe ser un número entero entre 0 y 2147483647.
+    invalid_question: Escribe la pregunta en una sola línea de hasta %{max} caracteres.
+    prompt_changed: El formulario de registro ha cambiado. Revisa los datos e inténtalo de nuevo.
+    invalid_answer: Escribe una respuesta breve de hasta %{max} caracteres.
+    answer_hint: Solo los administradores podrán leer tu respuesta. Se borrará del foro cuando revisen la solicitud. Omite los datos personales. Máximo %{max} caracteres.
+  invite_desk:
+    title: Invitaciones
+    unavailable: El registro actual no permite enviar invitaciones por correo.
+    change: Revisar los ajustes del registro
+    full: Se ha alcanzado el límite de altas de hoy. Podrás enviar invitaciones a partir de la medianoche UTC. Los enlaces actuales conservan su fecha de caducidad.
+    staging: Usa una dirección de @example.test. Solo la persona que gestiona el servidor puede abrir el mensaje de prueba.
+    expiry: Cada invitación dura siete días. Si envías otra a la misma dirección, la anterior dejará de funcionar.
+    email: Correo electrónico
+    send: Enviar invitación
+    inbox: Abrir el buzón local
+    pending: Invitaciones pendientes
+    expires: Caduca el
+    revoke: Revocar
+    revoke_name: Revocar la invitación para %{email}
+    none: No hay invitaciones pendientes.
+    disabled: Las invitaciones por correo están desactivadas.
+    test_only: Usa una dirección de @example.test en el entorno de pruebas.
+    existing: Ya hay una cuenta con esa dirección de correo.
+    captured: Invitación guardada en el buzón de pruebas.
+    sent: Invitación enviada.
+    failed: No se pudo enviar la invitación. Revisa la configuración del correo e inténtalo de nuevo.
+    invalid: Escribe una dirección de correo válida.
+    duplicate: Ya hay una invitación pendiente.
+    revoked: Invitación revocada.

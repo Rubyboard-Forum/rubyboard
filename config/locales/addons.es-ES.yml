@@ -1,0 +1,7 @@
+es-ES:
+  addons:
+    title: "Disponibles en el servidor"
+    help: "El responsable del servidor ha instalado el código. Añade un tema o complemento al foro y revisa sus opciones antes de activarlo."
+    managed: "El responsable del servidor gestiona los archivos de origen."
+    install: "Añadir al foro"
+    conflict: "Ese nombre ya está en uso. Revisa los paquetes instalados."

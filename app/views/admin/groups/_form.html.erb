@@ -1,0 +1,19 @@
+<% path = @group.persisted? ? admin_group_path(@group, @listing) : admin_groups_path %>
+<%= form_with model: [:admin, @group], url: path, class: "editor" do |f| %>
+  <% if @group.errors.any? %><p role="alert" class="alert"><%= @group.errors.full_messages.to_sentence %></p><% end %>
+  <%= f.label :name, t("admin_groups.name") %>
+  <%= f.text_field :name, maxlength: 48, required: true %>
+  <div class="acp-badge-fields">
+    <div>
+      <%= f.label :badge, t("admin_groups.badge") %>
+      <%= f.text_field :badge, maxlength: 24, aria: { describedby: "badge-note" } %>
+    </div>
+    <div>
+      <%= f.label :color, t("admin_groups.color") %>
+      <%= f.color_field :color, required: true %>
+    </div>
+  </div>
+  <p class="acp-note" id="badge-note"><%= t("admin_groups.badge_help") %></p>
+  <%= f.submit t(@group.persisted? ? "admin_groups.save" : "admin_groups.create"), class: "button" %>
+  <% if @group.persisted? %><%= link_to t("admin_groups.all"), admin_groups_path %><% end %>
+<% end %>

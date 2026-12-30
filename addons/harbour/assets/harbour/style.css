@@ -1,0 +1,55 @@
+body:has(.harbour-mast) { border-radius:0; max-width:1180px; margin-block:14px; border:1px solid #253e40; box-shadow:0 0 0 4px #f1e7c9,0 0 0 5px #688888 }
+.harbour-mast {
+  min-height:9rem; display:flex; align-items:center; gap:1.55rem; padding:.25rem 3%;
+  background:linear-gradient(90deg,transparent 97%,#92744c14 97%) 0 0/19px 19px,linear-gradient(0deg,transparent 97%,#92744c14 97%) 0 0/19px 19px,#faf4df;
+  border-bottom:3px double #376066; color:#133942; text-decoration:none
+}
+.harbour-mast:hover { color:#983d2c }
+.harbour-mast img { width:9.6rem; height:auto; flex:none }
+.harbour-mast span { padding:.5em 0; min-width:0 }
+.harbour-mast strong { font:normal small-caps 3.2rem/1.05 Georgia,serif; letter-spacing:.03em }
+.harbour-mast small { display:block; font:italic 1.18rem/1.6 Georgia,serif; color:#6f402e }
+.harbour-mast i {
+  margin-left:auto; flex:none; width:126px; height:45px;
+  background:linear-gradient(90deg,#10394d 50%,#e0ab36 50%) 0 0/35px 36px,
+    repeating-linear-gradient(45deg,#c04c36 0 7px,#fff9df 7px 14px) 45px 0/35px 36px,
+    linear-gradient(#1b444a 33%,#fdf7df 33% 66%,#b74531 66%) 90px 0/35px 36px;
+  background-repeat:no-repeat; border-top:2px solid #9a6e3a; transform:rotate(-4deg)
+}
+html:has(.harbour-mast) .board-nav { border-block:0; background:#163f46 }
+html:has(.harbour-mast) .board-nav > a.active { background:#275860 }
+html:has(.harbour-mast) .trail { background:#eee4cb; border-color:#7a9188 }
+html:has(.harbour-mast) .board-nav > a .icon { display:none }
+html:has(.harbour-mast) main { padding-inline:1.8rem }
+.sea-log { margin-bottom:1.3rem; border-bottom:2px solid #29575d }
+.sea-log h2 { display:flex; align-items:center; gap:.68rem; font:normal small-caps 1.66rem/1.45 Georgia,serif; margin:.42rem 0 .1rem; color:#1e4146 }
+.sea-log h2::after { content:""; flex:1; border-top:4px double #73948d }
+.sea-entry { background:#fffbee; padding:.85rem 0; display:grid; grid-template-columns:minmax(0,1.8fr) minmax(7.5rem,.54fr) minmax(0,1fr); align-items:center; border-top:1px solid #aec1b8 }
+.sea-entry:nth-child(odd) { background:#eff2e7 }
+.sea-place { padding-left:3.1rem; padding-right:1rem }
+.sea-place p { font:1.02rem/1.45 Georgia,serif; margin:.15em 0 }
+.sea-place h3 { position:relative; margin:0; font:700 1.27rem/1.2 Georgia,serif }
+.sea-place h3 a { text-decoration:none; color:#153f48 }
+.sea-place h3 a:hover { color:#8d3f32; text-decoration:underline }
+.pennant { position:absolute; width:1.4rem; height:1.8rem; left:-2.1rem; top:.12rem; border-left:2px solid #566761 }
+.pennant::before { content:""; display:block; border-left:1.35rem solid #76978e; border-bottom:.88rem solid transparent }
+.pennant.signal::before { border-left-color:#b4402e }
+.sea-tally { padding:.24em 1em; border-inline:1px dotted #8ea89f; font:normal .91rem/1.6 Verdana,sans-serif; text-align:right; color:#375b5f }
+.sea-tally span { display:block }
+.sea-entry .last { font:normal .94rem/1.42 Verdana,sans-serif; padding-inline:1.1rem }
+@media (max-width:760px) {
+  body:has(.harbour-mast) { margin:0 auto }
+  .harbour-mast { gap:.4rem; min-height:6.5rem; padding-inline:.35rem }
+  .harbour-mast img { width:5.7rem }
+  .harbour-mast strong { font-size:1.95rem }
+  .harbour-mast small { font-size:.95rem; line-height:1.25 }
+  .harbour-mast i { display:none }
+  html:has(.harbour-mast) main { padding-inline:.65rem }
+  .sea-entry { display:block }
+  .sea-place { padding-inline:2.4rem .55rem }
+  .pennant { left:-1.85rem }
+  .sea-tally { display:flex; padding:.32rem 0 .2rem 2.4rem; gap:1em; border:none; font-size:.85rem }
+  .sea-entry .last { padding:.22rem .5rem 0 2.4rem }
+  .sea-entry .last br { display:block }
+  .sea-entry .last b { margin-right:.45em }
+}

@@ -1,0 +1,11 @@
+<p class="message-note copy-status">
+  <b><%= t("imported_mail.#{side}") %></b>
+  <% if status["important"] %> · <%= t("imported_mail.important") %><% end %>
+  <% if status["action"] %>
+    · <%= t("imported_mail.last_#{status["action"]}") %>
+    <% if status["action_at"] %>
+      <% local = Time.at(status["action_at"]).in_time_zone %>
+      <%= time_tag local, l(local, format: :board), title: Time.zone.name %>
+    <% end %>
+  <% end %>
+</p>

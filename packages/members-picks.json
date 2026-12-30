@@ -1,0 +1,15 @@
+{
+  "api": 2,
+  "kind": "plugin",
+  "slug": "members-picks",
+  "name": "Members’ Picks",
+  "version": "1.0.0",
+  "options": {
+    "component": "members_picks",
+    "hook": "after_forums",
+    "audience": "everyone",
+    "lines": 6,
+    "heading": "Members’ Picks",
+    "text": ""
+  }
+}

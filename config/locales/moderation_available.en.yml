@@ -1,0 +1,11 @@
+en:
+  ui:
+    report_queues:
+      available: "Available to me"
+  moderation_available:
+    center_title: "Reports available to me"
+    count:
+      one: "%{count} open report"
+      other: "%{count} open reports"
+    hint: "Open reports assigned to you or ready for you to claim."
+    owner_hint: "Open reports you can review, including cases you can take over from another moderator."

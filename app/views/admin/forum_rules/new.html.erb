@@ -1,0 +1,5 @@
+<% content_for :title, t("forum_rules.new") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("forum_rules.new_for", name: @rule.forum.name) %></h1>
+  <%= render "form", path: admin_forum_rules_path(forum_id: @rule.forum_id), method: :post %>
+<% end %>

@@ -1,0 +1,24 @@
+<% content_for :title, t("moderation_forms.ban_from_posting") %>
+<section class="panel">
+  <h1 class="bar"><%= t("moderation_forms.ban_name", name: @post.member.name) %></h1>
+  <div class="pad">
+    <strong><%= @forum.name %> · <%= @post.topic.title %></strong>
+    <%= render "posts/body", post: @post, body: @post.body, markup: @post.markup %>
+    <p><%= t("moderation_forms.ban_scope_html", forum: @forum.name) %></p>
+    <% if forum_access.owner? && @post.member.password_digest.present? && !@post.member.staff? %>
+      <p><%= t("moderation_forms.block_signin") %> <%= link_to t("moderation_forms.board_restrictions_lower"), admin_sanction_path(@post.member) %>.</p>
+    <% end %>
+  </div>
+  <%= form_with url: post_forum_ban_path(@post), class: "editor sanction-form" do |f| %>
+    <%= f.hidden_field :revision, value: ForumBan.revision(@post) %>
+    <%= f.label :duration, t("moderation_forms.posting_ban") %>
+    <%= f.select :duration, restriction_durations, { include_blank: t("moderation_forms.choose_duration"), selected: params[:duration] }, required: true %>
+    <div class="ban-confirm">
+      <%= f.label :confirm_name, t("moderation_forms.confirm_ban", name: @post.member.name) %>
+      <%= f.text_field :confirm_name, maxlength: 24, autocomplete: "off" %>
+    </div>
+    <%= render "reason", f: f %>
+    <%= f.submit t("moderation_forms.ban_from_posting"), class: "button" %>
+    <%= link_to t("moderation_forms.cancel"), post_path(@post) %>
+  <% end %>
+</section>

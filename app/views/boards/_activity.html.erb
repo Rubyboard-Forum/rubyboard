@@ -1,0 +1,46 @@
+<% list = latest_discussions %>
+<div class="activity-home">
+  <section class="forum-guide">
+    <h2 class="guide-label"><%= t("discussions.boards") %></h2>
+    <% if @categories.empty? %>
+      <p class="pad"><%= t("board.empty") %></p>
+    <% end %>
+    <% @categories.each do |category| %>
+      <details class="guide-group" id="<%= dom_id(category) %>" data-fold open>
+        <summary><%= category_symbol(category) %><%= category.name %></summary>
+        <% roots = @tree.roots(category) %>
+        <% if roots.empty? %><p class="pad"><%= t("board.empty_category") %></p><% end %>
+        <% roots.each do |forum| %>
+          <% if @tree.readable?(forum) %>
+            <% summary = @tree.summary(forum) %>
+            <div class="guide-forum">
+              <%= link_to forum, class: "subject", title: forum.description.presence do %>
+                <%= folder summary.unread %>
+                <span><%= forum.name %></span>
+                <span class="guide-size"><%= number_with_delimiter(summary.topics) %><span class="sr"> <%= t("club.topics", count: summary.topics) %></span></span>
+              <% end %>
+              <%= render "forums/children", forum: forum %>
+            </div>
+          <% else %>
+            <p class="guide-private"><%= forum.name %> · <%= t("ui.restricted_access") %></p>
+          <% end %>
+        <% end %>
+      </details>
+    <% end %>
+  </section>
+  <section class="panel activity-feed">
+    <div class="activity-top">
+      <h2><%= t("discussions.recent") %></h2>
+      <% if current_member %>
+        <div>
+          <%= link_to TopicFeed.label("unread"), new_posts_path %>
+          <%= link_to TopicFeed.label("mine"), new_posts_path(view: "mine") %>
+        </div>
+      <% end %>
+    </div>
+    <%= render "topics/extracts", list: list, front_page: true %>
+    <% if list.pages > 1 %>
+      <%= link_to t("discussions.more"), new_posts_path(view: "recent"), class: "activity-more" %>
+    <% end %>
+  </section>
+</div>

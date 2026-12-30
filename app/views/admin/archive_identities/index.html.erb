@@ -1,0 +1,57 @@
+<% content_for :title, t("archive_accounts.title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("archive_accounts.title") %></h1>
+  <section class="panel">
+    <h2 class="bar"><%= t("archive_accounts.find_account") %></h2>
+    <div class="pad">
+      <p><%= t("archive_accounts.verification") %></p>
+      <%= link_to t("archive_accounts.back_to_transfer"), admin_transfer_path %>
+    </div>
+    <%= form_with url: admin_archive_identities_path, method: :get, class: "editor" do |f| %>
+      <%= f.label :source, t("archive_accounts.source") %>
+      <%= f.select :source, options_for_select(@sources, @source), { include_blank: t("archive_accounts.all_sources") } %>
+      <%= f.label :original_id, t("archive_accounts.original_id") %>
+      <%= f.text_field :original_id, value: @original_id, maxlength: 19, inputmode: "numeric", autocomplete: "off" %>
+      <%= f.label :handle, t("archive_accounts.handle") %>
+      <%= f.text_field :handle, value: @handle, maxlength: 80 %>
+      <label class="lock-topic"><%= f.check_box :standing_review, checked: @standing_review, include_hidden: false %> <%= t("archive_standing.filter") %></label>
+      <%= f.button t("archive_accounts.find"), class: "button", name: nil %>
+      <%= link_to t("archive_accounts.clear"), admin_archive_identities_path if [@source, @original_id, @handle, @standing_review].any?(&:present?) %>
+    <% end %>
+  </section>
+  <% if @records.empty? %><p><%= t((@original_id.present? || @standing_review) ? "archive_accounts.no_match" : "archive_accounts.no_unclaimed") %></p><% end %>
+  <% @records.each do |record| %>
+    <% original = @references[record.member_id] %>
+    <% holds = @holds.fetch(record.id) %>
+    <details class="panel" <%= "open" if @records.size == 1 %>>
+      <summary class="bar">
+        <% if original %><%= original.original_name %> · <%= original.source %> #<%= original.original_id %> · <% end %>
+        <%= record.member.name %><% unless original %> · <%= t("archive_accounts.no_reference") %><% end %>
+      </summary>
+      <% if original && @auditable_sources.include?(original.source) %>
+        <p class="pad"><%= link_to t("archive_accounts.review_source"), admin_import_audit_path(original.source) %></p>
+      <% end %>
+      <% if !record.claimed_at? && record.status != "guest" %>
+        <%= render "standing", record: record, held: holds.include?(:source_standing) if record.account_fields.present? || holds.include?(:source_standing) %>
+      <% end %>
+      <% if !record.claimed_at? && record.status != "guest" && record.claim_expires_at&.future? %>
+        <div class="pad">
+          <p><%= t("archive_accounts.issued_by", name: record.reviewer&.name) %> <%= t("archive_accounts.expires", date: l(record.claim_expires_at, format: :short)) %></p>
+          <% if record.reviewed_version != record.member.updated_at %><p><%= t("archive_accounts.changed_since_review") %></p><% end %>
+          <%= button_to t("archive_accounts.cancel_code"), admin_archive_identity_path(record), method: :delete, class: "button" %>
+        </div>
+      <% elsif holds.empty? && original %>
+        <%= form_with url: admin_archive_identity_path(record), method: :patch, class: "editor", id: dom_id(record) do |f| %>
+          <label class="lock-topic"><%= f.check_box :proof, id: nil %> <%= t("archive_accounts.proof", id: original.original_id, source: original.source) %></label>
+          <label class="lock-topic"><%= f.check_box :standing, id: nil %> <%= t("archive_accounts.standing") %></label>
+          <%= f.label :current_password, t("archive_accounts.password"), for: dom_id(record, :password) %>
+          <%= f.password_field :current_password, id: dom_id(record, :password), required: true, autocomplete: "current-password" %>
+          <%= f.submit t("archive_accounts.issue_code"), class: "button" %>
+        <% end %>
+      <% end %>
+      <%= render "claim_holds", holds: holds, member: record.member if holds.any? %>
+    </details>
+  <% end %>
+  <%= render "shared/pages", page: @page, pages: @pages, jump_path: admin_archive_identities_path,
+    filters: { handle: @handle, source: @source, original_id: @original_id, standing_review: ("1" if @standing_review) }.compact_blank %>
+<% end %>

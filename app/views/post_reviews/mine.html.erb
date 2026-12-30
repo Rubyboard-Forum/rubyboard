@@ -1,0 +1,29 @@
+<% content_for :title, t("ui.my_submissions") %>
+<section class="panel">
+  <h1 class="bar"><%= t("ui.my_submissions") %></h1>
+  <% if @reviews.empty? %><p class="pad"><%= t("ui.no_submissions") %></p><% end %>
+  <% @reviews.each do |review| %>
+    <div class="row pad">
+      <strong><%= review.decision? ? t("ui.submission_#{review.decision == "withdrawn" ? "withdrawn_status" : review.decision}") : t("ui.waiting_review") %></strong> · <%= stamp review %>
+      <% if forum_access.allowed?(review.forum_id, :read) %>
+        <p><%= review.forum.name %></p>
+        <% if review.decision? %>
+          <p><%= review.reason %></p>
+          <%= link_to t("ui.view_post"), post_path(review.post_id) if @published_ids.include?(review.post_id) %>
+        <% else %>
+          <%= render "pending", review: review, fields: review.fields, recovery: @pending_recovery.fetch(review.id) %>
+        <% end %>
+      <% else %>
+        <p><%= t("ui.submission_unavailable") %></p>
+      <% end %>
+      <% unless review.decision? %>
+        <details class="discard-submission">
+          <summary><%= t("ui.withdraw_submission") %></summary>
+          <p><%= t("ui.withdraw_warning") %></p>
+          <%= button_to t("ui.discard_submission"), withdraw_post_review_path(review), method: :patch, class: "button secondary" %>
+        </details>
+      <% end %>
+    </div>
+  <% end %>
+</section>
+<%= render "shared/pages", page: @page, pages: @pages, jump_path: my_submissions_path %>

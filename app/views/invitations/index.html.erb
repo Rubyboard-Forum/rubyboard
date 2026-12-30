@@ -1,0 +1,33 @@
+<% content_for :title, t("invite_desk.title") %>
+<%= render layout: "administration/shell" do %>
+<section class="panel">
+  <h1 class="bar"><%= t("invite_desk.title") %></h1>
+  <% if RegistrationSetting::MAIL_ENABLED.exclude?(Member.registration_mode) %>
+    <p class="pad"><%= t("invite_desk.unavailable") %> <%= link_to t("invite_desk.change"), registration_settings_path %></p>
+  <% elsif RegistrationCount.full? %>
+    <p class="pad"><%= t("invite_desk.full") %></p>
+  <% else %>
+    <% if Rails.env.staging? %><p class="pad"><%= t("invite_desk.staging") %></p><% end %>
+    <p class="pad"><%= t("invite_desk.expiry") %></p>
+    <%= form_with url: invitations_path, class: "editor" do |f| %>
+      <%= f.label :email, t("invite_desk.email") %>
+      <%= f.email_field :email, required: true, maxlength: 254 %>
+      <%= f.submit t("invite_desk.send"), class: "button" %>
+    <% end %>
+    <% if Rails.env.development? %><p class="pad"><%= link_to t("invite_desk.inbox"), local_mail_path %></p><% end %>
+  <% end %>
+</section>
+<section class="panel">
+  <h2 class="bar"><%= t("invite_desk.pending") %></h2>
+  <% @invitations.each do |invitation| %>
+    <div class="row heading pad">
+      <div><strong><%= invitation.email %></strong><br><%= t("invite_desk.expires") %>
+        <%= time_tag invitation.expires_at, invitation.expires_at.utc.strftime("%Y-%m-%d, %H:%M UTC") %></div>
+      <%= button_to t("invite_desk.revoke"), invitation_path(invitation), method: :delete, class: "button",
+        params: { page: @page }, aria: { label: t("invite_desk.revoke_name", email: invitation.email) } %>
+    </div>
+  <% end %>
+  <% if @invitations.empty? %><p class="pad"><%= t("invite_desk.none") %></p><% end %>
+  <%= render "shared/pages", page: @page, pages: @pages, jump_path: invitations_path %>
+</section>
+<% end %>

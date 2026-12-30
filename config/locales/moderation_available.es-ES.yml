@@ -1,0 +1,11 @@
+es-ES:
+  ui:
+    report_queues:
+      available: "Disponibles para mí"
+  moderation_available:
+    center_title: "Denuncias que puedo revisar"
+    count:
+      one: "%{count} denuncia abierta"
+      other: "%{count} denuncias abiertas"
+    hint: "Denuncias abiertas asignadas a ti o que puedes asumir."
+    owner_hint: "Denuncias abiertas que puedes revisar, incluidos los casos que puedes asumir de otro moderador."

@@ -1,0 +1,15 @@
+{
+  "api": 2,
+  "slug": "last-visit",
+  "name": "Reading places",
+  "kind": "plugin",
+  "version": "1.0.0",
+  "options": {
+    "component": "last_visit",
+    "hook": "after_forums",
+    "heading": "Reading places",
+    "text": "",
+    "audience": "members",
+    "lines": 5
+  }
+}

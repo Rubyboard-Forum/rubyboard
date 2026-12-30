@@ -1,0 +1,21 @@
+<% content_for :title, t("historical_reports.preview_title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("historical_reports.preview_title") %></h1>
+  <section class="panel usage-panel">
+    <h2 class="bar"><%= t("historical_reports.selected", count: @entries.size) %></h2>
+    <p><%= t("historical_reports.preview_explanation") %></p>
+    <% @entries.each do |entry| %>
+      <article class="row pad">
+        <strong><%= t("historical_reports.record", id: entry.history.id) %></strong> · <%= entry.history.engine %> <code><%= entry.history.original_table %></code> #<%= entry.history.original_id %>
+        <p><%= link_to entry.post.topic.title, post_path(entry.post) %> · <%= entry.post.topic.forum.name %></p>
+        <p><%= t("historical_reports.people", reporter: entry.reporter.name, author: entry.author.name) %></p>
+      </article>
+    <% end %>
+    <%= form_with url: admin_historical_reports_path(@source), method: :post, class: "editor reason-editor" do |f| %>
+      <%= hidden_field_tag :approval, @approval, id: nil %>
+      <%= label_tag :confirmed do %><%= check_box_tag :confirmed, "1", false, required: true %> <%= t("historical_reports.confirm") %><% end %>
+      <%= f.submit t("historical_reports.apply"), class: "button" %>
+      <%= link_to t("ui.cancel"), admin_historical_reports_path(@source, page: @page) %>
+    <% end %>
+  </section>
+<% end %>

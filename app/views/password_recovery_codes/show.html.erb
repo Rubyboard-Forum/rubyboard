@@ -1,0 +1,12 @@
+<% content_for :title, t("ui.recovery_codes") %>
+<section class="panel account-panel">
+  <h1 class="bar"><%= t("ui.recovery_codes") %></h1>
+  <p class="pad"><%= t("ui.you_have") %> <strong><%= t("ui.unused_recovery_codes", count: @remaining) %></strong>. <%= t("ui.recovery_code_explanation") %></p>
+  <p class="pad"><%= t("ui.rotate_codes_help") %></p>
+  <%= form_with url: password_recovery_codes_path, class: "editor account-form" do |f| %>
+    <%= render "shared/account_field", form: f, name: :current_password, label: t("ui.current_password"),
+      type: :password_field, options: { required: true, autocomplete: "current-password" } %>
+    <div class="account-actions"><%= f.submit t("ui.create_new_codes"), class: "button" %></div>
+  <% end %>
+  <nav class="account-links" aria-label="<%= t("ui.cancel") %>"><%= link_to t("ui.cancel"), edit_profile_path %></nav>
+</section>

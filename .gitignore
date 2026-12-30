@@ -1,0 +1,13 @@
+/.bundle/
+/log/*
+/storage/*
+/tmp/*
+/public/assets
+/config/master.key
+/config/credentials/*.key
+/config/deploy.yml
+/config/deploy.*.yml
+/.kamal/
+.env*
+.DS_Store
+/editor/node_modules/

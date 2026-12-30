@@ -1,0 +1,52 @@
+<section class="panel topic-list">
+  <div class="bar list">
+    <strong><%= t("board.topics") %></strong>
+    <span><%= t("board.replies") %></span>
+    <span><%= t("board.views") %></span>
+    <span><%= t("board.latest") %></span>
+  </div>
+  <% icons = discussion_icons(:topic, @list.rows.map(&:topic)) %>
+  <% polls = board_skin ? Poll.where(topic_id: @list.rows.map { |r| r.topic.id }).pluck(:topic_id).to_set : Set.new %>
+  <% @list.rows.each do |row| %>
+    <% topic = row.topic %>
+    <% views = number_with_delimiter(topic.view_count) %>
+    <div class="row list" data-topic-kind="<%= topic_kind(topic, polls) %>">
+      <div class="subject">
+        <% if row.unread %>
+          <%= link_to unread_topic_path(topic), class: "first-unread", title: t("ui.first_unread_post"),
+                      aria: { label: t("ui.first_unread_topic", title: topic.title) } do %>
+            <%= pixel "unread" %>
+            <svg viewBox="0 0 16 14" aria-hidden="true" shape-rendering="crispEdges">
+              <path fill="#fff" d="M0 3h6V0h4v2h2v2h2v2h2v3h-2v2h-2v2h-2v1H6v-3H0z"/>
+              <path fill="#102c59" d="M1 4h6V1h2v1h2v2h2v2h2v2h-2v2h-2v2H9v1H7v-3H1z"/>
+              <path fill="#408ce5" d="M2 5h6V3h2v2h2v1h2v2h-2v1h-2v2H8V9H2z"/>
+              <path fill="#b9e8ff" d="M2 5h6V3h1v3H2z"/>
+            </svg>
+          <% end %>
+        <% else %>
+          <%= folder false %>
+        <% end %>
+        <div>
+          <strong><%= icons[topic.id] %><%= link_to topic.title, topic %></strong>
+          <div>
+            <% if topic.board_pin? %><b><%= t("ui.board_announcement") %> · </b><% elsif topic.pinned? %><b><%= t("ui.pinned") %> · </b><% end %>
+            <% if topic.locked? %><b><%= t("ui.locked") %> · </b><% end %>
+            <% if row.first %><%= t("ui.by_author") %> <%= author_link(row.first.member) %><% end %>
+            <% unless @forum == topic.forum %> <%= t("ui.in_forum") %> <%= link_to topic.forum.name, topic.forum, class: "topic-forum-link" %><% end %>
+          </div>
+          <div class="mobile-topic-counts" aria-hidden="true">
+            <%= t("board.replies") %> <%= row.replies %> · <%= t("board.views") %> <%= views %>
+          </div>
+        </div>
+      </div>
+      <div class="count" role="group" aria-label="<%= t("board.replies") %>"><%= row.replies %></div>
+      <div class="count topic-views" role="group" aria-label="<%= t("board.views") %>" title="<%= views %>">
+        <%= views %>
+      </div>
+      <%= render "boards/last_post", post: row.last, brief: true %>
+    </div>
+  <% end %>
+  <% if @list.rows.empty? %>
+    <p class="pad"><%= @feed ? @feed.empty_message : t("ui.no_topics") %></p>
+  <% end %>
+</section>

@@ -1,0 +1,12 @@
+<% content_for :title, t("member_forms.add_subforum") %>
+<section class="account-page panel">
+  <h1 class="bar"><%= t("member_forms.add_to", forum: @forum.name) %></h1>
+  <%= form_with model: @child, url: forum_subforums_path(@forum), class: "editor" do |f| %>
+    <%= render "forums/fields", f: f %>
+    <%= f.label :access_mode, t("member_forms.initial_access") %>
+    <%= f.select :access_mode, [[t("member_forms.inherit"), "inherit"], [t("member_forms.members_only"), "members"], [t("member_forms.groups"), "groups"], [t("member_forms.staff_only"), "staff"]] %>
+    <p class="acp-note"><%= t("member_forms.subforum_help") %></p>
+    <%= f.submit t("member_forms.create_subforum"), class: "button" %>
+    <%= link_to t("ui.cancel"), @forum %>
+  <% end %>
+</section>

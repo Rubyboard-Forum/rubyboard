@@ -1,0 +1,18 @@
+<div class="paper-header">
+  <% day = Date.current %>
+  <div class="paper-top">
+    <%= time_tag day, l(day, format: t("paper.dateline")) %>
+    <div class="paper-links">
+      <%= link_to t("ui.faq"), faq_path %>
+      <%= link_to "RSS", public_feed_path, title: t("board_publication.rss") %>
+    </div>
+    <% unless current_member %>
+      <div class="paper-sign-in">
+        <%= link_to t("navigation.sign_in"), new_session_path %>
+        <%= link_to t("navigation.register"), new_registration_path unless Member.registration_mode == "closed" %>
+      </div>
+    <% end %>
+  </div>
+  <%= render "layouts/board_title" %>
+  <%= render "layouts/board_navigation" %>
+</div>

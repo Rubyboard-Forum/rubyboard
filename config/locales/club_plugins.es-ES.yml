@@ -1,0 +1,45 @@
+es-ES:
+  extensions:
+    samples:
+      plugins:
+        club-diary: ["Agenda del club", "Comparte las fechas de hasta cinco eventos y deja que los lectores las descarguen para su calendario."]
+        webring: ["Sitios amigos", "Recomienda hasta cinco sitios amigos, con una descripción para cada uno."]
+        club-faq: ["Preguntas frecuentes del club", "Responde a las dudas habituales o comparte las normas en un panel compacto."]
+  club_plugins:
+    editor_help: "Rellena hasta %{count} entradas. Abre una entrada vacía para añadirla. Para eliminar una entrada, marca la casilla de eliminación y guarda."
+    entry: "%{row}. %{title}"
+    optional: "(opcional)"
+    errors:
+      count: "Usa hasta %{count} entradas."
+      fields: "Revisa los campos de las entradas y vuelve a intentarlo."
+      date_error: "Elige una fecha válida para la entrada %{row}."
+      url_error: "Escribe una dirección web HTTPS completa con un nombre de dominio para la entrada %{row}. La dirección admite hasta %{limit} caracteres."
+      text_error: "Revisa el campo «%{field}» de la entrada %{row}. Usa texto sin formato de hasta %{limit} caracteres."
+    club_diary:
+      heading: Eventos
+      new_entry: Añadir un evento
+      title: Nombre del evento
+      date: Fecha
+      place: Lugar
+      note: Detalles
+      remove: Eliminar este evento
+      date_help: Los eventos se guardan como fechas de día completo en todas las zonas horarias. Puedes indicar la hora y la zona horaria en Detalles.
+      empty: Todavía no hay eventos en la agenda.
+      all_day: Todo el día
+      calendar: Descargar .ics
+      calendar_name: "Descargar el archivo de calendario de %{title}"
+    webring:
+      heading: Sitios amigos
+      new_entry: Añadir un sitio
+      name: Nombre del sitio
+      url: Dirección web HTTPS
+      description: Descripción
+      remove: Eliminar este sitio
+      empty: Todavía no hay sitios amigos en la lista.
+    club_faq:
+      heading: Preguntas y respuestas
+      new_entry: Añadir una pregunta
+      question: Pregunta
+      answer: Respuesta
+      remove: Eliminar esta pregunta
+      empty: Todavía no hay preguntas en la lista.

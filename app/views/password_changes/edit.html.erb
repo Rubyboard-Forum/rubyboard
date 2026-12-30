@@ -1,0 +1,12 @@
+<% content_for :title, t("ui.change_password") %>
+<section class="panel account-panel">
+  <h1 class="bar"><%= icon :key %><%= t("ui.change_password") %></h1>
+  <p class="pad"><%= t("ui.password_changed_devices") %></p>
+  <%= form_with url: password_change_path, method: :patch, class: "editor account-form" do |f| %>
+    <%= render "shared/account_field", form: f, name: :current_password, label: t("ui.current_password"),
+      type: :password_field, options: { required: true, autocomplete: "current-password" } %>
+    <%= render "passwords/fields", f: f %>
+    <div class="account-actions"><%= f.submit t("ui.change_password"), class: "button" %></div>
+  <% end %>
+  <nav class="account-links" aria-label="<%= t("ui.cancel") %>"><%= link_to t("ui.cancel"), edit_profile_path %></nav>
+</section>

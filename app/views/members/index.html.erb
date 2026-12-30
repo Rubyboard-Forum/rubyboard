@@ -1,0 +1,64 @@
+<% content_for :title, t("navigation.members") %>
+<section class="panel directory">
+  <h1 class="bar"><%= icon :members %> <%= t("navigation.members") %> <span>(<%= @directory.count %>)</span></h1>
+  <%= form_with url: members_path, method: :get, class: "member-search" do |f| %>
+    <div>
+      <%= f.label :name, t(".find") %>
+      <%= f.search_field :name, maxlength: 24, value: @directory.name, placeholder: t(".name") %>
+    </div>
+    <div>
+      <%= f.label :sort, t(".sort") %>
+      <%= f.select :sort, MemberDirectory::SORTS.map { |sort| [t(".sorts.#{sort}"), sort] }, selected: @directory.sort %>
+    </div>
+    <%= f.button t("navigation.search"), class: "button", name: nil %>
+    <%= link_to t(".clear"), members_path if @directory.filters.any? %>
+  <% end %>
+  <div role="navigation" aria-label="<%= t(".initial") %>" class="member-index">
+    <% [nil, *MemberDirectory::INITIALS].each do |initial| %>
+      <%= link_to initial || t(".all"), members_path(@directory.filters.merge(initial: initial).compact),
+        aria: { current: ("page" if @directory.initial == initial) } %>
+    <% end %>
+  </div>
+  <% if @directory.members.empty? %>
+    <p class="pad"><%= @directory.filters.any? ? t(".no_match") : t(".empty") %></p>
+  <% else %>
+    <div class="directory-row directory-head" aria-hidden="true">
+      <span><%= t(".name") %></span><span><%= t(".joined") %></span><span><%= t("board.posts") %></span><span><%= t("board.latest") %></span>
+    </div>
+    <% @directory.members.each do |member| %>
+      <div class="row subject directory-row">
+        <div class="member-name">
+          <%= member_avatar(member) %>
+          <div>
+            <strong><%= link_to member.name, member %></strong>
+            <%= render "members/online" if @directory.online_ids.include?(member.id) %>
+            <%= rank_label(member, member.visible_count) %>
+            <%= member_badges(member) %>
+          </div>
+        </div>
+        <div class="member-joined"><span><%= t(".joined") %> </span><%= l member.created_at.in_time_zone.to_date, format: :long %></div>
+        <div class="member-count"><%= t(".post_count", count: member.visible_count) %></div>
+        <div class="member-latest">
+          <% if (post = @directory.latest[member.latest_id]) %>
+            <span class="sr"><%= t("board.latest") %> </span>
+            <%= link_to post.topic.title, post_path(post) %>
+            <%= stamp post %>
+          <% else %>
+            <span><%= t(".no_posts") %></span>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+</section>
+<% if @directory.pages > 1 %>
+  <div class="pages" role="navigation" aria-label="<%= t(".pages") %>">
+    <% if @directory.page > 1 %>
+      <%= link_to t(".previous"), members_path(@directory.filters.merge(page: @directory.page - 1)), rel: "prev" %>
+    <% end %>
+    <span aria-current="page"><%= t(".position", page: @directory.page, total: @directory.pages) %></span>
+    <% if @directory.page < @directory.pages %>
+      <%= link_to t(".next"), members_path(@directory.filters.merge(page: @directory.page + 1)), rel: "next" %>
+    <% end %>
+  </div>
+<% end %>

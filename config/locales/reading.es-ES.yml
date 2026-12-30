@@ -1,0 +1,169 @@
+es-ES:
+  date:
+    abbr_day_names: [dom, lun, mar, mié, jue, vie, sáb]
+    day_names: [domingo, lunes, martes, miércoles, jueves, viernes, sábado]
+    abbr_month_names: [~, ene, feb, mar, abr, may, jun, jul, ago, sep, oct, nov, dic]
+    month_names: [~, enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre]
+    formats:
+      default: "%d/%m/%Y"
+      short: "%-d %b"
+      long: "%-d de %B de %Y"
+    order: [day, month, year]
+  time:
+    formats:
+      default: "%d/%m/%Y %H:%M"
+      short: "%-d %b %H:%M"
+      long: "%-d de %B de %Y a las %H:%M"
+      board: "%-d %b %Y a las %H:%M"
+      deadline: "%-d %b %Y a las %H:%M %Z"
+  datetime:
+    distance_in_words:
+      less_than_x_seconds:
+        one: menos de un segundo
+        other: "menos de %{count} segundos"
+      x_seconds:
+        one: un segundo
+        other: "%{count} segundos"
+      less_than_x_minutes:
+        one: menos de un minuto
+        other: "menos de %{count} minutos"
+      x_minutes:
+        one: un minuto
+        other: "%{count} minutos"
+      about_x_hours:
+        one: aproximadamente una hora
+        other: "aproximadamente %{count} horas"
+      x_days:
+        one: un día
+        other: "%{count} días"
+      about_x_months:
+        one: aproximadamente un mes
+        other: "aproximadamente %{count} meses"
+      x_months:
+        one: un mes
+        other: "%{count} meses"
+      about_x_years:
+        one: aproximadamente un año
+        other: "aproximadamente %{count} años"
+      over_x_years:
+        one: más de un año
+        other: "más de %{count} años"
+      almost_x_years:
+        one: casi un año
+        other: "casi %{count} años"
+      half_a_minute: medio minuto
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      blank: no puede estar vacío
+      invalid: no es válido
+      taken: ya está en uso
+      inclusion: no está incluido en la lista
+      exclusion: está reservado
+      too_short:
+        one: es demasiado corto (mínimo un carácter)
+        other: "es demasiado corto (mínimo %{count} caracteres)"
+      too_long:
+        one: es demasiado largo (máximo un carácter)
+        other: "es demasiado largo (máximo %{count} caracteres)"
+      confirmation: "no coincide con %{attribute}"
+  activerecord:
+    attributes:
+      member:
+        name: Nombre de usuario
+        email: Correo electrónico
+        password: Contraseña
+        avatar: Avatar
+        signature: Firma
+        theme: Tema visual
+        locale: Idioma
+        time_zone: Zona horaria
+  navigation:
+    skip: Saltar al contenido
+    main: Navegación principal
+    index: Índice de foros
+    forums: Foros
+    posts: Mensajes nuevos
+    members: Miembros
+    search: Buscar
+    search_forums: Buscar en los foros
+    advanced: Búsqueda avanzada
+    mark_read: Marcar foros como leídos
+    menu: Menú de usuario
+    my_profile: Mi perfil
+    edit_profile: Editar perfil
+    unread: Temas sin leer
+    register: Registrarse
+    sign_in: Iniciar sesión
+    sign_out: Cerrar sesión
+  board:
+    announcement: Anuncio
+    empty: Aún no se han añadido foros.
+    empty_category: Aún no hay foros en esta categoría.
+    topics: Temas
+    replies: Respuestas
+    views: Visitas
+    posts: Mensajes
+    latest: Último mensaje
+    stats: Estadísticas del foro
+    newest: Último miembro registrado
+    online: Quién está conectado
+    recently_active: "Miembros activos en los últimos %{minutes} minutos"
+    all_members: Todos los miembros
+    online_badge: En línea
+    activity_label: "Activo en los últimos %{minutes} minutos"
+  reading:
+    show_images: Mostrar fotos en los mensajes
+    show_videos: Mostrar reproductores de vídeo
+    show_signatures: Mostrar firmas
+    show_avatars: Mostrar avatares
+    media_help: Estos ajustes solo cambian lo que ves tú. Puedes abrir las fotos y los vídeos ocultos mediante sus enlaces.
+    photo_link: "Foto · %{description}"
+    open_avatar: Abrir mi foto
+    fixed_offset: "Esta diferencia horaria se mantiene todo el año. Elige una ciudad para seguir sus cambios de horario."
+    heading: Preferencias de lectura
+    theme: Tema visual
+    themes:
+      classic: Tema del foro
+      blue: Azul clásico
+      midnight: Medianoche
+    locale: Idioma y formato de fecha
+    formats:
+      en: "English (US)"
+      en-GB: "English (UK)"
+      es-ES: "Español (España)"
+    presence: Mostrar cuándo estoy en línea
+    privacy: "Otros miembros con sesión iniciada pueden ver tu nombre en el índice y una etiqueta de conexión en tu perfil y en la lista de miembros durante los %{minutes} minutos posteriores a una visita. Tu ubicación y la hora exacta de actividad son privadas."
+  members:
+    index:
+      find: Buscar un miembro
+      name: Nombre de usuario
+      sort: Ordenar por
+      sorts:
+        name: Nombre (A–Z)
+        newest: Últimos miembros
+        posts: Más mensajes
+      clear: Borrar filtros
+      initial: Primera letra del nombre de usuario
+      all: Todos
+      joined: Registro
+      no_match: Ningún miembro coincide con la búsqueda.
+      empty: Aún no hay miembros.
+      no_posts: Aún no hay mensajes
+      post_count:
+        one: "%{count} mensaje"
+        other: "%{count} mensajes"
+      pages: Páginas de miembros
+      previous: Anterior
+      next: Siguiente
+      position: "Página %{page} de %{total}"
+    show:
+      title: Perfil de usuario
+      directory: Lista de miembros
+      joined: Registro
+      topics: Temas en los que participa
+      message: Enviar mensaje
+      find_posts: Buscar todos los mensajes
+      signature: Firma
+      recent: Mensajes recientes
+      empty: No se han encontrado mensajes.

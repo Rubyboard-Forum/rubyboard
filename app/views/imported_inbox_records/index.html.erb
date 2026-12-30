@@ -1,0 +1,25 @@
+<% content_for :title, t("earlier_inbox.title") %>
+<div class="mailbox">
+  <div class="heading">
+    <h1><%= t("earlier_inbox.title") %></h1>
+    <%= link_to t("ui.all_messages"), conversations_path %>
+    <%= link_to t("ui.get_data"), personal_export_path %>
+  </div>
+  <p class="message-note"><%= t("earlier_inbox.intro") %></p>
+  <section class="panel">
+    <h2 class="bar"><%= t("earlier_inbox.saved") %></h2>
+    <% if @records.empty? %>
+      <p class="pad"><%= t("earlier_inbox.empty") %></p>
+    <% end %>
+    <% @records.each do |entry| %>
+      <div class="row subject imported-letter">
+        <%= folder(false) %>
+        <div>
+          <strong><%= link_to earlier_inbox_title(entry), imported_inbox_record_path(entry) %></strong>
+          <p><%= entry.engine_name %> · <%= t("earlier_inbox.#{entry.kind}", number: entry.origin_id) %></p>
+        </div>
+      </div>
+    <% end %>
+  </section>
+  <%= render "shared/pages", page: @page, pages: @pages, jump_path: imported_inbox_records_path, filters: {} %>
+</div>

@@ -1,0 +1,30 @@
+<% fields = record.account_fields || {} %>
+<% rows = archived_standing_values(fields) %>
+<% policy = archived_standing_policy(fields) %>
+<section class="pad archive-standing">
+  <h3><%= t("archive_standing.title") %></h3>
+  <% if (engine = Admin::ArchiveIdentitiesHelper::STANDING_ENGINES[fields["engine"]]) %><p><%= engine %></p><% end %>
+  <% if rows.any? %>
+    <dl>
+      <% rows.each do |label, value| %>
+        <dt><%= label %></dt>
+        <dd><%= value %></dd>
+      <% end %>
+    </dl>
+  <% end %>
+  <% if policy.any? %>
+    <p><strong><%= t("archive_standing.policy") %></strong></p>
+    <dl>
+      <% policy.each do |label, value| %>
+        <dt><%= label %></dt>
+        <dd><%= value %></dd>
+      <% end %>
+    </dl>
+  <% end %>
+  <% reason = archived_standing_reason(record) || (t("archive_standing.reasons.unknown_policy") if held) %>
+  <% if reason %>
+    <p><strong><%= reason %></strong> <%= t("archive_standing.guidance") %></p>
+  <% else %>
+    <p><%= t("archive_standing.no_hold") %></p>
+  <% end %>
+</section>

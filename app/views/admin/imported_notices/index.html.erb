@@ -1,0 +1,33 @@
+<% content_for :title, t("imported_notices.title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("imported_notices.title") %></h1>
+  <section class="panel usage-panel">
+    <h2 class="bar"><%= @source %></h2>
+    <p>
+      <% if @has_audit %><%= link_to t("imported_notices.audit"), admin_import_audit_path(@source) %> · <% end %>
+      <%= link_to t("admin_navigation.transfer"), admin_transfer_path %>
+    </p>
+    <p><%= t("imported_notices.intro") %></p>
+  </section>
+  <section class="panel">
+    <h2 class="bar"><%= t("ui.page_position", page: @page, total: @pages) %></h2>
+    <% @notices.each do |notice| %>
+      <div class="row help-record pad">
+        <h3><%= notice.engine_name %> · <%= t("imported_notices.#{notice.form_status}") %></h3>
+        <p><%= t("imported_notices.copy") %> <code><%= notice.catalog %></code></p>
+        <pre><%= notice.preview %></pre>
+        <p><%= link_to t("imported_notices.download"), admin_download_imported_notice_path(@source, notice.catalog) %>
+          (<%= number_to_human_size(notice.bytes) %>)</p>
+        <details>
+          <summary><%= t("imported_notices.formatting") %></summary>
+          <div>
+            <% %w[uid bitfield flags].each do |key| %>
+              <p><%= t("imported_notices.#{key}") %> <code><%= notice.fields.fetch(key).presence || "—" %></code></p>
+            <% end %>
+          </div>
+        </details>
+      </div>
+    <% end %>
+    <%= render "shared/pages", page: @page, pages: @pages, jump_path: admin_imported_notices_path(@source), filters: {} %>
+  </section>
+<% end %>

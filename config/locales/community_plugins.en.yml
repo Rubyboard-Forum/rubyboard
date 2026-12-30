@@ -1,0 +1,27 @@
+en:
+  date:
+    formats:
+      community_day: "%B %-d"
+  extensions:
+    samples:
+      plugins:
+        poll-booth: ["Poll Booth", "Open polls with deadlines and a link to each ballot."]
+        members-picks: ["Members’ Picks", "Find posts readers have thanked the most."]
+        photo-strip: ["Photo Strip", "The newest post photos, shown as a contact sheet."]
+        on-this-day: ["On This Day", "Revisit discussions that began on this date in past years."]
+  community_plugins:
+    polls:
+      empty: No open polls here right now.
+      no_deadline: No closing date
+      vote: Vote in poll
+      voted: View your ballot
+      view: View poll
+      action: "%{action} · %{question}"
+    picks:
+      disabled: Turn on post thanks in Board settings to show members’ picks here.
+      empty: No posts with thanks here yet.
+    photos:
+      empty: No photos have been shared here yet.
+    anniversary:
+      opened: "Discussions started on %{date} in earlier years"
+      empty: "No discussions from %{date} in earlier years."

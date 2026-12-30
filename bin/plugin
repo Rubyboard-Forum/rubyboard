@@ -1,0 +1,48 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+USAGE = <<~TEXT
+  Usage:
+    bin/plugin inspect FILE.zip
+    bin/plugin install FILE.zip --sha256 HEX
+TEXT
+
+if [%w[--help], %w[-h]].include?(ARGV)
+  puts USAGE
+  exit
+end
+
+command, filename, flag, digest = ARGV
+inspect_only = command == "inspect" && ARGV.length == 2
+install = command == "install" && ARGV.length == 4 && flag == "--sha256" && /\A[0-9a-fA-F]{64}\z/.match?(digest)
+abort USAGE unless inspect_only || install
+
+script = File.expand_path($PROGRAM_NAME)
+abort "Run bin/plugin from a release path with no symbolic links." unless File.realpath(script) == script
+root = File.dirname(File.dirname(script))
+ENV["BUNDLE_GEMFILE"] = File.join(root, "Gemfile")
+ENV["BUNDLE_FROZEN"] = "true"
+ENV["BUNDLE_WITHOUT"] ||= "development:test"
+local_bundle = File.join(root, ".bundle", "rubyboard")
+ENV["BUNDLE_PATH"] ||= local_bundle if File.directory?(local_bundle)
+
+begin
+  require "bundler/setup"
+  require_relative "../ops/plugin_archive"
+  archive = BoardPluginTool::Archive.new(filename, expected_digest: digest&.downcase)
+  puts "#{archive.name} #{archive.version} (#{archive.slug})"
+  puts "SHA-256 #{archive.digest}"
+  if inspect_only
+    archive.files.sort_by(&:path).each { |item| puts "  #{item.path} (#{item.data.bytesize} bytes)" }
+    puts "Review the source and verify the checksum with the publisher before enabling this code."
+  else
+    require_relative "../ops/plugin_installation"
+    BoardPluginTool::Installation.new(root).install(archive)
+    puts "Installed addons/#{archive.slug}/."
+    puts "Review the code before adding #{archive.slug} to RUBYBOARD_ADDONS. Keep the existing names."
+    puts "Restart the board and its other processes with that setting."
+    puts "In Administration → Themes & plugins → Available on this server, choose Add to board, review Settings, then Activate."
+  end
+rescue StandardError, LoadError => error
+  abort "Plugin command stopped. #{error.message.gsub(/[[:cntrl:]]/, ' ')}"
+end

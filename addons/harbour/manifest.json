@@ -1,0 +1,10 @@
+{
+  "api": 2, "kind": "theme", "slug": "harbour",
+  "name": "Harbour Master", "version": "1.0.0",
+  "options": {
+    "layout": "classic", "banner": "paper", "font": "Georgia",
+    "accent": "#133943", "highlight": "#356267", "surface": "#fffbeb",
+    "stripe": "#e6ede1", "link": "#10445a", "page": "#c5d6cd",
+    "mark": "none", "lettering": "#1c3938"
+  }
+}

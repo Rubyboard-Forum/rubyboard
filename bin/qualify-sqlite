@@ -1,0 +1,25 @@
+#!/usr/bin/env ruby
+# A disposable board with production settings. Never inherit a board path or relay.
+require_relative "../config/boot"
+require_relative "../ops/board/lifecycle"
+require "open3"
+File.umask(0o077)
+Dir.chdir(Board::Instance::ROOT)
+ENV.delete_if { |key, _| key.start_with?("RUBYBOARD_", "SECRET_KEY_BASE") }
+%w[DATABASE_URL PRIMARY_DATABASE_URL RAILS_MASTER_KEY].each { |key| ENV.delete(key) }
+ENV.update("RUBYBOARD_HOST" => "load.example.test", "RAILS_ENV" => "production",
+  "RACK_ENV" => "production", "RUBYBOARD_RUNTIME" => "board", "RUBYBOARD_DATABASE" => "sqlite", "RAILS_MAX_THREADS" => "5")
+
+Dir.mktmpdir("rubyboard-load-") do |tmp|
+  ENV["RUBYBOARD_DATA"] = File.join(tmp, "board")
+  _, errors, status = Open3.capture3("bin/board", "--database", "sqlite", "init")
+  abort errors unless status.success?
+  site = Board::Instance.new(backend: "sqlite").check_directory!
+  ENV["SECRET_KEY_BASE"] = site.secret("rails", 64)
+  require_relative "../config/environment"
+  abort "Unexpected target" unless Rails.env.production? && Member.connection_db_config.adapter == "sqlite3" &&
+    File.identical?(Member.connection_db_config.database, site.database) &&
+    Member.count.zero? && !ActionMailer::Base.perform_deliveries
+  require_relative "../ops/qualification/workload"
+  Qualification::Workload.new.run
+end

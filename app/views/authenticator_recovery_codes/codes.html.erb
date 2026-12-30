@@ -1,0 +1,4 @@
+<% content_for :title, t("account_flow.authenticator_recovery.save") %>
+<%= render "shared/authenticator_codes", heading: content_for(:title),
+  instructions: t("account_flow.authenticator_recovery.codes_once"), purpose: "account_flow.authenticator_recovery.purpose_html",
+  done: t("ui.edit_profile"), destination: edit_profile_path %>

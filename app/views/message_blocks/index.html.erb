@@ -1,0 +1,44 @@
+<% content_for :title, t("ui.blocked_members") %>
+<div class="mailbox">
+  <div class="heading">
+    <h1><%= t("ui.blocked_members") %></h1>
+    <%= link_to t("ui.all_messages"), conversations_path %>
+  </div>
+  <section class="panel">
+    <h2 class="bar"><%= t("ui.block_messages") %></h2>
+    <%= form_with url: message_blocks_path, class: "editor" do |form| %>
+      <%= form.label :blocked_name, t("ui.member_name") %>
+      <%= form.text_field :blocked_name, maxlength: 24, required: true, autocomplete: "off", autocapitalize: "none" %>
+      <p class="message-note"><%= t("private_account_flow.block.policy") %></p>
+      <%= form.submit t("ui.block_messages"), class: "button" %>
+    <% end %>
+  </section>
+  <section class="panel">
+    <h2 class="bar"><%= t("ui.your_blocks") %></h2>
+    <% if @blocks.empty? %><p class="pad"><%= t("ui.no_blocked_members") %></p><% end %>
+    <% @blocks.each do |block| %>
+      <div class="row letterhead pad">
+        <strong><%= link_to block.blocked.name, block.blocked %></strong>
+        <%= button_to t("ui.unblock"), message_block_path(block.blocked), method: :delete,
+          params: { page: @page, ignored_page: @ignored_page }, class: "text-action" %>
+      </div>
+    <% end %>
+  </section>
+  <%= render "shared/pages", page: @page, pages: @pages, jump_path: message_blocks_path,
+    filters: { ignored_page: (@ignored_page if @ignored_page > 1) }.compact %>
+  <section class="panel">
+    <h2 class="bar"><%= t("ui.ignored_posts") %></h2>
+    <p class="pad"><%= t("private_account_flow.block.ignore_help") %></p>
+    <% if @ignored.empty? %><p class="pad"><%= t("ui.no_ignored_members") %></p><% end %>
+    <% @ignored.each do |preference| %>
+      <div class="row letterhead pad">
+        <strong><%= link_to preference.ignored.name, preference.ignored %></strong>
+        <%= button_to t("ui.stop_ignoring"), member_ignore_path(preference.ignored), method: :delete,
+          params: { page: @page, ignored_page: @ignored_page }, class: "text-action" %>
+      </div>
+    <% end %>
+  </section>
+  <%= render "shared/pages", page: @ignored_page, pages: @ignored_pages, jump_path: message_blocks_path,
+    filters: { page: (@page if @page > 1) }.compact, page_key: :ignored_page,
+    jump_id: "ignored-jump", navigation_label: t("ui.ignored_posts") %>
+</div>

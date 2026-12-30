@@ -1,0 +1,15 @@
+{
+  "api": 2,
+  "kind": "plugin",
+  "slug": "photo-strip",
+  "name": "Photo Strip",
+  "version": "1.0.0",
+  "options": {
+    "component": "photo_strip",
+    "hook": "after_forums",
+    "audience": "everyone",
+    "lines": 6,
+    "heading": "Photo Strip",
+    "text": ""
+  }
+}

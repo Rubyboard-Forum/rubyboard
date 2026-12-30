@@ -1,0 +1,67 @@
+<% content_for :title, t("ui.administration") %>
+<%= render layout: "administration/shell" do %>
+<div class="board-admin">
+  <div class="heading">
+    <h1><%= t("ui.administration") %></h1>
+    <%= link_to t("administration.structure.new_category"), "#new-category" if @categories.any? %>
+  </div>
+  <% @categories.each_with_index do |category, i| %>
+    <section class="panel" id="<%= dom_id(category) %>">
+      <div class="bar">
+        <h2><%= category.name %></h2>
+        <%= render "moves", record: category, path: move_category_path(category), index: i, count: @categories.size %>
+      </div>
+      <div class="admin-tools">
+        <% invalid_forum = @invalid.is_a?(Forum) && @invalid.category_id == category.id %>
+        <% new_forum_id = dom_id(category, :new_forum) %>
+        <details id="<%= new_forum_id %>" <%= "open" if invalid_forum %>>
+          <summary><%= t("administration.structure.new_forum") %></summary>
+          <%= form_with model: (invalid_forum ? @invalid : Forum.new), url: admin_forums_path(category, anchor: new_forum_id), namespace: "add_#{category.id}", class: "editor" do |f| %>
+            <%= render "forums/fields", f: f %>
+            <%= f.label :access_mode, t("administration.structure.initial_access") %>
+            <% choices = %w[inherit members staff groups].map do |mode|
+              [t(mode == "inherit" ? "administration.structure.board_default" : "admin_permissions.modes.#{mode}"), mode]
+            end %>
+            <% choices << [t("admin_permissions.modes.public"), "public"] if f.object.access_mode == "public" %>
+            <% access_hint = dom_id(category, :access_hint) %>
+            <%= f.select :access_mode, choices,
+              { include_blank: (t("administration.structure.choose_access") if f.object.errors[:access_mode].any?) },
+              required: true, aria: { describedby: access_hint } %>
+            <p class="acp-note" id="<%= access_hint %>"><%= t("administration.structure.selected_groups") %></p>
+            <%= f.submit t("administration.structure.create_forum"), class: "button" %>
+          <% end %>
+        </details>
+        <% edit_category_id = dom_id(category, :edit) %>
+        <details id="<%= edit_category_id %>" <%= "open" if @invalid == category %>>
+          <summary><%= t("administration.structure.edit_category") %></summary>
+          <%= form_with model: (@invalid == category ? @invalid : category), url: admin_category_path(category, anchor: edit_category_id), namespace: dom_id(category), class: "editor" do |f| %>
+            <% if f.object.errors.any? %><p class="alert" role="alert"><%= f.object.errors.full_messages.to_sentence %></p><% end %>
+            <%= f.label :name, t("administration.structure.category_name") %>
+            <%= f.text_field :name, required: true, maxlength: f.object.name_limit %>
+            <%= render "administration/category_icon", f: f %>
+            <%= f.submit t("administration.structure.save_category"), class: "button" %>
+          <% end %>
+          <% if @branches.fetch([category.id, nil], []).empty? %>
+            <p class="pad"><%= link_to t("structure.remove_category"), admin_category_removal_path(category) %></p>
+          <% end %>
+        </details>
+      </div>
+      <%= render "branches", category: category, parent: nil, level: 0 %>
+    </section>
+  <% end %>
+  <section class="panel" id="new-category" tabindex="-1">
+    <h2 class="bar"><%= t("administration.structure.new_category") %></h2>
+    <% if @categories.empty? %><p class="pad"><%= t("administration.structure.first_category") %></p><% end %>
+    <% fresh = @invalid.is_a?(Category) && @invalid.new_record? %>
+    <%= form_with model: (fresh ? @invalid : Category.new), url: admin_categories_path(anchor: "new-category"), class: "editor new-category" do |f| %>
+      <div>
+        <% if f.object.errors.any? %><p class="alert" role="alert"><%= f.object.errors.full_messages.to_sentence %></p><% end %>
+        <%= f.label :name, t("administration.structure.category_name") %>
+        <%= f.text_field :name, required: true, maxlength: 80 %>
+      </div>
+      <%= render "administration/category_icon", f: f %>
+      <%= f.submit t("administration.structure.create_category"), class: "button" %>
+    <% end %>
+  </section>
+</div>
+<% end %>

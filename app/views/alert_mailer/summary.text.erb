@@ -1,0 +1,17 @@
+New unread alerts on <%= @board_name %>
+
+<% if @mentions.positive? %>
+<%= pluralize(@mentions, "mention") %>
+<% end %>
+<% if @replies.positive? %>
+<%= pluralize(@replies, "reply") %> to your subscriptions
+<% end %>
+<% if @new_topics.positive? %>
+<%= pluralize(@new_topics, "new topic") %> in watched forums
+<% end %>
+
+Sign in to read them.
+<%= alerts_url %>
+
+You asked for these emails in Alerts. Stop alert emails here.
+<%= @unsubscribe %>

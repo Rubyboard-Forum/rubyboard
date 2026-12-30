@@ -1,0 +1,24 @@
+<% content_for :title, t("account_flow.second_factor.title") %>
+<section class="panel account-panel">
+  <h1 class="bar"><%= icon :key %><%= t("account_flow.second_factor.title") %></h1>
+  <%= render "shared/account_language", path: new_two_factor_path %>
+  <% if @setup_key %>
+    <div class="authenticator-setup account-setup">
+      <%= authenticator_qr(@setup_key, @member) %>
+      <div>
+        <p><%= t("account_flow.second_factor.scan") %></p>
+        <p><%= t("account_flow.second_factor.setup_html", account: tag.strong("#{board_config.name} (#{@member.name})")) %></p>
+        <p><%= t("account_flow.second_factor.setup_key") %> <code id="setup-key"><%= @setup_key %></code></p>
+        <p><%= t("account_flow.second_factor.setup_help") %></p>
+      </div>
+    </div>
+  <% end %>
+  <%= form_with url: two_factor_path, class: "editor account-form" do |f| %>
+    <%= render "shared/account_field", form: f, name: :otp_code,
+      label: t(@setup_key ? "account_flow.second_factor.setup_code" : "account_flow.second_factor.sign_in_code"),
+      options: { required: true, autocomplete: "one-time-code", autocapitalize: "none", spellcheck: false,
+        inputmode: (@setup_key ? "numeric" : "text"), maxlength: 39 } %>
+    <div class="account-actions"><%= f.submit t("account_flow.second_factor.verify"), class: "button" %></div>
+  <% end %>
+  <nav class="account-links" aria-label="<%= t("ui.signed_in") %>"><%= link_to t("ui.back_signin"), new_session_path %></nav>
+</section>

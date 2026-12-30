@@ -1,0 +1,70 @@
+<% content_for :title, @member.name %>
+<section class="panel member-profile">
+  <div class="bar"><%= icon :members %> <%= t(".title") %> <%= link_to t(".directory"), members_path %></div>
+  <div class="profile-main">
+    <div class="subject">
+      <%= member_avatar(@member) %>
+      <div>
+        <h1><%= @member.name %></h1>
+        <% if @member.closed? %><p><%= t("ui.closed_account") %></p><% else %><%= rank_label(@member, @visible_count) %><% end %>
+        <%= member_badges(@member) %>
+        <%= render "members/online" if @online %>
+      </div>
+    </div>
+    <dl>
+      <% unless @member.closed? %>
+        <dt><%= t(".joined") %></dt>
+        <dd><%= l @member.created_at.in_time_zone.to_date, format: :long %></dd>
+      <% end %>
+      <dt><%= t("board.posts") %></dt>
+      <dd><%= @visible_count %></dd>
+      <dt><%= t(".topics") %></dt>
+      <dd><%= @topic_count %></dd>
+    </dl>
+    <div class="profile-actions">
+      <% if @member == current_member %>
+        <%= link_to t("navigation.edit_profile"), edit_profile_path, class: "button" %>
+        <%= link_to t("photos.title"), personal_photos_path %>
+      <% elsif @blocked %>
+        <%= link_to t("ui.messages_blocked"), message_blocks_path %>
+      <% elsif first_post_review_required? && @member.accepts_private_messages? %>
+        <span><%= t("ui.blocked_posting") %></span>
+      <% elsif current_member && !board_config.read_only? && @member.accepts_private_messages? %>
+        <%= link_to new_conversation_path(recipient_id: @member.id), class: "button profile-message" do %>
+          <span class="menu-icon mail" aria-hidden="true"></span><%= t(".message") %>
+        <% end %>
+      <% end %>
+      <%= link_to t("ui.view_conversation"), conversation_path(@member) if @has_history %>
+      <% if @contact || (current_member && current_member != @member && @member.login_allowed?) %>
+        <%= button_to @contact ? t("contacts.remove") : t("contacts.add"), member_contact_path(@member),
+          method: @contact ? :delete : :put, params: { from: "profile" }, class: "text-action profile-contact" %>
+      <% end %>
+      <% if current_member && @member != current_member && (!@member.staff? || @ignored) %>
+        <%= button_to @ignored ? t("ui.stop_ignore_posts") : t("ui.ignore_posts"), member_ignore_path(@member),
+          method: @ignored ? :delete : :put, class: "text-action" %>
+      <% end %>
+      <%= link_to t(".find_posts"), search_path(author: @member.name) %>
+      <% if current_member && @member != current_member && forum_access.ids_for(:moderate).any? %>
+        <%= link_to t("ui.review_recent_posts"), spam_cleanup_path(member_id: @member.id), class: "staff-links" %>
+      <% end %>
+      <% if current_member&.staff? && !@member.staff? && @member.password_digest? %>
+        <%= link_to t("spam_staff.center.restrictions"), admin_sanction_path(@member), class: "staff-links" %>
+      <% end %>
+    </div>
+  </div>
+  <% if @member.signature.present? && (!current_member || current_member.show_signatures?) %>
+    <div class="profile-signature"><b><%= t(".signature") %></b><p><%= @member.signature %></p></div>
+  <% end %>
+</section>
+<section class="panel member-history">
+  <h2 class="bar"><%= icon :posts %> <%= t(".recent") %></h2>
+  <% @posts.each do |post| %>
+    <div class="row">
+      <strong><%= link_to post.topic.title, post_path(post) %></strong>
+      <%= stamp post %>
+      <span><%= link_to post.topic.forum.name, post.topic.forum %></span>
+      <p><%= truncate PostMarkup.excerpt(post.body, post.markup, **post.rendering_options), length: 220 %></p>
+    </div>
+  <% end %>
+  <% if @posts.empty? %><p class="pad"><%= t(".empty") %></p><% end %>
+</section>

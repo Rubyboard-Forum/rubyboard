@@ -1,0 +1,13 @@
+<% count = @thanks_counts.fetch(post.id, 0) %>
+<% thanked = @my_thanks.include?(post.id) %>
+<% can_change = current_member && current_member.id != post.member_id && (thanked ? @can_undo_thank : @can_thank) %>
+<% if count.positive? || can_change %>
+  <div class="post-thanks">
+    <% if can_change %>
+      <%= button_to t(thanked ? "post_thanks.undo" : "post_thanks.thank"), post_thank_path(post),
+        method: (thanked ? :delete : :put), class: "text-action",
+        aria: { label: t(thanked ? "post_thanks.undo_label" : "post_thanks.thank_label", number: number) } %>
+    <% end %>
+    <% if count.positive? %><span class="thanks-count"><%= t("post_thanks.count", count: count) %></span><% end %>
+  </div>
+<% end %>

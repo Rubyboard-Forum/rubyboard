@@ -1,0 +1,16 @@
+es-ES:
+  moderation_queue:
+    title: "Cola de moderación"
+    oldest_waiting: "En espera desde hace más tiempo:"
+    sort: "Ordenar casos"
+    newest: "Más recientes primero"
+    oldest: "Más antiguos primero"
+    empty: "No hay casos en esta cola."
+    post_by: "Publicación de %{author}"
+    appeal_submitted: "Apelación presentada el"
+    unassigned: "Sin asignar"
+    page: "Página %{page} de %{pages}"
+    find_report: "Buscar una denuncia"
+    report_number: "Número de denuncia"
+    open_report: "Abrir denuncia"
+    find_unavailable: "No hay ninguna denuncia con ese número disponible en los foros seleccionados."

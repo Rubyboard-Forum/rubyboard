@@ -1,0 +1,36 @@
+<% if @categories.empty? %>
+  <p class="pad"><%= t("board.empty") %></p>
+<% end %>
+<% @categories.each do |category| %>
+  <section class="sea-log" id="<%= dom_id(category) %>">
+    <h2><%= category.name %></h2>
+    <% roots = @tree.roots(category) %>
+    <% if roots.empty? %><p class="pad"><%= t("board.empty_category") %></p><% end %>
+    <% roots.each do |forum| %>
+      <div class="sea-entry">
+        <% if @tree.readable?(forum) %>
+          <% summary = @tree.summary(forum) %>
+          <div class="sea-place">
+            <h3>
+              <span class="pennant <%= "signal" if summary.unread %>" aria-hidden="true"></span>
+              <% if current_member && summary.unread %><span class="sr"><%= t("ui.unread_posts") %></span><% end %>
+              <%= link_to forum.name, forum %>
+            </h3>
+            <p><%= forum.description %></p>
+            <%= render "forums/children", forum: forum %>
+          </div>
+          <div class="sea-tally">
+            <span><b><%= number_with_delimiter(summary.topics) %></b> <%= t("board.topics") %></span>
+            <span><b><%= number_with_delimiter(summary.posts) %></b> <%= t("board.posts") %></span>
+          </div>
+          <%= render "boards/last_post", post: summary.latest %>
+        <% else %>
+          <div class="sea-place">
+            <h3><%= forum.name %></h3>
+            <p><%= t("ui.restricted_access") %></p>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </section>
+<% end %>

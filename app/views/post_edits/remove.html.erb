@@ -1,0 +1,14 @@
+<% content_for :title, t("ui.remove_post") %>
+<section class="panel">
+  <h1 class="bar"><%= t("ui.remove_post_question") %></h1>
+  <div class="pad">
+    <strong><%= link_to @post.topic.title, post_path(@post) %></strong>
+    <%= render "posts/body", post: @post, body: @post.body, markup: @post.markup %>
+    <p><%= t("ui.permanent_removal") %></p>
+  </div>
+  <%= form_with url: post_path(@post), method: :delete, class: "editor" do |f| %>
+    <%= f.hidden_field :revision_number, value: @post.revision_number %>
+    <%= f.submit t("ui.remove_post"), class: "button" %>
+    <%= link_to t("ui.cancel"), post_path(@post) %>
+  <% end %>
+</section>

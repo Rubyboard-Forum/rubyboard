@@ -1,0 +1,13 @@
+<% entries = plugin.options.fetch("entries") %>
+<% if entries.empty? %>
+  <p class="pad"><%= t("club_plugins.club_faq.empty") %></p>
+<% else %>
+  <div class="club-questions">
+    <% entries.each do |entry| %>
+      <details>
+        <summary><%= entry.fetch("question") %></summary>
+        <p><%= entry.fetch("answer") %></p>
+      </details>
+    <% end %>
+  </div>
+<% end %>

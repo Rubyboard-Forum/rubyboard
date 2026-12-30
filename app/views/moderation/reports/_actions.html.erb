@@ -1,0 +1,33 @@
+<section class="panel">
+  <h2 class="bar"><%= t("moderation_case.private_notes") %></h2>
+  <%= form_with url: note_moderation_report_path(@report, **@case_filters), class: "editor" do |f| %>
+    <%= f.label :staff_note, t("moderation_case.staff_note") %>
+    <%= f.text_area :staff_note, required: true, maxlength: 2000, rows: 3 %>
+    <%= f.submit t("moderation_case.add_note"), class: "button secondary" %>
+  <% end %>
+</section>
+<section class="panel" id="report-decision" tabindex="-1">
+  <% if @report.pending_appeal? %>
+    <h2 class="bar"><%= t("moderation_case.review_appeal") %></h2>
+    <%= form_with url: review_moderation_report_path(@report, **@case_filters), method: :patch, class: "editor" do |f| %>
+      <%= f.label :outcome, t("moderation_case.decision") %>
+      <%= f.select :outcome, ReportAppeal::OUTCOMES.keys.map { |key| [t("moderation_case.appeal_outcomes.#{key}"), key] }, { prompt: t("moderation_case.choose_decision") }, required: true %>
+      <%= f.label :review_reason, t("moderation_case.explanation") %>
+      <%= f.text_area :review_reason, required: true, maxlength: 1000, rows: 4 %>
+      <p class="report-hint"><%= t("moderation_case.review_restore_hint") %></p>
+      <%= f.submit t("moderation_case.decide_appeal"), class: "button" %>
+    <% end %>
+  <% else %>
+    <h2 class="bar"><%= t("moderation_case.resolve_report") %></h2>
+    <%= form_with url: resolve_moderation_report_path(@report, **@case_filters), method: :patch, class: "editor" do |f| %>
+      <%= f.label :disposition, t("moderation_case.disposition") %>
+      <% warning_allowed = @report.warning_allowed?(current_member, access: forum_access) %>
+      <% choices = ReportResolution::DISPOSITIONS.keys.reject { |key| key == "warning" && !warning_allowed } %>
+      <%= f.select :disposition, choices.map { |key| [t("moderation_case.resolution_choices.#{key}"), key] }, { prompt: t("moderation_case.choose_outcome") }, required: true %>
+      <%= f.label :resolution_reason, t("moderation_case.decision_reason") %>
+      <%= f.text_area :resolution_reason, required: true, maxlength: 1000, rows: 4 %>
+      <p class="report-hint"><%= t(warning_allowed ? "moderation_case.warning_hint" : "moderation_case.warning_unavailable") %></p>
+      <%= f.submit t("moderation_case.close_report"), class: "button" %>
+    <% end %>
+  <% end %>
+</section>

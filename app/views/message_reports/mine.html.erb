@@ -1,0 +1,27 @@
+<% content_for :title, t("ui.my_message_reports") %>
+<div class="mailbox">
+  <div class="heading">
+    <h1><%= t("ui.my_message_reports") %></h1>
+    <%= link_to t("ui.all_messages"), conversations_path %>
+  </div>
+  <section class="panel">
+    <h2 class="bar"><%= t("ui.reports_submitted") %></h2>
+    <% if @reports.empty? %><p class="pad"><%= t("ui.no_message_reports") %></p><% end %>
+    <% @reports.each do |report| %>
+      <div class="row pad">
+        <strong><%= t("ui.report_id", id: report.id) %> · <%= t("ui.report_categories.#{report.category}") %></strong>
+        <p><%= t("ui.report_sender") %> <%= report.author.name %> · <%= stamp report %></p>
+        <p><%= report.resolved_at? ? t("ui.report_outcomes.#{report.outcome}") : t("ui.awaiting_independent") %></p>
+        <p><%= t("ui.expires") %> <%= time_tag report.expires_at.in_time_zone, l(report.expires_at.in_time_zone.to_date, format: :long) %>.</p>
+        <% unless report.resolved_at? %>
+          <% if report.expiring? %><p class="notice"><%= t("ui.expiring_report") %></p><% end %>
+          <% reviewer_available = MessageReport.independent_reviewer?(current_member, report.author) %>
+          <% unless reviewer_available %><p><%= t("ui.no_report_reviewer") %></p><% end %>
+          <% if report.imported_recipient_id %><p class="message-note"><%= t("imported_mail.review") %></p><% end %>
+          <%= render "fallback" if report.imported_recipient_id || report.expiring? || !reviewer_available || report.author.staff? %>
+        <% end %>
+      </div>
+    <% end %>
+  </section>
+  <%= render "shared/pages", page: @page, pages: @pages %>
+</div>

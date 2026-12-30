@@ -1,0 +1,14 @@
+<% content_for :title, t("archive_accounts.code_title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("archive_accounts.code_title") %></h1>
+  <section class="panel">
+    <h2 class="bar"><%= @identity.member.name %></h2>
+    <div class="pad">
+      <p><%= t("archive_accounts.send_code") %></p>
+      <p><code id="claim-code"><%= @code %></code></p>
+      <p><%= t("archive_accounts.enter_code") %> <%= link_to new_archive_claim_path, new_archive_claim_path %>. <%= t("archive_accounts.shown_once") %></p>
+      <%= button_to t("archive_accounts.cancel_code"), admin_archive_identity_path(@identity), method: :delete, class: "button" %>
+      <%= link_to t("archive_accounts.title"), admin_archive_identities_path(source: @identity.reference.source, original_id: @identity.reference.original_id) %>
+    </div>
+  </section>
+<% end %>

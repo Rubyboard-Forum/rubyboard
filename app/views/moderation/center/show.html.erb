@@ -1,0 +1,91 @@
+<% content_for :title, t("spam_staff.center.title") %>
+<div class="heading moderation-heading">
+  <h1><%= t("spam_staff.center.title") %></h1>
+  <%= link_to t("navigation.index"), root_path %>
+</div>
+<div class="moderation-center">
+  <section class="panel">
+    <h2 class="bar"><%= t("spam_staff.center.queues") %></h2>
+    <% if @forums.empty? %><p class="pad"><%= t("spam_staff.center.no_forums") %></p><% end %>
+    <% queues = [
+      [t("spam_staff.center.post_reports"), @open_reports, moderation_reports_path, t("spam_staff.center.post_reports_hint")],
+      [t("moderation_available.center_title"), @available_reports, moderation_reports_path(queue: "available"),
+        t(forum_access.owner? ? "moderation_available.owner_hint" : "moderation_available.hint")],
+      [t("ui.report_queues.actionable"), @appeals, moderation_reports_path(queue: "actionable"), t("ui.actionable_appeals_hint")],
+      [t("ui.pending_posts"), @first_posts, post_reviews_path, t("spam_staff.center.pending_hint")],
+      [t("ui.posting_bans"), @active_bans, forum_bans_path, t("spam_staff.center.bans_hint")]
+    ] %>
+    <% if @message_reports %>
+      <% queues << [t("spam_staff.center.message_reports"), @message_reports, message_reports_path, t("spam_staff.center.message_reports_hint")] %>
+    <% end %>
+    <% queues.each do |label, (count, oldest), path, hint| %>
+      <div class="row mod-tool">
+        <div>
+          <strong><%= link_to label, path %></strong><p><%= hint %></p>
+          <% if path == post_reviews_path %>
+            <p><%= link_to t("spam_staff.settings.flagged", count: @flagged_posts), post_reviews_path(filter: "flagged") %></p>
+          <% end %>
+          <% if oldest %>
+            <p><%= t("moderation_queue.oldest_waiting") %> <%= time_tag oldest.in_time_zone, l(oldest.in_time_zone, format: :board), title: Time.zone.name %></p>
+          <% end %>
+        </div>
+        <b class="mod-count"><%= count %></b>
+      </div>
+    <% end %>
+  </section>
+  <section class="panel">
+    <h2 class="bar"><%= t("spam_staff.center.tools") %></h2>
+    <%= form_with url: spam_cleanup_path, method: :get, class: "editor" do |f| %>
+      <%= f.label :member_name, t("spam_staff.center.member_posts") %>
+      <%= f.text_field :member_name, required: true, maxlength: 100, aria: { describedby: "cleanup-hint" } %>
+      <%= f.submit t("spam_staff.center.find_posts"), class: "button" %>
+      <p class="mod-note" id="cleanup-hint"><%= t("spam_staff.center.cleanup_hint") %></p>
+    <% end %>
+    <div class="row mod-tool">
+      <div><strong><%= link_to t("spam_staff.center.receipts"), spam_cleanup_batches_path %></strong><p><%= t("spam_staff.center.receipts_hint") %></p></div>
+    </div>
+    <div class="row mod-tool">
+      <div><strong><%= link_to t("spam_staff.center.deleted_posts"), moderation_log_path(filter: "hidden") %></strong><p><%= t("spam_staff.center.deleted_posts_hint") %></p></div>
+    </div>
+    <% if forum_access.owner? %>
+      <div class="row mod-tool">
+        <div><strong><%= link_to t("spam_staff.center.restrictions"), admin_sanctions_path %></strong><p><%= t("spam_staff.center.restrictions_hint") %></p></div>
+      </div>
+      <div class="row mod-tool">
+        <div><strong><%= link_to t("ui.administration"), administration_path %></strong><p><%= t("spam_staff.center.admin_hint") %></p></div>
+      </div>
+    <% end %>
+  </section>
+  <section class="panel">
+    <h2 class="bar"><%= t("spam_staff.center.log") %></h2>
+    <% events = @events.order(id: :desc).limit(6).preload(:forum, :actor, :related_forum) %>
+    <% if events.empty? %><p class="pad"><%= t("spam_staff.center.no_events") %></p><% end %>
+    <% events.each do |event| %>
+      <div class="row mod-tool mod-event">
+        <div>
+          <strong><%= t("spam_staff.events.#{event.action}", default: event.action.humanize) %></strong> ·
+          <%= t("spam_staff.events.#{event.target_type.downcase}") %> #<%= event.target_id %>
+          <p><%= event.forum.name %><% if event.related_forum %> → <%= event.related_forum.name %><% end %></p>
+          <p><%= event.actor.name %> · <%= stamp event %></p>
+        </div>
+      </div>
+    <% end %>
+    <p class="pad"><%= link_to t("spam_staff.center.full_log"), moderation_log_path %></p>
+  </section>
+  <section class="panel">
+    <h2 class="bar"><%= t("spam_staff.center.forums") %></h2>
+    <% @forums.each do |forum| %>
+      <div class="row mod-tool">
+        <strong><%= link_to forum.name, forum %></strong>
+        <div class="queue-forum-links">
+          <% if @forums.size > 1 %>
+            <%= link_to t("ui.pending_posts"), post_reviews_path(forum_id: forum.id) %>
+            <%= link_to t("moderation_filters.available"), moderation_reports_path(queue: "available", forum_id: forum.id) %>
+          <% end %>
+          <% if forum_access.owner? %><%= link_to t("spam_staff.center.slow_mode"), edit_admin_slow_mode_path(forum) %><% end %>
+        </div>
+      </div>
+    <% end %>
+    <% if @forums.empty? %><p class="pad"><%= t("spam_staff.center.no_moderated_forums") %></p><% end %>
+  </section>
+</div>

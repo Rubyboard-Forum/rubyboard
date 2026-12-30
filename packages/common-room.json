@@ -1,0 +1,35 @@
+{
+  "api": 2,
+  "kind": "theme",
+  "slug": "common-room",
+  "version": "1.0.0",
+  "name": "Common Room",
+  "options": {
+    "layout": "club",
+    "font": "Tahoma",
+    "banner": "paper",
+    "mark": "ruby",
+    "accent": "#761c30",
+    "highlight": "#a53643",
+    "surface": "#fffefa",
+    "stripe": "#f8f5ee",
+    "link": "#254b6a",
+    "page": "#e5e2dc",
+    "lettering": "#30323b",
+    "design": {
+      "index": "directory",
+      "icons": "letters",
+      "navigation": "club",
+      "topics": "table",
+      "wordmark": "italic",
+      "masthead": "strip",
+      "authors": "left",
+      "width": "standard",
+      "sidebar": "inline",
+      "density": "normal",
+      "categories": "original",
+      "headings": "original",
+      "paper": "plain"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+en:
+  earlier_alerts:
+    title: Earlier alerts
+    heading: From your previous forum
+    intro: These entries show what you had read when the forum moved. They do not count as new alerts. Old links and names are hidden for privacy.
+    read: Read
+    unread: Unread at the time
+    undated: Date unknown
+    kind:
+      reply: Reply
+      topic: New topic
+      quote: Quote
+      bookmark: Reply to a bookmarked topic
+      mention: Mention
+      like: Like
+      other: Alert

@@ -1,0 +1,72 @@
+<%= form_with url: owner_setup_path, id: "installation", data: {
+  verify: verify_owner_setup_path,
+  invalid_code: t("account_flow.setup.invalid"),
+  retry: t("installer.retry"),
+  limited: t("spam_members.request_rate"),
+  mismatch: t("installer.mismatch"),
+  too_long: t("installer.password_size"),
+  blank: t("installer.blank"),
+  checking: t("installer.checking")
+} do |form| %>
+  <aside>
+    <%= image_tag "workstation.svg", width: 124, height: 110, alt: "" %>
+    <ol aria-label="<%= t("installer.title") %>">
+      <% %w[server forum owner].each_with_index do |step, index| %>
+        <li><span aria-hidden="true"><%= index + 1 %></span> <%= t("installer.steps.#{step}") %></li>
+      <% end %>
+    </ol>
+  </aside>
+
+  <div class="pages">
+    <% if flash[:alert] %>
+      <p role="alert" class="error" tabindex="-1" autofocus><%= flash[:alert] %></p>
+    <% end %>
+    <p id="step-error" class="error" role="alert" hidden></p>
+
+    <section aria-labelledby="server-title">
+      <h2 tabindex="-1" id="server-title"><%= t("installer.welcome") %></h2>
+      <p><%= t("installer.disk") %></p>
+      <p id="token-help"><%= t("account_flow.setup.help") %></p>
+      <%= form.label :token, t("account_flow.setup.token") %>
+      <%= form.password_field :token, required: true, autocomplete: "off", maxlength: 64,
+        spellcheck: false, autocapitalize: "none", aria: { describedby: "token-help" } %>
+      <details>
+        <summary><%= t("installer.lost") %></summary>
+        <p><%= t("installer.rotate_html", command: tag.code("bin/board token")) %></p>
+      </details>
+    </section>
+
+    <section aria-labelledby="forum-title">
+      <h2 tabindex="-1" id="forum-title"><%= t("installer.forum") %></h2>
+      <p><%= t("installer.preview") %></p>
+      <%= form.label :board_name, t("account_flow.setup.board_name") %>
+      <%= form.text_field :board_name, value: @details.fetch(:board_name, ""), placeholder: t("installer.example"),
+        maxlength: 48, required: true, autocomplete: "off" %>
+      <%= form.label :tagline, t("account_flow.setup.tagline") %>
+      <%= form.text_field :tagline, value: @details[:tagline], placeholder: t("installer.motto"),
+        maxlength: 80, autocomplete: "off" %>
+      <p class="note"><%= t("account_flow.setup.closed") %></p>
+    </section>
+
+    <section aria-labelledby="owner-title">
+      <h2 tabindex="-1" id="owner-title"><%= t("installer.owner") %></h2>
+      <%= form.label :owner_name, t("account_flow.setup.owner") %>
+      <%= form.text_field :owner_name, value: @details[:owner_name], required: true, minlength: 2, maxlength: 24,
+        pattern: "[A-Za-z0-9][A-Za-z0-9._\\-]{1,23}", autocomplete: "username", autocapitalize: "none",
+        title: t("installer.handle"), aria: { describedby: "name-help" } %>
+      <small id="name-help"><%= t("installer.handle") %></small>
+      <%= form.label :password, t("account_flow.setup.password") %>
+      <%= form.password_field :password, autocomplete: "new-password", required: true, minlength: 12 %>
+      <%= form.label :password_confirmation, t("account_flow.setup.repeat") %>
+      <%= form.password_field :password_confirmation, autocomplete: "new-password", required: true, minlength: 12 %>
+      <p class="note"><%= t("account_flow.setup.safety") %></p>
+    </section>
+  </div>
+
+  <div class="actions">
+    <span role="status" id="setup-status"></span>
+    <button id="previous" type="button" hidden><span aria-hidden="true">‹</span> <%= t("installer.back") %></button>
+    <button id="next" type="submit" class="primary" hidden><%= t("installer.next") %> <span aria-hidden="true">›</span></button>
+    <button id="finish" type="submit" class="primary"><%= t("account_flow.setup.create") %></button>
+  </div>
+<% end %>

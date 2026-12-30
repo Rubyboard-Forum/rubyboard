@@ -1,0 +1,5 @@
+<%= form_with url: search_path, method: :get, class: "search-form", role: :search do |form| %>
+  <%= form.button icon(:search), title: t("navigation.search"), aria: { label: t("navigation.search") } %>
+  <%= form.search_field :q, placeholder: "#{t("navigation.search_forums")}…", value: @query, maxlength: 100, required: true, aria: { label: t("navigation.search_forums") } %>
+  <%= link_to search_path, class: "search-filters", title: t("navigation.advanced"), aria: { label: t("navigation.advanced") } do %><%= icon :filters %><% end %>
+<% end %>

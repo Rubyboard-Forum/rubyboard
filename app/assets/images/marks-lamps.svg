@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="32" viewBox="0 0 192 32" shape-rendering="crispEdges">
+  <defs>
+    <g id="arm">
+      <path d="M3 29h14v-3h-5V16H9v10H4z" fill="#171c22"/>
+      <path fill="none" stroke="#131923" stroke-width="5" d="m11 26-6-13 9-7 6 3"/>
+      <path fill="none" stroke="#989d9f" stroke-width="2" d="m11 26-6-13 9-7 6 3"/>
+      <path fill="#d0d5d4" d="M4 12h3v3H4zm9-7h3v3h-3zM4 26h12v2H4z"/>
+      <path fill="#717a80" d="M4 28h12v1H4z"/>
+    </g>
+    <g id="lamp">
+      <use href="#arm"/>
+      <path d="M14 15v-4h2V8h2V6h5v2h2v2h2v2h2v4h1v2H13v-3z" fill="#121925"/>
+      <path d="M14 16h1v-3h2v-3h2V8h4v2h1v2h2v2h2v2h1v1H14z" fill="currentColor"/>
+      <path fill="#ffffff" opacity=".58" d="M17 14h2v-3h2v-1h-3v2h-1zm-2 2h13v1H15z"/>
+    </g>
+    <g id="paper">
+      <path d="M6 3h15l5 5v21H6z" fill="#0c141b"/>
+      <path d="M7 4h13v5h5v19H7z" fill="#b3bcca"/>
+      <path d="M21 5v3h3z" fill="#fffdf3"/>
+      <path d="M9 10h8v2H9zm0 5h12v1H9zm0 4h12v1H9z" fill="#5f6971"/>
+    </g>
+  </defs>
+  <g color="#8796a2">
+    <use href="#lamp"/>
+    <path d="M19 18h5v2h-5z" fill="#b1ae9b"/>
+  </g>
+  <g transform="translate(32)">
+    <path d="m16 18-3 10h18l-3-10z" fill="#ffb346" opacity=".46"/>
+    <use href="#lamp" color="#ffab2f"/>
+    <path d="M19 18h6v2h-1v1h-4v-1h-1zM14 26h16v2H14zm-5-6h5v1H9zm18-16h2v3h-2zm2 5h3v1h-3z" fill="#fff0a0"/>
+    <path d="M18 18h8v1h-8z" fill="#fff"/>
+  </g>
+  <g transform="translate(64)">
+    <path d="M9 14V9a7 7 0 1 1 14 0v5" fill="none" stroke="#cbd6da" stroke-width="4"/>
+    <path fill="#1d1714" d="M5 12h22v17H5z"/>
+    <path fill="#eca84e" d="M6 13h20v15H6z"/>
+    <path fill="#ffdd9c" d="M6 13h20v2H8v11H6z"/>
+    <path fill="#3c372e" d="M14 17h4v5h-1v3h-2v-3h-1z"/>
+  </g>
+  <g transform="translate(96)">
+    <use href="#paper"/>
+    <path fill="#6c2929" d="M16 3h14v4h-2v6h2v4H19v-4h2V7h-5z"/>
+    <path fill="#db6437" d="M17 3h12v3h-2v7h2v2H20v-2h2V6h-5z"/>
+    <path fill="#ffcd69" d="M18 4h9v1h-9zm4 4h2v3h-2z"/>
+  </g>
+  <g transform="translate(128)">
+    <use href="#paper"/>
+    <path fill="#272d38" d="M2 14h27v15H2z"/>
+    <path fill="#eca84e" d="M4 19h5v8H4zm9-3h5v11h-5zm9 7h5v4h-5z"/>
+  </g>
+  <g transform="translate(160)"><use href="#paper" x="4" y="-2"/><use href="#paper" x="-4" y="2"/></g>
+</svg>

@@ -1,0 +1,58 @@
+en:
+  admin_reasons:
+    title: Report reasons
+    board: Board reasons
+    intro: "These choices appear alongside the standard reasons when members report a post. Editing or disabling a reason leaves past reports unchanged."
+    add: Add a reason
+    empty: No board reasons yet.
+    edit: Edit
+    edit_named: "Edit %{label}"
+    edit_reason: Edit reason
+    disable: Disable
+    disable_named: "Disable %{label}"
+    enabled: Enabled
+    disabled: Disabled
+    details: Details required
+    order_number: "Order %{number}"
+    label_help: Members see the label exactly as written, in every language.
+    order_help: Lower numbers come first. If two reasons have the same number, the older one comes first.
+    require_details: Require at least 3 characters of detail
+    enable: Show this reason on the report form
+    approve: I approve this wording for post reports.
+    save: Save reason
+    cancel: Cancel
+    saved: Reason saved.
+    changed: Another owner changed this reason. Check the current values below before saving again.
+    approval_required: Check the wording and tick the approval box.
+    already_added: This reason already has a board copy.
+    imported: Imported report reasons
+    original: Original reason
+    originals: Original reasons
+    audit: Review imported access
+    archive_help: Only owners can see the originals. Review each reason and decide whether to add a copy to the board.
+    source: Source
+    all: All
+    no_imports: No imported reasons.
+    untitled: Untitled
+    edit_copy: Edit board copy
+    archive_only: Archive only
+    review: Review
+    back: All imported reasons
+    catalog: Catalog
+    label: Original label
+    description: Description
+    download: Download full description (TXT)
+    scope: Applies to
+    no_scope: No targets selected
+    no_value: "No"
+    yes_value: "Yes"
+    original_fields:
+      extra: Details required
+      require_details: Details required
+      enabled: Enabled on the old board
+      disporder: Display order
+      position: Display order
+      reason_order: Display order
+    languages: The old board may have looked up this wording in a language file. Check any suggested label before saving.
+    copy: Add to board
+    ineligible: The original scope does not clearly include posts. This reason stays in the archive.

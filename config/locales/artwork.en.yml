@@ -1,0 +1,24 @@
+en:
+  artwork:
+    back: "Back to import review"
+    title: "Smileys and post icons"
+    review: "Review each picture and its usage rights before showing it on the board. A forum icon stays in its own forum."
+    archive: "Original files and extra sets stay in the private export. The board displays a still image. Shortcuts already in use keep their old meaning."
+    picker: "Picker and posts"
+    in_text: "Posts only"
+    smiley: "Smiley"
+    icon: "Post icon"
+    scoped: "Only in %{forum}"
+    pack: "Board"
+    show: "Show on board"
+    hide: "Hide"
+    saved: "Artwork visibility saved."
+    kept: "Archive only"
+    taken: "Another smiley already uses this shortcut."
+    full: "The board already has 256 custom smileys."
+    references:
+      one: "Used once"
+      other: "Used %{count} times"
+    sets:
+      one: "One extra set"
+      other: "%{count} extra sets"

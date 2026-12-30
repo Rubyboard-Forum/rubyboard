@@ -1,0 +1,18 @@
+<section class="panel">
+  <h2 class="bar"><%= t(imported ? "forum_rules.previous" : "forum_rules.review") %></h2>
+  <div class="pad"><%= render "presentation", presentation: presentation %></div>
+  <%= form_with url: publish_admin_forum_rule_path(@rule), class: "editor" do |f| %>
+    <%= hidden_field_tag :version, @rule.lock_version, id: nil %>
+    <%= hidden_field_tag :audience_revision, @audience_revision, id: nil %>
+    <% if imported %>
+      <%= hidden_field_tag :use_imported, "1" %>
+      <p class="acp-note"><%= t("forum_rules.previous_help") %></p>
+    <% end %>
+    <p class="acp-note"><%= t(@guest_read ? "forum_rules.guest_audience" : "forum_rules.restricted_audience") %></p>
+    <label>
+      <%= check_box_tag :confirm, "1", false, id: imported ? "previous-confirm" : "publish-confirm", required: true %>
+      <%= t("forum_rules.publish_confirm") %>
+    </label>
+    <%= f.submit t(imported ? "forum_rules.publish_previous" : "forum_rules.publish"), class: "button" %>
+  <% end %>
+</section>

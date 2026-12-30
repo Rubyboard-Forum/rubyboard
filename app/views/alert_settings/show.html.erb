@@ -1,0 +1,23 @@
+<% content_for :title, t("ui.alert_settings") %>
+<section class="panel account-page">
+  <h1 class="bar"><%= t("ui.alert_settings") %></h1>
+  <%= form_with model: current_member, url: alert_settings_path, method: :patch, class: "editor alert-settings" do |f| %>
+    <fieldset class="reading-preferences">
+      <legend><%= t("ui.alert_when") %></legend>
+      <% ReadingPreferences::ALERT_FIELDS.each_value do |field| %>
+        <%= f.label field do %>
+          <%= f.check_box field %>
+          <%= t("ui.#{field}") %>
+        <% end %>
+      <% end %>
+    </fieldset>
+    <p><%= t("ui.alert_settings_help") %></p>
+    <div class="alert-actions">
+      <%= f.submit t("ui.save_settings"), class: "button" %>
+      <%= link_to t("ui.cancel"), alerts_path %>
+    </div>
+  <% end %>
+  <% if AlertMail.eligible?(current_member) %>
+    <p class="pad"><%= t("ui.alert_settings_email") %> <%= link_to t("ui.email_settings"), notification_mail_path %></p>
+  <% end %>
+</section>

@@ -1,0 +1,94 @@
+<% skin = board_skin %>
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>" data-theme="<%= board_color_mode %>"<% if skin %> data-skin="<%= skin.options["layout"] %>" data-banner="<%= skin.options["banner"] %>" data-mark="<%= skin.options.fetch("mark", "ruby") %>"<% end %> <%= tag.attributes(design_attributes) if skin %>>
+<head>
+  <meta charset="utf-8">
+  <title><%= content_for(:title) || t("navigation.index") %> · <%= board_config.name %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <% if @canonical_url %>
+    <link rel="canonical" href="<%= @canonical_url %>">
+  <% else %>
+    <meta name="robots" content="noindex">
+  <% end %>
+  <link rel="icon" href="/ruby.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <%= auto_discovery_link_tag :rss, public_feed_path, title: t("board_publication.rss") %>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <%= javascript_include_tag "youtube", defer: true if !current_member || current_member.show_videos? %>
+  <%= javascript_include_tag "member_menu", defer: true if current_member %>
+  <% if action_name == "show" && (controller_path == "boards" || (%w[forums topics].include?(controller_path) && active_plugins.any?)) %>
+    <%= javascript_include_tag "board_panels", defer: true %>
+  <% end %>
+  <%= javascript_include_tag "profile", defer: true if controller_name == "profiles" %>
+  <%= stylesheet_link_tag "application", "following", "polls", "search", "editor", "faces", "admin", "board_settings", "ranks", "rank_labels", "reports", "removals", "sanctions", "safety", "avatars", "post_images", "youtube", "conversations", "extensions" %>
+  <%= stylesheet_link_tag "club_plugins", "community_plugins", "personal_plugins" if active_plugins.any? %>
+  <%= stylesheet_link_tag "move_guide" if controller_path == "admin/transfers" %>
+  <%= stylesheet_link_tag "members", "themes", "member_menu", "printing" %>
+  <% if custom_smileys.any? %><link rel="stylesheet" href="<%= smiley_styles_path %>"><% end %>
+  <% if !skin && controller_path == "admin/extensions" && @package&.theme? %>
+    <%= stylesheet_link_tag "illustrations" %>
+  <% end %>
+  <% if skin %>
+    <%= stylesheet_link_tag "skins", "board_design", "illustrations" %>
+    <%= stylesheet_link_tag "club", "activity", "newspaper" %>
+    <link rel="stylesheet" href="<%= board_theme_path(skin, v: skin.updated_at.strftime("%s%6N")) %>">
+  <% end %>
+  <%= addon_assets %>
+</head>
+<body>
+  <a class="skip" href="#board"><%= t("navigation.skip") %></a>
+  <header>
+    <% if board_design["navigation"] == "masthead" %>
+      <%= render "layouts/masthead" %>
+    <% elsif board_design["navigation"] == "toolbar" %>
+      <%= render "layouts/toolbar" %>
+    <% elsif board_design["navigation"] == "club" %>
+      <%= render "layouts/club_header" %>
+    <% else %>
+      <%= render "layouts/board_navigation" if board_design["navigation"] == "top" %>
+      <%= render "layouts/board_title" %>
+      <%= render "layouts/board_navigation" unless board_design["navigation"] == "top" %>
+    <% end %>
+    <div class="trail">
+      <%= link_to root_path do %><%= icon :home %><%= t("navigation.index") %><% end %>
+      <% @forum&.trail&.each do |forum| %>
+        <span aria-hidden="true">/</span><%= link_to forum.name, forum %>
+      <% end %>
+      <% if current_member && current_page?(root_path) %>
+        <%= button_to mark_read_path do %><%= icon :check %><%= t("navigation.mark_read") %><% end %>
+      <% end %>
+    </div>
+  </header>
+  <main id="board" tabindex="-1" class="<%= "account-page" if %w[owner_setups sessions profiles notepads drafts registrations verifications passwords password_changes password_recoveries password_recovery_codes account_closures two_factors local_mail].include?(controller_name) %>">
+    <% flash.each do |type, message| %>
+      <% if type == "alert" && !request.get? && response.status >= 400 %>
+        <p id="submission-error" role="alert" class="alert" tabindex="-1" autofocus><%= message %></p>
+      <% else %>
+        <p role="status" class="<%= type %>"><%= message %></p>
+      <% end %>
+    <% end %>
+    <% if board_config.read_only? %>
+      <p class="notice">
+        <%= t("ui.board_readonly") %>
+        <% if (ending = board_config.maintenance_until) %>
+          <%= t("board_publication.resumes_html", time: time_tag(ending, l(ending.utc, format: :maintenance))) %>
+        <% end %>
+      </p>
+    <% end %>
+    <% if @preview_extension %>
+      <%= render "admin/extensions/preview_bar", package: @preview_extension %>
+    <% end %>
+    <%= yield %>
+  </main>
+  <%= addon_slot(:footer) %>
+  <footer>
+    <% if Rails.env.staging? %>Private staging · Test accounts only · Mail stays on this host · <% end %>
+    <%= t("ui.powered_by") %> <%= link_to "RubyBoard", "https://rubyboard.com/", rel: "noreferrer" %>.
+    · <%= link_to t("ui.faq"), faq_path %>
+    · <%= link_to "RSS", public_feed_path, title: t("board_publication.rss") %>
+    <% if Rails.env.development? %> · <%= link_to "Local inbox", local_mail_path %><% end %>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+en:
+  post_removal:
+    log:
+      filter_title: "Filter actions"
+      filter_actor: "Moderator name"
+      filter_forum: "Forum involved"
+      filter_action: "Action"
+      filter_target: "Type of item"
+      filter_target_number: "Post or topic number"
+      filter_all_forums: "All permitted forums"
+      filter_all_actions: "Any action"
+      filter_all_targets: "Posts and topics"
+      filter_submit: "Filter"
+      filter_clear: "Clear filters"
+      filter_unavailable: "One or more filters are invalid or unavailable. Check your choices."
+      filter_no_matches: "No moderation actions match these filters."
+      related_report: "Related report #%{id}"
+      back_to_log: "Return to moderation log"

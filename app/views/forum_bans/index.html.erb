@@ -1,0 +1,24 @@
+<% content_for :title, t("moderation_forms.posting_bans") %>
+<div class="heading">
+  <h1><%= t("moderation_forms.posting_bans") %></h1>
+  <%= link_to t("moderation_forms.moderation_center"), moderation_center_path %>
+</div>
+<section class="panel">
+  <h2 class="bar"><%= t("moderation_forms.active_bans") %></h2>
+  <% if @bans.empty? %><p class="pad"><%= t("moderation_forms.no_bans") %></p><% end %>
+  <% @bans.first(25).each do |ban| %>
+    <div class="row pad">
+      <div>
+        <strong><%= ban.member.name %></strong> · <%= ban.forum.name %>
+        <p><%= t("moderation_forms.by", name: ban.moderation_event.actor.name) %> · <%= ban.expires_at ? t("moderation_forms.ends", date: l(ban.expires_at.in_time_zone, format: :board)) : t("moderation_forms.permanent") %></p>
+      </div>
+      <% if forum_access.can_moderate_member?(ban.member, ban.forum) %>
+        <%= link_to t("moderation_forms.review"), edit_forum_ban_path(ban), class: "button secondary", aria: { label: t("moderation_forms.review_aria", name: ban.member.name, forum: ban.forum.name) } %>
+      <% end %>
+    </div>
+  <% end %>
+</section>
+<div class="pages">
+  <% if @page > 1 %><%= link_to t("moderation_forms.previous"), forum_bans_path(page: @page - 1) %><% end %>
+  <% if @bans.size > 25 %><%= link_to t("moderation_forms.next"), forum_bans_path(page: @page + 1) %><% end %>
+</div>

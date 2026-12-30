@@ -1,0 +1,10 @@
+.rank-label {
+  display:block;
+  color:#465f80;
+  font:italic .92rem/1.45 Georgia,serif;
+  overflow-wrap:anywhere;
+}
+@media (max-width:730px) {
+  aside .post-author { flex:1; min-width:0 }
+  aside .post-author ~ div { flex:none }
+}

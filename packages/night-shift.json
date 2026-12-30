@@ -1,0 +1,35 @@
+{
+  "api": 2,
+  "kind": "theme",
+  "slug": "night-shift",
+  "version": "1.0.0",
+  "name": "Night Shift",
+  "options": {
+    "layout": "desk",
+    "font": "Arial",
+    "banner": "paper",
+    "mark": "ruby",
+    "accent": "#171c23",
+    "highlight": "#383f49",
+    "surface": "#20252c",
+    "stripe": "#252b33",
+    "link": "#ffca7b",
+    "page": "#161a20",
+    "lettering": "#fff6e2",
+    "design": {
+      "index": "activity",
+      "icons": "lamps",
+      "navigation": "toolbar",
+      "topics": "extracts",
+      "wordmark": "sans",
+      "masthead": "strip",
+      "authors": "top",
+      "width": "standard",
+      "sidebar": "left",
+      "density": "tight",
+      "categories": "plain",
+      "headings": "original",
+      "paper": "plain"
+    }
+  }
+}

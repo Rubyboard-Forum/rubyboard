@@ -1,0 +1,47 @@
+<% content_for :title, t("usage.title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("usage.title") %></h1>
+  <section class="panel usage-panel">
+    <h2 class="bar"><%= t("usage.media") %></h2>
+    <%= render "shared/usage_meter", label: t("usage.all_media"), used: @usage.media, limit: MediaBudget.limit, bytes: true %>
+    <dl>
+      <dt><%= t("ui.post_photos") %></dt><dd><%= number_to_human_size @usage.photos %></dd>
+      <dt><%= t("usage.avatars") %></dt><dd><%= number_to_human_size @usage.avatars %></dd>
+      <dt><%= link_to t("usage.imported_files"), admin_attachments_path %> <%= t("usage.includes_held") %></dt>
+      <dd><%= number_to_human_size @usage.attachments %></dd>
+      <% if @usage.artwork.positive? %>
+        <dt><%= t("artwork.title") %></dt><dd><%= number_to_human_size @usage.artwork %></dd>
+      <% end %>
+      <% if @usage.originals.positive? %>
+        <dt><%= t("usage.originals") %></dt><dd><%= number_to_human_size @usage.originals %></dd>
+      <% end %>
+      <dt><%= t("usage.member_quota") %></dt><dd><%= number_to_human_size PostImage::MEMBER_QUOTA %></dd>
+    </dl>
+    <% if @usage.originals.positive? %>
+      <p><%= t("usage.originals_note_html", guide: tag.code("docs/imports/native-media.md")) %></p>
+    <% end %>
+    <p><%= t("usage.photo_hint") %></p>
+  </section>
+  <section class="panel usage-panel">
+    <h2 class="bar"><%= t("usage.outgoing", period: MailBudget.period) %></h2>
+    <% if @mail_limit.positive? %>
+      <%= render "shared/usage_meter", label: t("usage.attempts"), used: @mail_used, limit: @mail_limit, bytes: false %>
+    <% end %>
+    <dl>
+      <dt><%= t("usage.delivery") %></dt>
+      <dd><%= ActionMailer::Base.perform_deliveries ? (Rails.env.production? ? t("usage.enabled") : t("usage.test_inbox")) : t("usage.disabled") %></dd>
+      <dt><%= t("usage.alerts_left") %></dt><dd><%= @mail_limit.zero? ? t("usage.no_limit") : number_with_delimiter([@mail_limit * 9 / 10 - @mail_used, 0].max) %></dd>
+      <dt><%= t("usage.retries") %></dt><dd><%= @usage.retries %></dd>
+    </dl>
+    <p><%= @mail_limit.zero? ? t("usage.unlimited_hint") : t("usage.mail_hint") %></p>
+  </section>
+  <section class="panel usage-panel">
+    <h2 class="bar"><%= t("usage.backups") %></h2>
+    <dl>
+      <dt><%= t("usage.database") %></dt><dd><%= number_to_human_size @usage.database %></dd>
+      <dt><%= t("usage.latest") %></dt>
+      <dd><%= @latest ? time_tag(@latest, l(@latest, format: :usage_snapshot)) : (Rails.env.production? ? t("usage.none_found") : t("usage.production_only")) %></dd>
+    </dl>
+    <p><%= t("usage.backup_hint") %></p>
+  </section>
+<% end %>

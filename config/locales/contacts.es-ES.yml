@@ -1,0 +1,12 @@
+es-ES:
+  contacts:
+    title: "Mis contactos"
+    saved: "Contactos guardados"
+    help: "Guarda desde sus perfiles a los miembros que quieras volver a encontrar. Tus contactos son privados. Nadie recibe un aviso cuando añades o eliminas un contacto."
+    empty: "Aún no has guardado contactos. Visita el perfil de un miembro para añadirlo."
+    add: "Añadir a contactos"
+    remove: "Eliminar contacto"
+    remove_named: "Eliminar a %{name} de tus contactos"
+    added: "Contacto guardado."
+    removed: "Contacto eliminado."
+    profile_unavailable: "Perfil no disponible"

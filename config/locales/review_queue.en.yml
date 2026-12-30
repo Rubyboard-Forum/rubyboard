@@ -1,0 +1,17 @@
+en:
+  review_queue:
+    filters: "Filter pending posts"
+    all: "All (%{total})"
+    flagged: "Flagged (%{total})"
+    first: "Unflagged first posts (%{total})"
+    empty_flagged: "No flagged posts are waiting for review."
+    empty_first: "No unflagged first posts are waiting for review."
+    results:
+      jump: "Review outcomes"
+      title: "Flagged posts · last %{days} UTC days"
+      empty: "No posts in your review queue were flagged during this period."
+      pending: "Pending %{total}"
+      approved: "Approved %{total}"
+      declined: "Declined %{total}"
+      withdrawn: "Withdrawn %{total}"
+      hint: "Counts follow the submission date and exclude your own posts. Frequent approvals may mean a rule is catching legitimate posts."

@@ -1,0 +1,19 @@
+<% content_for :title, @addon.options.fetch("heading") %>
+<section class="panel">
+  <h1 class="bar"><%= @addon.options.fetch("heading") %><%= " · #{@forum.name}" if @forum %></h1>
+  <% if @pins.size >= 5 %>
+    <div class="pinboard-filter" hidden>
+      <label for="pinboard-query"><%= t("pinboard.filter") %></label>
+      <input type="search" id="pinboard-query" autocomplete="off">
+      <output for="pinboard-query" aria-live="polite"></output>
+    </div>
+  <% end %>
+  <%= render "pinboard/list", pins: @pins %>
+</section>
+<% if @pages > 1 %>
+  <%= render "shared/pages", page: @page, pages: @pages,
+    jump_path: addon_pinboard_topics_path, filters: { forum: @forum&.id }.compact, jump_id: "pinboard-page" %>
+<% end %>
+<% if @forum %>
+  <p class="pinboard-more"><%= link_to t("pinboard.all"), addon_pinboard_topics_path %></p>
+<% end %>

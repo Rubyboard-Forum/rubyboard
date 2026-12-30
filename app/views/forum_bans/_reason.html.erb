@@ -1,0 +1,2 @@
+<%= f.label :reason, t("moderation_forms.private_log_reason") %>
+<%= f.text_area :reason, required: true, rows: 3, maxlength: 400, value: params[:reason].is_a?(String) ? params[:reason] : "" %>

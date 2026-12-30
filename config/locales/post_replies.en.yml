@@ -1,0 +1,13 @@
+en:
+  post_replies:
+    reply: "Reply"
+    link: "In reply to #%{number}"
+    choose: "Reply to post #%{number}"
+    unavailable: "That post is no longer available here. Check your reply before sending."
+  activerecord:
+    errors:
+      models:
+        post:
+          attributes:
+            base:
+              invalid_reply_target: "Choose a post in this topic that does not link back to this reply."

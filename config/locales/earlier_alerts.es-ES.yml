@@ -1,0 +1,16 @@
+es-ES:
+  earlier_alerts:
+    title: Avisos anteriores
+    heading: De tu foro anterior
+    intro: Aquí puedes ver qué avisos habías leído cuando se trasladó el foro. No cuentan como nuevos. Por privacidad se omiten los enlaces y nombres anteriores.
+    read: Leído
+    unread: Sin leer en aquel momento
+    undated: Fecha desconocida
+    kind:
+      reply: Respuesta
+      topic: Tema nuevo
+      quote: Cita
+      bookmark: Respuesta a un tema guardado
+      mention: Mención
+      like: Me gusta
+      other: Aviso

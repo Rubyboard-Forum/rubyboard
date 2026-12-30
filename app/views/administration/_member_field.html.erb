@@ -1,0 +1,7 @@
+<div>
+  <%= f.label :member_name, t("ui.member_name") %>
+  <%= f.text_field :member_name, maxlength: 24, list: "member-names", autocomplete: "off", value: name, required: required %>
+  <datalist id="member-names">
+    <% @suggestions.each do |suggestion| %><option value="<%= suggestion %>"></option><% end %>
+  </datalist>
+</div>

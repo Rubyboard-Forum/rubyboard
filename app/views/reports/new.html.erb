@@ -1,0 +1,23 @@
+<% content_for :title, t("ui.report_post") %>
+<section class="panel report-page">
+  <h1 class="bar"><%= t("ui.report_post") %></h1>
+  <div class="pad">
+    <strong><%= link_to @post.topic.title, post_path(@post) %></strong> · <%= @post.member.name %> · <%= stamp @post %>
+    <blockquote class="report-copy"><%= truncate @post.body, length: 360 %></blockquote>
+  </div>
+  <%= form_with url: post_reports_path(@post), class: "editor" do |f| %>
+    <%= f.hidden_field :post_revision, value: @post.revision_number %>
+    <%= f.label :category, t("ui.reason") %>
+    <% hint = { describedby: "reason-details-hint" } if @details_hint %>
+    <%= f.select :category, @reason_options, { prompt: t("ui.choose_reason"), selected: @selection }, required: true, aria: hint %>
+    <% if @details_hint %>
+      <p class="report-hint" id="reason-details-hint"><%= t("custom_post_reasons.details_required") %></p>
+    <% end %>
+    <%= f.label :report_details, @details_label %>
+    <%= f.text_area :report_details, rows: 4, maxlength: 2000, value: @details, aria: hint %>
+    <p class="report-hint"><%= t("ui.report_privacy") %></p>
+    <%= render "review_unavailable" unless @reviewer_available %>
+    <%= f.submit t("ui.send_report"), class: "button" %>
+    <%= link_to t("ui.cancel"), post_path(@post) %>
+  <% end %>
+</section>

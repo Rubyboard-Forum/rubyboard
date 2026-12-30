@@ -1,0 +1,12 @@
+<% content_for :title, t("admin_reasons.title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("admin_reasons.title") %></h1>
+  <section class="panel">
+    <h2 class="bar"><%= t(@reason.persisted? ? "admin_reasons.edit_reason" : "admin_reasons.add") %></h2>
+    <% if @reason.imported_reason_record_id %>
+      <p class="pad"><%= link_to t("admin_reasons.original"), admin_imported_reason_path(@reason.imported_reason_record_id) %></p>
+    <% end %>
+    <%= render "form", path: @reason.persisted? ? admin_report_reason_path(@reason) : admin_report_reasons_path,
+      cancel_path: admin_report_reasons_path, entry: nil %>
+  </section>
+<% end %>

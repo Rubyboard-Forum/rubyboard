@@ -1,0 +1,111 @@
+<% content_for :title, t("imported_site_settings.back_settings") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("imported_site_settings.back_settings") %></h1>
+  <% if @imported_sources.any? %>
+    <section class="panel usage-panel">
+      <h2 class="bar"><%= t("imported_site_settings.sources") %></h2>
+      <p><%= t("imported_site_settings.sources_help") %></p>
+      <ul>
+        <% @imported_sources.each do |source| %>
+          <li><%= link_to source, admin_imported_site_setting_path(source) %></li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+  <%= form_with model: @settings, url: admin_board_settings_path, method: :patch, class: "board-settings" do |f| %>
+    <%= hidden_field_tag :revision, @settings.revision %>
+    <% if @settings.errors.any? %>
+      <p class="alert" role="alert"><%= @settings.errors.full_messages.to_sentence %></p>
+    <% end %>
+    <section class="panel">
+      <h2 class="bar"><%= t("board_publication.identity") %></h2>
+      <div class="editor">
+        <%= f.label :name, t("board_publication.name") %>
+        <%= f.text_field :name, required: true, maxlength: 48 %>
+        <%= f.label :tagline, t("board_publication.tagline") %>
+        <%= f.text_field :tagline, maxlength: 80 %>
+        <%= f.label :announcement, t("board_publication.announcement") %>
+        <small id="announcement-hint"><%= t("board_publication.announcement_hint") %></small>
+        <%= f.text_area :announcement, rows: 4, maxlength: 1000, aria: { describedby: "announcement-hint" } %>
+        <%= f.label :abuse_contact_email, t("board_publication.contact") %>
+        <small id="abuse-contact-hint"><%= t("board_publication.contact_hint") %></small>
+        <%= f.email_field :abuse_contact_email, maxlength: 254, aria: { describedby: "abuse-contact-hint" } %>
+      </div>
+    </section>
+    <section class="panel">
+      <h2 class="bar"><%= t("board_publication.reading") %></h2>
+      <div class="editor">
+        <% if BoardSetting.public_index_available? %>
+          <label class="lock-topic">
+            <%= f.check_box :public_indexing, aria: { describedby: "search-index-hint" } %>
+            <%= t("board_publication.search") %>
+          </label>
+          <small id="search-index-hint">
+            <%= t("board_publication.search_hint") %>
+            <%= link_to t("board_publication.sitemap"), sitemap_path if board_config.allow_public_index? %>
+          </small>
+        <% end %>
+        <%= f.label :time_zone, t("imported_site_settings.fields.time_zone") %>
+        <small id="zone-hint">
+          <%= t("administration.member_zone") %>
+          <% if MemberClock.fixed_minutes(@settings.time_zone) %>
+            <%= t("administration.guest_offset", offset: @settings.time_zone) %>
+          <% end %>
+        </small>
+        <%= f.select :time_zone, member_zone_options(@settings.time_zone), {}, aria: { describedby: "zone-hint" } %>
+        <div class="page-sizes">
+          <% %i[topics_per_page posts_per_page].each do |field| %>
+            <div>
+              <%= f.label field, t("board_publication.#{field}") %>
+              <%= f.number_field field, in: BoardSetting::PAGE_SIZES, required: true, inputmode: "numeric" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </section>
+    <section class="panel" id="posting-controls" tabindex="-1">
+      <h2 class="bar"><%= t("administration.posting.controls") %></h2>
+      <div class="editor">
+        <p><%= link_to t("ui.pending_posts"), post_reviews_path %></p>
+        <label class="lock-topic"><%= f.check_box :review_first_post, aria: { describedby: "first-post-review-hint" } %> <%= t("administration.posting.review_first_post") %></label>
+        <small id="first-post-review-hint"><%= t("administration.posting.review_hint") %></small>
+        <label class="lock-topic"><%= f.check_box :read_only, aria: { describedby: "read-only-hint" } %> <%= t("administration.posting.read_only") %></label>
+        <small id="read-only-hint"><%= t("administration.posting.read_only_hint") %></small>
+        <% if @settings.has_attribute?(:post_thanks_enabled) %>
+          <label class="lock-topic"><%= f.check_box :post_thanks_enabled %> <%= t("post_thanks.setting") %></label>
+          <small><%= t("post_thanks.setting_hint") %></small>
+        <% end %>
+        <div class="page-sizes">
+          <div>
+            <%= f.label :posts_per_minute, t("administration.posting.posts_per_minute") %>
+            <%= f.number_field :posts_per_minute, in: 1..100, required: true, inputmode: "numeric" %>
+          </div>
+          <div>
+            <%= f.label :links_per_post, t("administration.posting.links_per_post") %>
+            <%= f.number_field :links_per_post, in: 0..100, required: true, inputmode: "numeric" %>
+          </div>
+        </div>
+      </div>
+    </section>
+    <% if @settings.has_attribute?(:maintenance_starts_at) %>
+      <section class="panel">
+        <h2 class="bar"><%= t("board_publication.maintenance") %></h2>
+        <div class="editor">
+          <p id="maintenance-hint"><%= t("board_publication.window") %></p>
+          <div class="page-sizes">
+            <% %i[maintenance_starts_at maintenance_ends_at].each do |field| %>
+              <div>
+                <%= f.label field, t("board_publication.#{field}") %>
+                <%= f.datetime_local_field field, value: @settings[field]&.utc, include_seconds: false,
+                  aria: { describedby: "maintenance-hint utc-clock" } %>
+              </div>
+            <% end %>
+          </div>
+          <% now = Time.current.utc %>
+          <small id="utc-clock"><%= t("board_publication.clock") %> · <%= time_tag now, now.strftime("%Y-%m-%d %H:%M UTC") %></small>
+        </div>
+      </section>
+    <% end %>
+    <%= f.submit t("ui.save_settings"), class: "button" %>
+  <% end %>
+<% end %>

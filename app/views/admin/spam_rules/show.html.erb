@@ -1,0 +1,55 @@
+<% content_for :title, t("spam_rules.title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("spam_rules.#{@entry.kind}") %></h1>
+  <% back = admin_spam_rules_path(@listing.merge(anchor: dom_id(@entry))) %>
+  <p><%= link_to t("spam_rules.title"), back %> · <%= link_to t("spam_staff.settings.title"), admin_spam_settings_path %>
+    <% if @entry.kind == "word_rule" %> · <%= link_to t("spam_test.title"), admin_spam_test_path %><% end %></p>
+  <section class="panel reason-archive">
+    <h2 class="bar"><%= t("spam_rules.original") %></h2>
+    <div class="pad">
+      <dl>
+        <dt><%= t("spam_rules.source") %></dt><dd><%= @entry.source %> · <%= @entry.engine %> · <%= @entry.original_table %> #<%= @entry.original_id %></dd>
+        <dt><%= t("spam_rules.literal") %></dt><dd><%= @original.literal.presence || t("spam_rules.blank") %></dd>
+        <% if @original.replacement.present? %>
+          <dt><%= t("spam_rules.replacement") %></dt><dd><%= @original.replacement %></dd>
+        <% end %>
+      </dl>
+      <% unless @original.eligible %><p><%= t("spam_rules.ineligible") %></p><% end %>
+    </div>
+  </section>
+  <% if @original.eligible %>
+    <section class="panel">
+      <h2 class="bar"><%= t("spam_rules.copy") %></h2>
+      <%= form_with model: @rule, url: admin_spam_rule_path(@entry, @listing), method: :patch, class: "editor reason-editor" do |f| %>
+        <%= hidden_field_tag :revision, @rule.revision %>
+        <% if @rule.errors.any? %><p role="alert" class="alert"><%= @rule.errors.full_messages.to_sentence %></p><% end %>
+        <% if @paused %><p><strong><%= t("spam_staff.settings.paused") %></strong></p><% end %>
+        <p><%= t("spam_rules.#{@entry.kind}_effect") %></p>
+        <%= f.label :literal, t("spam_rules.literal") %>
+        <%= f.text_field :literal, required: true, maxlength: @entry.kind == "name_rule" ? 24 : SpamRule::WORD_LIMIT,
+          aria: { describedby: "rule-hint" } %>
+        <small id="rule-hint"><%= t(@entry.kind == "name_rule" ? "spam_rules.name_hint" : "spam_rules.word_hint") %></small>
+        <%= f.label :enabled do %><%= f.check_box :enabled %> <%= t("spam_rules.enable") %><% end %>
+        <% if @rule.new_record? %>
+          <label><%= check_box_tag :approved_id, @entry.id, false, required: true %> <%= t("spam_rules.confirm") %></label>
+        <% end %>
+        <div class="acp-inline">
+          <%= f.submit t(@rule.new_record? ? "spam_rules.adopt" : "spam_rules.save"), class: "button" %>
+          <%= link_to t("spam_rules.cancel"), back %>
+        </div>
+      <% end %>
+    </section>
+  <% end %>
+  <% if @edits %>
+    <section class="panel reason-archive">
+      <h2 class="bar"><%= t("spam_rules.log") %></h2>
+      <% @edits.each do |edit| %>
+        <div class="row reason-row pad">
+          <div><strong><%= edit.literal %></strong> · <%= t(edit.enabled? ? "spam_rules.enabled" : "spam_rules.disabled") %>
+            <div><%= stamp(edit) %> · <%= edit.editor&.name || t("spam_rules.removed") %></div>
+          </div>
+        </div>
+      <% end %>
+    </section>
+  <% end %>
+<% end %>

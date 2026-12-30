@@ -1,0 +1,30 @@
+en:
+  extensions:
+    layouts:
+      club: Club register
+    banners:
+      paper: Same as the page
+    samples:
+      themes:
+        common-room:
+        - Common Room
+        - A small ruby above the door, a stack of letters for each forum. Open the latest reply beside its author's name.
+  design:
+    choices:
+      index:
+        directory: Directory with last reply
+      navigation:
+        club: Account above the tabs
+      icons:
+        letters: Letter trays
+  club:
+    last: Last post
+    today: Today
+    yesterday: Yesterday
+    latest: "Open the last reply in %{title}"
+    profile: My account
+    inbox: Inbox
+    date: "%b %-d, %Y"
+    topics: {one: topic, other: topics}
+    posts: {one: post, other: posts}
+    hour: "%H:%M"

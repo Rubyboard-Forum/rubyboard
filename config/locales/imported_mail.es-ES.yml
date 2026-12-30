@@ -1,0 +1,46 @@
+es-ES:
+  imported_mail:
+    important: "Marcado como importante"
+    last_replied: "Respondido"
+    last_forwarded: "Reenviado"
+    drafts: Borradores importados
+    unsent: Mensajes sin enviar
+    empty_drafts: No hay borradores importados.
+    draft_expires: "Solo tú puedes ver este borrador. Disponible hasta el %{date}."
+    copy_draft: Copiar el texto a un mensaje nuevo
+    choose_recipient: "Solo se ha copiado el texto. Elige un destinatario antes de enviar el mensaje."
+    original: Ver el borrador original
+    draft_long: "Este borrador supera el límite de %{limit} caracteres. Copia la parte que quieras enviar."
+    title: Correo importado
+    file_safety: "Analiza los archivos adjuntos antes de abrirlos. Al denunciar el mensaje solo se comparte el texto."
+    file_unavailable: "No se ha podido leer un archivo adjunto. Contacta con la administración del foro."
+    earlier_version: Versión anterior del antiguo foro
+    all: Todos
+    inbox: Bandeja de entrada
+    folder: Carpeta
+    all_folders: Todas las carpetas
+    cleanup_pending: Podrás eliminar esta carpeta cuando la próxima limpieza del buzón borre los mensajes caducados.
+    remove_folder: Quitar carpeta vacía
+    remove_note: La carpeta vacía se eliminará para siempre de tu buzón y de las descargas futuras.
+    delete_folder: Eliminar carpeta
+    folder_removed: Se ha eliminado la carpeta vacía.
+    group: "Grupo · %{name}"
+    via_group: Recibiste este mensaje a través de un grupo del foro anterior.
+    replied: El foro anterior marcó este mensaje como respondido o reenviado.
+    forwarded: Reenviaste este mensaje en el foro anterior.
+    forwarded_message: Te reenviaron este mensaje en el foro anterior.
+    back: Todo el correo importado
+    no_direct: Todavía no hay conversaciones directas.
+    received: Recibidos
+    sent: Enviados
+    unread: Sin leer
+    empty: No hay mensajes en esta carpeta.
+    ignored: Mensaje de una conversación ignorada
+    no_subject: (Sin asunto)
+    from: "De %{name}"
+    to: Para
+    unknown_recipient: Destinatario no registrado
+    blind: Cco
+    write_to_sender: Escribir al remitente
+    review: "Ningún destinatario del mensaje original puede revisar la denuncia. Puede caducar sin que nadie la revise. Si necesitas ayuda ahora, usa el contacto independiente si lo hay."
+    explanation: "Aquí aparecen los mensajes archivados, los de grupo y las copias que solo conserva una persona. Las demás conversaciones están en Mensajes."

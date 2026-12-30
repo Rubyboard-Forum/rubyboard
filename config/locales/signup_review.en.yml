@@ -1,0 +1,64 @@
+en:
+  signup_review:
+    title: Registration
+    today: Signups today (UTC)
+    unlimited: "%{used} (unlimited)."
+    counted: "%{used} of %{limit}."
+    resumes: Registration resumes at midnight UTC if the board is open.
+    managed: The server sets this policy through RUBYBOARD_REGISTRATION.
+    who: Who can join?
+    modes:
+      open: Verify by email
+      automatic: No email · Activate immediately
+      approval: No email · Admin approval
+      invite: Invitation only
+      closed: Closed
+    mail_missing: Set up outgoing mail on the server to enable invitations and email verification.
+    policy_change: Pending requests still need a decision. Invitation only cancels public signup links. Closing registration or switching to no email cancels invitations too.
+    question_label: Question for admin approval (optional)
+    question_hint: Only shown with admin approval. Ask something simple, such as “What do you collect?” Leave blank to accept requests by name alone. Never ask for private information.
+    limit: Daily signup limit
+    limit_hint: Use 0 for unlimited signups. The count resets at midnight UTC. It includes accepted invitations and pending requests, even if you decline them later.
+    save: Save settings
+    manage_invitations: Send or revoke an invitation
+    waiting: "Awaiting approval (%{total})"
+    none: No requests waiting.
+    review_hint: Oldest first. A decision removes the answer from this list and the database. Declining a request also frees the name.
+    approve: Approve
+    approve_name: Approve %{name}
+    decline: Decline
+    decline_name: Decline %{name}
+    confirm_decline: Delete request from %{name}
+    saved: Registration settings saved.
+    approved: "%{name} can now sign in."
+    declined: Declined the request from %{name}.
+    invalid_mode: Pick one of the registration options below.
+    invalid_limit: Daily limit must be a whole number between 0 and 2147483647.
+    invalid_question: Use one line of up to %{max} characters for your question.
+    prompt_changed: The registration form has changed. Check the details below and try again.
+    invalid_answer: Please write a short answer of up to %{max} characters.
+    answer_hint: Only administrators can read your reply. It is removed from the board once they decide. Leave out personal details. Up to %{max} characters.
+  invite_desk:
+    title: Invitations
+    unavailable: Email invitations are disabled under this registration policy.
+    change: Review registration settings
+    full: Today’s signup limit has been reached. Invitations resume at midnight UTC. Existing links keep their original expiry dates.
+    staging: Use an @example.test address. Only the operator can open the captured message.
+    expiry: Each invitation lasts seven days. Sending another invitation to the same address invalidates the first.
+    email: Email address
+    send: Send invitation
+    inbox: Open local inbox
+    pending: Pending invitations
+    expires: Expires
+    revoke: Revoke
+    revoke_name: Revoke invitation for %{email}
+    none: No pending invitations.
+    disabled: Email invitations are disabled.
+    test_only: Use an @example.test address for staging.
+    existing: That address already has an account.
+    captured: Invitation saved to the staging mailbox.
+    sent: Invitation sent.
+    failed: Delivery failed. Check mail settings and try again.
+    invalid: Enter a valid email address.
+    duplicate: An invitation is already pending.
+    revoked: Invitation revoked.

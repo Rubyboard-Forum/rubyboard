@@ -1,0 +1,63 @@
+<div class="print-actions">
+  <%= link_to t("member_forms.back_topic"), @posts.first ? post_path(@posts.first) : topic_path(@topic) %>
+  <% if (@images.any? || @photos) && (!current_member || current_member.show_images?) %>
+    <%= link_to @photos ? t("member_forms.hide_photos") : t("member_forms.include_photos"), print_topic_path(@topic, page: @page, photos: ("1" unless @photos)) %>
+  <% end %>
+  <button type="button" class="button" data-print hidden><%= @pages > 1 ? t("member_forms.print_section") : t("member_forms.print_topic") %></button>
+  <noscript><%= t("member_forms.browser_print") %></noscript>
+</div>
+<section class="panel print-thread">
+  <p class="bar"><%= board_config.name %> / <%= @forum.name %></p>
+  <div class="print-title">
+    <h1><%= @topic.title %></h1>
+    <p>
+      <% if @pages > 1 %>
+        <%= link_to t("member_forms.section", page: @page, pages: @pages), "#jump-page", title: t("member_forms.jump_section") %> · <%= t("member_forms.post_range", first: @offset + 1, last: @offset + @posts.length, total: @count) %>
+      <% else %>
+        <%= t("member_forms.post_count", count: @count) %>
+      <% end %>
+      · <%= Time.zone.name %>
+    </p>
+    <%= link_to topic_url(@topic), topic_path(@topic), class: "print-source" %>
+  </div>
+  <% if @poll %>
+    <section class="print-poll">
+      <h2><%= @poll.question %></h2>
+      <ul>
+        <% @poll.options.each.with_index(1) do |option, position| %>
+          <li><%= option %> · <%= t("ui.votes", count: @votes.fetch(position, 0)) %></li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+  <% @posts.each_with_index do |post, i| %>
+    <article id="post-<%= post.id %>">
+      <h2>
+        <%= link_to "##{@offset + i + 1}", post_path(post) %>
+        <%= post.member.name %>
+        <%= stamp post %>
+        <% if post.has_edit_history? %>
+          <small><%= @staff_edits.include?(post.id) ? t("ui.edited_by_staff") : t("ui.edited") %></small>
+          <%= edit_stamp(post.last_edited_at) if post.last_edited_at %>
+        <% end %>
+      </h2>
+      <%= post_subject(post, @topic) %>
+      <% inline_ids = [] %>
+      <% images = @images.fetch(post.id, []) %>
+      <%= render "posts/body", post: post, body: post.body, markup: post.markup, citations: @citations[post.id],
+        inline_photo: inline_photo_renderer(post, images, inline_ids, show_images: @photos) %>
+      <% images.reject { |image| inline_ids.include?(image.id) }.each do |image| %>
+        <% url = post_image_path(post, image) %>
+        <figure>
+          <% if @photos %>
+            <%= image_tag url, alt: image.alt_text %>
+          <% end %>
+          <figcaption><%= link_to t("reading.photo_link", description: image.alt_text), url %></figcaption>
+        </figure>
+      <% end %>
+    </article>
+  <% end %>
+  <% if @posts.empty? %><p class="pad"><%= t("member_forms.no_posts") %></p><% end %>
+</section>
+<%= render "shared/pages", page: @page, pages: @pages, jump_path: print_topic_path(@topic),
+  filters: (@photos ? { photos: "1" } : {}) %>

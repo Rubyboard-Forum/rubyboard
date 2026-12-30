@@ -1,0 +1,10 @@
+es-ES:
+  profile_panel:
+    shortcuts: Ajustes del perfil
+    identity: Nombre y avatar
+    signature: Firma
+    account: Mi cuenta
+    photo_list: Ver fotos y tamaños
+    unsaved: Hay cambios sin guardar.
+    preview: Vista previa de la firma
+    control_panel: Panel de control

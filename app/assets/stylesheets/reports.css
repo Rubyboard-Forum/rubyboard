@@ -1,0 +1,29 @@
+.report-page { width:min(100%,58rem); margin-inline:auto }
+.report-page .bar { padding:.48rem .9rem }
+.report-line { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.55rem 1rem }
+.report-line + .panel { margin-top:1rem }
+.report-line a { text-decoration:none }
+.report-line a:is(:hover,:focus-visible) { text-decoration:underline }
+.report-tabs { display:flex; justify-content:flex-start; gap:.3rem 1rem }
+.report-tabs a[aria-current] { color:var(--navy); font-weight:bold; text-decoration:underline }
+.report-page .row .report-line { border-left:0 }
+.report-page .report-copy { overflow-wrap:anywhere; white-space:pre-wrap; margin:.65rem 0 }
+.report-page blockquote { max-height:22rem; overflow-y:auto; padding:.75rem; background:#fff; border:1px solid var(--line); border-left:3px solid #446994 }
+.report-page .report-evidence { background:var(--tint); border-top:1px solid var(--line) }
+.report-page .report-hint { color:#405977; font-size:.94rem; margin-bottom:.8rem }
+.report-page .report-evidence .report-hint { margin:0 }
+.report-page .report-line + p { margin-top:.5rem }
+.report-page details summary { list-style:revert; color:var(--link); font-weight:bold; margin-top:.5rem }
+.report-page summary::-webkit-details-marker { display:inline-block }
+.report-page .report-line time { font-size:.93rem; color:#405977 }
+.report-page .row + .row { border-top:1px solid var(--line) }
+.report-page .report-lookup input[type=text] { margin:.35rem 0 0 }
+.report-page .report-lookup .queue-filter-field { flex:0 1 11rem }
+.report-page .report-lookup .alert { flex-basis:100%; margin:0 }
+@media(max-width:44rem) {
+  .report-page .report-tabs a,.report-page summary { display:inline-block; padding:.65rem 0 }
+  .report-page .editor { padding:.8rem }
+  .report-page .editor textarea,.report-page .editor select,.report-page .report-lookup input[type=text] { font-size:16px }
+  .report-page .button { min-height:42px; white-space:normal }
+  .report-page .editor .button + a { display:inline-block; padding:.75rem 0; margin-left:.7rem }
+}

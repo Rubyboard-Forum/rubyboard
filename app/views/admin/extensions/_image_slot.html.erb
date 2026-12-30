@@ -1,0 +1,22 @@
+<% w, h = ThemeImage::SIZES.fetch(slot) %>
+<div class="package-image" data-slot="<%= slot %>">
+  <div>
+    <%= label_tag "artwork_#{slot}", t("extensions.artwork.#{slot}") %>
+    <small><%= w %> × <%= h %> px</small>
+  </div>
+  <%= file_field_tag "artwork[#{slot}]", accept: "image/png,image/jpeg,.png,.jpg,.jpeg" %>
+  <span class="artwork-choice" hidden>
+    <canvas hidden aria-hidden="true"></canvas>
+    <span>
+      <small role="status" data-selected="<%= t("extensions.file_preview") %>" data-error="<%= t("extensions.no_preview") %>"></small>
+      <button type="button" class="text-action" aria-label="<%= t("extensions.undo_file") %> · <%= t("extensions.artwork.#{slot}") %>"><%= t("extensions.undo_file") %></button>
+    </span>
+  </span>
+  <% if images[slot] %>
+    <% url = theme_image_path(@package, slot, images[slot]) %>
+    <%= link_to url, aria: { label: t("extensions.view_art", name: t("extensions.artwork.#{slot}")) } do %>
+      <%= tag.img src: url, alt: "" %>
+    <% end %>
+    <label><%= check_box_tag "remove[]", slot, false, id: "remove_#{slot}" %> <%= t("extensions.remove") %></label>
+  <% end %>
+</div>

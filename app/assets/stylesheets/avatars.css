@@ -1,0 +1,11 @@
+.pixel.member-photo { background-image:none; object-fit:cover; height:auto; border-radius:3px }
+.avatar-settings { max-width:42rem; margin-inline:auto }
+.avatar-settings .avatar-preview { padding:1rem; background:var(--tint); border-bottom:1px solid var(--line) }
+.avatar-preview .pixel { width:6.5rem }
+.avatar-settings input[type=file] { display:block; margin:.8rem 0 1.1rem; max-width:100% }
+.avatar-settings input[type=file]::file-selector-button { font:inherit; cursor:pointer; padding:.35em .6em; margin-right:.6em; background:var(--tint); border:1px solid var(--line); border-radius:3px }
+.avatar-classic { display:flex; flex-wrap:wrap; align-items:center; gap:.7rem; border-top:1px solid var(--line) }
+@media (max-width:36rem) {
+  .avatar-preview .pixel { width:4.5rem }
+  .avatar-settings .button,.avatar-settings input[type=file]::file-selector-button { min-height:42px }
+}

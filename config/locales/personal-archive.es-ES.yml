@@ -1,0 +1,107 @@
+es-ES:
+  personal_archive:
+    contents: "¿Qué incluye el ZIP y qué queda fuera?"
+    try_later: "Has alcanzado el límite de descargas. Espera diez minutos antes de volver a intentarlo."
+    check_password: "Comprueba tu contraseña actual."
+    unreadable: "No se han podido leer algunos datos. Pide a la administración que compruebe las claves de la instalación."
+    private_window: "Mantén esta sesión abierta. Abre el foro en una ventana privada del navegador y elige Iniciar sesión."
+    code_html: "Elige %{action} e introduce tu nombre de usuario y un código sin usar de la hoja que guardaste."
+    no_codes: "No te quedan códigos de recuperación de contraseña sin usar."
+    email_html: "Si tienes una dirección de correo verificada, elige %{action} para solicitar un enlace de restablecimiento."
+    after_reset: "Al restablecer la contraseña se cerrarán todas tus sesiones. Vuelve a iniciar sesión con la nueva contraseña. Los administradores seguirán necesitando el segundo factor."
+    support: "Si no puedes restablecer la contraseña o iniciar sesión, pide una copia de tus datos a la administración por el canal de asistencia habitual de tu comunidad. Primero tendrán que verificar tu identidad."
+    contact_html: "Si no consigues comunicarte con la administración, puedes escribir al contacto independiente %{contact}."
+    keep_private: "Nunca envíes contraseñas ni códigos de recuperación."
+    report_receipts: Tus informes, advertencias y apelaciones en los foros que puedes leer, los informes de mensajes privados que aún se conservan y tu preferencia de recibir avisos por correo electrónico.
+    zip:
+      writing: "Tus mensajes y conversaciones en %{board}"
+      post: "Mensaje n.º %{id}"
+      earlier: "Versión anterior"
+      imported: "Versión importada"
+      draft: "Borrador"
+      pending: "Pendiente de revisión · Envío n.º %{id}"
+      poll: "Encuesta"
+      poll_days: "Días de votación"
+      unsent: "Borrador sin enviar"
+      address: "De %{sender} para %{recipient}"
+      via_group: "%{name} (a través de un grupo)"
+      bcc: "Cco %{name}"
+      group: "Grupo: %{name}"
+      chat: "Chat"
+      previous: "Consulta las versiones anteriores que has solicitado en previous_text e imported_previous_text."
+      no_previous: "Esta copia no incluye el texto de las versiones anteriores."
+      file_warning: "Se han omitido estos archivos porque no se han podido verificar. Facilita estas rutas a la administración del foro."
+      instructions: |
+        Cuenta de RubyBoard de %{member} en %{board}
+        Fecha de descarga en UTC · %{downloaded}
+
+        Descomprime el ZIP completo y abre index.html para leer sin conexión.
+        Conserva las páginas numeradas junto a la carpeta de fotos.
+        Abre My writing.txt para leer tus mensajes, borradores y conversaciones.
+        También incluye tus envíos pendientes de revisión mientras tengas acceso al foro.
+        En profile.json encontrarás las preferencias de tu cuenta. Si tienes un
+        rango especial o un título importado pendiente, consulta rank o imported_title.
+        Cada línea de data.jsonl contiene un objeto JSON en UTF-8. Aquí encontrarás
+        el texto original de los mensajes. Todas las fechas están en UTC.
+
+        Las fotos llevan como nombre su identificador de data.jsonl. Son las copias
+        guardadas en el foro. Puedes verlas sin conexión.
+        Los adjuntos aprobados están en files/, con su identificador numérico.
+        Los adjuntos disponibles de los mensajes privados importados están en
+        private-files/. Usa imported_message_id para vincular cada registro
+        mail_file con su mensaje imported_mail.
+        En draft-files/ID.bin están los archivos de tus borradores. El campo
+        draft_id de cada draft_file corresponde al campo id de su borrador draft.
+        Comprueba los nombres y los valores SHA-256 en data.jsonl y analiza los
+        archivos con un antivirus antes de abrirlos.
+
+        Cada inbox_record contiene una regla antigua de tu bandeja de entrada o una
+        solicitud de amistad que enviaste. Los números de las reglas corresponden
+        al foro de origen. Los identificadores de participantes indican qué cuentas
+        intervienen en tus conversaciones. Los bloqueos, las cuentas ignoradas y las
+        preferencias de conversación conservan esos identificadores aunque caduquen
+        los mensajes. El campo name muestra el nombre actual cuando puedes verlo.
+        Cada forum_ban indica un foro en el que ahora no puedes publicar.
+        Si expires_at vale null, la restricción no tiene fecha de fin prevista.
+        Solo verás la hora de lectura de los mensajes que recibiste.
+        Los registros imported_profile contienen los campos importados de tu perfil
+        que puedes ver. Los mensajes importados incluyen tus carpetas y tu estado de
+        entrega. Los registros mail_folder conservan los nombres originales de las
+        carpetas, incluso si están vacías. Las copias enviadas muestran los
+        destinatarios directos y los nombres de los grupos, sin enumerar sus miembros.
+
+        Los registros de edición contienen datos sobre los cambios de tus mensajes
+        que todavía puedes leer. %{previous}
+        Tus mensajes y borradores incluyen el nombre actual del foro y su forum_id.
+        En los borradores, destination_name indica el título del tema si respondes
+        o el nombre del foro si abres un tema. Las búsquedas limitadas a un foro
+        incluyen su nombre. Cada mute indica qué foro has silenciado. En read y
+        alert figuran el título actual y el identificador del tema, incluso si no
+        participaste en él.
+
+        En tus encuestas, days y deadline indican el plazo de votación. Una encuesta
+        puede vencer sin tener una fecha de cierre closed_at. El campo historical
+        identifica las encuestas importadas con resultados anteriores. Cada vote
+        o historical_vote incluye la pregunta y la opción que elegiste, con su
+        número a partir del 1 y su texto choice_label, incluso si la encuesta la
+        creó otra persona.
+
+        En report_receipt verás tus denuncias en foros que puedes leer. Si elegiste
+        un motivo personalizado, reason_label y reason_requires_details describen
+        la opción que seleccionaste en ese momento. En warning encontrarás las
+        advertencias que recibiste y tus apelaciones, con los motivos y decisiones
+        que puedes consultar. En message_report_receipt verás los justificantes
+        vigentes de tus denuncias de mensajes privados. Se excluyen las pruebas,
+        las identidades de quienes denunciaron de forma confidencial y las notas
+        privadas del equipo de moderación.
+
+        En profile.json, board_alerts indica tus preferencias para menciones,
+        respuestas y temas nuevos. Los ajustes de imported_display proceden del foro
+        anterior. El campo alert_mail_frequency indica la frecuencia de avisos para
+        tu dirección verificada actual, u off si no has dado el consentimiento
+        correspondiente.
+
+        Esta copia es privada y no está cifrada. Se excluyen los contenidos caducados
+        o eliminados, los temas a los que no tienes acceso, los registros internos
+        del equipo y las credenciales de acceso. Los justificantes de tus envíos
+        conservan su estado aunque pierdas el acceso al foro.

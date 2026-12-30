@@ -1,0 +1,37 @@
+<div class="studio-miniature">
+  <div class="studio-pages" role="group" aria-label="<%= t("design.sample_page") %>">
+    <% %w[home forum topic].each do |page| %>
+      <button type="button" data-sample-page="<%= page %>" aria-pressed="<%= page == "home" %>"><%= t("design.#{page}") %></button>
+    <% end %>
+  </div>
+  <div class="studio-drawing" data-page="home" aria-hidden="true">
+    <canvas data-picture="background" hidden></canvas>
+    <div class="studio-title">
+      <canvas data-picture="banner" hidden></canvas><canvas data-picture="logo" hidden></canvas><i class="studio-ruby"></i><span><%= board_config.name %></span>
+    </div>
+    <div class="studio-nav"><i></i><i></i><i></i></div>
+    <div class="studio-shape">
+      <div class="studio-icon-list">
+        <canvas data-picture="category" hidden></canvas>
+        <% 6.times do |index| %>
+          <% state = index.zero? ? "unread" : "read" %>
+          <span><i class="pixel <%= state %>"><canvas data-picture="<%= state %>" hidden></canvas></i><b></b></span>
+        <% end %>
+      </div>
+      <div class="studio-rail"></div>
+    </div>
+    <div class="studio-topics">
+      <% %w[pinned newtopic topic locked poll].each do |slot| %>
+        <span>
+          <i class="pixel <%= slot == "newtopic" ? "unread" : "read" %>"><canvas data-picture="<%= slot %>" hidden></canvas></i>
+          <b></b><em></em><em></em>
+        </span>
+      <% end %>
+    </div>
+    <div class="studio-posts">
+      <% 2.times do %>
+        <div><i></i><span><b></b><b></b><b></b></span></div>
+      <% end %>
+    </div>
+  </div>
+</div>

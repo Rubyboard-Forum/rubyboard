@@ -1,0 +1,13 @@
+en:
+  notepad:
+    title: "My notepad"
+    help: "Keep a list of links, ideas or things to look up. Only you can open this page. Your notes are included in your data download."
+    notes: "Notes"
+    limit: "Plain text, up to 65,535 bytes. To clear your notepad, save it empty."
+    invalid: "Shorten your notes to 65,535 bytes or fewer and remove any null characters."
+    save: "Save notes"
+    replace: "Replace saved notes"
+    saved: "Notes saved."
+    cleared: "Notepad cleared."
+    conflict: "Your notepad changed in another window. Compare the saved copy with your edits below before saving again."
+    current: "Currently saved"

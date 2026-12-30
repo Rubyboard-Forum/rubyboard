@@ -1,0 +1,15 @@
+{
+  "api": 2,
+  "kind": "plugin",
+  "slug": "on-this-day",
+  "name": "On This Day",
+  "version": "1.0.0",
+  "options": {
+    "component": "on_this_day",
+    "hook": "after_forums",
+    "audience": "everyone",
+    "lines": 5,
+    "heading": "On This Day",
+    "text": ""
+  }
+}

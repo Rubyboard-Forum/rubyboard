@@ -1,0 +1,61 @@
+<% content_for :title, t("ui.private_conversation") %>
+<div class="mailbox">
+  <div class="heading">
+    <h1><%= t("ui.messages_with") %> <%= link_to @peer.name, @peer %></h1>
+    <%= link_to @archived ? t("ui.archived_conversations") : t("ui.all_messages"), conversations_path(archived: ("1" if @archived)) %>
+    <%= button_to @archived ? t("ui.return_inbox") : t("ui.archive_conversation"), conversation_archive_path(@peer),
+      method: @archived ? :delete : :put, class: "text-action" %>
+    <% unless @peer.staff? %>
+      <%= button_to @ignored ? t("ui.stop_ignore_conversation") : t("ui.ignore_conversation"), conversation_ignore_path(@peer),
+        method: @ignored ? :delete : :put, class: "text-action" %>
+    <% end %>
+    <% if @blocked %>
+      <%= button_to t("ui.unblock_member"), message_block_path(@peer), method: :delete, class: "text-action" %>
+    <% elsif !@peer.closed? %>
+      <%= button_to t("ui.block_messages"), message_blocks_path, params: { blocked_id: @peer.id }, class: "text-action" %>
+    <% end %>
+  </div>
+  <section class="panel">
+    <h2 class="bar"><%= t("ui.private_conversation") %></h2>
+    <% unless @show_messages %>
+      <div class="pad">
+        <p><%= t("ui.conversation_ignored") %></p>
+        <%= link_to t("ui.show_once"), conversation_path(@peer, page: @page, show_once: 1), class: "button secondary" %>
+      </div>
+    <% end %>
+    <% (@show_messages ? @messages : []).each do |message| %>
+      <% mine = message.sender_id == current_member.id %>
+      <article class="row pad" id="message-<%= message.id %>">
+        <div class="letterhead">
+          <strong><%= mine ? t("ui.you") : @peer.name %></strong>
+          <% if !mine && !message.read_at %><b class="alert-new"><%= t("ui.new") %></b><% end %>
+          <%= stamp message %> · #<%= message.id %>
+          <%= link_to t("ui.report"), new_message_report_path(message_id: message.id) unless mine %>
+          <%= link_to t("message_copy.remove"), message_copy_path(side: "direct", id: message.id) %>
+        </div>
+        <% if message.has_subject? %><p class="private-subject"><strong><%= message.subject %></strong></p><% end %>
+        <% if message.has_attribute?(:imported_until) && message.imported_until %>
+          <p class="message-note"><%= t("ui.imported_message_expires", date: l(message.imported_until.to_date, format: :long)) %></p>
+        <% end %>
+        <% if @mail_thread_roots[message] %>
+          <p class="message-note"><%= link_to t("mail_thread_links.open"), mail_thread_root_path(kind: "message", id: message.id), class: "mail-thread-link" %></p>
+        <% end %>
+        <p class="private-body"><%= message.body %></p>
+      </article>
+    <% end %>
+  </section>
+  <% if @show_messages %>
+    <%= render "shared/pages", page: @page, pages: @pages, jump_path: conversation_path(@peer) %>
+    <% if @blocked %>
+      <p class="message-note"><%= t("ui.blocked_message_notice") %></p>
+    <% elsif (@peer.login_allowed? || @peer.demo_inbox?) && !@peer.receive_private_messages? %>
+      <p class="message-note"><%= t("ui.private_messages_not_accepted") %></p>
+    <% elsif !@peer.accepts_private_messages? %>
+      <p class="message-note"><%= t("ui.account_unavailable") %></p>
+    <% elsif first_post_review_required? %>
+      <p class="message-note"><%= t("ui.first_post_reply") %></p>
+    <% elsif !board_config.read_only? %>
+      <%= render "form", peer: @peer %>
+    <% end %>
+  <% end %>
+</div>

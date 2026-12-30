@@ -1,0 +1,30 @@
+en:
+  extensions:
+    layouts:
+      desk: Reading desk
+    samples:
+      themes:
+        night-shift:
+        - Night Shift
+        - Read the latest replies down the page. A lamp beside each forum lights up when there’s something new.
+  design:
+    choices:
+      index:
+        activity: Latest replies and a list of forums
+      navigation:
+        toolbar: One row with the board name
+      topics:
+        extracts: Last reply with an excerpt
+      icons:
+        lamps: Desk lamps
+  discussions:
+    recent: Latest discussions
+    more: All recent topics
+    boards: Browse forums
+    replies:
+      one: 1 reply
+      other: "%{count} replies"
+    read: "Latest post in %{title}"
+    unread: New
+    last: Last post
+    started: "Started by %{author}"

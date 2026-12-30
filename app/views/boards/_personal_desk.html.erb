@@ -1,0 +1,41 @@
+<% if current_member&.login_allowed? && forum_access.signed_in? %>
+  <% desk = PersonalReadingDesk.new(current_member, plugin.options.fetch("lines")) %>
+  <% entries = desk.rows(plugin.component) %>
+  <div class="personal-desk">
+    <% if plugin.component == "last_visit" %>
+      <p class="personal-desk-note"><%= t("personal_plugins.places_note") %></p>
+    <% end %>
+    <% if entries.empty? %>
+      <p class="personal-desk-empty">
+        <%= t("personal_plugins.empty.#{plugin.component}") %>
+        <% if plugin.component == "watch_desk" %>
+          <%= link_to t("personal_plugins.links.unread"), new_posts_path %>
+        <% elsif plugin.component == "search_book" %>
+          <%= link_to t("personal_plugins.links.open_search"), search_path %>
+        <% end %>
+      </p>
+    <% else %>
+      <ul class="personal-desk-list">
+        <% entries.each do |entry| %>
+          <% path = case entry.kind
+             when :post then post_path(entry.target)
+             when :new_topic then new_forum_topic_path(entry.target)
+             when :reply then topic_path(entry.target, anchor: "reply")
+             when :search then saved_search_path(entry.target)
+             end %>
+          <li>
+            <%= link_to entry.label, path, class: "personal-desk-title" %>
+            <span class="personal-desk-context"><%= entry.context %></span>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+    <% destination, label = case plugin.component
+       when "watch_desk" then [subscriptions_path, "subscriptions"]
+       when "draft_shelf" then [drafts_path, "drafts"]
+       when "search_book" then [saved_searches_path, "searches"]
+       when "last_visit" then [new_posts_path, "unread"]
+       end %>
+    <p class="personal-desk-footer"><%= link_to t("personal_plugins.links.#{label}"), destination %></p>
+  </div>
+<% end %>

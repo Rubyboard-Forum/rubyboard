@@ -1,0 +1,23 @@
+<% content_for :title, t("imported_mail.drafts") %>
+<div class="mailbox">
+  <div class="heading">
+    <h1><%= t("imported_mail.drafts") %></h1>
+    <%= link_to t("ui.all_messages"), conversations_path %>
+  </div>
+  <section class="panel">
+    <h2 class="bar"><%= t("imported_mail.unsent") %></h2>
+    <% if @drafts.empty? %>
+      <p class="pad"><%= t("imported_mail.empty_drafts") %></p>
+    <% end %>
+    <% @drafts.each do |draft| %>
+      <div class="row subject imported-letter">
+        <%= folder(false) %>
+        <div>
+          <strong><%= link_to draft.subject.presence || t("imported_mail.no_subject"), imported_mail_draft_path(draft, page: (@page if @page > 1)) %></strong>
+          <p><%= stamp draft %></p>
+        </div>
+      </div>
+    <% end %>
+  </section>
+  <%= render "shared/pages", page: @page, pages: @pages, jump_path: imported_mail_drafts_path, filters: {} %>
+</div>

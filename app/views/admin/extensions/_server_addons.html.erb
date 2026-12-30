@@ -1,0 +1,16 @@
+<% if addons.any? %>
+  <section class="panel" id="server-addons">
+    <h2 class="bar"><%= t("addons.title") %></h2>
+    <p class="pad"><%= t("addons.help") %></p>
+    <% addons.each do |addon| %>
+      <div class="extension-row pad">
+        <div>
+          <strong><%= addon.manifest.fetch("name") %></strong> <%= addon.manifest.fetch("version") %>
+          · <%= t("extensions.#{addon.manifest.fetch('kind')}") %>
+        </div>
+        <%= button_to t("addons.install"), admin_extensions_path, class: "button",
+          params: { addon: addon.key, locate: "1" } %>
+      </div>
+    <% end %>
+  </section>
+<% end %>

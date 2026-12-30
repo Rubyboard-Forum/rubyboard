@@ -1,0 +1,28 @@
+<% if collapsed %>
+  <div class="pad ignored-post">
+    <p><%= t("ui.ignored_post") %></p>
+    <%= link_to t("ui.show_once"), topic_path(topic, page: page, show_post: post.id, anchor: "post-#{post.id}"),
+        aria: { label: t("ui.show_post_once", number: number) } %>
+  </div>
+<% else %>
+  <% if parent %>
+    <small class="reply-link"><%= link_to t("post_replies.link", number: parent.reply_number), post_path(parent) %></small>
+  <% end %>
+  <%= post_subject(post, topic) %>
+  <% inline_ids = [] %>
+  <% if post.body.blank? && photos.blank? && attachments.blank? %>
+    <div class="body"><em><%= t("ui.original_post_empty") %></em></div>
+  <% else %>
+    <% photo_renderer = inline_photo_renderer(post, photos, inline_ids, downloads: true) %>
+    <%= render "posts/body", post: post, body: post.body, markup: post.markup, inline_photo: photo_renderer, citations: citations %>
+  <% end %>
+  <%= render "posts/images", post: post, inline_ids: inline_ids %>
+  <% if attachments %>
+    <%= render "posts/attachments", post: post, attachments: attachments %>
+  <% end %>
+  <%= addon_slot(:after_post, post: post) %>
+  <div class="signature">
+    <span><%= post.member.signature if post.show_signature? && (!current_member || current_member.show_signatures?) %></span>
+    <%= render "topics/post_actions", post: post, number: number %>
+  </div>
+<% end %>

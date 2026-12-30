@@ -1,0 +1,67 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  background: #e7edf5;
+  color: #233447;
+  font: 1rem/1.55 Arial, Helvetica, sans-serif;
+}
+
+.error-panel {
+  max-width: 39rem;
+  margin: 0 auto;
+  border: 1px solid #7189a4;
+  background: #fff;
+}
+
+.error-heading {
+  padding: 1rem 1.25rem;
+  border-bottom: 3px solid #7199c4;
+  background: #244b75;
+  color: #fff;
+}
+
+.error-code {
+  display: block;
+  font-size: .875rem;
+  font-weight: bold;
+}
+
+h1 {
+  margin: .2rem 0 0;
+  font-size: 1.6rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.error-content {
+  padding: 1rem 1.25rem;
+}
+
+p {
+  margin: 0 0 .85rem;
+}
+
+.error-lead {
+  font-weight: bold;
+}
+
+.error-actions {
+  margin: 1rem 0 0;
+  padding-top: .75rem;
+  border-top: 1px solid #c5d2e0;
+}
+
+a {
+  color: #164a83;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+a:focus-visible {
+  outline: 2px solid #164a83;
+  outline-offset: 3px;
+}

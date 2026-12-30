@@ -1,0 +1,31 @@
+<% title = @placement&.changed? ? t("structure.review", forum: @forum.name) : t("member_forms.review_forum", forum: @forum.name) %>
+<% content_for :title, title %>
+<section class="panel">
+  <h1 class="bar"><%= title %></h1>
+  <div class="pad">
+    <% if @placement&.changed? %>
+      <dl class="forum-route">
+        <dt><%= t("structure.from") %></dt><dd><%= @old_parent %></dd>
+        <dt><%= t("structure.to") %></dt><dd><strong><%= @new_parent %></strong></dd>
+        <% if @fields[:name].present? && @fields[:name] != @forum.name %>
+          <dt><%= t("structure.rename") %></dt><dd><%= @fields[:name] %></dd>
+        <% end %>
+        <dt><%= t("structure.branch") %></dt><dd><%= number_with_delimiter(@placement.branch_size) %></dd>
+        <dt><%= t("board.topics") %></dt><dd><%= number_with_delimiter(@placement.topic_count) %></dd>
+      </dl>
+      <p><%= t("structure.inheritance") %> <%= link_to t("admin_permissions.preview"), admin_preview_path, target: "_blank", rel: "noopener" %></p>
+    <% else %>
+      <p><%= t("member_forms.moving_forum_html", old: @old_parent, new: @new_parent) %></p>
+    <% end %>
+    <% if @guest_changes.any? %><p><%= t("member_forms.access_warning") %></p><% end %>
+  </div>
+  <%= render "shared/guest_access_changes" %>
+  <%= form_with url: forum_path(@forum), method: :patch, class: "editor" do |f| %>
+    <%= f.hidden_field :confirmation, value: @confirmation %>
+    <% @fields.each do |key, value| %>
+      <%= hidden_field_tag "forum[#{key}]", value, id: nil %>
+    <% end %>
+    <%= f.submit t("member_forms.confirm_forum"), class: "button" %>
+    <%= link_to t("ui.cancel"), edit_forum_path(@forum) %>
+  <% end %>
+</section>

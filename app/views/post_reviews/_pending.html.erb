@@ -1,0 +1,26 @@
+<div class="pending-submission">
+  <% if fields[:title].present? %>
+    <strong><%= fields[:title] %></strong>
+  <% elsif (topic = recovery[:topic]) %>
+    <strong><%= link_to topic.title, topic_path(topic) %></strong>
+  <% end %>
+  <p><%= fields[:body].truncate(240) %></p>
+  <details>
+    <summary><%= t("ui.submitted_text") %> · <%= t("ui.message_formats.#{fields[:markup]}") %></summary>
+    <div class="submitted-text"><%= fields[:body] %></div>
+    <% if fields[:poll_question].present? %>
+      <strong><%= t("ui.poll") %> · <%= fields[:poll_question] %></strong>
+      <div class="submitted-text"><%= fields[:poll_options] %></div>
+      <p><%= t("ui.voting_period") %> · <%= fields[:poll_days].present? ? t("ui.poll_days", count: fields[:poll_days].to_i) : t("ui.no_time_limit") %></p>
+    <% end %>
+  </details>
+  <% if recovery[:working] %>
+    <p><%= t("ui.submission_working") %> <%= link_to t("ui.drafts"), drafts_path %></p>
+  <% elsif recovery[:destination] %>
+    <%= button_to t("ui.recover_submission"), recover_post_review_path(review), method: :patch, class: "button" %>
+  <% elsif recovery[:topic]&.locked? %>
+    <p><%= t("ui.submission_topic_locked") %></p>
+  <% else %>
+    <p><%= t("ui.submission_draft_unavailable") %></p>
+  <% end %>
+</div>

@@ -1,0 +1,10 @@
+en:
+  earlier_visibility:
+    heading: "Earlier privacy choices · %{engine}"
+    visible: "Your previous account allowed online status to be shown."
+    hidden: "Your previous account hid online status."
+    allowed: "The email visibility setting was on."
+    private: "The email visibility setting was off."
+    note: "These settings were saved for reference. RubyBoard keeps your email address private."
+    link: "Choose whether to show your online status here."
+    discard: "Delete the earlier choices when I save my profile"

@@ -1,0 +1,16 @@
+en:
+  case_audit:
+    heading: "Private case history"
+    review: "Review these records offline. No case has been opened or resolved. Use"
+    private_message_report:
+      one: "1 message report"
+      other: "%{count} message reports"
+    private_message_flag:
+      one: "1 unmatched message flag"
+      other: "%{count} unmatched message flags"
+    smf_approval_queue:
+      one: "1 approval entry"
+      other: "%{count} approval entries"
+    smf_warning_notice:
+      one: "1 warning notice"
+      other: "%{count} warning notices"

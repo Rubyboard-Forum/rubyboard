@@ -1,0 +1,7 @@
+<nav class="account-language" aria-label="<%= t("account_flow.language") %>">
+  <span><%= t("account_flow.language") %></span>
+  <% { "en" => "English", "en-GB" => "English (UK)", "es-ES" => "Español" }.each do |language, label| %>
+    <% href = "#{path}#{path.include?("?") ? "&" : "?"}#{ { language: language }.to_query }" %>
+    <%= link_to label, href, lang: language, hreflang: language, aria: { current: ("true" if I18n.locale.to_s == language) } %>
+  <% end %>
+</nav>

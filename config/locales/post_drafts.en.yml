@@ -1,0 +1,17 @@
+en:
+  post_drafts:
+    original: Original draft
+    reply: "Reply to %{title}"
+    topic: "New topic in %{name}"
+    imported: Imported
+    saved: "Saved %{date}"
+    expires: "Available until %{date}"
+    copy: Copy text to editor
+    copied: Your original draft is still in Drafts. Files stay with the original.
+    working: You already have a draft in this editor.
+    open: Open current draft
+    long: This original cannot fit in the editor. Copy the part you want to use.
+    files: These downloads stay private when you copy the text. Scan each file before opening it.
+    conflict: This draft has changed. Check your drafts before continuing.
+    discarded: Draft discarded.
+    discard_files: Discarding the original also removes its files.

@@ -1,0 +1,33 @@
+.removal-review { max-width:52rem; margin-inline:auto }
+.removal-review .body { margin-block:.9rem; padding:.75rem; background:var(--tint); border:1px solid var(--line); overflow-wrap:anywhere }
+.removal-review .editor { border-top:1px solid var(--line) }
+.removal-review .editor small,.moderation-byline { color:#405c7c; font-size:.94rem }
+.moderation-heading { flex-wrap:wrap }
+.moderation-log .row { display:flex; align-items:center; justify-content:space-between; gap:1rem }
+.moderation-log .row > div { min-width:0 }
+.moderation-reason { white-space:pre-wrap; overflow-wrap:anywhere; margin:.45rem 0 }
+@media (max-width:44rem) {
+  .moderation-log .row { flex-direction:column; align-items:flex-start }
+  .removal-review textarea { font-size:16px }
+  :is(.moderation-log,.removal-review,.moderation-heading) .button { min-height:42px }
+}
+.moderation-center { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.2rem }
+.moderation-center .panel { margin:0 }
+.heading + .moderation-center { margin-top:1rem }
+.mod-tool { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.75rem 1rem }
+.mod-tool p,.mod-note { font-size:.94rem; margin-top:.3rem }
+.mod-count { min-width:2.4em; text-align:center; font-variant-numeric:tabular-nums; background:var(--tint);
+  border:1px solid var(--line); padding:.3em .5em; border-radius:4px; color:var(--navy) }
+.mod-event strong { font-size:1rem }
+.cleanup-post label { display:flex; align-items:center; gap:.55rem; cursor:pointer }
+.cleanup-post input { accent-color:#184774; flex:none; width:1.22rem; height:1.22rem; margin:0 }
+.cleanup-post p { margin:.45rem 0 0 1.77rem }
+.cleanup-excerpt { white-space:pre-wrap }
+@media (max-width:44rem) {
+  .moderation-center { grid-template-columns:1fr; gap:1rem }
+  .mod-tool { padding:.65rem .75rem; flex-wrap:wrap }
+  .mod-tool .mod-count { margin-left:auto }
+  .cleanup-post label { padding-block:.45rem }
+  .cleanup-post input { width:1.4rem; height:1.4rem }
+  .moderation-center .button,.batch-review .button { min-height:42px }
+}

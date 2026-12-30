@@ -1,0 +1,33 @@
+<% content_for :title, t("admin_reasons.title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("admin_reasons.title") %></h1>
+  <section class="panel">
+    <h2 class="bar"><%= t("admin_reasons.board") %></h2>
+    <div class="pad">
+      <p class="acp-note"><%= t("admin_reasons.intro") %></p>
+      <div class="acp-inline">
+        <%= link_to t("admin_reasons.add"), new_admin_report_reason_path, class: "button" %>
+        <% if @has_imports %><%= link_to t("admin_reasons.imported"), admin_imported_reasons_path %><% end %>
+      </div>
+    </div>
+    <% if @reasons.empty? %><p class="pad"><%= t("admin_reasons.empty") %></p><% end %>
+    <% @reasons.each do |reason| %>
+      <div class="row reason-row pad" id="<%= dom_id(reason) %>">
+        <div>
+          <strong><%= link_to reason.label, edit_admin_report_reason_path(reason) %></strong>
+          <div><%= t("admin_reasons.order_number", number: reason.position) %> ·
+            <%= t(reason.enabled? ? "admin_reasons.enabled" : "admin_reasons.disabled") %>
+            <% if reason.require_details? %> · <%= t("admin_reasons.details") %><% end %>
+          </div>
+        </div>
+        <%= link_to t("admin_reasons.edit"), edit_admin_report_reason_path(reason), aria: { label: t("admin_reasons.edit_named", label: reason.label) } %>
+        <% if reason.enabled? %>
+          <%= button_to t("admin_reasons.disable"), admin_report_reason_path(reason), method: :patch,
+              params: { report_reason: { lock_version: reason.lock_version, enabled: "0" } },
+              aria: { label: t("admin_reasons.disable_named", label: reason.label) }, class: "rank-remove" %>
+        <% end %>
+      </div>
+    <% end %>
+    <%= render "shared/pages", page: @page, pages: @pages, jump_path: admin_report_reasons_path %>
+  </section>
+<% end %>

@@ -1,0 +1,14 @@
+es-ES:
+  access_snapshots:
+    title: "Copias históricas de permisos"
+    count:
+      one: "1 copia de permisos"
+      other: "%{count} copias de permisos"
+    empty: "No hay copias históricas de permisos de esta importación."
+    unknown_profile: "Perfil de origen desconocido"
+    offline_only: "Estas copias cifradas del origen se conservan para una revisión privada sin conexión. No conceden permisos ni permiten comprobar el acceso actual. Antes de abrir el foro, consulta la comparación de permisos actuales en esta página."
+    compare: "Compara los paquetes original y de retorno sin conexión con"
+    review: "Revisa los datos archivados en privado con"
+    audit_link:
+      one: "Revisar copia histórica de permisos (1)"
+      other: "Revisar copias históricas de permisos (%{count})"

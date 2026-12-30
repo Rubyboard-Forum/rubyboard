@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>" data-theme="<%= current_member&.theme || "classic" %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title><%= heading %> · <%= board_config.name %></title>
+  <link rel="icon" href="/ruby.svg" type="image/svg+xml">
+  <%= stylesheet_link_tag "application" %>
+  <%= stylesheet_link_tag "themes" %>
+</head>
+<body>
+  <main class="account-page">
+    <section class="panel">
+      <h1 class="bar"><%= heading %></h1>
+      <p class="pad"><%= message %></p>
+      <p class="pad"><%= link_to t("ui.back_index"), root_path %></p>
+    </section>
+  </main>
+</body>
+</html>

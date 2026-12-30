@@ -1,0 +1,29 @@
+<section class="panel" id="comparison-<%= entry.original_id %>">
+  <h2 class="bar" id="forum-<%= entry.original_id %>">#<%= entry.original_id %> · <%= entry.forum.name %></h2>
+  <table class="permission-diff" aria-labelledby="forum-<%= entry.original_id %>">
+    <thead><tr>
+      <% %w[action before now result].each do |label| %>
+        <th scope="col"><%= t("access_comparison.#{label}") %></th>
+      <% end %>
+    </tr></thead>
+    <tbody>
+      <% ImportedAccessComparison::ACTIONS.each do |action| %>
+        <% status = entry.change(action) %>
+        <tr class="change-<%= status %>">
+          <th scope="row"><%= t("admin_permissions.rights.#{action}") %></th>
+          <td><%= t("access_comparison.value.#{entry.before[action].nil? ? "unknown" : entry.before[action]}") %></td>
+          <td><%= t("access_comparison.value.#{entry.current[action].nil? ? "held" : entry.current[action]}") %></td>
+          <td><%= t("access_comparison.change.#{status}") %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <div class="permission-why">
+    <% entry.notes.each do |code| %>
+      <p><%= t("access_comparison.notes.#{code}") %></p>
+    <% end %>
+    <p><%= link_to t("admin_permissions.edit"), edit_admin_permission_path(entry.forum) %> ·
+      <%= link_to t("access_comparison.live"), admin_import_access_path(@source, member_name: @reader.member&.name,
+        page: entry.position / Admin::ImportAccessController::PER_PAGE + 1, anchor: "original-forum-#{entry.original_id}") %></p>
+  </div>
+</section>

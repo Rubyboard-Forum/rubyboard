@@ -1,0 +1,30 @@
+<article class="row pad access-entry">
+  <div class="report-line">
+    <% if local_assigns[:selectable] && entry.ready? %>
+      <label>
+        <%= check_box_tag "forums[]", entry.source_id, false, id: "rehearsal_forum_#{entry.source_id}" %>
+        <strong><%= entry.forum.name %></strong>
+      </label>
+    <% else %><strong><%= entry.forum.name %></strong><% end %>
+    <span><%= t("access_rehearsal.status.#{entry.status}") %></span>
+  </div>
+  <p><%= t("access_rehearsal.forum_mapping", source: entry.source_id, local: entry.forum.id) %>
+    <% if entry.parent %> · <%= t("access_rehearsal.parent", name: entry.parent.name) %><% end %></p>
+  <% if entry.grants.any? %>
+    <ul class="rehearsal-groups">
+      <% entry.grants.each do |grant| %>
+        <li>
+          <strong><%= grant.source_name %></strong> → <%= grant.group.name %> · <%= t("access_rehearsal.group_mapping", source: grant.source_id, local: grant.group.id) %><br>
+          <%= t("access_rehearsal.members", count: grant.members) %> · <%= t("access_rehearsal.active", count: grant.active) %><br>
+          <%= t("access_rehearsal.source_rights") %>
+          <% rights = grant.rights.filter_map { |key, allowed| t("access_rehearsal.rights.#{key}") if allowed } %>
+          <%= rights.any? ? rights.join(", ") : t("access_rehearsal.no_rights") %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+  <% if entry.ready? || entry.status == :already %>
+    <p><%= t("access_rehearsal.audience", viewers: entry.viewers, readers: entry.readers, active: entry.active_readers) %></p>
+    <p class="acp-note"><%= t("access_rehearsal.no_general_access") %></p>
+  <% end %>
+</article>

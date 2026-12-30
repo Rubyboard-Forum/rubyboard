@@ -1,0 +1,18 @@
+es-ES:
+  post_removal:
+    log:
+      filter_title: "Filtrar acciones"
+      filter_actor: "Nombre del moderador"
+      filter_forum: "Foro implicado"
+      filter_action: "Acción"
+      filter_target: "Tipo de elemento"
+      filter_target_number: "Número de publicación o tema"
+      filter_all_forums: "Todos los foros permitidos"
+      filter_all_actions: "Cualquier acción"
+      filter_all_targets: "Publicaciones y temas"
+      filter_submit: "Filtrar"
+      filter_clear: "Quitar filtros"
+      filter_unavailable: "Uno o varios filtros no son válidos o no están disponibles. Revisa las opciones."
+      filter_no_matches: "Ninguna acción de moderación coincide con estos filtros."
+      related_report: "Informe relacionado n.º %{id}"
+      back_to_log: "Volver al registro de moderación"

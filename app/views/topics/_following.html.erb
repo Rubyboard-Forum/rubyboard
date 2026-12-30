@@ -1,0 +1,13 @@
+<% if current_member %>
+  <% saved = TopicFollow.where(member: current_member, topic: @topic).pluck(:kind) %>
+  <% subscribed = saved.include?("subscription") %>
+  <% bookmarked = saved.include?("bookmark") %>
+  <div class="topic-following">
+    <%= button_to subscribed ? t("ui.unsubscribe") : t("ui.subscribe"), topic_subscription_path(@topic),
+          method: subscribed ? :delete : :put, params: { page: @page }, class: "text-action",
+          title: t("ui.new_reply_alerts") %>
+    <%= button_to bookmarked ? t("ui.remove_bookmark") : t("ui.bookmark"), topic_bookmark_path(@topic),
+          method: bookmarked ? :delete : :put, params: { page: @page }, class: "text-action",
+          title: t("ui.private_bookmark") %>
+  </div>
+<% end %>

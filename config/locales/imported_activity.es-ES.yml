@@ -1,0 +1,37 @@
+es-ES:
+  imported_activity:
+    title: "Estadísticas importadas"
+    intro: "Solo los propietarios del foro pueden consultar estas cifras. La importación conserva los contadores actuales del foro."
+    audit: "Volver a la revisión de acceso"
+    compare: "Comparar copias guardadas (%{count})"
+    catalog: "ID del catálogo para restaurar sin conexión"
+    invalid_date: "%{date} (fecha no válida)"
+    missing_time: "Sin marca de tiempo"
+    download:
+      one: "Descargar CSV (1 fila)"
+      other: "Descargar CSV (%{count} filas)"
+    engines:
+      smf20: "SMF 2.0"
+      smf21: "SMF 2.1"
+      mybb18: "MyBB 1.8"
+    headings:
+      daily: "Actividad diaria"
+      totals: "Totales del foro"
+    latest:
+      daily: "Último día de cada copia de SMF"
+      totals: "Últimos totales de cada copia de MyBB"
+    explanation:
+      daily: "Cada fila corresponde a un día del foro de origen. El máximo en línea indica cuántas personas coincidieron en el momento de mayor actividad de ese día."
+      totals: "Cada fila muestra los totales del foro en ese momento. Si sumas las filas, contarás varias veces la misma actividad."
+    date:
+      daily: "Fecha original"
+      totals: "Registro (UTC)"
+    columns:
+      hits: "Visitas"
+      topics: "Temas nuevos"
+      posts: "Mensajes nuevos"
+      registers: "Registros"
+      most_on: "Máximo en línea"
+      numusers: "Miembros"
+      numthreads: "Temas"
+      numposts: "Mensajes"

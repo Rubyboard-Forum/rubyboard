@@ -1,0 +1,63 @@
+<% content_for :title, t("spam_test.title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("spam_test.title") %></h1>
+  <p><%= link_to t("spam_staff.settings.title"), admin_spam_settings_path %> ·
+    <%= link_to t("spam_staff.settings.posting_limits"), admin_board_settings_path %></p>
+
+  <% if @outcome %>
+    <section class="panel reason-archive" id="test-result" aria-live="polite">
+      <h2 class="bar"><%= t("spam_test.results.#{@outcome}") %></h2>
+      <div class="pad">
+        <% if @outcome == "flagged" %>
+          <p><strong><%= t("spam_test.primary", reason: t("spam_staff.signals.#{@matches.keys.first}")) %></strong></p>
+        <% end %>
+        <% unless @settings.enabled? %><p><strong><%= t("spam_staff.settings.paused") %></strong></p><% end %>
+        <dl>
+          <% if @matches["domain"] %>
+            <dt><%= link_to t("spam_test.domains"), admin_spam_settings_path(anchor: "spam_setting_domains") %></dt>
+            <dd><%= safe_join(@matches["domain"], " · ") %></dd>
+          <% end %>
+          <% if @matches["phrase"] %>
+            <dt><%= link_to t("spam_test.phrases"), admin_spam_settings_path(anchor: "spam_setting_phrases") %></dt>
+            <dd><%= safe_join(@matches["phrase"], " · ") %></dd>
+          <% end %>
+          <% if @matches["word_rule"] %>
+            <dt><%= t("spam_rules.word_rule") %></dt>
+            <dd><%= safe_join(@matches["word_rule"].map { |rule| link_to rule.literal, admin_spam_rule_path(rule.imported_history_id) }, " · ") %></dd>
+          <% end %>
+          <dt><%= t("spam_test.board_links") %></dt>
+          <dd><%= t("spam_test.link_count", actual: @body_links, limit: board_config.links_per_post) %></dd>
+          <% if @newcomer %>
+            <dt><%= link_to t("spam_test.new_links"), admin_spam_settings_path(anchor: "spam_setting_new_member_links") %></dt>
+            <dd><%= t("spam_test.link_count", actual: @total_links, limit: @settings.new_member_links) %>
+              <% if @matches["links"] %> · <strong><%= t("spam_test.over") %></strong><% end %></dd>
+          <% end %>
+        </dl>
+        <% if @first_review %><p><%= t("spam_test.first_review") %></p><% end %>
+        <% if @author != "established" && !@newcomer && @settings.enabled? %>
+          <p><%= t("spam_test.graduated") %></p>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+
+  <section class="panel">
+    <h2 class="bar"><%= t("spam_test.example") %></h2>
+    <%= form_with scope: :spam_sample, url: admin_spam_test_path, method: :post,
+        class: "editor reason-editor", html: { autocomplete: "off" } do |f| %>
+      <p class="acp-note"><%= t("spam_test.help") %></p>
+      <% if @error %><p role="alert" class="alert"><%= @error %></p><% end %>
+      <%= f.label :author, t("spam_test.author") %>
+      <%= f.select :author, Admin::SpamTestsController::AUTHORS.map { |key| [t("spam_test.authors.#{key}"), key] }, selected: @author %>
+      <%= f.label :title, t("spam_test.subject") %>
+      <%= f.text_field :title, value: @title, maxlength: 120, spellcheck: false, autocapitalize: "off" %>
+      <%= f.label :body, t("spam_test.body") %>
+      <%= f.text_area :body, value: @body, required: true, rows: 5, maxlength: 10_000, spellcheck: false, autocapitalize: "off" %>
+      <div class="acp-inline">
+        <%= f.submit t("spam_test.submit"), class: "button" %>
+        <%= link_to t("spam_test.clear"), admin_spam_test_path %>
+      </div>
+      <p class="acp-note"><%= t("spam_test.scope") %></p>
+    <% end %>
+  </section>
+<% end %>

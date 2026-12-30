@@ -1,0 +1,15 @@
+body.recovery-print-view { max-width:42rem; margin:1.5rem auto }
+.password-code-sheet p + p { margin-top:.75rem }
+.password-code-sheet #recovery-codes { list-style:decimal inside; font-family:monospace; padding:1rem; overflow-wrap:anywhere }
+.recovery-actions { display:grid; gap:1rem; justify-items:start; margin-top:1.25rem }
+.recovery-actions form { display:grid; gap:.75rem; justify-items:start }
+.recovery-actions [hidden] { display:none }
+@media print {
+  html:has(.recovery-print-view), body.recovery-print-view, .password-code-sheet {
+    background:white !important; color:black !important; margin:0; width:auto; max-width:none; border:none; box-shadow:none;
+  }
+  .password-code-sheet .bar, .password-code-sheet #recovery-codes {
+    background:none !important; color:black !important; border:none; padding:0;
+  }
+  .recovery-actions { display:none }
+}

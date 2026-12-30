@@ -1,0 +1,17 @@
+<% content_for :title, t("ui.email_settings") %>
+<section class="panel account-page">
+  <h1 class="bar"><%= t("ui.email_settings") %></h1>
+  <% if @preference&.bounced_at? %>
+    <p class="pad"><%= t("ui.email_bounce") %></p>
+    <p class="pad"><%= link_to t("ui.back_alerts"), alerts_path %></p>
+  <% else %>
+    <p class="pad"><%= t("ui.email_counts") %></p>
+    <%= form_with url: notification_mail_path, method: :patch, class: "editor" do |f| %>
+      <%= f.label :frequency, t("ui.email_me") %>
+      <%= f.select :frequency, AlertMail::OPTIONS, selected: @preference&.frequency || "off" %>
+      <%= f.submit t("ui.save_settings"), class: "button" %>
+      <%= link_to t("ui.cancel"), alerts_path %>
+    <% end %>
+    <p class="pad"><%= t("ui.email_fresh_summary") %></p>
+  <% end %>
+</section>

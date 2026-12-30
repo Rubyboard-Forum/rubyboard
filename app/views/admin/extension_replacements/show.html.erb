@@ -1,0 +1,45 @@
+<% content_for :title, t("replacement.title", name: @package.name) %>
+<%= render layout: "administration/shell" do %>
+  <div class="heading">
+    <h1><%= t("replacement.title", name: @package.name) %></h1>
+    <%= link_to t("extensions.back"), admin_extensions_path %>
+  </div>
+  <section class="panel" id="replace-package" data-file-review>
+    <h2 class="bar" tabindex="-1"><%= t(@change ? "replacement.review" : "replacement.link") %></h2>
+    <div class="pad">
+      <% if @problem %><div class="alert" role="alert" tabindex="-1"><%= @problem %></div><% end %>
+      <p><%= t("replacement.requirements", slug: @package.slug, version: @package.manifest["version"]) %></p>
+      <% if @change %>
+        <table class="replacement-rows">
+          <thead>
+            <tr>
+              <th scope="col"><%= t("replacement.setting") %></th>
+              <th scope="col"><%= t("replacement.current") %></th>
+              <th scope="col"><%= t("replacement.file") %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% replacement_rows(@package, @change).each do |label, current, proposed| %>
+              <tr><th scope="row"><%= label %></th><td><%= current %></td><td><%= proposed %></td></tr>
+            <% end %>
+          </tbody>
+        </table>
+      <% end %>
+      <p><%= t(@package.theme? ? "replacement.theme" : "replacement.plugin") %>
+        <% if @package.chat? %><strong><%= t("replacement.chat") %></strong><% end %>
+        <%= link_to t("replacement.backup"), download_admin_extension_path(@package), download: true %></p>
+      <%= form_with url: admin_extension_replacement_path(@package), multipart: true, class: "editor", data: { preview: !@change } do |f| %>
+        <%= f.label :package, t("extensions.file") %>
+        <% if @change %>
+          <%= f.hidden_field :confirmation, value: @confirmation %>
+          <small data-reselect><%= t("discussion_move.reselect") %></small>
+        <% end %>
+        <%= f.file_field :package, required: true, accept: ".zip,.json" %>
+        <%= f.submit t(@change ? "replacement.confirm" : "replacement.review"), class: "button" %>
+        <%= link_to t("extensions.cancel"), admin_extensions_path %>
+        <span role="status" data-checking="<%= t("discussion_move.checking") %>" data-error="<%= t("discussion_move.failed") %>"></span>
+      <% end %>
+    </div>
+  </section>
+<% end %>
+<%= javascript_include_tag "file_review", defer: true %>

@@ -1,0 +1,9 @@
+<% if item.minimum_posts.nil? %>
+  <%= t("imported_ranks.special") %>
+<% else %>
+  <%= t("imported_ranks.automatic", count: item.minimum_posts) %>
+<% end %>
+· <%= t("imported_ranks.stars", count: item.stars) %>
+<% if item.image.present? %>
+  · <%= t("imported_ranks.image") %> <code><%= File.basename(item.image) %></code>
+<% end %>

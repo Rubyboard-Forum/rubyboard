@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 90">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#000010"/><stop offset="1" stop-color="#1b1264"/></linearGradient>
+<linearGradient id="sat" x2=".6" y2="1"><stop stop-color="#fffdd5"/><stop offset=".32" stop-color="#ffbf64"/><stop offset=".61" stop-color="#eb623c"/><stop offset=".65" stop-color="#feb84d"/><stop offset=".85" stop-color="#841950"/><stop offset="1" stop-color="#2f163d"/></linearGradient>
+<pattern id="stars" width="147" height="73" patternUnits="userSpaceOnUse"><path stroke="#8a94cb" d="M4 6h2m12 35h1m18-12h2m35 8h1m14 21h2m42-28h1M6 70h1m16-63h1m65 8h1M58 62h2m50-16h2"/><path stroke="#fff" d="M28 34h2m8 22h1m77 4h1m3-46h2M56 19h1m28 6h2M9 54h1"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0h900v90H0z"/><path fill="url(#stars)" d="M0 0h900v90H0z"/>
+<g transform="translate(720 43) rotate(-17)">
+<ellipse rx="80" ry="12" stroke="#9694ff" stroke-width="5" fill="none"/>
+<circle r="33" fill="url(#sat)"/>
+<path d="M-80 0a80 12 0 0 0 160 0" fill="none" stroke="#fddaa5" stroke-width="5"/>
+<path d="M-85 0a85 16 0 0 0 170 0" fill="none" stroke="#fff"/>
+</g>
+<path fill="#fff" d="M582 6l2 10 8 2-8 1-2 10-2-10-8-1 8-2zM822 51l2 9 9 2-9 1-2 9-1-9-9-1 9-2zM482 48l1 7 6 1-6 1-1 7-1-7-6-1 6-1z"/>
+</svg>

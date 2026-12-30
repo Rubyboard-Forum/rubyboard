@@ -1,0 +1,6 @@
+en:
+  archived_signature:
+    claim: "If your old signature was hidden or shortened, the original stays private after you claim your account. You can download it with your data or remove it in your profile."
+    profile: "Your original signature is private. Find archived_signature in profile.json in your data download. Changing or clearing the public signature also deletes the private original."
+    discard: "Delete the private original when I save my profile"
+    download: "The archived_signature field in profile.json holds your private original signature. You can remove it in your profile."

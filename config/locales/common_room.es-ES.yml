@@ -1,0 +1,30 @@
+es-ES:
+  extensions:
+    layouts:
+      club: Registro del club
+    banners:
+      paper: El color de la página
+    samples:
+      themes:
+        common-room:
+        - Common Room
+        - Un rubí en la entrada y una bandeja de cartas por foro. Abre la última respuesta junto al nombre de su autor.
+  design:
+    choices:
+      index:
+        directory: Directorio con la última respuesta
+      navigation:
+        club: Cuenta sobre las pestañas
+      icons:
+        letters: Bandejas de cartas
+  club:
+    last: Último mensaje
+    today: Hoy
+    yesterday: Ayer
+    latest: "Abrir la última respuesta en %{title}"
+    profile: Mi cuenta
+    inbox: Bandeja de entrada
+    date: "%-d %b %Y"
+    topics: {one: tema, other: temas}
+    posts: {one: mensaje, other: mensajes}
+    hour: "%H:%M"

@@ -1,0 +1,8 @@
+<p class="message-note">
+  <% if board_config.abuse_contact_email.present? %>
+    <%= t("ui.independent_abuse_contact") %>: <%= mail_to board_config.abuse_contact_email %>.
+  <% else %>
+    <%= t("ui.no_abuse_contact") %>
+  <% end %>
+  <%= t("ui.no_external_report") %>
+</p>

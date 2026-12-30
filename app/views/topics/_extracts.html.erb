@@ -1,0 +1,54 @@
+<% topics = list.rows.map(&:topic) %>
+<% icons = discussion_icons(:topic, topics) %>
+<% polls = Poll.where(topic_id: topics.map(&:id)).pluck(:topic_id).to_set %>
+<% if list.rows.empty? %>
+  <p class="pad"><%= @feed ? @feed.empty_message : t("ui.no_topics") %></p>
+<% end %>
+<% list.rows.each do |row| %>
+  <% topic = row.topic %>
+  <div class="discussion">
+    <% if row.last %><%= member_avatar(row.last.member) %><% end %>
+    <div class="discussion-main">
+      <div class="discussion-title">
+        <% if row.unread %>
+          <%= link_to unread_topic_path(topic), class: "discussion-new", title: t("ui.first_unread_post"),
+                aria: { label: t("ui.first_unread_topic", title: topic.title) } do %>
+            <svg width="16" height="14" viewBox="0 0 16 14" aria-hidden="true" shape-rendering="crispEdges">
+              <path d="M1 1h2l5 5v2l-5 5H1v-3l3-3-3-3zm7 0h2l5 5v2l-5 5H8v-3l3-3-3-3z" fill="currentColor"/>
+            </svg>
+          <% end %>
+        <% end %>
+        <% if topic.board_pin? %><b><%= t("ui.board_announcement") %></b>
+        <% elsif topic.pinned? %><%= content_tag(:span, "", class: "discussion-pin", title: t("ui.pinned"), role: "img", aria: { label: t("ui.pinned") }) %><% end %>
+        <% if topic.locked? %><%= content_tag(:span, "", class: "discussion-lock", title: t("ui.locked"), role: "img", aria: { label: t("ui.locked") }) %><% end %>
+        <% if polls.include?(topic.id) %><%= content_tag(:span, "", class: "discussion-poll", title: t("ui.poll"), role: "img", aria: { label: t("ui.poll") }) %><% end %>
+        <strong><%= icons[topic.id] %><%= link_to topic.title, topic %></strong>
+        <% if @forum != topic.forum %>
+          <%= link_to topic.forum.name, topic.forum, class: "discussion-source" %>
+        <% elsif row.first && row.last&.member_id != row.first.member_id %>
+          <span class="discussion-source"><%= t("ui.by_author") %> <%= author_link(row.first.member) %></span>
+        <% end %>
+      </div>
+      <% if row.last %>
+        <p class="discussion-excerpt">
+          <%= author_link(row.last.member) %>
+          <% if (text = reply_excerpt(row.last)).present? %>
+            <span><%= text %></span>
+          <% end %>
+        </p>
+      <% end %>
+    </div>
+    <div class="discussion-activity">
+      <% if row.last %>
+        <%= link_to directory_stamp(row.last), post_path(row.last),
+          title: t("discussions.read", title: topic.title) %>
+      <% end %>
+      <div>
+        <%= t("discussions.replies", count: row.replies) %>
+        <% unless local_assigns[:front_page] %>
+          · <%= t("board.views") %> <%= number_with_delimiter(topic.view_count) %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% end %>

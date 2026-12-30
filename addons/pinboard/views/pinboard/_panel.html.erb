@@ -1,0 +1,7 @@
+<% pins = Pinboard::Shelf.for(current_member).limit(plugin.options.fetch("lines")) %>
+<%= render "pinboard/list", pins: pins %>
+<% if pins.any? %>
+  <div class="pinboard-more">
+    <%= link_to t("pinboard.all"), addon_pinboard_topics_path %>
+  </div>
+<% end %>

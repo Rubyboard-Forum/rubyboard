@@ -1,0 +1,19 @@
+en:
+  reading_discovery:
+    continue_unread: Continue to first unread post
+    read_progress: Opening a later page marks posts through that page as read.
+    new_replies: New replies
+    topic_lists: Topic lists
+    guest_feed: "Recent topics are shown here. Sign in to track unread posts."
+    muted_feed: Muted forums are excluded from this list.
+    unread_empty: No unread topics in unmuted forums.
+    search_help: "All words must match. Dates include both days in %{zone}."
+    saved_search: Saved search
+    results_for: "Search results for “%{query}”"
+    result_count:
+      one: "%{count} post"
+      other: "%{count} posts"
+    date_order: The start date must be on or before the end date.
+    date_format: Enter dates in YYYY-MM-DD format.
+    forum_format: Choose a valid forum or search all forums.
+    collapsed_result: This post is collapsed by your ignore preference.

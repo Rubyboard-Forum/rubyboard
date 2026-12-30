@@ -1,0 +1,17 @@
+{
+  "name": "rubyboard-editor",
+  "private": true,
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "prosemirror-commands": "1.7.2",
+    "prosemirror-history": "1.5.3",
+    "prosemirror-keymap": "1.2.3",
+    "prosemirror-model": "1.25.13",
+    "prosemirror-schema-list": "1.6.1",
+    "prosemirror-state": "1.4.4",
+    "prosemirror-view": "1.44.4"
+  },
+  "scripts": {
+    "build": "node build.js"
+  }
+}

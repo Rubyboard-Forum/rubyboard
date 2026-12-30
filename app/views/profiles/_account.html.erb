@@ -1,0 +1,20 @@
+<section class="panel profile-account">
+  <h2 class="bar" id="account-options" tabindex="-1"><%= t("profile_panel.account") %></h2>
+  <div class="profile-options">
+    <%= member_shortcut :bell, t("ui.alert_settings"), alert_settings_path %>
+    <%= member_shortcut :computer, t("ui.devices"), sessions_path %>
+    <%= member_shortcut :pencil, t("ui.change_password"), edit_password_change_path %>
+    <%= member_shortcut :ticket, t("ui.recovery_codes"), password_recovery_codes_path %>
+    <% if current_member.staff? && current_member.two_factor_enabled? %>
+      <%= member_shortcut :checklist, t("account_flow.authenticator_recovery.title"), authenticator_recovery_codes_path %>
+      <small><%= t("account_flow.authenticator_recovery.remaining", count: current_member.otp_recovery_digests.size) %></small>
+    <% end %>
+    <%= member_shortcut :papers, t("ui.get_data"), personal_export_path %>
+    <%= link_to t("ui.close_account"), account_closure_path, class: "close-account" %>
+  </div>
+</section>
+<section class="panel profile-space">
+  <h2 class="bar"><%= t("photos.title") %></h2>
+  <%= render "shared/usage_meter", label: t("ui.post_photos"), used: PostImage.bytes_for(current_member), limit: PostImage::MEMBER_QUOTA, bytes: true %>
+  <%= link_to t("profile_panel.photo_list"), personal_photos_path %>
+</section>

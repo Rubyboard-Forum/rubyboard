@@ -1,0 +1,24 @@
+en:
+  structure:
+    location: Category and parent forum
+    location_help: "Choose the top level of a category or a forum to nest this one under. Its subforums move with it. You’ll review a move before it takes effect."
+    location_invalid: "Choose a location outside this forum and its subforums."
+    review: "Move %{forum}"
+    from: From
+    to: To
+    rename: New name
+    branch: Forums and subforums
+    inheritance: "Links stay the same. A new parent can change who may read, post or moderate. Check members and groups separately from the guest comparison below."
+    remove_forum: Remove unused forum
+    remove_category: Remove empty category
+    permanent: This removes the name and its place on the board permanently. You cannot undo it.
+    match: "Type “%{name}” exactly to confirm."
+    restrict: Review forum permissions instead
+    removed: "Removed “%{name}”."
+    reasons:
+      name: The name does not match. Check the spelling and capital letters.
+      changed: The section changed or the confirmation expired. Check it again before removing it.
+      forums: Move or remove the forums in this category first.
+      children: Move the subforums to another parent or remove unused ones first.
+      topics: This forum contains discussions. You can move topics or restrict access to the forum.
+      linked: "This section is still in use. RubyBoard keeps sections referenced by rules, permissions, member activity, earlier imports or moderation history."

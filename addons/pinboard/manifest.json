@@ -1,0 +1,12 @@
+{
+  "api": 2, "kind": "plugin", "slug": "pinboard",
+  "name": "Pinboard", "version": "1.0.0",
+  "options": {
+    "component": "pinboard",
+    "hook": "before_forums",
+    "audience": "everyone",
+    "heading": "Pinned topics",
+    "text": "",
+    "lines": 4
+  }
+}

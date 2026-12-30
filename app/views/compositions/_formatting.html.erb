@@ -1,0 +1,82 @@
+<% options = local_assigns[:post]&.rendering_options || {} %>
+<% show_smileys = options[:smileys_enabled] != false %>
+<template class="initial-document"><%= PostMarkup.render(source, markup, smileys: (show_smileys ? smiley_shortcuts : {}), **options) if source.present? && source.size <= 10_000 %></template>
+<div class="format-bar">
+  <div class="editor-mode" role="group" aria-label="<%= t("ui.editing_mode") %>" hidden>
+    <button type="button" class="visual-toggle" aria-pressed="false"><%= t("ui.visual") %></button>
+    <button type="button" class="source-toggle" aria-pressed="true"><%= t("ui.source") %></button>
+  </div>
+  <%= f.label :markup, t("ui.message_format"), class: "sr" %>
+  <%= f.select :markup, PostMarkup::FORMATS.keys.map { |value| [t("ui.message_formats.#{value}"), value] }, selected: markup %>
+  <div class="format-tools" role="group" aria-label="<%= t("ui.formatting") %>" hidden>
+    <% { undo: t("ui.undo"), redo: t("ui.redo"), bold: t("ui.bold"), italic: t("ui.italic"), strike: t("ui.strike"),
+         heading: t("ui.heading"), underline: t("ui.underline"), clear: t("ui.clear_format"), list: t("ui.list"),
+         numbers: t("ui.numbered_list"), quote: t("ui.block_quote"), link: t("ui.link"), youtube: t("ui.youtube_video"),
+         code: t("ui.code"), spoiler: t("ui.spoiler"), smile: t("ui.smilies") }.each do |action, label| %>
+      <button type="button" class="format-tool" data-tool="<%= action %>" <%= "disabled" if (action == :smile && !show_smileys) || (action == :youtube && options[:auto_links_enabled] == false) %> title="<%= label %>" aria-label="<%= label %>">
+        <% case action
+        when :heading %><b>H</b>
+        <% when :underline %><u>U</u>
+        <% when :clear %><span class="clear-format">T<sub>×</sub></span>
+        <% when :bold %><b>B</b>
+        <% when :italic %><i>I</i>
+        <% when :strike %><s>S</s>
+        <% when :smile %><span class="smiley face-0"></span>
+        <% else %><%= icon action %>
+        <% end %>
+      </button>
+    <% end %>
+  </div>
+  <details class="format-help">
+    <summary aria-label="<%= t("ui.formatting_help") %>" title="<%= t("ui.formatting_help") %>">?</summary>
+    <div>
+      <strong><%= t("ui.formatting_help") %></strong>
+      <p><%= t("ui.visual_format_help") %></p>
+      <p><%= t("ui.source_format_help") %></p>
+      <p><b>Markdown</b> <code>**<%= t("ui.bold").downcase %>**</code> · <code>*<%= t("ui.italic").downcase %>*</code> · <code>~~<%= t("member_forms.example_strike") %>~~</code> · <code>[<%= t("member_forms.example_label") %>](https://example.org)</code> · <code>||<%= t("ui.spoiler").downcase %>||</code></p>
+      <p><%= t("ui.markdown_help") %></p>
+      <p><b>BBCode</b> <code>[b]<%= t("ui.bold").downcase %>[/b]</code> · <code>[i]<%= t("ui.italic").downcase %>[/i]</code> · <code>[quote=Ana]<%= t("member_forms.example_hello") %>[/quote]</code> · <code>[code]<%= t("member_forms.example_sample") %>[/code]</code> · <code>[spoiler]<%= t("member_forms.example_answer") %>[/spoiler]</code></p>
+      <p><%= t("ui.plain_format_help") %></p>
+    </div>
+  </details>
+</div>
+<div class="insert-link" hidden>
+  <label><%= t("ui.link_text") %><input type="text" maxlength="512" class="link-text"></label>
+  <label><span class="address-label"><%= t("ui.web_address") %></span><input type="text" inputmode="url" class="link-url" maxlength="2048"></label>
+  <button type="button" class="button add-link"><%= t("ui.insert") %></button>
+  <button type="button" class="text-action cancel-link"><%= t("ui.cancel") %></button>
+</div>
+<div class="editor-warning" role="status"></div>
+<div id="smilies" class="smiley-picker" data-aliases="<%= (show_smileys ? editor_aliases : {}).to_json %>" role="group" aria-label="<%= t("ui.insert_smiley") %>" hidden>
+  <div class="picker-head">
+    <input type="search" class="filter-smilies" placeholder="<%= t("ui.find_smiley_placeholder") %>" aria-label="<%= t("ui.find_smiley") %>" aria-describedby="smiley-keys">
+    <span class="smiley-count" role="status"></span>
+    <button type="button" class="close-smilies" aria-label="<%= t("ui.close_smilies") %>">×</button>
+  </div>
+  <div class="face-sets" role="group" aria-label="<%= t("ui.smiley_packs") %>">
+    <% extra = show_smileys ? custom_smileys.select(&:visible?) : [] %>
+    <% packs = %w[All RubyBoard Twemoji Classic] %>
+    <% pack_names = { "All" => t("ui.all_smiley_packs"), "Classic" => t("member_forms.classic_pack") } %>
+    <% packs.insert(1, t("artwork.pack")) if extra.any? %>
+    <% packs.each do |pack| %>
+      <button type="button" data-pack="<%= pack %>" aria-pressed="<%= pack == "All" %>"><%= pack_names.fetch(pack, pack) %></button>
+    <% end %>
+  </div>
+  <span id="smiley-keys" class="sr"><%= t("ui.smiley_navigation") %></span>
+  <div class="smiley-grid" role="group" aria-label="<%= t("ui.smilies") %>" aria-describedby="smiley-keys">
+  <% extra.each do |art| %>
+    <% token = art.shortcuts.first %>
+    <button type="button" data-smiley="<%= token %>" data-set="<%= t("artwork.pack") %>" title="<%= art.label %> <%= token %>" aria-label="<%= art.label.presence || token %>">
+      <span class="smiley board-face-<%= art.id %>"></span>
+    </button>
+  <% end %>
+  <% labels = t("member_forms.smilies", default: {}).stringify_keys %>
+  <% (show_smileys ? editor_smilies : []).each do |token, name| %>
+    <% label = labels.fetch(name, name) %>
+    <button type="button" data-smiley="<%= token %>" data-set="<%= Smilies.pack(name) %>" title="<%= label %> <%= token %>" aria-label="<%= label %>">
+      <span class="smiley face-<%= Smilies::IDS.fetch(name) %>"></span>
+    </button>
+  <% end %>
+  </div>
+  <small><a href="/twemoji/credits.txt" target="_blank" rel="noopener"><%= t("member_forms.twemoji_credit") %> · CC BY 4.0</a></small>
+</div>

@@ -1,0 +1,149 @@
+en:
+  extensions:
+    banners:
+      coast: Coastal pier
+      sunset: Arcade sunset
+      radio: Shortwave
+      airmail: Air mail
+      film: 35 mm camera
+      fuji: Mountain and pines
+    artwork:
+      category: Category symbol
+      topic: Read topic
+      newtopic: Unread topic
+      locked: Locked topic
+      pinned: Pinned topic
+      poll: Poll
+  design:
+    see: "See the %{name} layout"
+    layout: Layout
+    appearance: Lettering and artwork
+    create: Start a theme
+    name: New theme
+    create_help: Choose a layout, then try it on your own forums. No file needed.
+    unsupported: Choose a valid option for each part of the theme.
+    jump: Jump to a section
+    home: Board index
+    forum: Forum
+    topic: Topic
+    private: This preview is private. Ordinary links return to your usual view.
+    changes: All changes will appear together after you save.
+    colours: Use a colour scheme
+    keep: Keep my colours
+    icon_hint: Read and unread icons
+    examples: Read|Unread|Locked|Pinned|Poll
+    priority: Each upload replaces one picture in the theme.
+    start: Choose a start
+    trial: Preview only
+    sample_page: Page to show in the drawing
+    try: Try a design
+    current: Current choices
+    reset: Restore saved choices
+    switch: Load the layout, colours and icons from a theme. Uploaded images and the package name stay as they
+      are.
+    full: Show the full board
+    more: More icon options
+    entries: Plugin entries
+    labels:
+      index: Board index
+      topics: Topic list
+      authors: Author details
+      sidebar: Index panels
+      width: Page width
+      density: Spacing
+      navigation: Navigation
+      masthead: Banner height
+      wordmark: Board lettering
+      backing: Behind the board name
+      headings: Section headings
+      icons: Forum and topic icons
+      categories: Category icons
+      paper: Page texture
+    choices:
+      index:
+        table: Classic table
+        letters: Correspondence
+        tiles: Paired cards
+        gallery: Three across
+        gazette: Two columns
+        terminal: Numbered list
+      topics:
+        table: Classic table
+        stream: Conversation list
+        compact: Condensed
+      authors:
+        left: On the left
+        right: On the right
+        top: Above the post
+      sidebar:
+        inline: Below the forums
+        left: Left sidebar
+        right: Right sidebar
+      width:
+        standard: Standard
+        narrow: Narrow
+        wide: Full width
+      density:
+        normal: Standard
+        tight: Tight
+        spacious: Roomy
+      navigation:
+        standard: Classic bar
+        tabs: Tabs
+        top: Above the banner
+        flat: Text links
+      masthead:
+        original: As drawn
+        strip: Narrow strip
+        tall: Wide panorama
+      wordmark:
+        original: Original
+        print: Letterpress
+        italic: Slanted serif
+        mono: Monospaced
+        pixel: Arcade
+        sans: Bold sans
+      backing:
+        none: Show the banner
+        panel: Solid background
+      headings:
+        original: Original
+        line: Ruled
+        stamp: Ribbon
+        squared: Solid
+      icons:
+        folders: Folders
+        disks: Floppies
+        supply: Supply crates
+        vinyl: Vinyl records
+        nature: Leaves
+        news: Newsprint
+        radio: Signal
+        seaside: Life rings
+        arcade: Joysticks
+        camera: Cameras
+        postal: Envelopes
+        blossom: Blossoms
+      categories:
+        original: Keep category icons
+        matching: Match the icon set
+        plain: No icons
+      paper:
+        plain: None
+        dots: Dots
+        grid: Grid
+        cloth: Linen
+        diagonal: Diagonal stripes
+  library:
+    start: Open a picture for a larger view. Installing a theme lets you preview it privately on your own forums.
+    top: Installed packages
+    categories: All plugin groups
+    groups:
+      conversation: Conversations
+      club: Club information
+      collection: From the archives
+      personal: Personal shortcuts
+    add: Add entries to get started
+    empty: Add at least one entry before activating this plugin.
+    empty_active: Deactivate the plugin before removing its last entry.
+    enable_thanks: Turn on post thanks in Board settings to use this list.

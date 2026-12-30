@@ -1,0 +1,8 @@
+<div class="admin-order">
+  <% %w[up down].each do |direction| %>
+    <% up = direction == "up" %>
+    <%= button_to (up ? "↑" : "↓"), path, method: :patch, params: { direction: direction },
+      title: t("administration.structure.move_#{direction}"), aria: { label: t("administration.structure.move_#{direction}_named", name: record.name) },
+      disabled: (up ? index.zero? : index == count - 1), class: "button secondary" %>
+  <% end %>
+</div>

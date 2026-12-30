@@ -1,0 +1,40 @@
+<% photos = @post_images.fetch(post.id, []) %>
+<% can_edit = !board_config.read_only? && post.editable_by?(current_member) %>
+<% inline_ids = local_assigns.fetch(:inline_ids, []) %>
+<% shown_photos = can_edit ? photos : photos.reject { |photo| inline_ids.include?(photo.id) } %>
+<% if shown_photos.any? %>
+  <div class="post-photos">
+    <% shown_photos.each do |photo| %>
+      <% url = post_image_path(post, photo) %>
+      <figure>
+        <% if current_member && !current_member.show_images? %>
+          <%= link_to t("reading.photo_link", description: photo.alt_text), url %>
+        <% elsif inline_ids.include?(photo.id) %>
+          <%= link_to photo.alt_text, url %>
+        <% else %>
+          <%= link_to image_tag(url, alt: photo.alt_text, loading: "lazy", decoding: "async"), url %>
+        <% end %>
+        <% unless inline_ids.include?(photo.id) %><figcaption><%= photo_download_control(post, photo) %></figcaption><% end %>
+        <% if can_edit %>
+          <div class="photo-links">
+            <%= link_to t("photos.edit"), edit_post_image_path(post, photo) %>
+            <%= render "post_images/removal", post: post, photo: photo %>
+          </div>
+        <% end %>
+      </figure>
+    <% end %>
+  </div>
+<% end %>
+<% if can_edit && photos.size < PostImage::PER_POST %>
+  <%= tag.details class: "post-photo-add", open: local_assigns[:retry_upload] do %>
+    <summary><%= t("ui.add_photo") %></summary>
+    <%= form_with url: post_images_path(post), multipart: true, class: "editor" do |f| %>
+      <%= f.label :image, t("ui.photo_format"), for: dom_id(post, :image) %>
+      <%= f.file_field :image, id: dom_id(post, :image), accept: "image/jpeg,image/png", required: true %>
+      <%= f.label :alt_text, t("ui.photo_alt"), for: dom_id(post, :alt_text) %>
+      <%= f.text_field :alt_text, id: dom_id(post, :alt_text), value: @alt_text, maxlength: PostImage::ALT_LIMIT, required: true %>
+      <%= f.submit t("member_forms.add_photo_button"), class: "button" %>
+      <small><%= t("member_forms.photo_limits") %></small>
+    <% end %>
+  <% end %>
+<% end %>

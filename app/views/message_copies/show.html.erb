@@ -1,0 +1,24 @@
+<% content_for :title, t("message_copy.title") %>
+<div class="mailbox">
+  <div class="heading">
+    <h1><%= t("message_copy.title") %></h1>
+    <%= link_to t("ui.cancel"), @back %>
+  </div>
+  <section class="panel imported-letter">
+    <h2 class="bar"><%= t("message_copy.#{@copy.side}") %> #<%= @message.id %></h2>
+    <div class="pad">
+      <p><strong><%= t("imported_mail.from", name: @message.sender.name) %></strong> · <%= stamp @message %></p>
+      <p class="message-note"><%= t("message_copy.explain") %></p>
+      <% if @copy.direct? %>
+        <p class="message-note"><%= t("message_copy.retention") %></p>
+      <% end %>
+      <%= form_with url: message_copy_path(side: @copy.side, id: @message.id), method: :delete do |form| %>
+        <% if @confirm_error %>
+          <p role="alert" class="notice"><%= t("message_copy.error") %></p>
+        <% end %>
+        <p><label><%= form.check_box :confirm, include_hidden: false %> <%= t("message_copy.confirm") %></label></p>
+        <p><%= form.submit t("message_copy.remove"), class: "button" %></p>
+      <% end %>
+    </div>
+  </section>
+</div>

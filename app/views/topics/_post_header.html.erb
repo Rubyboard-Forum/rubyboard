@@ -1,0 +1,13 @@
+<div class="posthead">
+  <span><%= icon %><%= stamp post %>
+    <% if post.edit_locked? && (post.member_id == current_member&.id || forum_access.moderator?(forum)) %>
+      <span class="post-edit-lock"><%= t("post_flags.locked_marker") %></span>
+    <% end %>
+  </span>
+  <span class="post-corner">
+    <% if can_moderate %>
+      <%= render "topics/post_tools", post: post, number: number %>
+    <% end %>
+    <%= link_to "##{number}", post_path(post), aria: { label: t("ui.permanent_post_link", number: number) }, title: t("ui.permanent_link") %>
+  </span>
+</div>

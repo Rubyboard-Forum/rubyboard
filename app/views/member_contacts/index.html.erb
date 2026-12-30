@@ -1,0 +1,34 @@
+<% content_for :title, t("contacts.title") %>
+<div class="mailbox contacts-list">
+  <div class="heading">
+    <h1><%= t("contacts.title") %></h1>
+    <%= link_to t("ui.private_messages"), conversations_path %>
+    <%= link_to t("ui.find_member"), members_path %>
+  </div>
+  <p class="message-note"><%= t("contacts.help") %></p>
+  <section class="panel">
+    <h2 class="bar"><%= t("contacts.saved") %></h2>
+    <% if @contacts.empty? %>
+      <p class="pad"><%= t("contacts.empty") %></p>
+    <% end %>
+    <% @contacts.each do |contact| %>
+      <div class="row contact-row">
+        <div class="contact-name">
+          <% if @profiles.include?(contact.peer_id) %>
+            <%= link_to contact.peer.name, member_path(contact.peer) %>
+          <% else %>
+            <strong><%= contact.peer.name %></strong>
+            <small><%= t("contacts.profile_unavailable") %></small>
+          <% end %>
+        </div>
+        <% if @message_recipients.include?(contact.peer_id) %>
+          <%= link_to t("ui.send_message"), new_conversation_path(recipient_id: contact.peer_id),
+            aria: { label: t("ui.private_message_to", name: contact.peer.name) } %>
+        <% end %>
+        <%= button_to t("contacts.remove"), member_contact_path(contact.peer_id), method: :delete,
+          params: { page: @page }, class: "text-action", aria: { label: t("contacts.remove_named", name: contact.peer.name) } %>
+      </div>
+    <% end %>
+  </section>
+  <%= render "shared/pages", page: @page, pages: @pages, jump_path: member_contacts_path %>
+</div>

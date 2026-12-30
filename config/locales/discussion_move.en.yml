@@ -1,0 +1,50 @@
+en:
+  discussion_move:
+    my_copy: Get your data
+    whole_board: Moving a community
+    guide: Move a whole forum
+    guide_hint: Choose phpBB 3.x, MyBB 1.8 or SMF 2.0–2.1 to prepare an offline move. Review accounts, files, permissions and private history before changing either board.
+    fields: Migration field guide
+    fields_hint: Check which fields can move, which need manual review and which stay behind.
+    export: Export public discussions
+    export_hint: Download a JSONL file of the discussions a signed-out visitor can read. Keep these forum numbers to match them to the destination.
+    public_list: "Show public forum numbers (%{total})"
+    download: Download discussions
+    no_forums: There are no public forums to export.
+    imports: Recently imported forums
+    accounts: Review imported accounts
+    files: Review imported files
+    review_access: Review access by source
+    access: Access
+    no_imports: No forums have been imported.
+    review: Review import
+    import: Import discussions
+    contents: Forums in the selected file
+    forum: Forum
+    topics: Topics
+    posts: Posts
+    total: "All forums (%{total})"
+    first_rows: Only the first %{total} forums are shown. Totals include the entire file.
+    aliases:
+      one: One author needs an alias. Their name is taken or does not fit this board’s naming rules.
+      other: "%{count} authors need aliases. Their names are taken or do not fit this board’s naming rules."
+    limited: "You’ve reached the transfer limit. Wait ten minutes before trying again. No discussions were imported."
+    review_hint: Nothing has been saved. The new forums will be visible only to owners. Archived authors cannot sign in. Check the totals and confirm with your password within 15 minutes.
+    summary: Use this for discussion text, names and dates. For accounts, photos, private messages or permissions, use the whole forum guide above.
+    how: Where do I get a discussion file?
+    steps: Use Download discussions below on another RubyBoard, or run bin/forum-bridge on a stopped copy of phpBB 3.x, MyBB 1.8 or SMF 1.1–2.1. Follow docs/members/transfers.md in the source package. Keep a full backup.
+    source: Source board name
+    source_hint: Choose a unique short name such as camera-club. Start with a lowercase letter or number. You can also use hyphens and underscores.
+    package: Discussion file (.jsonl)
+    limits: Up to 5 MB and 2,000 records. Use the command line for larger boards.
+    reselect: Select the same file again. RubyBoard checks it against your preview.
+    password: Current password
+    confirm: Import into private forums
+    preview: Preview import
+    cancel: Cancel
+    checking: Checking the file…
+    failed: Could not load the preview. Try again with the standard form.
+    choose_file: Choose a discussion file up to 5 MB.
+    imported: Imported. Only board owners can read these forums.
+    expired: Preview this file again before importing.
+    bad_password: Check your password and preview the file again.

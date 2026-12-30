@@ -1,0 +1,31 @@
+<% if @guide.restorations.any? %>
+  <div class="move-restore">
+    <strong>Use a saved copy on the destination</strong>
+    <p>These choices add steps to your checklist. The original copies travel in protected history either way.</p>
+    <% @guide.restorations.each do |option| %>
+      <% selected = @guide.restore[option.key] %>
+      <fieldset>
+        <legend><%= option.title %></legend>
+        <p><%= option.description %></p>
+        <label>
+          <%= radio_button_tag "restore[#{option.key}]", "", selected.nil?, id: "archive_#{option.key}", autocomplete: "off" %>
+          <span>Keep in protected history only</span>
+        </label>
+        <% option.copies.each do |copy| %>
+          <div class="move-copy">
+            <label>
+              <%= radio_button_tag "restore[#{option.key}]", copy.catalog, selected == copy.catalog, autocomplete: "off" %>
+              <span>
+                <strong><%= copy.source %></strong> · <%= BoardMove::Guide::PROFILES.fetch(copy.engine) %>
+                · <%= pluralize(copy.rows, "entry") %>
+                <small><%= copy.catalog %></small>
+              </span>
+            </label>
+            <%= link_to "Review", move_copy_review_path(option.key, copy), target: "_blank", rel: "noopener",
+              aria: { label: "Review #{option.title} from #{copy.source} in a new tab" } %>
+          </div>
+        <% end %>
+      </fieldset>
+    <% end %>
+  </div>
+<% end %>

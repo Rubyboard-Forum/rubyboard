@@ -1,0 +1,55 @@
+<% if (poll = Poll.find_by(topic: @topic)) %>
+  <% counts = poll.results %>
+  <% total = counts.values.sum %>
+  <% mine = poll.choices_for(current_member) %>
+  <% closed = poll.closed? %>
+  <% voting_open = !closed && !board_config.read_only? && !@topic.locked? %>
+  <% voting = voting_open && current_member && mine.empty? && forum_access.allowed?(@forum, :reply) %>
+  <section class="panel poll" id="poll" aria-labelledby="poll-title">
+    <h2 class="bar" id="poll-title"><%= poll.question %></h2>
+    <%= form_with url: poll_votes_path(@topic), method: :post do |f| %>
+      <fieldset aria-labelledby="poll-title">
+        <% poll.options.each.with_index(1) do |option, choice| %>
+          <% count = counts.fetch(choice, 0) %>
+          <% percentage = total.positive? ? (100.0 * count / total).round : 0 %>
+          <div class="poll-row row">
+            <% if voting %>
+              <label><%= f.radio_button :choice, choice, required: true %> <%= option %></label>
+            <% else %>
+              <div><%= option %><% if mine.include?(choice) %> <strong><%= t("ui.your_vote") %></strong><% end %></div>
+            <% end %>
+            <progress value="<%= count %>" max="<%= [total, 1].max %>" aria-hidden="true"></progress>
+            <span><%= t("ui.votes", count: count) %> · <%= percentage %>%</span>
+          </div>
+        <% end %>
+      </fieldset>
+      <% if voting %><div class="poll-submit"><%= f.submit t("ui.vote"), class: "button" %> <%= t("ui.final_votes") %></div><% end %>
+    <% end %>
+    <div class="poll-info">
+      <div>
+        <strong><%= t("ui.votes", count: total) %></strong>
+        <% if closed %>
+          · <%= t("ui.poll_closed") %>
+        <% else %>
+          <% if board_config.read_only? %>
+            · <%= t("ui.voting_read_only") %>
+          <% elsif @topic.locked? %>
+            · <%= t("ui.voting_locked") %>
+          <% elsif !current_member %>
+            · <%= link_to t("ui.sign_in_to_vote"), new_session_path %>
+          <% end %>
+          <% if poll.deadline %>
+            · <%= t("ui.closes") %> <%= time_tag poll.deadline, l(poll.deadline.in_time_zone, format: :deadline) %>
+          <% end %>
+        <% end %>
+      </div>
+      <% if !board_config.read_only? && poll.closable_by?(current_member) %>
+        <details>
+          <summary><%= t("ui.close_poll") %></summary>
+          <p><%= t("ui.poll_close_warning") %></p>
+          <%= button_to t("ui.confirm_close"), close_poll_path(@topic), class: "button" %>
+        </details>
+      <% end %>
+    </div>
+  </section>
+<% end %>

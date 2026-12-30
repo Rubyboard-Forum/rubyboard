@@ -1,0 +1,35 @@
+{
+  "api": 2,
+  "slug": "press",
+  "name": "Small Press",
+  "kind": "theme",
+  "version": "1.2.0",
+  "options": {
+    "layout": "press",
+    "font": "Georgia",
+    "banner": "paper",
+    "mark": "none",
+    "accent": "#22332d",
+    "highlight": "#374b43",
+    "surface": "#fffef7",
+    "stripe": "#f5f3e7",
+    "link": "#8c2c24",
+    "page": "#dedcd0",
+    "lettering": "#162720",
+    "design": {
+      "index": "edition",
+      "topics": "table",
+      "authors": "right",
+      "sidebar": "inline",
+      "width": "narrow",
+      "density": "normal",
+      "navigation": "masthead",
+      "masthead": "strip",
+      "wordmark": "print",
+      "headings": "line",
+      "icons": "news",
+      "categories": "plain",
+      "paper": "plain"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+<section class="panel">
+  <h2 class="bar"><%= t("forum_rules.prepare") %></h2>
+  <%= form_with url: path, method: method, scope: :forum_rule, class: "editor forum-rule-editor" do |f| %>
+    <%= hidden_field_tag :version, @rule.lock_version, id: nil if @rule.persisted? %>
+    <p class="acp-note"><%= t("forum_rules.prepare_help") %></p>
+    <%= f.label :mode, t("forum_rules.mode") %>
+    <%= f.select :mode, forum_rule_mode_options, { selected: @form_values.fetch("mode") }, aria: { describedby: "rule-placement-help" } %>
+    <p class="acp-note" id="rule-placement-help"><%= t("forum_rules.placement_help") %></p>
+    <%= f.label :title, t("forum_rules.heading") %>
+    <%= f.text_field :title, value: @form_values.fetch("title"), maxlength: 200 %>
+    <%= f.label :body, t("forum_rules.body") %>
+    <%= f.text_area :body, value: @form_values.fetch("body"), maxlength: 65535, rows: 8 %>
+    <%= f.label :link, t("forum_rules.link") %>
+    <%= f.text_field :link, value: @form_values.fetch("link"), maxlength: 2048, inputmode: "url", autocomplete: "off" %>
+    <div class="acp-inline">
+      <%= f.submit t("forum_rules.save"), class: "button" %>
+      <%= link_to t("forum_rules.all_rules"), admin_forum_rules_path %>
+    </div>
+  <% end %>
+</section>

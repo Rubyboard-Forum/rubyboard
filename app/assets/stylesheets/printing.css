@@ -1,0 +1,99 @@
+.topic-actions, .print-link, .page-jump, .print-actions {
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+}
+.topic-actions { flex:none; gap:1.2rem }
+.print-link { font-size:.94rem; text-decoration:none; padding-block:.45em }
+.print-link:is(:hover, :focus-visible) { text-decoration:underline }
+.print-link svg { width:16px; height:16px }
+[data-theme=midnight] .print-link svg { color:#5485b2 }
+.page-jump { margin-right:auto; font-size:.95rem; flex-wrap:wrap }
+.page-jump input {
+  width:5em;
+  padding:.42em .3em;
+  background:var(--surface);
+  color:inherit;
+  border:1px solid #7194bb;
+  border-radius:3px;
+  font-variant-numeric:tabular-nums;
+}
+.page-jump .button { font-size:1em; padding-inline:.8em }
+@media (max-width:730px) {
+  .topic-actions { gap:.45rem 1rem; flex-wrap:wrap; flex:0 1 auto }
+  .page-jump { justify-content:center; flex-basis:100%; margin:.35rem 0 }
+  .page-jump input, .page-jump .button { font-size:16px; min-height:42px }
+}
+
+/* The web preview inherits board colours. The paper layout uses plain text. */
+body.print-view { max-width:66rem }
+.print-view main { padding:1rem }
+.print-actions { gap:.4rem 1rem; margin-bottom:1rem; flex-wrap:wrap }
+.print-actions [data-print] { margin-left:auto }
+.print-actions [hidden] { display:none }
+.print-title, .print-poll { padding:1rem; border-bottom:1px solid var(--line) }
+.print-title p { margin:.25rem 0; color:var(--quiet) }
+.print-source { font-size:.95em }
+.print-thread article { display:block }
+.print-thread article h2, .print-poll h2 { font-size:1rem; color:var(--navy); margin:0 }
+.print-poll ul { margin:.4rem 0 0; padding-left:1.25rem }
+.print-thread article h2 {
+  display:flex; flex-wrap:wrap; gap:.3em .8em; align-items:baseline;
+  padding:.65rem 1rem; background:var(--tint);
+}
+.print-thread time, .print-thread small { color:var(--quiet); font-weight:normal; font-size:.94em }
+.print-thread time { margin-left:auto }
+.print-thread .body { padding:1rem }
+.print-thread .post-subject { padding:1rem 1rem 0 }
+.print-thread .post-subject + .body { padding-top:.35em }
+.print-thread figure { margin:0 1rem 1rem }
+.print-thread figure img { max-height:28rem; max-width:100%; width:auto; height:auto }
+@media (max-width:730px) {
+  .print-view main { padding:.65rem .45rem }
+  .print-actions a { padding-block:.65rem }
+  .print-actions .button { min-height:42px }
+  .print-thread article h2, .print-thread .body { padding:.75rem }
+  .print-thread .post-subject { padding:.75rem .75rem 0 }
+  .print-thread time { margin-left:0 }
+}
+@media print {
+  html:has(body.print-view), body.print-view, .print-view main, .print-view .print-thread {
+    margin:0 !important;
+    padding:0 !important;
+    width:auto !important;
+    max-width:none !important;
+    overflow:visible;
+    border:none !important;
+    color-scheme:light;
+    background:white !important;
+    color:black !important;
+    box-shadow:none;
+    font:11pt/1.45 Arial,sans-serif;
+  }
+  .print-view .pages, .print-actions { display:none }
+  .print-thread * {
+    background:none !important;
+    color:black !important;
+    text-shadow:none;
+    box-shadow:none;
+  }
+  .print-thread .bar, .print-thread .print-title, .print-thread .print-poll,
+  .print-thread article h2, .print-thread .post-subject, .print-thread .body {
+    padding:.3em 0; border:none; break-inside:auto;
+  }
+  .print-thread .bar, .print-thread .print-title, .print-thread article h2,
+  .print-thread .body :is(h3, h4, h5) { break-after:avoid }
+  .print-thread .bar { font-size:1em }
+  .print-thread .print-poll, .print-thread figure { break-inside:avoid }
+  .print-thread article { border-top:1px solid #666 !important; margin-top:.8em }
+  .print-thread article h2 { display:block; line-height:1.6 }
+  .print-thread article time { margin-inline-start:.6em }
+  .print-thread figure { margin:.5em 0 }
+  .print-thread figure img { max-height:65vh }
+  .print-thread .body { orphans:2; widows:2 }
+  .print-thread .body pre {
+    overflow:visible; white-space:pre-wrap; overflow-wrap:anywhere; padding:.45em; border-color:#aaa
+  }
+  .print-thread .body .smiley { display:inline; vertical-align:baseline }
+  .print-thread .body .smiley::before { content:attr(title) }
+}

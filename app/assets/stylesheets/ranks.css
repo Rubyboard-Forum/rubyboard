@@ -1,0 +1,23 @@
+.acp .rank-row { display:flex; align-items:center; gap:.75rem }
+.acp .rank-row .icon { color:#315d96 }
+.acp .rank-row .pixel { width:2.1rem }
+.acp .rank-row strong { flex:1; min-width:0 }
+.acp .rank-row strong a { text-decoration:none }
+.acp .rank-row strong a:hover { text-decoration:underline }
+.acp .rank-remove { background:none; border:none; color:#94241f; text-decoration:underline; padding:.48rem 0 }
+.acp .rank-fields { display:grid; grid-template-columns:minmax(0,1fr) 11rem; gap:1rem }
+.acp .rank-fields input[type=number] {
+  width:100%; min-width:0; margin:.4em 0 1em; padding:.6em;
+  border:1px solid #7194bb; background:white; border-radius:3px;
+}
+.acp .rank-fields input[type=number]:focus { outline:none; border-color:#285986; background:#fafdff }
+.acp .rank-fields .field_with_errors input { border-color:#991a1a }
+@media(max-width:44rem) {
+  .acp .rank-fields { grid-template-columns:minmax(0,1fr); gap:0 }
+  .acp .rank-fields input[type=number] { font-size:16px }
+  .acp .rank-row { padding:.65rem; font-size:.94rem; gap:.55rem }
+  .acp .rank-remove { min-height:42px }
+}
+@media(forced-colors:active) {
+  .acp .rank-fields input[type=number]:focus { outline:1px solid Highlight }
+}

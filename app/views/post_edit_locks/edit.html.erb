@@ -1,0 +1,22 @@
+<% locking = !@post.edit_locked? %>
+<% title = t(locking ? "post_flags.lock" : "post_flags.unlock") %>
+<% content_for :title, title %>
+<section class="panel removal-review">
+  <h1 class="bar"><%= title %></h1>
+  <div class="pad">
+    <strong><%= @post.topic.title %></strong>
+    <p><%= t("post_removal.post_by", id: @post.id, member: @post.member.name) %> · <%= stamp @post %></p>
+    <%= post_subject(@post, @post.topic) %>
+    <%= render "posts/body", post: @post, body: @post.body, markup: @post.markup %>
+    <p><%= t(locking ? "post_flags.lock_explanation" : "post_flags.unlock_explanation") %></p>
+  </div>
+  <%= form_with url: post_edit_lock_path(@post), method: :patch, class: "editor" do |f| %>
+    <%= f.hidden_field :revision, value: PostRemoval.revision(@post) %>
+    <%= f.hidden_field :locked, value: (locking ? "1" : "0") %>
+    <%= f.label :reason, t("post_removal.reason") %>
+    <small id="reason-help"><%= t("post_removal.reason_help") %></small>
+    <%= f.text_area :reason, value: @reason, required: true, rows: 3, maxlength: 500, aria: { describedby: "reason-help" } %>
+    <%= f.submit title, class: "button" %>
+    <%= link_to t("ui.cancel"), post_path(@post) %>
+  <% end %>
+</section>

@@ -1,0 +1,44 @@
+<% content_for :title, t("photos.title") %>
+<section class="panel photo-library">
+  <h1 class="bar"><%= t("photos.title") %> (<%= number_with_delimiter(@count) %>)</h1>
+  <div class="pad">
+    <%= render "shared/usage_meter", label: t("ui.post_photos"), used: @used, limit: PostImage::MEMBER_QUOTA, bytes: true %>
+    <p><%= t("photos.explanation") %></p>
+    <p class="photo-links">
+      <%= link_to t("ui.edit_profile"), edit_profile_path %>
+      <%= link_to t("ui.get_data"), personal_export_path %>
+    </p>
+  </div>
+  <% if @count > 1 %>
+    <nav class="photo-order" aria-label="<%= t("photos.sort") %>">
+      <strong><%= t("photos.sort") %></strong>
+      <%= link_to t("photos.newest"), personal_photos_path, aria: { current: ("page" if @filters.empty?) } %>
+      <%= link_to t("photos.largest"), personal_photos_path(sort: "largest"), aria: { current: ("page" if @filters[:sort]) } %>
+    </nav>
+  <% end %>
+  <% @photos.each do |photo| %>
+    <% post = photo.post %>
+    <% next unless post %>
+    <div class="row photo-item" id="<%= dom_id(photo) %>">
+      <% if current_member.show_images? %>
+        <%= link_to post_image_path(post, photo), class: "photo-thumb" do %>
+          <%= image_tag post_image_path(post, photo), alt: photo.alt_text, loading: "lazy", decoding: "async" %>
+        <% end %>
+      <% end %>
+      <section>
+        <h2><%= link_to post.topic.title, post_path(post) %></h2>
+        <p><%= post.topic.forum.name %> · <%= stamp photo %></p>
+        <p><%= link_to photo.alt_text, post_image_path(post, photo) %></p>
+        <div class="photo-links">
+          <span><%= number_to_human_size(photo.stored_bytes) %></span>
+          <%= photo_download_control(post, photo) %>
+          <% if !board_config.read_only? && post.editable_by?(current_member) %>
+            <%= link_to t("photos.manage"), edit_post_image_path(post, photo, **@filters, page: @pagination.page, from: "photos") %>
+          <% end %>
+        </div>
+      </section>
+    </div>
+  <% end %>
+  <% if @count.zero? %><p class="pad"><%= t("photos.none") %></p><% end %>
+  <%= render "shared/pages", page: @pagination.page, pages: @pagination.pages, jump_path: personal_photos_path, filters: @filters %>
+</section>

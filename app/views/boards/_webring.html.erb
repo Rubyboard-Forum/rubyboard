@@ -1,0 +1,16 @@
+<% entries = plugin.options.fetch("entries") %>
+<% if entries.empty? %>
+  <p class="pad"><%= t("club_plugins.webring.empty") %></p>
+<% else %>
+  <ul class="club-list club-webring">
+    <% entries.each do |entry| %>
+      <li>
+        <div class="club-item-text">
+          <h3><%= link_to entry.fetch("name"), entry.fetch("url"), rel: "external noreferrer" %></h3>
+          <p class="club-site-domain"><%= ClubPluginEntries.https_host(entry.fetch("url")) %></p>
+          <% if entry["description"].present? %><p><%= entry["description"] %></p><% end %>
+        </div>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

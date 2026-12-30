@@ -1,0 +1,37 @@
+<% content_for :title, t("spam_rules.title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("spam_rules.title") %></h1>
+  <p><%= link_to t("spam_staff.settings.title"), admin_spam_settings_path %> · <%= link_to t("spam_test.title"), admin_spam_test_path %></p>
+  <section class="panel reason-archive">
+    <h2 class="bar"><%= t("spam_rules.archive") %></h2>
+    <div class="pad">
+      <% if @paused %><p><strong><%= t("spam_staff.settings.paused") %></strong></p><% end %>
+      <p class="acp-note"><%= t("spam_rules.intro") %></p>
+      <p>
+        <%= link_to_unless @filters.empty?, t("spam_rules.all"), admin_spam_rules_path %>
+        <% SpamRule::KINDS.each do |kind| %>
+          · <%= link_to_unless @filters[:kind] == kind, t("spam_rules.#{kind}"), admin_spam_rules_path(kind: kind) %>
+        <% end %>
+        · <%= link_to_unless @filters[:local], t("spam_rules.copies"), admin_spam_rules_path(local: 1) %>
+      </p>
+    </div>
+    <% if @entries.empty? %><p class="pad"><%= t("spam_rules.empty") %></p><% end %>
+    <% @entries.each do |entry| %>
+      <% original = SpamRule.original(entry) %>
+      <% copy = @copies[entry.id] %>
+      <div class="row reason-row pad" id="<%= dom_id(entry) %>">
+        <div>
+          <strong><%= link_to (copy&.literal || original.literal.presence || t("spam_rules.blank")).truncate(120), admin_spam_rule_path(entry, @listing) %></strong>
+          <div><%= t("spam_rules.#{entry.kind}") %> · <%= entry.source %> · <%= entry.engine %> #<%= entry.original_id %></div>
+        </div>
+        <% if copy %>
+          <span><%= t(copy.enabled? ? "spam_rules.enabled" : "spam_rules.disabled") %></span>
+        <% elsif !original.eligible %>
+          <span><%= t("spam_rules.archive_only") %></span>
+        <% end %>
+        <%= link_to t(copy ? "spam_rules.edit" : "spam_rules.review"), admin_spam_rule_path(entry, @listing) %>
+      </div>
+    <% end %>
+    <%= render "shared/pages", page: @page, pages: @pages, jump_path: admin_spam_rules_path, filters: @filters %>
+  </section>
+<% end %>

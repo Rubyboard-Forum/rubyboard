@@ -1,0 +1,25 @@
+<%= render "boards/extensions", hook: "after_forums" %>
+<%= javascript_include_tag "chat", defer: true if current_member && active_plugins.any?(&:chat?) %>
+<section class="panel board-totals">
+  <h2 class="bar"><%= t("board.stats") %></h2>
+  <div class="stats">
+    <span><%= icon :members %><b><%= @member_count %></b> <%= t("navigation.members").downcase %></span>
+    <span><%= icon :posts %><b><%= @tree.topic_count %></b> <%= t("board.topics").downcase %></span>
+    <span><%= icon :forums %><b><%= @tree.post_count %></b> <%= t("board.posts").downcase %></span>
+    <% if @newest %><span><%= icon :star %><%= t("board.newest") %>: <%= link_to @newest.name, @newest %></span><% end %>
+  </div>
+</section>
+<% if @online.any? %>
+  <section class="panel presence">
+    <h2 class="bar"><%= t("board.online") %></h2>
+    <p>
+      <%= t("board.recently_active", minutes: ReadingPreferences::ONLINE_WINDOW.in_minutes.to_i) %>
+      · <%= link_to t("board.all_members"), members_path %>
+    </p>
+    <ul>
+      <% @online.each do |member| %>
+        <li class="online"><%= link_to member.name, member %></li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>

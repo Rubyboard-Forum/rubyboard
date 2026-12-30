@@ -1,0 +1,22 @@
+<% skin = board_skin %>
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>" data-theme="<%= board_color_mode %>"<% if skin %> data-skin="<%= skin.options["layout"] %>"<% end %>>
+<head>
+  <meta charset="utf-8">
+  <title><%= @topic.title %> · <%= board_config.name %> · <%= t("member_forms.print_view") %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/ruby.svg" type="image/svg+xml">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <%= stylesheet_link_tag "application", "faces", "themes" %>
+  <% if skin %>
+    <%= stylesheet_link_tag "skins" %>
+    <link rel="stylesheet" href="<%= board_theme_path(skin) %>">
+  <% end %>
+  <%= stylesheet_link_tag "printing" %>
+  <%= javascript_include_tag "printing", defer: true %>
+</head>
+<body class="print-view">
+  <main><%= yield %></main>
+</body>
+</html>

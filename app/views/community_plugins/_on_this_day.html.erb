@@ -1,0 +1,19 @@
+<% today = Date.current %>
+<% topics = CommunityPlugins.new(plugin, current_member, forum: forum, topic: topic).anniversaries(today: today) %>
+<% if topics.empty? %>
+  <p class="community-empty"><%= t("community_plugins.anniversary.empty", date: l(today, format: :community_day)) %></p>
+<% else %>
+  <p class="community-date"><%= t("community_plugins.anniversary.opened", date: l(today, format: :community_day)) %></p>
+  <ul class="community-list">
+    <% topics.each do |item| %>
+      <% date = item.created_at.in_time_zone.to_date %>
+      <li class="community-item community-anniversary">
+        <%= time_tag date, date.year.to_s, class: "community-year" %>
+        <div class="community-entry">
+          <strong><%= link_to item.title, topic_path(item) %></strong>
+          <% unless forum %><div class="community-context"><%= link_to item.forum.name, forum_path(item.forum) %></div><% end %>
+        </div>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

@@ -1,0 +1,25 @@
+<% component = @package.plugin %>
+<%= f.label :heading, t("extensions.heading") %>
+<%= f.text_field :heading, value: values["heading"], required: true, maxlength: 60 %>
+<%= f.label :text, t("extensions.text") %>
+<%= f.text_field :text, value: values["text"], required: @package.component == "notice", maxlength: 300 %>
+<div class="package-fields">
+  <div>
+    <%= f.label :hook, t("extensions.location") %>
+    <%= f.select :hook, component.locations.map { |hook| [t("extensions.locations.#{hook}"), hook] }, selected: values["hook"] %>
+  </div>
+  <div>
+    <%= f.label :audience, t("extensions.audience") %>
+    <%= f.select :audience, component.audiences.map { |choice| [t("extensions.audiences.#{choice}"), choice] }, selected: values["audience"] %>
+  </div>
+  <% if (range = component.line_range) %>
+    <div>
+      <%= f.label :lines, t("extensions.lines", min: range.min, max: range.max) %>
+      <%= f.number_field :lines, value: values["lines"], required: true, min: range.min, max: range.max %>
+    </div>
+  <% end %>
+</div>
+<% if @package.chat? %><p><%= t("extensions.chat.scope") %></p><% end %>
+<% if (fields = ClubPluginEntries::FIELDS[@package.component]) %>
+  <%= render "club_entries", type: @package.component, fields: fields, entries: values.fetch("entries") %>
+<% end %>

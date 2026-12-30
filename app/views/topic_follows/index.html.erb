@@ -1,0 +1,37 @@
+<% title = @bookmarks ? t("ui.bookmarks") : t("ui.subscriptions") %>
+<% content_for :title, title %>
+<h1><%= title %></h1>
+<% if @list.rows.empty? %>
+  <div class="panel pad">
+    <% if @bookmarks %>
+      <%= t("ui.select_bookmark") %> <strong><%= t("ui.bookmark") %></strong> <%= t("ui.bookmark_help") %>
+    <% else %>
+      <%= t("ui.select_bookmark") %> <strong><%= t("ui.subscribe") %></strong> <%= t("ui.subscription_help") %>
+    <% end %>
+  </div>
+<% else %>
+  <%= render "topics/list", list_path: (@bookmarks ? bookmarks_path : subscriptions_path) %>
+<% end %>
+<% unless @bookmarks %>
+  <section class="panel muted-forums">
+    <h2 class="bar"><%= t("ui.watched_forums") %></h2>
+    <% if @watched_forums.empty? %><p class="pad"><%= t("ui.watched_help") %></p><% end %>
+    <% @watched_forums.each do |forum| %>
+      <div class="row heading pad">
+        <%= link_to forum.name, forum %>
+        <%= button_to t("ui.stop_watching"), forum_watch_path(forum), method: :delete, class: "text-action", aria: { label: t("ui.stop_watching_name", name: forum.name) } %>
+      </div>
+    <% end %>
+  </section>
+<% end %>
+<% if @muted_forums.present? %>
+  <section class="panel muted-forums">
+    <h2 class="bar"><%= t("ui.muted_forums") %></h2>
+    <% @muted_forums.each do |forum| %>
+      <div class="row heading pad">
+        <%= link_to forum.name, forum %>
+        <%= button_to t("ui.unmute"), forum_mute_path(forum), method: :delete, class: "text-action", aria: { label: t("ui.unmute_name", name: forum.name) } %>
+      </div>
+    <% end %>
+  </section>
+<% end %>

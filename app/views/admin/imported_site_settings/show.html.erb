@@ -1,0 +1,61 @@
+<% content_for :title, t("imported_site_settings.title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("imported_site_settings.title") %></h1>
+  <section class="panel usage-panel">
+    <h2 class="bar"><%= @imported.source %> · <%= @imported.engine %></h2>
+    <p><%= t("imported_site_settings.intro") %></p>
+    <p>
+      <% if @has_audit %><%= link_to t("imported_site_settings.back_audit"), admin_import_audit_path(@imported.source) %> · <% end %>
+      <%= link_to t("imported_site_settings.back_settings"), admin_board_settings_path %>
+    </p>
+  </section>
+  <%= form_with url: admin_imported_site_setting_path(@imported.source), method: :patch, class: "site-setting-review" do %>
+    <%= hidden_field_tag :revision, @settings.revision %>
+    <section class="panel">
+      <h2 class="bar"><%= t("imported_site_settings.comparison") %></h2>
+      <% Admin::ImportedSiteSettingsController::FIELDS.each do |field| %>
+        <% label = t("imported_site_settings.fields.#{field}") %>
+        <% original = imported_site_original_value(field, @fields) %>
+        <section class="row site-setting-row" id="site-setting-<%= field %>">
+          <h3><%= label %></h3>
+          <dl class="site-setting-values">
+            <div>
+              <dt><%= t("imported_site_settings.original") %></dt>
+              <dd><%= imported_site_value(original, unavailable: true) %></dd>
+            </div>
+            <div>
+              <dt><%= t("imported_site_settings.current") %></dt>
+              <dd><%= imported_site_value(@settings[field]) %></dd>
+            </div>
+          </dl>
+          <% fixed = field == "time_zone" && MemberClock.fixed_minutes(@proposals[field]) %>
+          <% if fixed %>
+            <p class="site-setting-note" id="site-zone-hint"><%= t("administration.guest_offset", offset: @proposals[field]) %></p>
+          <% end %>
+          <% if @differences.include?(field) %>
+            <% if @proposals[field] != original %>
+              <p class="site-setting-proposal"><strong><%= t("imported_site_settings.adopted_value") %></strong> <%= imported_site_value(@proposals[field]) %></p>
+            <% end %>
+            <label class="site-setting-choice" for="adopt-<%= field %>">
+              <%= check_box_tag "keys[]", field, false, id: "adopt-#{field}",
+                aria: { describedby: ("site-zone-hint" if fixed) } %>
+              <%= t("imported_site_settings.select", field: label) %>
+            </label>
+          <% elsif @proposals.key?(field) %>
+            <p class="site-setting-note"><%= t("imported_site_settings.matches") %></p>
+          <% elsif original.nil? %>
+            <p class="site-setting-note"><%= t("imported_site_settings.no_source") %></p>
+          <% else %>
+            <p class="site-setting-note"><%= t("imported_site_settings.omission.#{field}") %> <%= link_to t("imported_site_settings.edit_manually"), admin_board_settings_path %></p>
+          <% end %>
+        </section>
+      <% end %>
+    </section>
+    <% if @differences.any? %>
+      <p class="site-setting-note"><%= t("imported_site_settings.selection_help") %></p>
+      <%= submit_tag t("imported_site_settings.apply"), class: "button" %>
+    <% else %>
+      <p class="notice"><%= t("imported_site_settings.no_changes") %></p>
+    <% end %>
+  <% end %>
+<% end %>

@@ -1,0 +1,45 @@
+en:
+  extensions:
+    samples:
+      plugins:
+        club-diary: ["Club diary", "Share dates for up to five events and let readers download them to their calendars."]
+        webring: ["Webring", "Recommend up to five sister sites, with a description for each."]
+        club-faq: ["Club FAQ", "Answer common questions or share your house rules in a compact panel."]
+  club_plugins:
+    editor_help: "Fill in up to %{count} entries. Open an empty entry to add one. To delete an entry, tick Remove and save."
+    entry: "%{row}. %{title}"
+    optional: "(optional)"
+    errors:
+      count: "Use up to %{count} entries."
+      fields: "Check the entry fields and try again."
+      date_error: "Choose a valid calendar date for entry %{row}."
+      url_error: "Enter a full HTTPS web address with a domain name for entry %{row}. The address can be up to %{limit} characters."
+      text_error: "Check %{field} in entry %{row}. Use plain text up to %{limit} characters."
+    club_diary:
+      heading: Events
+      new_entry: Add an event
+      title: Event name
+      date: Date
+      place: Place
+      note: Details
+      remove: Remove this event
+      date_help: Events are saved as all-day dates in every time zone. You can mention a meeting time and its time zone in Details.
+      empty: There are no events in the diary yet.
+      all_day: All day
+      calendar: Download .ics
+      calendar_name: "Download calendar file for %{title}"
+    webring:
+      heading: Sister sites
+      new_entry: Add a site
+      name: Site name
+      url: HTTPS web address
+      description: Description
+      remove: Remove this site
+      empty: There are no sister sites listed yet.
+    club_faq:
+      heading: Questions and answers
+      new_entry: Add a question
+      question: Question
+      answer: Answer
+      remove: Remove this question
+      empty: There are no questions listed yet.

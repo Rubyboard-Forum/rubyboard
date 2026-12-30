@@ -1,0 +1,16 @@
+es-ES:
+  member_themes:
+    board: Predeterminado del foro
+    offered: Disponible en los perfiles
+    offer: Ofrecer a los miembros
+    withdraw: Dejar de ofrecer
+    description: Los miembros pueden elegir otro tema en Editar perfil. Los visitantes siguen viendo el tema predeterminado del foro.
+    private: "¿Quitar %{theme} de los perfiles? Quienes lo usan volverán al tema predeterminado del foro."
+    enabled: "%{name} ya se puede elegir en Editar perfil."
+    disabled: "%{name} ya no está en los perfiles. Quienes lo usaban han vuelto al tema predeterminado del foro."
+    active: Primero desactiva el tema y quítalo de los perfiles.
+    changed: Este tema ha cambiado. Revisa las opciones y vuelve a intentarlo.
+    invalid: Elige un tema válido para ofrecer a los miembros.
+    users:
+      one: "1 miembro ha elegido este tema."
+      other: "%{count} miembros han elegido este tema."

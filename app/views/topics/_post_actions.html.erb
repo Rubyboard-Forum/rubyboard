@@ -1,0 +1,44 @@
+<div class="post-actions">
+  <% if @thanks_counts %>
+    <%= render "posts/thanks", post: post, number: number %>
+  <% end %>
+  <% if post.has_edit_history? %>
+    <% if @staff_edits.include?(post.id) %>
+      <span><%= t("ui.edited_by_staff") %></span>
+    <% elsif post.last_edited_at || post.member_id != current_member&.id %>
+      <span><%= t("ui.edited") %></span>
+    <% end %>
+    <%= edit_stamp(post.last_edited_at) if post.last_edited_at %>
+    <%= link_to t("ui.edit_history"), history_post_path(post) if post.member_id == current_member&.id %>
+  <% end %>
+  <% unless board_config.read_only? %>
+    <% if !current_member&.staff? && post.editable_by?(current_member) %>
+      <%= link_to t("ui.edit"), edit_post_path(post) %>
+    <% end %>
+    <% if post.removable_by?(current_member, has_other_posts: @post_count > 1) %>
+      <%= link_to t("ui.remove"), remove_post_path(post) %>
+    <% end %>
+  <% end %>
+  <% if @message_recipients.include?(post.member_id) %>
+    <% label = t("ui.private_message_to", name: post.member.name) %>
+    <%= link_to new_conversation_path(recipient_id: post.member_id), class: "post-pm", title: label, aria: { label: label } do %>
+      <span class="menu-icon mail" aria-hidden="true"></span><%= t("member_forms.private_message_short") %>
+    <% end %>
+  <% end %>
+  <% if current_member && current_member.id != post.member_id %>
+    <%= link_to t("ui.report"), new_post_report_path(post), class: "report-post" %>
+  <% end %>
+  <% if forum_access.can_moderate_member?(post.member, @forum) && (!@topic.board_pin? || forum_access.owner?) %>
+    <%= link_to t("ui.review_recent"), spam_cleanup_path(member_id: post.member_id) %>
+  <% end %>
+  <% if @composition %>
+    <% if Post.reply_links? && !draft_only? %>
+      <%= link_to t("post_replies.reply"), topic_path(@topic, page: @page, reply_to_id: post.id, anchor: "reply"),
+        class: "reply-post", aria: { label: t("post_replies.choose", number: number) },
+        data: { parent_id: post.id, parent_label: t("post_replies.link", number: number) } %>
+    <% end %>
+    <label class="multi-quote" hidden><input type="checkbox" aria-label="<%= t("ui.select_multi_quote", number: number) %>"> <%= t("ui.multi_quote") %></label>
+    <%= link_to t("ui.quote"), topic_path(@topic, page: @page, quote: post.id, anchor: "reply"), class: "quote-post" %>
+    <template class="quotation"><%= Composition.quote(post) %></template>
+  <% end %>
+</div>

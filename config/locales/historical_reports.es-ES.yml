@@ -1,0 +1,41 @@
+es-ES:
+  historical_reports:
+    title: "Revisar denuncias históricas para reabrirlas"
+    back: "Denuncias importadas"
+    explanation: "Selecciona únicamente denuncias de origen sin resolver cuyas cuentas y mensajes actuales se hayan identificado con claridad. Una denuncia reabierta entra en la cola habitual de moderación. Los casos cerrados, ambiguos o modificados quedan archivados."
+    offline: "Lee las denuncias originales en privado y sin conexión antes de continuar con"
+    selection: "Denuncias archivadas de mensajes"
+    none: "Esta importación no contiene denuncias archivadas."
+    record: "Registro n.º %{id}"
+    people: "Denuncia de %{reporter} · Mensaje de %{author}"
+    status:
+      ready: "Disponible para vista previa"
+      already_reopened: "Ya reabierta"
+      superseded: "Sustituida por un caso histórico posterior"
+      ambiguous: "Varios casos o casos de origen dudoso"
+      closed: "Cerrada, ignorada o con estado dudoso"
+      untrusted: "Identidad o correspondencia de origen no disponible"
+      unavailable_target: "Mensaje actual no disponible"
+      changed_target: "Mensaje o destino modificado"
+      independent: "No hay un revisor independiente disponible"
+      duplicate: "Ya existe una denuncia local de esa persona sobre el mensaje"
+    preview: "Previsualizar denuncias seleccionadas"
+    preview_title: "Confirmar la reapertura de denuncias históricas"
+    selected:
+      one: "1 denuncia seleccionada"
+      other: "%{count} denuncias seleccionadas"
+    preview_explanation: "Revisa los mensajes actuales y el archivo privado original. Los casos seleccionados quedarán sin asignar y con una copia del mensaje actual durante 90 días. Las declaraciones privadas originales permanecerán archivadas. No se repetirán notificaciones, avisos ni decisiones."
+    confirm: "He revisado las denuncias originales sin conexión y los mensajes actuales correspondientes. Reabrir estos casos seleccionados."
+    apply: "Reabrir denuncias seleccionadas"
+    reopened:
+      one: "1 denuncia histórica reabierta."
+      other: "%{count} denuncias históricas reabiertas."
+    changed: "La selección ha cambiado o la vista previa ha caducado. Revísala de nuevo."
+    invalid_selection: "Elige denuncias archivadas que puedan reabrirse de esta importación."
+    duplicate_selection: "Elige un único caso por cada denunciante y mensaje."
+    confirm_required: "Confirma la revisión privada antes de reabrir las denuncias."
+    live_reason: "Denuncia histórica reabierta"
+    live_explanation: "La persona propietaria ha reabierto esta denuncia tras revisar las pruebas originales archivadas. La copia muestra el mensaje actual. Las declaraciones privadas, asignaciones y decisiones originales permanecen archivadas."
+  moderation_case:
+    events:
+      reopened: "Denuncia histórica reabierta"

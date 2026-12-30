@@ -1,0 +1,14 @@
+<fieldset class="category-icons">
+  <legend><%= t("administration.structure.category_icon") %></legend>
+  <% Category::ICONS.each do |value| %>
+    <label>
+      <%= f.radio_button :icon, value %>
+      <% if %w[auto none].include?(value) %>
+        <%= t("administration.structure.icons.#{value}") %>
+      <% else %>
+        <% label = t("administration.structure.icons.#{value}") %>
+        <%= tag.img src: "/categories/#{value}.svg", width: 20, height: 20, alt: label, title: label %>
+      <% end %>
+    </label>
+  <% end %>
+</fieldset>

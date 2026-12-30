@@ -1,0 +1,14 @@
+<%= tag.details class: "poll-fields", open: fields.present? do %>
+  <summary><%= t("ui.add_poll") %></summary>
+  <div class="pad">
+    <p><%= t("ui.poll_once") %></p>
+    <%= f.label :poll_question, t("ui.poll_question") %>
+    <%= f.text_field :poll_question, value: fields.question, maxlength: 160 %>
+    <%= f.label :poll_options, t("ui.poll_choices") %>
+    <small id="poll-limits"><%= t("ui.poll_limits") %></small>
+    <%= f.text_area :poll_options, value: fields.options, rows: 4, maxlength: 1200, aria: { describedby: "poll-limits" } %>
+    <%= f.label :poll_days, t("ui.voting_period") %>
+    <%= f.select :poll_days, Poll::DURATIONS.map { |days| [t("ui.poll_days", count: days), days] }, include_blank: t("ui.no_time_limit"), selected: fields.days %>
+    <small><%= t("ui.omit_poll") %></small>
+  </div>
+<% end %>

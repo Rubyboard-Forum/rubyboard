@@ -1,0 +1,46 @@
+.acp-menu .list { fill:none; stroke:currentColor; stroke-width:2 }
+.board-settings .lock-topic { margin:.25rem 0 }
+.board-settings .lock-topic ~ .lock-topic, .board-settings .page-sizes { margin-top:1rem }
+.transfers .panel { margin-block:1rem }
+.transfers blockquote { white-space:pre-wrap; padding:.7rem; margin:.4rem 1rem; border-left:3px solid #7998bf; background:#fff }
+.transfers .lock-topic { margin:.7rem 0 }
+.post-actions .report-post { font-weight:normal; color:#465971 }
+@media(max-width:730px) {
+  .post-actions { column-gap:.75rem }
+  .post-actions a { padding:.55rem 0 }
+}
+.review-link { white-space:nowrap; margin-left:.25em }
+.profile-picture { display:flex; gap:.75rem; align-items:center; margin-bottom:.75rem }
+
+.batch-review { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; padding:.75rem 1rem }
+.batch-review strong { margin-right:auto }
+.batch-review small { flex:1 0 100%; color:var(--quiet); font-size:.94rem }
+.review-heading label { display:flex; align-items:center; gap:.55rem; cursor:pointer; padding-block:.2rem }
+.review-heading input { accent-color:#184774; width:1.16rem; height:1.16rem; margin:0; cursor:pointer; flex:none }
+.review-heading small { margin-left:auto; font-weight:normal }
+@media (max-width:38rem) {
+  .batch-review strong { flex-basis:100% }
+  .batch-review button { flex:auto; min-height:2.8rem }
+}
+.transfers #merge input[type=search] {
+  width:100%; min-width:0; display:block; margin:.35em 0 .7em; padding:.45em;
+  border:1px solid var(--line); font:inherit; border-radius:3px;
+}
+.transfers .editor select { width:100%; max-width:100%; min-width:0 }
+
+.pending-submission,.discard-submission { overflow-wrap:anywhere; margin:.65rem 0 }
+.pending-submission summary,.discard-submission summary { cursor:pointer; padding:.45rem 0; color:var(--link) }
+.pending-submission .submitted-text { white-space:pre-wrap; border:1px solid var(--line); padding:.65rem; margin:.4rem 0 .75rem; line-height:1.55 }
+.pending-submission .button,.discard-submission .button { margin:.4rem 0; max-width:100%; white-space:normal; min-height:2.5rem }
+
+.editor:is(.queue-filters,.report-lookup) { display:flex; flex-wrap:wrap; gap:.65rem 1rem; align-items:flex-end; margin-bottom:.75rem }
+.queue-filter-field { flex:1 1 11rem; min-width:0 }
+.editor.queue-filters select { display:block; width:100%; max-width:100%; margin:.35rem 0 0 }
+.queue-filter-actions,.queue-forum-links { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem }
+.queue-filter-actions .button { margin:0 }
+.queue-signal-links { margin:.35rem 0; padding-left:1.6rem }
+.queue-summary { margin:.6rem 0 }
+@media (max-width:480px) {
+  .queue-filter-field { flex-basis:100% }
+  .queue-filter-actions a,.queue-forum-links a { padding:.55rem 0 }
+}

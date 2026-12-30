@@ -1,0 +1,19 @@
+<% if Rails.env.development? %>
+  <% content_for :title, t("account_flow.verification.local_title") %>
+  <section class="panel">
+    <h1 class="bar"><%= t("account_flow.verification.local_title") %></h1>
+    <%= render "shared/account_language", path: new_verification_path %>
+    <p class="pad"><%= t("account_flow.verification.local_notice") %></p>
+    <p class="pad"><%= link_to t("account_flow.verification.local_open"), local_mail_path, class: "button" %></p>
+    <p class="pad"><%= t("account_flow.verification.already_html", signin: link_to(t("ui.signed_in"), new_session_path), reset: link_to(t("account_flow.verification.reset_link"), new_password_path)) %></p>
+  </section>
+<% else %>
+  <% content_for :title, t("account_flow.verification.title") %>
+  <section class="panel">
+    <h1 class="bar"><%= t("account_flow.verification.title") %></h1>
+    <%= render "shared/account_language", path: new_verification_path %>
+    <p class="pad"><%= t("account_flow.verification.notice", board: board_config.name) %></p>
+    <p class="pad"><%= t("account_flow.verification.no_email_html", request_link: link_to(t("account_flow.verification.request_link"), new_registration_path)) %></p>
+    <p class="pad"><%= t("account_flow.verification.already_html", signin: link_to(t("ui.signed_in"), new_session_path), reset: link_to(t("account_flow.verification.reset_link"), new_password_path)) %></p>
+  </section>
+<% end %>

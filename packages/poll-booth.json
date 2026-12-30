@@ -1,0 +1,15 @@
+{
+  "api": 2,
+  "kind": "plugin",
+  "slug": "poll-booth",
+  "name": "Poll Booth",
+  "version": "1.0.0",
+  "options": {
+    "component": "poll_booth",
+    "hook": "before_forums",
+    "audience": "everyone",
+    "lines": 5,
+    "heading": "Poll Booth",
+    "text": ""
+  }
+}

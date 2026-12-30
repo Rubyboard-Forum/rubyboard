@@ -1,0 +1,39 @@
+<% content_for :title, t("admin_rank_holders.index_title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("admin_rank_holders.index_title") %></h1>
+  <section class="panel">
+    <h2 class="bar"><%= t("admin_rank_holders.automatic") %></h2>
+    <p class="pad"><%= t("admin_rank_holders.automatic_help") %></p>
+    <% if @automatic.empty? %>
+      <p class="pad"><%= t("admin_rank_holders.no_automatic") %></p>
+    <% else %>
+      <% @automatic.each do |rank| %>
+        <div class="row rank-row pad">
+          <%= icon :star %>
+          <strong><%= link_to rank.name, edit_admin_rank_path(rank) %></strong>
+          <span><%= t("admin_rank_holders.posts", count: rank.minimum_posts) %></span>
+          <%= link_to t("admin_rank_holders.edit"), edit_admin_rank_path(rank), aria: { label: t("admin_rank_holders.edit_named", name: rank.name) } %>
+        </div>
+      <% end %>
+    <% end %>
+  </section>
+  <section class="panel">
+    <h2 class="bar"><%= t("admin_rank_holders.special") %></h2>
+    <% if @special.empty? %>
+      <p class="pad"><%= t("admin_rank_holders.no_special") %></p>
+    <% else %>
+      <% @special.each do |rank| %>
+        <div class="row rank-row pad">
+          <%= icon :members %>
+          <strong><%= link_to rank.name, edit_admin_rank_path(rank) %></strong>
+          <span><%= t("admin_rank_holders.members", count: @counts.fetch(rank.id, 0)) %></span>
+          <%= link_to t("admin_rank_holders.manage"), edit_admin_rank_path(rank), aria: { label: t("admin_rank_holders.manage_named", name: rank.name) } %>
+        </div>
+      <% end %>
+    <% end %>
+  </section>
+  <section class="panel">
+    <h2 class="bar"><%= t("admin_rank_holders.new_rank") %></h2>
+    <%= render "form" %>
+  </section>
+<% end %>

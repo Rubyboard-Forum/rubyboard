@@ -1,0 +1,16 @@
+<% content_for :title, t("ui.devices") %>
+<section class="panel">
+  <h1 class="bar"><%= t("ui.devices") %></h1>
+  <% @logins.each do |login| %>
+    <div class="row pad device">
+      <div>
+        <strong><%= login.device %></strong> <%= t("ui.this_device") if login == current_login %>
+        <p><%= t("account_flow.session.device_activity_html", signed_in: stamp(login), elapsed: time_ago_in_words(login.last_seen_at)) %></p>
+      </div>
+      <%= button_to t("ui.sign_out"), device_path(login), method: :delete, class: "button" %>
+    </div>
+  <% end %>
+  <div class="pad">
+    <%= button_to t("ui.sign_out_everywhere"), revoke_all_devices_path, method: :delete, class: "button" %>
+  </div>
+</section>

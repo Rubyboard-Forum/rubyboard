@@ -1,0 +1,26 @@
+<% content_for :title, t("ui.reports_warnings") %>
+<div class="report-page">
+  <h1><%= t("ui.reports_warnings") %></h1>
+  <section class="panel">
+    <h2 class="bar"><%= t("ui.my_activity") %></h2>
+    <% if @reports.empty? %><p class="pad"><%= t("ui.no_reports") %></p><% end %>
+    <% @reports.each do |report| %>
+      <div class="row pad" id="<%= dom_id(report) %>">
+        <% warning = report.author_id == current_member.id %>
+        <div class="report-line">
+          <strong><%= warning ? t("ui.warning") : t("ui.report_id", id: report.id) %> · <%= report.forum.name %></strong>
+          <% date = warning ? report.updated_at : report.created_at %>
+          <%= time_tag date, date.to_fs(:short) %>
+        </div>
+        <% if @live[report.post_id] == report.forum_id %><p><%= link_to t("ui.view_post"), post_path(report.post_id) %></p><% end %>
+        <% if warning %>
+          <%= render "warning", report: report %>
+        <% else %>
+          <p><%= report.reason_name %> · <%= report.resolved_at? ? t("ui.closed") : t("ui.awaiting_review") %></p>
+          <%= render "review_unavailable" unless report.resolved_at? || @reviewers.available_for?(report) %>
+        <% end %>
+      </div>
+    <% end %>
+  </section>
+  <%= render "shared/pages", page: @page, pages: @pages %>
+</div>

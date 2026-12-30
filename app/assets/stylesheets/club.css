@@ -1,0 +1,212 @@
+/* A short masthead, with the member's desk above the discussion tabs. */
+html[data-skin][data-banner=paper] .banner {
+  background:var(--surface) center / cover no-repeat; border:0; color:var(--skin-lettering);
+  align-items:center; text-decoration:none; padding:1.55rem 2rem; aspect-ratio:auto
+}
+html[data-skin][data-banner=paper] .banner .ruby { width:5.25rem; margin:-.9rem .24rem 0 0 }
+html[data-skin][data-banner=paper] .banner > span:last-child {
+  max-width:calc(100% - 5.5rem); font-size:clamp(2rem,4vw,3.55rem); line-height:.97; letter-spacing:-.06em;
+  text-shadow:none
+}
+html[data-skin][data-banner=paper] .banner small {
+  margin:.32rem 0 0 .18rem; font:normal 1rem/1.26 Verdana,sans-serif;
+  letter-spacing:.042em; text-transform:none; color:var(--quiet)
+}
+html[data-skin][data-banner=paper] .banner > span.long-name { font-size:2rem }
+html[data-skin][data-banner=paper] .banner small.long-tagline { font-size:.96rem; max-width:40rem; letter-spacing:0 }
+.club-head { position:relative; background:var(--surface) }
+.club-account {
+  display:flex; align-items:center; gap:1.2em; position:absolute;
+  top:50%; transform:translateY(-50%); right:1.75rem; z-index:6;
+  padding:.52em .9em; border:1px solid var(--line); background:var(--surface)
+}
+html[data-banner=paper] .club-head { display:flex; align-items:center; justify-content:space-between }
+html[data-banner=paper] .club-head .banner { flex:1; min-width:0 }
+html[data-banner=paper] .club-account { position:static; flex-shrink:0; transform:none; padding-right:1.85rem; border:0 }
+.club-account>a,.club-account .account summary {
+  display:flex; align-items:center; min-height:2.2rem; gap:.4rem;
+  color:var(--link); font-weight:bold; text-decoration:none
+}
+.club-account>a:hover,.club-account .account summary:hover { text-decoration:underline }
+.club-account .account { padding-left:.8rem; margin:0 }
+.club-account .account::before { border-left-color:var(--line) }
+.club-account .account summary > span:not(.pixel) { max-width:12rem }
+.club-key { background:url("club-key.svg") center no-repeat; width:16px; height:16px }
+html[data-navigation=club] .board-nav {
+  padding:0 1.55rem; background:var(--surface); align-items:stretch; gap:.25rem; border:0;
+  border-bottom:.32rem solid var(--skin-accent); font-size:1rem
+}
+html[data-navigation=club] .board-nav > a {
+  background:linear-gradient(var(--surface),var(--tint)); color:var(--link);
+  padding:.62em 1.25em; font-weight:bold; border:1px solid var(--line);
+  border-bottom:0; border-radius:5px 5px 0 0; gap:.48em
+}
+html[data-navigation=club] .board-nav > a.active {
+  background:var(--bar); border-color:var(--skin-accent); color:white; box-shadow:inset 0 1px #ffffff42
+}
+html[data-navigation=club] .board-nav > a:hover { text-decoration:underline }
+html[data-navigation=club] .board-nav .search-form {
+  margin-left:auto; background:#fff; height:2.14em; border:1px solid #969da3; border-radius:3px;
+  min-width:12em; width:22%; box-shadow:inset 0 1px 3px #2923161f; font-size:.96rem
+}
+html[data-navigation=club] .board-nav .small-search { display:none }
+html[data-navigation=club] .board-nav .search-form:focus-within { border-bottom:2px solid #294d70 }
+html[data-navigation=club] .board-nav :focus-visible { outline-color:currentColor; outline-offset:-3px }
+
+/* The two columns of the directory share one baseline for names and
+   one for last replies. Counts stay next to the forum when space is tight. */
+html:is([data-index=directory],[data-index=activity],[data-index=edition]) { --directory-last:32% }
+html:is([data-index=directory],[data-index=activity],[data-index=edition]) .category-panel > .bar.grid {
+  grid-template-columns:minmax(0,1fr) var(--directory-last);
+  padding-inline:0; align-items:center
+}
+html:is([data-index=directory],[data-index=activity],[data-index=edition]) .category-panel > .bar .directory-latest {
+  padding-left:1rem; text-align:left; font-size:.91em; display:block
+}
+.directory-forum {
+  display:grid; grid-template-columns:minmax(0,1fr) min(15%,9em) var(--directory-last);
+  align-items:center; min-width:0; gap:0; font-size:1rem
+}
+.directory-forum + .directory-forum { border-top:1px solid var(--line) }
+.directory-forum .subject { padding:var(--entry-pad) 1rem; gap:1.12rem }
+.directory-forum .subject .pixel { width:2.3rem }
+.directory-forum .subject strong { font-size:1.14rem }
+.directory-forum .subject p { margin-top:.12em }
+.directory-forum a { text-decoration:none }
+.directory-forum a:hover { text-decoration:underline }
+.directory-reply { display:inline-block; padding-block:2px; font-weight:bold; min-height:24px }
+.directory-numbers,.directory-by { color:var(--quiet); font-size:.93em }
+.directory-numbers { text-align:right; padding-right:1.4em; font-variant-numeric:tabular-nums }
+.directory-numbers span { display:block }
+.directory-numbers b { font-weight:normal; color:var(--navy) }
+.directory-last { display:flex; gap:.72rem; align-items:center; min-width:0; border-left:1px dotted var(--line); padding:.3rem 1rem }
+.directory-last .pixel { width:2.35rem }
+.directory-last>div { min-width:0 }
+.directory-by a { display:inline-block; min-height:24px; min-width:24px; line-height:1.6; padding-bottom:2px }
+.directory-by > span { margin-inline:.12em }
+.directory-by time { display:inline-block }
+
+/* Common Room */
+html:root[data-skin=club] {
+  --line:color-mix(in srgb,var(--navy) 21%,var(--surface));
+  font-size:14px; line-height:1.4
+}
+html[data-skin=club] body {
+  margin:1.45rem auto; border:1px solid var(--line); border-top:4px solid var(--skin-accent);
+  width:94%; background:var(--surface); box-shadow:0 1px 4px #18181529; border-radius:2px
+}
+html[data-skin=club][data-width=standard] body { max-width:1130px }
+html[data-skin=club] main { padding:0 1.55rem 1.6rem }
+html[data-skin=club] header .trail {
+  border:0; padding:1em 1.55rem; background:var(--surface); font-size:.96rem
+}
+html[data-skin=club] .panel { border-radius:3px; box-shadow:none }
+html[data-skin=club] .panel + .panel { margin-top:1.25rem }
+html[data-skin=club] .category-glyph { margin:-.15rem .58rem 0 0; vertical-align:middle }
+html[data-skin=club] .bar {
+  border:0; background:var(--bar); font-size:1rem; padding-block:.47em;
+  box-shadow:inset 0 1px #ffffff2b,inset 0 -1px #00000022; text-shadow:0 1px 1px #0003
+}
+html[data-skin=club] .bar strong { font-size:1.09rem; padding-left:1rem }
+html[data-skin=club] .bar i {
+  border:1px solid #ffffff88; color:white; background:none; box-shadow:none; border-radius:2px;
+  font:700 14px/14px Verdana,sans-serif; width:16px; height:16px; right:.85rem
+}
+html[data-skin=club] .directory-forum:nth-child(odd) { background:var(--tint) }
+html[data-skin=club] .directory-forum:hover { background:color-mix(in srgb,var(--link) 6%,var(--surface)) }
+html[data-skin=club] .directory-forum .subject { padding-block:calc(var(--entry-pad) + .1rem) }
+html[data-skin=club] .directory-forum .subject strong { font-size:1.2rem }
+html[data-skin=club] .directory-forum .subject p { font-size:.96rem }
+html[data-skin=club] .board-totals .stats { font-size:.98rem; background:var(--surface) }
+html[data-skin=club] .stats span + span { border-color:var(--line) }
+html[data-skin=club] :is(.board-totals,.presence) .bar {
+  background:var(--tint); color:var(--navy); box-shadow:none; text-shadow:none;
+  border-bottom:1px solid var(--line); padding-inline:1rem
+}
+html[data-skin=club] :is(.board-totals,.presence) .bar::before {
+  display:inline-block; content:""; width:16px; height:16px; vertical-align:middle; margin-right:.6em;
+  background:url("member-menu.svg") -128px 0 no-repeat
+}
+html[data-skin=club] .presence .bar::before { background-position:-144px 0 }
+html[data-skin=club] footer { padding:1rem; font-size:.9rem; border-radius:0 }
+html[data-skin=club] .subject .pixel { image-rendering:pixelated }
+html[data-skin=club] .list .subject .pixel { width:2.25rem }
+html[data-skin=club] .list .subject { padding:.76rem 1rem; gap:1.12rem }
+html[data-skin=club] .list .subject strong { font-size:1.1rem }
+html[data-skin=club] .list .last .pixel { width:2.35rem }
+html[data-skin=club] .list .count { font-size:1rem }
+html[data-skin=club] .heading h1 { font-size:1.65rem; letter-spacing:-.02em }
+html[data-skin=club] .heading .button { border-radius:3px }
+html[data-skin=club] .heading.bar { padding-inline:1rem }
+html[data-skin=club] .bar.heading strong { padding-left:0 }
+html[data-skin=club] main > .heading:first-child { padding-top:1rem }
+html[data-skin=club] .topic-following .text-action::before,
+html[data-skin=club] .post-actions :is(.reply-post,.quote-post)::before {
+  content:""; display:inline-block; width:16px; height:16px; margin-right:5px; vertical-align:middle;
+  background:url("member-menu.svg") -16px 0 no-repeat
+}
+html[data-skin=club] .topic-following form:nth-child(2) .text-action::before { background-position:-32px 0 }
+html[data-skin=club] .post-actions :is(.reply-post,.quote-post) {
+  display:inline-flex; align-items:center; min-height:26px; padding:.22rem .5rem;
+  background:linear-gradient(var(--surface),var(--tint)); border:1px solid var(--line); border-radius:3px
+}
+html[data-skin=club] .post-actions .reply-post::before { background-position:-48px 0 }
+html[data-skin=club] .post-actions .quote-post::before { background-position:-80px 0 }
+html[data-skin=club] article .posthead { border-bottom:1px dotted var(--line); padding-bottom:.55em }
+html[data-skin=club] article[id] { background:var(--surface) }
+html[data-skin=club] article + article { border-top:3px double var(--line) }
+html[data-skin=club] article aside { padding:1.2em 1em; background:var(--tint) }
+html[data-skin=club] article .message { padding:1em 1.25em }
+html[data-skin=club] article .body { font-size:1.11rem; line-height:1.5 }
+html[data-skin=club] article blockquote { border-color:var(--skin-highlight); background:var(--tint) }
+@media (max-width:980px) {
+  html[data-navigation=club] .board-nav > a { padding-inline:.72em }
+  html[data-navigation=club] .board-nav .menu-icon { display:none }
+  html[data-skin=club] body { width:98%; margin:.65rem auto }
+}
+@media (max-width:780px) {
+  html[data-skin=club] body { width:100%; margin:0; border-inline:0 }
+  html[data-skin=club] main { padding-inline:.6rem }
+  .club-head { display:grid; grid-template-columns:minmax(0,1fr) }
+  html[data-banner=paper] .club-head { display:flex }
+  html[data-skin][data-banner=paper] .banner { padding:.85rem .35rem; min-height:5.4rem; aspect-ratio:auto }
+  html[data-skin][data-banner=paper] .banner .ruby { width:clamp(2.5rem,11vw,3.8rem); margin-right:.12rem }
+  html[data-skin][data-banner=paper] .banner > span:last-child { font-size:clamp(1.7rem,7.6vw,2.4rem); max-width:calc(100% - 3.15rem); letter-spacing:-.05em }
+  html[data-skin][data-banner=paper] .banner > span.long-name { font-size:1.32rem; letter-spacing:-.025em }
+  html[data-skin][data-banner=paper] .banner small { font-size:.84rem; letter-spacing:.012em }
+  .club-head .club-account, html[data-banner=paper] .club-account {
+    position:static; transform:none; padding:.3rem .9rem; justify-content:flex-end;
+    border:0; border-top:1px solid var(--line); background:var(--tint); flex-wrap:wrap
+  }
+  html[data-banner=paper] .club-account { flex-direction:column; gap:0; align-items:flex-start; background:none; border:none; padding:.45rem .7rem; font-size:.9rem }
+  .club-account .account { max-width:6.8rem; padding:0 }
+  .club-account .account summary { gap:.15rem }
+  .club-account .account .member-panel { position:absolute; right:0 }
+  .club-account .account summary span:not(.pixel) { display:block; font-size:.9rem; max-width:4.45rem }
+  .club-account .account summary .down { display:block; width:.9em }
+  .club-account .account summary .pixel { width:1.8rem }
+  .club-account>a { min-height:1.95rem }
+  html[data-navigation=club] .board-nav { display:flex; flex-wrap:wrap; gap:.15rem; padding:.4rem .5rem 0; font-size:.94rem }
+  html[data-navigation=club] .board-nav > a { padding:.58em .42em; justify-content:center; flex:auto; white-space:normal; text-align:center }
+  html[data-navigation=club] .board-nav .search-form,html[data-navigation=club] .board-nav .mine-tab { display:none }
+  html[data-navigation=club] .board-nav .small-search { display:flex; padding-inline:.5em; flex:0 0 auto }
+  html[data-navigation=club] .board-nav .small-search .icon { display:block }
+  html[data-skin][data-navigation=club] .board-nav { padding:.35em .4em 0; gap:2px }
+  html[data-skin][data-navigation=club] .board-nav > a { font-size:clamp(.85rem,3.38vw,1rem); padding-inline:.34em }
+
+  html[data-skin=club] header .trail { padding:.68rem .84rem; flex-wrap:wrap; font-size:.93rem }
+  html[data-skin=club] .heading h1 { font-size:1.34rem }
+  html[data-skin=club] article .message { padding:.9rem }
+  html:is([data-index=directory],[data-index=activity],[data-index=edition]) .category-panel > .bar.grid { grid-template-columns:1fr }
+  html:is([data-index=directory],[data-index=activity],[data-index=edition]) .category-panel > .bar.grid .directory-latest { display:none }
+  .directory-forum { grid-template-columns:minmax(0,1fr) auto; align-items:start }
+  .directory-forum .subject { padding-inline:.8rem; gap:.65rem }
+  .directory-forum .subject .pixel { width:2rem }
+  .directory-numbers { padding:.8rem .75rem 0 .18rem; font-size:.85em }
+  .directory-last { grid-column:1/-1; margin:0 .75rem; gap:.65rem; padding:.5rem 0 .63rem; border-left:0; border-top:1px dotted var(--line) }
+  .directory-last .pixel { width:2rem }
+  .directory-by { font-size:.88em }
+  .directory-forum .subject strong { font-size:1.12rem }
+  html[data-skin=club] .directory-forum .subject { padding-block:.63rem }
+  html[data-skin=club] .directory-forum .subject strong { font-size:1.14rem }
+}

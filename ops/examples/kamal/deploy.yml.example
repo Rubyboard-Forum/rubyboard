@@ -1,0 +1,59 @@
+service: rubyboard
+image: owner/rubyboard
+minimum_version: 2.12.0
+
+servers:
+  web:
+    hosts:
+      - 203.0.113.10
+    options:
+      init: true
+      read-only: true
+      cap-drop: ALL
+      security-opt: no-new-privileges=true
+      stop-timeout: 35
+      tmpfs:
+        - /tmp:uid=10001,gid=10001,mode=0700,size=192m
+        - /app/tmp:uid=10001,gid=10001,mode=0700,size=64m
+
+ssh:
+  user: deploy
+  forward_agent: false
+
+registry:
+  server: registry.example.com
+  username: owner
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+builder:
+  arch: amd64
+  context: .
+
+proxy:
+  host: &board_host forum.example.com
+  ssl: true
+  forward_headers: false
+  app_port: 3000
+  healthcheck:
+    path: /_rubyboard/ready
+  buffering:
+    max_request_body: 6291456
+
+deploy_timeout: 60
+drain_timeout: 30
+
+env:
+  clear:
+    RUBYBOARD_HOST: *board_host
+    RUBYBOARD_DATA: /data/board
+    RUBYBOARD_KAMAL_HEALTHCHECK: "1"
+
+volumes:
+  - /srv/rubyboard:/data
+
+logging:
+  driver: local
+  options:
+    max-size: "10m"
+    max-file: "3"

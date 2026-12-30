@@ -1,0 +1,63 @@
+en:
+  admin_rank_holders:
+    title: "Special rank holders (%{total})"
+    find: "Find a holder of this rank"
+    matches:
+      one: "%{count} match"
+      other: "%{count} matches"
+    no_matches: "No holders of this rank match that name."
+    clear: "Clear search"
+    empty: "This rank has no holders yet."
+    settings: "Rank settings"
+    assign: "Assign rank"
+    remove: "Remove"
+    remove_named: "Remove rank from %{name}"
+    help: "A special rank replaces the automatic title and grants no permissions. Remove an existing special rank before assigning another."
+    already_assigned: "%{name} already holds this rank."
+    remove_first_html: "Remove %{name} from %{rank} before assigning this rank."
+    active_required: "Enter the name of an active member."
+    assigned: "%{rank} assigned to %{name}."
+    removed: "%{name} now uses automatic ranks."
+    index_title: "Ranks"
+    automatic: "Automatic ranks"
+    automatic_help: "Each reader sees the highest rank earned from posts they can read."
+    no_automatic: "No automatic ranks yet. Add one below to get started."
+    posts:
+      one: "%{count} post"
+      other: "%{count} posts"
+    edit: "Edit"
+    edit_named: "Edit %{name}"
+    edit_title: "Edit rank"
+    special: "Special ranks"
+    no_special: "No special ranks yet. A member can hold one special rank at a time."
+    members:
+      one: "%{count} member"
+      other: "%{count} members"
+    manage: "Manage"
+    manage_named: "Manage %{name}"
+    new_rank: "New rank"
+    rank_name: "Rank name"
+    minimum_posts: "Minimum posts"
+    threshold_help: "Enter 0 for a starting rank. Leave the post count blank for a special rank you assign by hand."
+    create_rank: "Create rank"
+    save_rank: "Save rank"
+    all_ranks: "All ranks"
+    delete: "Delete rank"
+    delete_help: "Members who lose this title will use their next eligible automatic rank, if any."
+    confirm_name: "Type %{name} to confirm"
+    created: "Rank created."
+    saved: "Rank saved."
+    deleted: "Rank deleted. Member accounts are unchanged."
+    name_required: "Type the exact rank name to delete it."
+  activerecord:
+    errors:
+      models:
+        rank:
+          attributes:
+            name:
+              plain_text: "must be plain text"
+            minimum_posts:
+              whole_number_or_blank: "must be a whole number or blank"
+            base:
+              name_or_threshold_taken: "That rank name or post count is already in use."
+              assigned_conversion: "Remove all assignments before turning this into an automatic rank."

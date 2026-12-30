@@ -1,0 +1,12 @@
+#!/usr/bin/env ruby
+# Standalone process only. No installation settings or credentials are reused.
+abort "Usage: bin/mail-rehearsal" unless ARGV.empty?
+File.umask(0o077)
+ENV.delete_if { |key, _| key.start_with?("RUBYBOARD_", "SECRET_KEY_BASE") }
+%w[DATABASE_URL PRIMARY_DATABASE_URL RAILS_MASTER_KEY].each { |key| ENV.delete(key) }
+ENV["RAILS_ENV"] = ENV["RACK_ENV"] = "production"
+ENV["RUBYBOARD_DATABASE"] = "sqlite"
+require_relative "../config/boot"
+require_relative "../ops/mail/rehearsal"
+
+MailRehearsal::Run.new.call

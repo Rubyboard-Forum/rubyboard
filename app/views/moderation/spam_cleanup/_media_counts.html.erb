@@ -1,0 +1,5 @@
+<% photos = @photo_counts.fetch(post.id, 0) %>
+<% attachments = @attachment_counts.fetch(post.id, 0) %>
+<% if photos.positive? || attachments.positive? %>
+  <p class="cleanup-media"><%= t("spam_cleanup.photos", count: photos) %> · <%= t("spam_cleanup.attachments", count: attachments) %></p>
+<% end %>

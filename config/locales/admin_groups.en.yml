@@ -1,0 +1,49 @@
+en:
+  admin_groups:
+    title: Groups
+    list: Member groups
+    no_groups: No groups yet. Create one below, then add members and set forum permissions.
+    moderator_setup_html: "To appoint a moderator, add the member to a group. In %{permissions}, open the forum and choose Public, Members only or Selected groups. Give the group View, Read and Moderate."
+    count:
+      one: "%{count} member"
+      other: "%{count} members"
+    manage: Manage
+    manage_named: "Manage %{name}"
+    new: New group
+    manage_group: Manage group
+    members: "Members (%{total})"
+    add: Add member
+    find: Find a member in this group
+    matches:
+      one: "%{count} match"
+      other: "%{count} matches"
+    no_matches: No members in this group match that name.
+    clear: Clear search
+    empty: This group has no members yet.
+    preview: Preview
+    preview_named: "Preview access for %{name}"
+    inactive: Inactive
+    remove: Remove
+    remove_named: "Remove %{name}"
+    permissions: Forum permissions
+    no_grants: No forum grants yet.
+    manage_permissions: Manage permissions
+    settings: Group settings
+    delete: Delete group
+    delete_help: Deleting this group removes its memberships and forum permissions. Member accounts and posts stay on the board.
+    confirm: "Type %{name} to confirm"
+    name: Group name
+    badge: Badge text
+    color: Group color
+    badge_help: Badge text and color appear on members’ profiles and posts. Leave the badge blank to keep membership private.
+    save: Save group
+    create: Create group
+    all: All groups
+    created: Group created. You can now add members.
+    saved: Group saved.
+    deleted: Group deleted. Member accounts are unchanged.
+    confirm_exact: Type the exact group name to delete it.
+    active_required: Enter the name of an active member.
+    added: "%{name} added to %{group}."
+    already_joined: Check that the member is active and hasn’t already joined this group.
+    removed: "%{name} removed from %{group}."

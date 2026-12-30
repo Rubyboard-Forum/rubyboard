@@ -1,0 +1,48 @@
+<% content_for :title, t("post_drafts.original") %>
+<div class="mailbox">
+  <div class="heading">
+    <h1><%= t("post_drafts.original") %></h1>
+    <%= link_to t("ui.drafts"), drafts_path %>
+  </div>
+  <section class="panel imported-letter">
+    <% topic = @target.is_a?(Topic) %>
+    <% writable = topic ? forum_access.allowed?(@target.forum_id, :reply) : forum_access.allowed?(@target, :create_topic) %>
+    <h2 class="bar"><%= @draft.label %></h2>
+    <article class="row pad">
+      <p><%= link_to (topic ? @target.title : @target.name), @target %>
+        · <%= time_tag @draft.updated_at, l(@draft.updated_at.in_time_zone, format: :board) %>
+        · <%= PostMarkup::FORMATS.fetch(@draft.markup) %></p>
+      <% if @draft.expires_at %>
+        <p class="message-note"><%= t("post_drafts.expires", date: l(@draft.expires_at.in_time_zone, format: :board)) %></p>
+      <% end %>
+      <p class="private-body"><%= @draft.body %></p>
+      <% if @draft.poll_question.present? || @draft.poll_options.present? %>
+        <strong><%= t("ui.poll") %> · <%= @draft.poll_question %></strong>
+        <p class="private-body"><%= @draft.poll_options %></p>
+      <% end %>
+      <% if @files.any? %>
+        <ul class="post-attachments" aria-label="<%= t("ui.attachments") %>">
+          <% @files.each do |file| %>
+            <li><%= icon(:posts) %>
+              <%= link_to download_draft_path(@draft, file_id: file[:id]), download: true do %><bdi><%= file[:name] %></bdi><% end %>
+              · <%= number_to_human_size(file[:byte_size]) %> · <%= t("ui.binary_download") %></li>
+          <% end %>
+        </ul>
+        <p class="message-note"><%= t("post_drafts.files") %></p>
+      <% end %>
+      <% if @file_unavailable %><p class="message-note"><%= t("imported_mail.file_unavailable") %></p><% end %>
+      <% if topic && @target.locked? %>
+        <p><%= t("ui.topic_locked_draft") %></p>
+      <% elsif !writable %>
+        <p><%= t("ui.posting_revoked_draft") %></p>
+      <% elsif @working %>
+        <p><%= t("post_drafts.working") %>
+          <%= link_to t("post_drafts.open"), topic ? topic_path(@target, anchor: "reply") : new_forum_topic_path(@target) %></p>
+      <% elsif !@draft.fits_editor? %>
+        <p><%= t("post_drafts.long") %></p>
+      <% else %>
+        <%= button_to t("post_drafts.copy"), resume_draft_path(@draft), params: { draft_version: @draft.version }, class: "button" %>
+      <% end %>
+    </article>
+  </section>
+</div>

@@ -1,0 +1,128 @@
+<% review = receipt.review %>
+<section class="panel usage-panel move-receipt">
+  <h2 class="bar">Transfer receipt · <%= receipt.engine %></h2>
+  <% if receipt.outcomes.present? %>
+    <% skipped = receipt.outcomes.values.sum { |counts| counts.fetch("skipped") } %>
+    <% held = receipt.outcomes.values.sum { |counts| counts.fetch("held") } %>
+    <p><strong><%= pluralize skipped, "record" %> skipped · <%= pluralize held, "file" %> held at import</strong></p>
+    <% if skipped.positive? %>
+      <p>Check the offline import log for the affected IDs and reasons before opening the board.</p>
+    <% end %>
+    <details class="pad">
+      <summary>Received and kept by record type</summary>
+      <p>These totals describe the import. Kept records include held files and archived access rules. A saved rule grants no permissions here.</p>
+      <dl>
+        <% receipt.outcomes.each do |kind, counts| %>
+          <dt><%= kind.humanize %></dt>
+          <dd><%= counts["received"] %> received · <%= counts["retained"] %> kept
+            <% if counts["held"].positive? %> · <%= counts["held"] %> held<% end %>
+            <% if counts["skipped"].positive? %> · <strong><%= counts["skipped"] %> skipped</strong><% end %>
+          </dd>
+        <% end %>
+      </dl>
+    </details>
+  <% else %>
+    <p>This older receipt only lists package totals. Check the original offline log for records kept or skipped.</p>
+  <% end %>
+  <% if (controls = receipt.outcomes["post_control"]) %>
+    <% details = %w[linked locked uncounted signature_hidden].filter_map do |key|
+      t("post_controls.receipt.#{key}", count: controls[key]) if controls[key].to_i.positive?
+    end %>
+    <% if details.any? %><p><%= details.join(" · ") %></p><% end %>
+  <% end %>
+  <% if receipt.retained("forum_rule").positive? %>
+    <p><%= pluralize receipt.retained("forum_rule"), "set" %> of forum rules arrived privately. Publishing requires an owner review.</p>
+  <% end %>
+  <% if receipt.alert_settings_count.positive? %>
+    <p>Alert settings kept for <%= pluralize receipt.alert_settings_count, "account" %>. Members can change them under
+      Alerts → Alert settings. Email summaries stay off until each member opts in.</p>
+  <% end %>
+  <% if receipt.retained("profile").positive? %>
+    <p><%= pluralize receipt.retained("profile"), "imported profile value" %> kept privately. Public profiles are unchanged.</p>
+  <% end %>
+  <% if receipt.retained("board_pin").positive? %>
+    <p>Check who can read the home forum of each board-wide announcement before opening it.</p>
+  <% end %>
+  <% if receipt.retained("profile_archive").positive? || receipt.retained("saved_search").positive? %>
+    <details class="pad">
+      <summary>Private member data</summary>
+      <% if receipt.retained("profile_archive").positive? %>
+        <p><%= pluralize receipt.retained("profile_archive"), "unmatched profile value" %> archived for a return move. These values stay off profiles and out of personal downloads.</p>
+      <% end %>
+      <% if receipt.retained("saved_search").positive? %>
+        <p><%= pluralize receipt.retained("saved_search"), "saved search" %> kept. Each member can use their searches after reclaiming their account and regaining access to the relevant forums.</p>
+      <% end %>
+    </details>
+  <% end %>
+  <% if receipt.retained("mail_folder").positive? %>
+    <p><%= pluralize receipt.retained("mail_folder"), "custom mail folder" %> retained, including empty folders. Names are private to each owner.</p>
+  <% end %>
+  <% if receipt.retained("mail_item").positive? %>
+    <p><%= pluralize receipt.retained("mail_item"), "mail item" %> kept with separate mailbox copies. Check retention warnings on the offline copy.</p>
+  <% end %>
+  <% if receipt.retained("draft").positive? %>
+    <p><%= pluralize receipt.retained("draft"), "unpublished forum draft" %> kept.
+      Writers can find originals in Drafts after reclaiming their account and regaining forum access.</p>
+  <% end %>
+  <% if receipt.retained("draft_file").positive? %>
+    <p>Review private draft files offline with <code>bin/board task board:draft_files</code>.</p>
+  <% end %>
+  <% if receipt.retained("mail_file").positive? %>
+    <p>Review private message files offline with <code>bin/board task board:mail_files</code>.</p>
+  <% end %>
+  <% if receipt.packaged["attachment"].to_i.positive? || receipt.outcomes.dig("image", "held").to_i.positive? %>
+    <p><%= link_to "Review imported files", admin_attachments_path %>. Attachments arrive on hold.</p>
+  <% end %>
+  <p>Imported <%= l receipt.created_at, format: :short %> · <%= pluralize receipt.renamed, "renamed author" %> · <%= pluralize receipt.exceptions, "record warning" %></p>
+  <% if receipt.table_counts.empty? %>
+    <p>This package had no source inventory. Check the original database before retiring it.</p>
+  <% else %>
+    <% if review[:source_minus_package].any? %>
+      <p>Differences between source rows and packaged records</p>
+      <dl>
+        <% review[:source_minus_package].each do |table, difference| %>
+          <dt><code><%= table %></code></dt>
+          <dd><%= difference.abs %> <%= difference.positive? ? "more at source" : "more in package" %></dd>
+        <% end %>
+      </dl>
+      <% if receipt.engine.start_with?("phpbb") && review[:source_minus_package]["users"].to_i.positive? %>
+        <p>phpBB counts its anonymous account and bots as users. The member import skips them.</p>
+      <% end %>
+    <% end %>
+    <p>Check excluded records and private files on the offline copy. Matching counts cannot verify individual fields or permissions.</p>
+    <% if @field_guide %>
+      <p>Follow a table name to check the example fields for <%= @field_guide.title %>. Your version or plugins may differ.</p>
+    <% end %>
+    <% { no_mapping: "No destination mapping", partial_mapping: "Selected data only" }.each do |key, title| %>
+      <% rows = review.fetch(key) %>
+      <% next if rows.empty? %>
+      <details class="pad">
+        <summary><%= title %> · <%= pluralize rows.length, "nonempty table" %></summary>
+        <dl>
+          <% rows.each do |table, count| %>
+            <dt>
+              <% if @field_guide&.tables&.include?(table) %>
+                <%= link_to fields_admin_transfer_path(profile: receipt.engine, handling: "all", q: "#{table}.") do %>
+                  <code><%= table %></code>
+                <% end %>
+              <% else %>
+                <code><%= table %></code>
+              <% end %>
+            </dt>
+            <dd><%= pluralize count, "row" %></dd>
+          <% end %>
+        </dl>
+      </details>
+    <% end %>
+  <% end %>
+  <details class="pad">
+    <summary>Package contents and checksum</summary>
+    <dl>
+      <% receipt.packaged.sort.each do |kind, count| %>
+        <dt><%= kind.humanize %></dt>
+        <dd><%= count %></dd>
+      <% end %>
+    </dl>
+    <p>SHA-256 · <code><%= receipt.checksum %></code></p>
+  </details>
+</section>

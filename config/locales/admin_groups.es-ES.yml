@@ -1,0 +1,49 @@
+es-ES:
+  admin_groups:
+    title: Grupos
+    list: Grupos de miembros
+    no_groups: Aún no hay grupos. Crea uno, añade miembros y configura los permisos del foro.
+    moderator_setup_html: "Para nombrar a un moderador, añade al miembro a un grupo. En %{permissions}, abre el foro y elige Público, Solo miembros o Grupos seleccionados. Concede al grupo los permisos Ver, Leer y Moderar."
+    count:
+      one: "%{count} miembro"
+      other: "%{count} miembros"
+    manage: Administrar
+    manage_named: "Administrar %{name}"
+    new: Nuevo grupo
+    manage_group: Administrar grupo
+    members: "Miembros (%{total})"
+    add: Añadir miembro
+    find: Buscar un miembro en este grupo
+    matches:
+      one: "%{count} coincidencia"
+      other: "%{count} coincidencias"
+    no_matches: No hay miembros de este grupo con ese nombre.
+    clear: Borrar búsqueda
+    empty: Este grupo aún no tiene miembros.
+    preview: Vista previa
+    preview_named: "Ver los permisos de %{name}"
+    inactive: Inactivo
+    remove: Quitar
+    remove_named: "Quitar a %{name}"
+    permissions: Permisos del foro
+    no_grants: Aún no se han asignado permisos.
+    manage_permissions: Administrar permisos
+    settings: Ajustes del grupo
+    delete: Eliminar grupo
+    delete_help: Al eliminar este grupo, sus miembros dejarán de pertenecer a él y se perderán los permisos del grupo. Las cuentas y los mensajes se conservarán.
+    confirm: "Escribe %{name} para confirmar"
+    name: Nombre del grupo
+    badge: Texto de la insignia
+    color: Color del grupo
+    badge_help: El texto y el color de la insignia aparecen en los perfiles y mensajes. Deja el texto en blanco para ocultar la pertenencia al grupo.
+    save: Guardar grupo
+    create: Crear grupo
+    all: Todos los grupos
+    created: Grupo creado. Ya puedes añadir miembros.
+    saved: Grupo guardado.
+    deleted: Grupo eliminado. Las cuentas no han cambiado.
+    confirm_exact: Escribe el nombre exacto del grupo para eliminarlo.
+    active_required: Escribe el nombre de un miembro activo.
+    added: "Se ha añadido a %{name} al grupo %{group}."
+    already_joined: Comprueba que la cuenta esté activa y que el miembro no pertenezca ya al grupo.
+    removed: "Se ha quitado a %{name} del grupo %{group}."

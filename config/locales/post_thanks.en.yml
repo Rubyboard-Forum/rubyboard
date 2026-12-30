@@ -1,0 +1,11 @@
+en:
+  post_thanks:
+    setting: "Let members thank posts"
+    setting_hint: "Show small thank-you counts on published posts. When switched off, counts and buttons are hidden. Thanks send no alerts or email."
+    thank: "Thank"
+    undo: "Undo thanks"
+    thank_label: "Thank post %{number}"
+    undo_label: "Undo thanks on post %{number}"
+    count:
+      one: "1 thank-you"
+      other: "%{count} thanks"

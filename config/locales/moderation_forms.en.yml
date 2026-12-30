@@ -1,0 +1,152 @@
+en:
+  moderation_forms:
+    private_log_reason: Private reason for the moderation log
+    review_ban: Review posting ban
+    posting_ban: Posting ban
+    board_restrictions: Board-wide account restrictions
+    board_restrictions_lower: board-wide account restrictions
+    lift_ban: Lift posting ban
+    cancel: Cancel
+    posting_bans: Posting bans
+    moderation_center: Moderation center
+    active_bans: Active bans in your forums
+    no_bans: No active bans on this page.
+    review: Review
+    previous: Previous
+    next: Next
+    ban_from_posting: Ban from posting
+    choose_duration: Choose a duration
+    warn_member: Warn member
+    back_post: Back to the post
+    category: Category
+    send_warning: Send warning
+    account_restrictions: Account restrictions
+    find_member: Find a member
+    review_account: Review account
+    account_hint: Review private history, suspend an account or lift a restriction. Only owners have access.
+    active_restrictions: Active restrictions
+    no_accounts: No accounts on this page.
+    indefinite: Indefinite
+    slow_mode: Forum slow mode
+    'off': 'Off'
+    lift_restriction: Lift restriction
+    restrict_account: Restrict account
+    restriction: Restriction
+    private_reason: Private reason
+    apply_restriction: Apply restriction
+    private_history: Private history
+    no_changes: No recorded changes.
+    staff_edit: Staff edit
+    edit_own: Edit your post
+    edit_member: Edit a member’s post
+    currently_saved: Currently saved
+    your_draft: Your draft
+    message: Message
+    edit_reason: Reason for the edit
+    save_edit: Save staff edit
+    preview: Preview
+    log_reason: Reason for the moderation log
+    organise: Organise discussion
+    split: Split discussion
+    new_title: New topic title
+    move_forum: Move to another forum
+    destination_forum: Destination forum
+    choose_forum: Choose a forum
+    move_topic: Move topic
+    merge: Merge discussions
+    find: Find
+    clear: Clear
+    no_discussions: No other discussions match in this forum.
+    merge_into: Merge into
+    choose_discussion: Choose a discussion
+    merge_topics: Merge topics
+    back_topic: Back to topic
+    ban_applied: Posting ban applied in %{forum}.
+    ban_lifted: Posting ban lifted.
+    warning_issued: Warning issued.
+    staff_saved: Staff edit saved.
+    post_unchanged: Post unchanged.
+    discussion_updated: Discussion updated.
+    choose_account: Choose a registered member account. Owners cannot be restricted.
+    account_changed: The account changed. Review its current status before trying again.
+    review_this_ban: Review this ban
+    ban_changed: The post or restriction changed. Reopen it before trying again.
+    edit_changed: The post changed or moved. Compare the current post with your draft before saving.
+    ends: Ends %{date}
+    permanent: Permanent
+    applied_by: Applied by %{name}
+    by: By %{name}
+    review_aria: Review ban for %{name} in %{forum}
+    ban_name: Ban %{name} from posting
+    ban_scope_html: This blocks new topics, replies, votes and edits in <strong>%{forum}</strong> only. The member can still
+      read this forum and participate elsewhere.
+    block_signin: To block sign-in everywhere, use
+    confirm_ban: For a permanent ban, type %{name} to confirm
+    warn_name: Warn %{name}
+    already_warned: A warning has already been issued for this post.
+    warning_to: Warning to %{name}
+    warning_hint: The member will see this message and can appeal to another moderator. The post stays visible and the member
+      keeps their account access.
+    suspended_until: Suspended until
+    seconds:
+      one: '%{count} second'
+      other: '%{count} seconds'
+    signin_since: Sign-in blocked since %{date}
+    no_expiry: No expiry
+    restrict_hint: This signs the member out on every device and cancels open password resets. Existing posts remain visible.
+    history_by: by %{name} on %{date}
+    scheduled_end: Scheduled end %{date}
+    own_edit_hint: You’re editing as an administrator. Readers will see “Edited by staff”.
+    member_edit_hint_html: The post stays under <strong>%{name}</strong>’s name. Readers will see “Edited by staff”.
+    edit_hint: Only staff with access to this forum’s moderation log can see the reason. Leave out personal information.
+    split_hint_html: This reply by <strong>%{name}</strong> and every reply after it will start a new topic in %{forum}.
+    checked_audience: I’ve checked who can read the destination forum.
+    merge_hint: Combine posts in chronological order. The destination keeps its title and settings. Existing links will point
+      there. A merge cannot be undone automatically.
+    find_discussion: Find a discussion in %{forum}
+    search_placeholder: 'Part of a title or #123'
+    confirm_merge: Merge this discussion into the chosen topic.
+    split_instruction_html: Use <strong>Split here</strong> on the first reply you want to move into a new topic.
+    posting_disabled_html: Posting is disabled for your account in <strong>%{forum}</strong>.
+    post_again: You can post again on
+    no_expiry_notice: This restriction has no expiry date.
+    duration:
+      '15': 15 minutes
+      '60': 1 hour
+      '1440': 1 day
+      '10080': 7 days
+      '43200': 30 days
+      ban: Permanent ban
+    category_option:
+      spam: Spam
+      harassment: Harassment
+      unsafe: Unsafe content
+      privacy: Privacy concern
+      other: Other
+    sanction_kind:
+      suspend: Suspended
+      ban: Banned
+      lift: Restriction lifted
+    account_updated: '%{label}. Account updated.'
+    choose_suspension: Choose a suspension length or a permanent ban.
+    confirm_account: Type the exact member name to confirm a ban.
+    choose_ban: Choose a ban length.
+    confirm_forum_ban: Type the exact member name for a permanent ban.
+    private_reason_length: Give a private reason of 1 to 400 characters.
+    warning_changed: This post changed. Review it again before sending a warning.
+    warning_duplicate: A warning has already been issued for this post.
+    transfer_reason: Give a reason of 1 to 400 characters.
+    transfer_changed: This discussion has changed. Check the latest posts first.
+    transfer_action: Select a topic action.
+    transfer_hidden: Restore hidden posts before reorganising this discussion.
+    transfer_review: Finish reviewing replies before reorganising this discussion.
+    transfer_forum: Choose a different forum.
+    transfer_owner: Only an owner can move a discussion between different access policies.
+    transfer_audience: Confirm the change of audience.
+    transfer_first: Leave at least one post in the original discussion.
+    transfer_destination: Choose a discussion to merge into.
+    transfer_poll: Keep the topic with the poll as the destination.
+    transfer_locked: Unlock the source first or merge into another locked topic.
+    transfer_confirm: Confirm the merge first.
+    transfer_draft: The merge would overwrite a saved draft. No changes were made.
+    transfer_views: The combined view count is too large to store.

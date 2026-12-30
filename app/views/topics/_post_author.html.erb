@@ -1,0 +1,16 @@
+<aside>
+  <span class="post-author">
+    <strong><%= author_link(author) %></strong>
+    <%= rank_label(author, post_count) %>
+  </span>
+  <%= member_badges(author) %>
+  <%= member_avatar(author) %>
+  <div>
+    <% if author.closed? %>
+      <%= t("ui.closed_account") %>
+    <% else %>
+      <%= t("ui.joined") %> <%= l(author.created_at.in_time_zone.to_date, format: "%b %Y") %>
+    <% end %><br><%= t("board.posts") %>: <%= post_count %>
+  </div>
+  <%= addon_slot(:after_author, author: author) %>
+</aside>
