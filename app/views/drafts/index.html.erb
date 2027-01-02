@@ -31,7 +31,23 @@
       <% if draft.imported? %>
         <p class="private-body"><%= draft.body.truncate(180) %></p>
       <% else %>
-        <%= render "posts/body", body: draft.body, markup: draft.markup %>
+        <% placed, photos = [], @photos.fetch(draft.id, []) %>
+        <% if (reply = @saved_replies[draft.id]) %>
+          <% if (parent = reply[:parent]) %>
+            <p><%= link_to t("post_replies.link", number: parent.reply_number), post_path(parent) %></p>
+          <% end %>
+          <% if reply[:quotes].any? %>
+            <p class="saved-quotes"><%= t("draft_photos.quotes", count: reply[:quotes].size) %>
+              <%= safe_join(reply[:quotes].map { |post| link_to "##{post.reply_number}", post_path(post) }, ", ") %>
+            </p>
+          <% end %>
+        <% end %>
+        <% stale = draft.stale_photos? %>
+        <% if draft.reply_context&.fetch("photos_expired", false) || stale %>
+          <p><%= t("draft_photos.expired") %></p>
+        <% end %>
+        <%= render "posts/body", body: (stale ? draft.body_without_photos : draft.body), markup: draft.markup, inline_photo: draft_photo_renderer(photos, placed) %>
+        <%= unplaced_photos(photos, placed) %>
       <% end %>
       <% if draft.poll_question.present? %><p><strong><%= t("ui.poll") %></strong> · <%= draft.poll_question %></p><% end %>
       <details>

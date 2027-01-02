@@ -2,11 +2,15 @@
 
 Open **Add a photo** below the message box, choose a JPEG or PNG and say what the picture shows. You have 250 characters for one line. “The break in the solder joint, just below the red wire” helps more than `IMG_4802.jpg`.
 
-You can attach one photo while writing. For more, use **Add a photo** below the published post and choose **Add photo** for each file. A post holds up to four.
+Pick up to four files at once, or paste a photo into the message. Put each one where you want it with [Insert here](inline-photos.md). Check **Preview** before posting.
 
-If your first post needs staff approval, send the text first and come back for the photos once it's approved.
+## Can I finish this on my phone?
 
-The selected file stays in the open tab. Your draft keeps the text. Pick the photo again when resuming later or retrying after a rejected upload. If you browse with scripts off, choose the file after previewing the text.
+Yes. Wait for **Draft saved** and open **Drafts** on your phone. The photos stay private. After 30 days without a save the board deletes the pictures and keeps the text.
+
+If your first post needs approval, the reviewers can see the photos when you submit it. Recover the post from **My submissions** to keep working on it. Withdrawing without saving or having the post declined removes those files.
+
+With JavaScript off, choose one file and **Save draft**. Open the draft again to add the next one. **Preview** doesn't upload a newly chosen file.
 
 ## Find, rename or take down a photo
 
@@ -20,4 +24,4 @@ The original author can make these changes while they have permission to edit th
 
 A source file can be up to 5 MiB, 20 megapixels and 8,192 pixels on its longest side. The board saves a JPEG up to 1,600 pixels and strips the metadata.
 
-Each account gets 20 MiB of processed photos, including photos on hidden posts, and up to 20 upload attempts in ten minutes. Photo links always follow the post's current read permissions.
+Each account gets 20 MiB of processed photos, including drafts, pending submissions and hidden posts, and up to 20 upload attempts in ten minutes. Photo links always follow the post's current read permissions.

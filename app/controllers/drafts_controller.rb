@@ -6,7 +6,10 @@ class DraftsController < ApplicationController
   def index
     set_pagination(@visible.count, per_page: 15)
     @drafts = @visible.preload(:destination).order(updated_at: :desc, id: :desc).limit(15).offset(@offset)
+    @photos = DraftPhoto.visible_to(current_member).where(draft_id: @drafts.map(&:id))
+      .metadata.order(:id).group_by(&:draft_id)
     @original_files = DraftFile.released.where(draft_id: @drafts.map(&:id)).group(:draft_id).count
+    @saved_replies = saved_replies
   end
 
   def show
@@ -46,6 +49,19 @@ class DraftsController < ApplicationController
   end
 
   private
+
+  def saved_replies
+    drafts = @drafts.select { |draft| draft.destination_type == "Topic" && draft.reply_context.present? }
+    ids = drafts.flat_map { |draft| [draft.reply_context["reply_to_id"], *draft.reply_context["quote_ids"]] }.compact
+    # A split can move a visible post out of the original discussion.
+    posts = Post.visible_to(current_member).numbered.where(id: ids).index_by { |post| [post.topic_id, post.id] }
+    drafts.to_h do |draft|
+      context = draft.reply_context
+      parent = posts[[draft.destination_id, context["reply_to_id"]]]
+      quotes = context.fetch("quote_ids", []).filter_map { |id| posts[[draft.destination_id, id.to_i]] }
+      [draft.id, { parent: parent, quotes: quotes }]
+    end
+  end
 
   def prepare_drafts
     response.headers["Cache-Control"] = "no-store"

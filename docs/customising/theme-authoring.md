@@ -29,6 +29,31 @@ Save it as UTF-8 without a byte order mark and upload it in **Administration →
 
 Give each package a unique slug, starting with a letter and using 2–40 lowercase ASCII letters, digits or hyphens.
 
+## Move things around
+
+In a version 2 theme, add a `templates` object inside `options`. This example puts the avatar above the name, leaves out the join date and adds a few recent topics above the forum list.
+
+```json
+{
+  "templates": {
+    "author": "[avatar]\n[name]\n[badges]\n[profile]\n[plugins]",
+    "index": "[announcement]\n[before]\n[heading] Around the harbour\n[recent]\n[forums]\n[sidebar]\n[after]\n[statistics]"
+  }
+}
+```
+
+Open **Edit templates → Source** to try one of these. In the editor, press Enter between blocks. In a JSON file, write `\n`.
+
+| Template | Keep once each | Optional |
+| --- | --- | --- |
+| `index` | `[announcement]` `[before]` `[forums]` `[sidebar]` `[after]` | `[heading] Plain text` `[recent]` `[edition]` `[sections]` `[statistics]` `[online]` |
+| `author` | `[name]` `[plugins]` | `[avatar]` `[badges]` `[stats]` `[profile]` |
+| `message` | `[reply]` `[subject]` `[body]` `[photos]` `[files]` `[plugins]` `[actions]` | `[signature]` |
+
+Use any block once and add `[line]` for a divider. Keep `[sidebar]` below `[forums]` even when the sidebar is off. Headings take up to 70 plain characters. Each template has a limit of 768 bytes.
+
+RubyBoard renders the blocks and checks who can see them. To supply your own view files, use a [server add-on](developer-addons.md).
+
 ## Add the banner and icons
 
 Use JPEG for photographs and PNG for transparent artwork. Name them for their slots, such as `banner.jpg`, `logo.png`, `read.png` and `unread.png`.
@@ -73,6 +98,7 @@ The `design` settings work independently. For a two-line index with letters for 
 | `index` | `table`, `letters`, `tiles`, `gallery`, `gazette`, `terminal`, `directory`, `activity`, `edition` |
 | `topics` | `table`, `stream`, `compact`, `extracts` |
 | `authors` | `left`, `right`, `top` |
+| `entry` | `auto`, `classic`, `ledger`, `byline` |
 | `sidebar` | `inline`, `left`, `right` |
 | `width` | `standard`, `narrow`, `wide` |
 | `density` | `normal`, `tight`, `spacious` |

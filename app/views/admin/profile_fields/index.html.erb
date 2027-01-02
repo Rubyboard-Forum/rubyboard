@@ -1,0 +1,32 @@
+<% content_for :title, t("club_fields.title") %>
+<%= render layout: "administration/shell" do %>
+  <h1><%= t("club_fields.title") %></h1>
+  <section class="panel">
+    <h2 class="bar"><%= t("club_fields.on_board") %></h2>
+    <% if @fields.empty? %>
+      <p class="pad"><%= t("club_fields.empty") %></p>
+    <% else %>
+      <% @fields.each do |field| %>
+        <div class="row acp-group pad">
+          <strong><%= link_to field.name, edit_admin_profile_field_path(field) %></strong>
+          <span>
+            <%= t("club_fields.maximum.#{field.audience}") %>
+            <% if field.in_posts? %> · <%= t("club_fields.beside") %><% end %>
+          </span>
+          <span><%= t("club_fields.answers", count: @counts.fetch(field.id, 0)) %></span>
+          <%= link_to t("club_fields.edit"), edit_admin_profile_field_path(field),
+            aria: { label: t("club_fields.edit_field", name: field.name) } %>
+        </div>
+      <% end %>
+      <p class="pad"><%= link_to t("club_fields.fill_in"), edit_profile_path(anchor: "profile-details") %></p>
+    <% end %>
+  </section>
+  <section class="panel">
+    <h2 class="bar"><%= t("club_fields.new") %></h2>
+    <% if @fields.size >= ProfileField::MAX_FIELDS %>
+      <p class="pad"><%= t("club_fields.limit", max: ProfileField::MAX_FIELDS) %></p>
+    <% else %>
+      <%= render "form" %>
+    <% end %>
+  </section>
+<% end %>

@@ -176,6 +176,7 @@ class DiscoveryTest < ActionDispatch::IntegrationTest
     other.assert_select ".row a[href=?]", topic_path(@topic)
     get topic_path(@topic)
     assert_response :success
+    finish_reading(@topic, @topic.posts)
     assert_equal @topic.posts.first.id, @reader.read_marks.sole.post_id
     @topic.posts.create!(member: @writer, body: "More news")
     assert_empty Alert.all

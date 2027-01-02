@@ -48,7 +48,7 @@ class BoardSnapshotTest < ActiveSupport::TestCase
     refute @target.dir.join("pending.sqlite3").exist?
     assert_equal "production", JSON.parse(@target.dir.join("settings.json").read)["environment"]
     SQLite3::Database.open(@target.database.to_s, readonly: true) do |db|
-      %w[owner_setups sessions invitations].each do |table|
+      %w[owner_setups sessions invitations invitation_codes].each do |table|
         assert_equal 0, db.get_first_value("SELECT COUNT(*) FROM #{table}")
       end
       assert_equal [nil, nil, "[]"], db.get_first_row("SELECT * FROM members")
@@ -187,6 +187,7 @@ class BoardSnapshotTest < ActiveSupport::TestCase
         INSERT INTO schema_migrations VALUES('20261219000100');
         CREATE TABLE sessions(id INTEGER);
         CREATE TABLE invitations(id INTEGER);
+        CREATE TABLE invitation_codes(id INTEGER);
         CREATE TABLE owner_setups(id INTEGER);
         CREATE TABLE members(reset_nonce TEXT, pending_challenge_digest TEXT, otp_recovery_digests TEXT);
         CREATE TABLE archive_identities(member_id INTEGER, claim_digest TEXT, claim_expires_at TEXT, claimed_at TEXT);
@@ -198,6 +199,7 @@ class BoardSnapshotTest < ActiveSupport::TestCase
           failures INTEGER, batch_end INTEGER, lease TEXT, through_id INTEGER, bounced_at TEXT);
         INSERT INTO sessions VALUES(1);
         INSERT INTO invitations VALUES(1);
+        INSERT INTO invitation_codes VALUES(1);
         INSERT INTO owner_setups VALUES(1);
         INSERT INTO members VALUES('reset', 'challenge', '["used"]');
         INSERT INTO alerts VALUES(9,2);

@@ -1,0 +1,10 @@
+<% enabled = local_assigns.fetch(:enabled) { Solved::Answers.new(plugin).enabled?(forum) } %>
+<div class="solved-setting pad" id="forum-<%= forum.id %>">
+  <div>
+    <strong><%= forum.name %></strong> · <%= forum.category.name %>
+    <% if enabled %><span class="solved-badge"><%= t("solved.title") %></span><% end %>
+  </div>
+  <% label = t(enabled ? "solved.disable" : "solved.enable") %>
+  <%= button_to label, addon_solved_forum_path(forum), method: :patch, class: "button secondary",
+        aria: { label: "#{label} · #{forum.name}" }, params: { enabled: enabled ? "0" : "1", back: local_assigns.fetch(:back, "forum") } %>
+</div>

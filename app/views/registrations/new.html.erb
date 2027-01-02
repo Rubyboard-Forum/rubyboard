@@ -14,12 +14,17 @@
       <p class="pad"><%= t("account_flow.registration.invitation_html", email: tag.strong(@invitation.email)) %></p>
     <% else %>
       <p class="pad"><strong><%= t("account_flow.registration.no_email") %></strong>
-        <%= t(mode == "approval" ? "account_flow.registration.approval" : "account_flow.registration.immediate") %>
+        <%= t(RegistrationSetting.approval?(mode) ? "account_flow.registration.approval" : "account_flow.registration.immediate") %>
         <%= t("account_flow.registration.recovery_help") %></p>
     <% end %>
     <%= form_with url: registration_path, class: "editor account-form" do |f| %>
       <%= f.hidden_field :token, value: params[:token] if @invitation %>
       <%= render "registrations/spam_field", f: f %>
+      <% if RegistrationSetting.code_only?(mode) %>
+        <%= render "shared/account_field", form: f, name: :invitation_code, label: t("club_invites.code"),
+          hint: t("club_invites.hint"), options: { required: true, autocomplete: "one-time-code", spellcheck: false,
+            autocapitalize: "characters", maxlength: 40 } %>
+      <% end %>
       <%= render "shared/account_field", form: f, name: :name, label: t("ui.member_name"),
         hint: t("account_flow.registration.name_hint"), hint_id: "name-hint",
         options: { value: @name, autocomplete: "username", autocapitalize: "none", spellcheck: false,
@@ -43,7 +48,7 @@
           <p class="account-hint" id="recovery-hint"><%= t("account_flow.registration.save_codes") %></p>
         </div>
       </div>
-      <div class="account-actions"><%= f.submit (mode == "approval" ? t("account_flow.registration.request") : t("account_flow.registration.title")), class: "button" %></div>
+      <div class="account-actions"><%= f.submit (RegistrationSetting.approval?(mode) ? t("account_flow.registration.request") : t("account_flow.registration.title")), class: "button" %></div>
     <% end %>
   <% elsif mode == "open" %>
     <% if Rails.env.development? %>

@@ -2,13 +2,27 @@
 
 Use this for a move between forum engines. For a RubyBoard server change, [back up and restore](../server/backup.md). A move package can’t bring an installation back by itself.
 
-Open **Administration → Import & export → Move a whole forum**. Choose the direction and engine and click **Show steps**. Review the optional records, then use **Update checklist** and **Save checklist as text**. The checklist runs nothing. Keep it private if it contains saved catalog IDs.
+Open **Administration → Import & export → Move a whole forum**. Pick a direction and version, then **Show steps**. The first screen tells you who can get in and what you’ll need to check. It hasn’t read your forum yet.
+
+Open the groups you need, choose **Update checklist**, then **Save checklist as text**. Keep the file private if it includes saved catalog IDs.
 
 | Forum | Profile |
 | --- | --- |
 | phpBB 3.0, 3.1, 3.2, 3.3 | `phpbb30`, `phpbb31`, `phpbb32`, `phpbb33` |
 | MyBB 1.8 | `mybb18` |
 | SMF 2.0, 2.1 | `smf20`, `smf21` |
+
+## What can I take with me?
+
+Both ways, start with the forums, member records, published discussions, supported polls, pictures and attachments. A private move includes restricted forums. Passwords and sessions stay behind. The destination starts with disabled accounts.
+
+| Forum | Coming into RubyBoard | Going back |
+| --- | --- | --- |
+| phpBB 3.3 | Keep reports, forum rules or custom BBCode definitions for private review. | Check primary groups and forum password holds. A phpBB foe setting can’t enforce an inbox block. |
+| SMF 2.1 | Keep confidential polls, board visits and moderation notices privately. | Check board visits, holidays and inline pictures. Initially no ordinary group can read the imported boards. |
+| MyBB 1.8 | Keep help pages, receipts, notepads and staff notes separately. | Review group 7 and forum password holds. You can restore matching ratings and completed receipts. |
+
+These extras need a choice. Open **Migration field guide** for the fields supported by a specific version. Keep the original application, settings and add-ons in your backup.
 
 ## Before you start
 
@@ -34,10 +48,13 @@ export MEDIA_ROOT=/srv/private/club-clone
 export DIRECTORY=/srv/private/transfer-001
 install -d -m 700 "$DIRECTORY"
 bin/forum-move read phpbb33 "$DIRECTORY"
+bin/forum-move summary "$DIRECTORY"
 bin/forum-move inspect "$DIRECTORY"
 ```
 
-Look at `table_review`, the source counts and exclusions. A table count shows what was there, even when some fields have nowhere to go. Check `source_minus_package` for unexpected differences. For example, phpBB’s anonymous account and bots aren’t imported as members.
+**Summary** checks the package and prints counts without quoting posts or naming members. Add `--es` for Spanish. These are counts in the package, before anything is written.
+
+**Inspect** lists exclusions and the actual tables. In `table_review`, check `no_mapping`, `partial_mapping` and `source_minus_package`. Different counts can be expected. For example, phpBB’s anonymous account and bots aren’t imported as members.
 
 For a new RubyBoard install, `bin/board init --empty` skips the starter forums. Complete `/setup` in private, choose a distinct working owner and finish authenticator setup. Stop it again. The owner must already exist before the import. Existing forums are kept.
 
@@ -50,7 +67,11 @@ APPLY=reviewed_digest bin/board task board:move_in
 bin/board task board:verify_access
 ```
 
-Run the first command on its own. It tries the actual changes and rolls them back. Read the report before replacing `reviewed_digest` with the printed value. Keep the same package, source name, options and destination for approval. A completed source can’t be applied twice.
+Run the first command on its own. It tries the changes and rolls them back. Check the `move_summary` line for the stage, skipped records, files on hold and disabled authors. An author record can also represent a guest post.
+
+Read the warnings before replacing `reviewed_digest` with the printed value. Keep the package, source name, options and destination the same. A completed source can’t be applied twice.
+
+RubyBoard checks the new forums, grants and disabled authors before the final commit. Keep both copies offline. After `board:verify_access`, [compare the imported readers](reader-comparison.md) before changing any permissions.
 
 ### Older conversations
 
@@ -77,6 +98,7 @@ umask 077
 export OFFLINE_COPY=yes DIRECTORY=/srv/private/transfer-002
 install -d -m 700 "$DIRECTORY"
 bin/board task board:move_out
+bin/forum-move summary "$DIRECTORY"
 bin/forum-move inspect "$DIRECTORY"
 ```
 
@@ -93,7 +115,9 @@ bin/forum-move write smf21 "$DIRECTORY"
 APPLY=reviewed_digest RECEIPT=/srv/private/native-ids.jsonl bin/forum-move write smf21 "$DIRECTORY"
 ```
 
-The trial rolls back rows and removes staged images. Database ID counters can still advance. The approval is for the same options and warnings. Trust the receipt only after successful exit and its final complete record. It contains original and destination IDs, so keep it private.
+The trial rolls back rows and removes staged images. ID counters can still advance. Check `move_summary` for the mapped forums, topics, posts and accounts. Only `committed` means the rows were written. These totals can’t tell you whether the PHP board grants extra access.
+
+Use the same options and warnings for approval. Trust the receipt only after successful exit and its final complete record. It contains original and destination IDs, so keep it private.
 
 If the write crashes, restore the database and media from the same backup before doing another trial. Native writes don’t resume in batches.
 
@@ -110,7 +134,9 @@ bin/forum-move compare-content /srv/private/source-001 /srv/private/return-001
 
 The comparison checks the package files and prints counts by record type. A change can appear as one missing original and one added replacement. Differences return status 1. The setup owner or a stock welcome topic can also cause differences. Check the reports and ID receipt to explain each one.
 
-In **Import & export → Review access by source**, open the receipt and expand **Received and kept by record type**. Check any records that were skipped or held. Compare the old inventory for material that never reached the package. Check a long topic, formatting and old links, then polls, photo placement, attachments and each side of a private conversation. Held files need separate review before release.
+Open **Import & export → Review access by source**. You’ll see what arrived and how guest access has changed. Check any wider or unknown permissions against the original. Member access needs its own [reader comparison](reader-comparison.md).
+
+Open **Check the receipt → Received and kept by record type**. Check skipped records, files on hold and the old inventory. Follow an old link to a long topic with a photo. Try the attachment as a guest and a member. Check one poll and both sides of a private conversation.
 
 ### Custom profile fields
 

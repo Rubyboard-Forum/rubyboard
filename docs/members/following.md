@@ -1,6 +1,12 @@
 # Follow the discussions you care about
 
-Open a topic and choose **Subscribe** for an alert when someone replies. If you just want to find it again, choose **Bookmark**. You can do both. The member menu has **Subscriptions**, **Bookmarks** and **Alerts**. Use **Unsubscribe** on the topic to stop new reply alerts.
+Open **Tools** at the top of a topic.
+
+- **Subscribe** sends an alert when somebody replies. **Unsubscribe** stops those alerts.
+- **Bookmark** keeps the topic in **Bookmarks**. Add one on page three and it takes you back to the first post on that page.
+- Want one particular answer? Choose **Save** underneath it. That one goes in **Saved posts**.
+
+You can do all three. Your member menu has the lists.
 
 For a whole forum, choose **Watch this forum**. You'll hear about new topics in that forum. To follow the replies, subscribe to the individual topic. Watch a subforum separately if you want its new topics too.
 

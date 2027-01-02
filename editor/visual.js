@@ -1,3 +1,5 @@
+import "./photos.js";
+import "./quotes.js";
 import { Schema, DOMParser as ModelParser } from "prosemirror-model";
 import { EditorState, TextSelection } from "prosemirror-state";
 import { EditorView } from "prosemirror-view";
@@ -15,6 +17,11 @@ const schema = new Schema({
     doc: { content: "block+" },
     paragraph: block("p", "inline*"),
     text: { group: "inline" },
+    photo: {
+      group: "block", atom: true, selectable: false, attrs: {token: {}},
+      parseDOM: [{tag: "figure[data-photo]", getAttrs: el => ({token: el.dataset.photo})}],
+      toDOM: node => ["figure", {"data-photo":node.attrs.token},node.attrs.token]
+    },
     smiley: {
       inline: true, group: "inline", atom: true, selectable: false,
       attrs: { token: {}, label: {}, icon: {} },
@@ -56,7 +63,7 @@ const {nodes, marks} = schema;
 
 // Only parse HTML produced by the board's renderer. Clipboard and drag input
 // never take this path. Preserve the textarea verbatim until the first edit.
-function read(fragment, bb) {
+function read(fragment, bb, photoFor) {
   const box = document.createElement("div");
   box.append(fragment.cloneNode(true));
   for (const cite of box.querySelectorAll("blockquote > cite")) {
@@ -101,6 +108,12 @@ function read(fragment, bb) {
       }
     }
     parent.replaceChildren(groups);
+  }
+  for (const paragraph of box.querySelectorAll(":scope > p")) {
+    if (paragraph.childElementCount || !photoFor(paragraph.textContent)) continue;
+    const figure = document.createElement("figure");
+    figure.dataset.photo = paragraph.textContent;
+    paragraph.replaceWith(figure);
   }
   return ModelParser.fromSchema(schema).parse(box, {preserveWhitespace:"full"});
 }
@@ -151,6 +164,7 @@ function write(doc, bb) {
     const {author, lang, level} = block.attrs;
     switch (block.type) {
       case nodes.paragraph: lines.push(inline(block, bb)); break;
+      case nodes.photo: lines.push(block.attrs.token); break;
       case nodes.heading: lines.push("#".repeat(level) + " " + inline(block, bb)); break;
       case nodes.quote:
         if (bb) lines.push("[quote" + (author ? "=" + author : "") + "]" + write(block, bb) + "[/quote]");
@@ -177,9 +191,94 @@ function inside(state, types) {
   return false;
 }
 
-window.RubyBoardEditor = function(host, fragment, mode, onChange, onLink, warn, messages) {
+// A photo in the document carries only its marker. URLs always come
+// from attachments in this form, never pasted HTML or user-written text.
+function photoView(node, lookup) {
+  const figure = document.createElement("figure");
+  figure.className = "editor-photo";
+  figure.contentEditable = "false";
+  figure.dataset.photo = node.attrs.token;
+  const item = lookup(node.attrs.token);
+  if (item?.src) {
+    const img = document.createElement("img");
+    img.src = item.src;
+    img.alt = item.alt;
+    img.draggable = false;
+    figure.append(img);
+  }
+  const caption = document.createElement("figcaption");
+  caption.textContent = item?.alt || node.attrs.token;
+  figure.append(caption);
+  return {dom: figure};
+}
+
+function quoteView(node, view, getPos, messages) {
+  const quote = document.createElement("blockquote");
+  quote.dataset.author = node.attrs.author;
+  const text = document.createElement("div");
+  const button = document.createElement("button");
+  button.type = "button";
+  button.contentEditable = "false";
+  button.className = "remove-quote";
+  button.textContent = "×";
+  button.title = messages.remove_quote;
+  button.setAttribute("aria-label", messages.remove_quote);
+  button.onclick = () => {
+    const from = getPos();
+    if (from == null) return;
+    const block = view.state.doc.nodeAt(from);
+    if (block?.type !== nodes.quote) return;
+    view.dispatch(view.state.tr.delete(from, from + block.nodeSize).scrollIntoView());
+    view.focus();
+  };
+  quote.append(button, text);
+  return {dom: quote, contentDOM: text, stopEvent: e => button.contains(e.target)};
+}
+
+// Work with top-level blocks. Splitting a sentence keeps its marks and
+// avoids putting a picture inside a link, code sample or quoted reply.
+function placePhoto(view, token, action) {
+  const {doc, selection, tr} = view.state;
+  const blocks = [];
+  doc.forEach(block => blocks.push(block));
+  const index = blocks.findIndex(block => block.type === nodes.photo && block.attrs.token === token);
+  if (index < 0 && action !== "insert") return false;
+  const cursor = selection.$from;
+  let dest = cursor.index(0);
+  if (index >= 0) {
+    blocks.splice(index, 1);
+    if (dest > index) dest--;
+  }
+  if (action === "unplace") {
+    dest = index;
+  } else {
+    if (action === "insert") {
+      const current = blocks[dest];
+      if (current?.type === nodes.paragraph && cursor.depth === 1) {
+        const offset = cursor.parentOffset;
+        if (!current.content.size) blocks.splice(dest, 1);
+        else if (offset >= current.content.size) dest++;
+        else if (offset) {
+          blocks.splice(dest, 1, current.cut(0, offset), current.cut(offset));
+          dest++;
+        }
+      } else if (current) dest++;
+    } else {
+      dest = Math.max(0, Math.min(blocks.length, index + (action === "up" ? -1 : 1)));
+    }
+    blocks.splice(dest, 0, nodes.photo.create({token}));
+    dest++;
+  }
+  if (!blocks.length || blocks.at(-1).type === nodes.photo) blocks.push(nodes.paragraph.create());
+  const anchor = blocks.slice(0, dest).reduce((sum, block) => sum + block.nodeSize, 0);
+  tr.replaceWith(0, doc.content.size, blocks);
+  view.dispatch(tr.setSelection(TextSelection.near(tr.doc.resolve(anchor))).scrollIntoView());
+  return view.state.doc === tr.doc;
+}
+
+window.RubyBoardEditor = function(host, fragment, mode, onChange, onLink, warn, messages, photoFor = () => null) {
   const bb = mode === "bbcode";
-  const doc = read(fragment, bb);
+  const doc = read(fragment, bb, photoFor);
   const form = host.closest("form");
   const shortcuts = new Map([...form.querySelectorAll("[data-smiley]")].map(b => [b.dataset.smiley,b]));
   const aliases = JSON.parse(form.querySelector(".smiley-picker").dataset.aliases);
@@ -189,9 +288,10 @@ window.RubyBoardEditor = function(host, fragment, mode, onChange, onLink, warn, 
   }
   // Reject unsupported combinations before editing can flatten a block.
   function compatible(doc) {
-    if (bb) return true;
     let valid = true;
     doc.descendants((node, pos, parent) => {
+      if (node.type === nodes.photo && parent.type !== nodes.doc) valid = false;
+      if (bb) return;
       if (parent.type === nodes.quote && node.type !== nodes.paragraph) valid = false;
       if (node.type === nodes.item && node.childCount !== 1) valid = false;
       if (node.type === nodes.codeblock && /^```[ \t]*$/m.test(node.textContent)) valid = false;
@@ -210,6 +310,10 @@ window.RubyBoardEditor = function(host, fragment, mode, onChange, onLink, warn, 
   };
   const state = EditorState.create({doc,plugins:[history(),keymap(keys),keymap(baseKeymap)]});
   const view = new EditorView(host, {
+    nodeViews: {
+      photo: node => photoView(node, photoFor),
+      quote: (node, view, getPos) => quoteView(node, view, getPos, messages)
+    },
     state, attributes: {role:"textbox","aria-label":form.elements.body.labels[0].textContent.trim(),
       "aria-multiline":"true",class:"body"},
     handleTextInput(view, from, to, text) {
@@ -323,6 +427,17 @@ window.RubyBoardEditor = function(host, fragment, mode, onChange, onLink, warn, 
         return act(setBlockType(nodes.codeblock));
       act(toggleMark(marks[action]));
     },
+    placePhoto(token, action) { return placePhoto(view, token, action); },
+    refreshPhoto(token) {
+      const item = photoFor(token);
+      if (!item) return;
+      for (const block of view.dom.querySelectorAll("figure.editor-photo")) {
+        if (block.dataset.photo !== token) continue;
+        block.querySelector("figcaption").textContent = item.alt;
+        const img = block.querySelector("img");
+        if (img) img.alt = item.alt;
+      }
+    },
     standaloneLine(text) {
       const {tr,selection} = view.state;
       const paragraph = nodes.paragraph.create(null,schema.text(text));
@@ -362,7 +477,7 @@ window.RubyBoardEditor = function(host, fragment, mode, onChange, onLink, warn, 
         });
         return [nodes.quote.create(null,lines), nodes.paragraph.create()];
       });
-      const start = doc.childCount===1 && !doc.firstChild.content.size ? 0 : doc.content.size;
+      const start = doc.childCount===1 && doc.firstChild.type === nodes.paragraph && !doc.firstChild.content.size ? 0 : doc.content.size;
       if (doc.lastChild.type === nodes.quote) blocks.unshift(nodes.paragraph.create());
       tr.replaceWith(start,doc.content.size,blocks);
       view.dispatch(tr.setSelection(TextSelection.atEnd(tr.doc)).scrollIntoView());

@@ -1,0 +1,5 @@
+{
+  "api": 2, "kind": "plugin", "slug": "solved",
+  "name": "Solved", "version": "1.0.0",
+  "options": { "component": "solved", "audience": "everyone" }
+}

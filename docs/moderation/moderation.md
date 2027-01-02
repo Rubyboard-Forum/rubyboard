@@ -26,6 +26,12 @@ For up to 25 submissions, **Review for approval** or **Review for rejection** op
 
 Use **Topic settings** to rename, pin or lock a topic. Board-wide announcements are for owners. **Move or merge** needs permission in both forums, and only owners can move topics between different access policies. Check the destination audience before you confirm.
 
-**Split here** on a reply moves it and later posts to a new topic, leaving any poll in the original.
+**Split here** moves that reply and everything after it. The poll stays in the original topic.
+
+Say #23, #28 and #31 are about a different problem. Choose **Select replies** and tick those three. You can turn the page and keep picking, up to 50 at a time. The opening post stays put.
+
+Choose **Start a new topic**, give it a title and enter your reason. **Review selection** shows the replies, who can read them and what happens to files. Confirm within 15 minutes. The topic stays in the same forum and old post links still work.
+
+To remove several replies from view instead, choose **Hide them from readers**. You can [bring them back](removals.md) one at a time.
 
 **Merge topics** combines discussions in one forum by posting order. Use the thread with the poll as the destination and check the title and ID. A merge has no automatic undo. Restore hidden posts and finish outstanding reviews first.

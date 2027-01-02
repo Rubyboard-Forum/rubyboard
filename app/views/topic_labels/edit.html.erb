@@ -1,0 +1,15 @@
+<% content_for :title, t("prefixes.change") %>
+<div class="account-page">
+  <h1><%= @topic.title %></h1>
+  <section class="panel">
+    <h2 class="bar"><%= t("prefixes.change") %></h2>
+    <% if @label %><p class="pad"><%= t("prefixes.current") %> · <%= topic_prefix(@label.topic_prefix) %></p><% end %>
+    <%= form_with url: topic_label_path(@topic), method: :patch, class: "editor" do |f| %>
+      <%= f.hidden_field :previous, value: @label&.id %>
+      <%= f.label :prefix, t("prefixes.name") %>
+      <%= f.select :prefix, topic_prefix_options(@prefixes, @label&.topic_prefix_id) %>
+      <%= f.submit t("prefixes.save"), class: "button" %>
+      <%= link_to t("ui.cancel"), @topic %>
+    <% end %>
+  </section>
+</div>

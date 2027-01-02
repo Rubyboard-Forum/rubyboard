@@ -1,6 +1,15 @@
 namespace :admin do
   resources :extensions, only: %i[index create edit update destroy] do
     resource :replacement, only: %i[show create], controller: "extension_replacements"
+    resources :templates, only: %i[show update destroy], controller: "theme_templates" do
+      member do
+        get :preview, to: "theme_template_previews#sample"
+        post :preview, to: "theme_template_previews#sample"
+        post :restore
+      end
+      post :child, on: :collection
+      patch :detach, on: :collection
+    end
     member do
       get :download
       post :copy

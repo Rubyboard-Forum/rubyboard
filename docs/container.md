@@ -19,6 +19,24 @@ Keep the setup code private. Anyone with it can claim your board.
 2. Visit `https://YOUR-HOST/setup` within 30 minutes. Choose the board and owner names, sign in, set up your authenticator and save the recovery codes.
 3. Go to [Administration](admin/forum-structure.md) to name your forums. Registration starts closed. You can run a board [without email](admin/accounts.md).
 
+### A small Caddy example
+
+If Caddy runs on the same host as Docker, put this in its Caddyfile. Change the first line to your actual domain. Keep ports 80 and 443 open and leave 3418 on the loopback address.
+
+```caddyfile
+forum.example.test {
+    reverse_proxy 127.0.0.1:3418 {
+        header_up X-Forwarded-Port 443
+        header_up -Forwarded
+        header_up -X-Forwarded-Ssl
+        header_up -X-Forwarded-Scheme
+        header_up -Client-IP
+    }
+}
+```
+
+Check the configuration before you reload Caddy. Once DNS points here, open `https://forum.example.test/up` with your own hostname. Only enter the setup code after the browser shows a valid HTTPS connection.
+
 ## Where did it put everything?
 
 The Compose settings and database login are under `~/.local/share/rubyboard-compose/clubboard`. The board keeps its files and keys under `/data/board` in the volume. Protect both. **Don’t run `docker compose down -v`.** It deletes the volumes.
@@ -38,12 +56,22 @@ rubyboard_compose() {
 }
 rubyboard_compose ps
 rubyboard_compose exec -T board bin/board status
-rubyboard_compose exec -T board bin/board backup
 ```
 
 No owner yet and the code expired? Run `rubyboard_compose exec board bin/board token` in a private terminal.
 
-To take an encrypted copy off the machine, use `rubyboard_compose cp board:/data/board/backups/FILENAME /your/private/folder/` with the name the backup command printed. Keep the matching `rails` and `backup` keys separately. [Try restoring it](server/backup.md).
+Pause scheduled jobs first. Run this while the board is up. It briefly stops the web process so a picture can’t disappear halfway through the backup. PostgreSQL stays up.
+
+```bash
+(
+  set -e
+  trap 'rubyboard_compose up -d --wait --no-build board' EXIT
+  rubyboard_compose stop board
+  rubyboard_compose run --rm -T --no-deps board backup
+)
+```
+
+Check that the board is healthy again before restarting jobs. To take an encrypted copy off the machine, use `rubyboard_compose cp board:/data/board/backups/FILENAME /your/private/folder/` with the name the backup command printed. Keep the matching `rails` and `backup` keys separately. [Try restoring it](server/backup.md).
 
 ## Routine jobs
 

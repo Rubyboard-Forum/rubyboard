@@ -1,0 +1,14 @@
+.template-recent > div {
+  padding:.65rem 1rem; display:flex; flex-wrap:wrap; gap:.3em .7em;
+  align-items:baseline; justify-content:space-between; overflow-wrap:anywhere;
+}
+.template-recent > div + div { border-top:1px solid var(--line) }
+.template-recent a { color:var(--link); font-weight:bold; text-decoration:none }
+.template-recent a:is(:hover, :focus-visible) { text-decoration:underline }
+.template-recent small { color:var(--quiet) }
+.template-heading { margin:.72rem 0; font-size:1.26rem; overflow-wrap:anywhere }
+.template-line { margin:.68rem 0; border:0; border-top:1px solid var(--line) }
+article > aside.template-author { flex-wrap:wrap }
+article > aside.template-author > .pixel { order:0 }
+article > aside > .template-line { flex-basis:100% }
+.message > .signature:not(:last-child) { margin-block:.45rem; padding-bottom:.4rem }

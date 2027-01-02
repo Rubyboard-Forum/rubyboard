@@ -159,6 +159,7 @@ class BoardTest < ActionDispatch::IntegrationTest
     get new_posts_path
     assert_select ".row", 1
     get topic_path(@topic)
+    finish_reading(@topic, @topic.posts)
     get new_posts_path
     assert_select ".row", 0
   end
@@ -166,11 +167,14 @@ class BoardTest < ActionDispatch::IntegrationTest
   test "a new reply lands on its page and older pages do not reset progress" do
     sign_in(@member)
     5.times { @topic.posts.create!(member: @member, body: "next") }
+    finish_reading(@topic, @topic.posts)
     post topic_posts_path(@topic), params: { submission_key: SecureRandom.uuid, body: "eleven" }
     assert_redirected_to topic_path(@topic, page: 2, anchor: "post-#{Post.last.id}")
     follow_redirect!
     assert_select "article", 1
+    finish_reading(@topic, Post.last)
     get topic_path(@topic)
+    finish_reading(@topic, @topic.posts.limit(10))
     assert_equal Post.last.id, @member.read_marks.find_by(topic: @topic).post_id
   end
 end

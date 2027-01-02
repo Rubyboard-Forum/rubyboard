@@ -1,0 +1,42 @@
+<section class="panel move-brief" id="import-summary">
+  <h2 class="bar"><%= t("move_summary.heading", source: @source) %></h2>
+  <dl>
+    <dt><%= t("move_summary.received") %></dt>
+    <dd>
+      <% if @summary %>
+        <%= t("move_summary.discussions", **@summary[:records].symbolize_keys) %><br>
+        <%= t("move_summary.extras", **@summary[:records].symbolize_keys) %>
+      <% else %>
+        <%= t("move_summary.no_receipt") %>
+      <% end %>
+    </dd>
+    <% if @summary %>
+      <dt><%= t("move_summary.decision") %></dt>
+      <dd><%= t("move_summary.decisions", skipped: @summary[:skipped], held: @summary[:held],
+        renamed: @receipt.renamed, warnings: @receipt.exceptions) %></dd>
+    <% end %>
+    <dt><%= t("move_summary.original") %></dt>
+    <dd>
+      <% if @backup %>
+        <%= t("move_summary.table_counts", **@backup) %>
+        <small><%= t("move_summary.table_help") %> <%= link_to t("move_summary.details"), "#move-receipt" %></small>
+      <% else %>
+        <%= t("move_summary.unknown_tables") %>
+      <% end %>
+    </dd>
+    <dt><%= t("move_summary.audience") %></dt>
+    <dd>
+      <%= t("move_summary.guests", read: @guest_readable, listed: @guest_listed) %>
+      <% if @guest_changes %>
+        <div><%= t("move_summary.compare", **@guest_changes) %></div>
+        <% if @guest_changes[:wider].positive? || @guest_changes[:uncertain].positive? %>
+          <strong><%= t("move_summary.concern") %></strong>
+          <%= link_to t("move_summary.check_guest"), admin_import_access_comparison_path(@source, filter: "review") %>
+        <% end %>
+      <% else %>
+        <div><%= t("move_summary.no_evidence") %></div>
+      <% end %>
+      <small><%= t("move_summary.members") %></small>
+    </dd>
+  </dl>
+</section>

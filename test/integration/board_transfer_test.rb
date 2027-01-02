@@ -34,6 +34,7 @@ class BoardTransferTest < ActionDispatch::IntegrationTest
     sign_in(@owner)
     get admin_transfer_path
     assert_response :ok
+    assert_select "#export .move-counts", "Forums 1 · Topics 1 · Posts 2"
     post download_admin_transfer_path
     assert_response :success
     assert_equal @path.binread, response.body.b
@@ -43,6 +44,7 @@ class BoardTransferTest < ActionDispatch::IntegrationTest
     assert_response :ok
     assert_select "input[value='Import into private forums']"
     assert_select ".transfer-preview tbody th", "Trip"
+    assert_select "#discussion-import .move-counts", /Forums held for owners 1 · Disabled author records 1/
     assert_equal %w[1 2], css_select(".transfer-preview tbody td").map(&:text)
     assert_select "small[data-reselect]"
     assert_not_includes response.body, "Hello @Host"
@@ -162,6 +164,23 @@ class BoardTransferTest < ActionDispatch::IntegrationTest
     assert_response :too_many_requests
     assert_select ".acp-menu"
     assert_select ".alert", /transfer limit/
+  end
+
+  test "a released forum or activated author during import rolls back the entire batch" do
+    trial = import
+    trial.run
+    changes = [
+      -> { Forum.find(ImportReference.find_by!(source: "camera", kind: "forum").local_id).update!(access_mode: "public") },
+      -> { Member.find(ImportReference.find_by!(source: "camera", kind: "author").local_id).update!(suspended_at: nil) }
+    ]
+    changes.each do |change|
+      assert_no_difference %w[Member.count Forum.count Post.count ImportReference.count] do
+        error = assert_raises(BoardTransfer::Invalid) do
+          import.run(apply: trial.approval) { |row| change.call if row["type"] == "post" }
+        end
+        assert_match(/Imported access changed/, error.message)
+      end
+    end
   end
 
   private

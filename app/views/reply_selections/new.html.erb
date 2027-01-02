@@ -1,0 +1,56 @@
+<% content_for :title, t("reply_selection.choose") %>
+<%= javascript_include_tag "reply_selection", defer: true %>
+<div class="account-page transfers selection">
+  <h1><%= link_to @topic.title, topic_path(@topic, page: @page) %></h1>
+  <%= form_with url: review_topic_reply_selection_path(@topic), id: "pick-replies" do |f| %>
+    <%= f.hidden_field :page, value: @page %>
+    <% @other_ids.each do |id| %><%= hidden_field_tag "posts[]", id, id: nil %><% end %>
+    <section class="panel">
+      <h2 class="bar"><%= t("reply_selection.choose") %></h2>
+      <div class="select-info">
+        <p><%= t("reply_selection.tip") %></p>
+        <b><%= t("reply_selection.selected") %> <output id="selected-count" aria-live="polite"><%= @selection.ids.size %></output>/<%= ReplySelection::LIMIT %></b>
+      </div>
+      <% @posts.each_with_index do |post, i| %>
+        <% number = @offset + i + 1 %>
+        <label class="select-reply">
+          <%= check_box_tag "posts[]", post.id, @selection.ids.include?(post.id), id: "select-#{post.id}", disabled: number == 1,
+                aria: { label: t("reply_selection.row", number: number, name: post.member.name) } %>
+          <span>
+            <b>#<%= number %> · <%= post.member.name %></b> <%= directory_stamp(post) %>
+            <% if number == 1 %><em><%= t("reply_selection.start") %></em><% end %>
+            <span><%= post.body.truncate(190) %></span>
+          </span>
+        </label>
+      <% end %>
+      <% if @pages > 1 %>
+        <div class="selection-pages">
+          <%= button_tag "‹ #{t("reply_selection.prev")}", name: "page_to", value: @page - 1, formnovalidate: true, class: "button secondary" if @page > 1 %>
+          <span><%= t("reply_selection.page", page: @page, pages: @pages) %></span>
+          <%= button_tag "#{t("reply_selection.next")} ›", name: "page_to", value: @page + 1, formnovalidate: true, class: "button secondary" if @page < @pages %>
+          <% if @pages > 3 %>
+            <label><%= t("reply_selection.jump") %>
+              <%= number_field_tag :jump_to, nil, min: 1, max: @pages, inputmode: "numeric" %>
+            </label>
+            <%= button_tag t("reply_selection.go"), name: "page_to", value: "jump", formnovalidate: true, class: "button secondary" %>
+          <% end %>
+        </div>
+      <% end %>
+    </section>
+    <section class="panel">
+      <h2 class="bar"><%= t("reply_selection.action") %></h2>
+      <div class="editor">
+        <label><%= f.radio_button :operation, "split", checked: @selection.split? %> <%= t("reply_selection.split", forum: @forum.name) %></label>
+        <div class="split-title">
+          <%= f.label :title, t("moderation_forms.new_title") %>
+          <%= f.text_field :title, value: @selection.title, maxlength: 120 %>
+        </div>
+        <label><%= f.radio_button :operation, "hide", checked: @selection.operation == "hide" %> <%= t("reply_selection.hide") %></label>
+        <%= f.label :reason, t("moderation_forms.log_reason") %>
+        <%= f.text_field :reason, value: @selection.reason, maxlength: 400, required: true %>
+        <%= f.submit t("reply_selection.review"), class: "button" %>
+        <%= link_to t("ui.cancel"), topic_path(@topic, page: @page) %>
+      </div>
+    </section>
+  <% end %>
+</div>

@@ -148,6 +148,9 @@ class BoardMoveTest < ActionDispatch::IntegrationTest
     get admin_import_audit_path("city")
     assert_response :success
     assert_select "h2", /Transfer receipt/
+    assert_select "#import-summary", /Forums 2 · Topics 2 · Posts 2/
+    assert_select "#import-summary", /Photos 1 · Files 0 · Polls 1/
+    assert_select "#import-summary", /Earlier guest access is unknown/
     assert_select "summary", /Received and kept/
     assert_select ".move-receipt dd", /7 received · 7 kept/
     assert_select ".move-receipt p", /1 unpublished forum draft kept/
@@ -159,6 +162,7 @@ class BoardMoveTest < ActionDispatch::IntegrationTest
     get admin_import_audit_path("city")
     assert_response :success
     assert_select ".move-receipt p", /older receipt/
+    assert_select "#import-summary", /No detailed receipt/
     assert_not_includes response.body, "unpublished forum draft kept"
     assert_not_includes response.body, @writer.email
   end

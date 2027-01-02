@@ -18,13 +18,13 @@ class ReadMarkRaceTest < ActionDispatch::IntegrationTest
       Thread.new do
         ready.push(true)
         start.pop
-        browser.get topic_path(topic, page: index + 1)
+        browser.finish_reading(topic, topic.posts.limit(index.zero? ? 4 : 11))
         browser.response.status
       end
     end
     2.times { ready.pop }
     2.times { start.push(true) }
-    assert_equal [200, 200], requests.map(&:value)
+    assert_equal [204, 204], requests.map(&:value)
     assert_equal topic.posts.last.id, reader.read_marks.sole.post_id
   ensure
     ReadMark.where(member: reader).delete_all if reader

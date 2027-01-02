@@ -10,7 +10,7 @@ class SpamActivity < ApplicationRecord
     "contacts" => "New conversation limit", "chat_rate" => "New member chat throttle"
   }.freeze
   SURFACES = {
-    "profile_name" => "Name change blocked",
+    "profile_name" => "Name change blocked", "profile_answer" => "Profile answer blocked",
     "registration" => "Signup blocked", "post_review" => "Post sent for review",
     "post_edit" => "Edit blocked", "image_post" => "Photo post needs review",
     "message" => "Private message blocked", "chat" => "Chat line blocked", "profile" => "Signature blocked"

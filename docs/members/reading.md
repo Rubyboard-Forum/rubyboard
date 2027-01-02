@@ -4,15 +4,21 @@ Open **New posts** when you sign in. The title takes you to the start of a topic
 
 If you just closed the tab on something, try **Recent topics**. **My discussions** finds topics you've started or replied to.
 
-Opening a page marks it read through the last post on that page. It works across devices. Jumping straight to page 12 also marks pages 1–11 read. On a long topic or list, enter a page under **Jump to page** and choose **Go**.
+Say you’re up to #15 and somebody sends you a link to #23. Next time you open **New posts**, you’ll still be at #16. As you read the replies in order, the board remembers your place across devices.
+
+Under a reply, open **•••**. Use **Mark unread from here** to come back to it tomorrow. **Mark read through here** catches you up to that post, even with JavaScript off.
+
+To skip ahead, open the page number, enter a page and choose **Go**.
 
 **Mark forum read** clears the current forum. Subforums have their own reading positions. **Mark forums read** catches you up across the board and leaves later replies unread. Guests see recent topics in **New posts**.
 
 ## Keep a link or a copy
 
-Copy the link on a post number for a bookmark you mean to keep. A link like `/posts/42` still finds the message if it moves to another page. It uses the post's ID. The number printed beside the post is its place in the discussion.
+Tap **Save** under a good reply. You’ll find it under **Saved posts** in your member menu, even if a moderator splits the discussion. Only you see your list. A post disappears from it while you can’t read it.
 
-Choose **Print view** and then **Print topic** to print or save a PDF. Long topics have sections of up to 50 posts. Use **Print this section** for each one you want.
+To send the reply to someone, copy the link on its number. A link like `/posts/42` still finds the message if it moves to another page. It uses the post's ID. The number printed beside the post is its place in the discussion.
+
+Choose **Tools → Print view** and then **Print topic** to print or save a PDF. Long topics have sections of up to 50 posts. Use **Print this section** for each one you want.
 
 Choose **Include photos** if your reading preferences allow photos. Open any spoilers you want first. Keep copies of private topics private.
 

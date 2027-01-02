@@ -1,0 +1,17 @@
+<% content_for :title, t("club_fields.title") %>
+<%= render layout: "administration/shell" do %>
+  <section class="panel">
+    <h1 class="bar"><%= t("club_fields.edit_field", name: @field.name_in_database) %></h1>
+    <%= render "form" %>
+  </section>
+  <details class="panel">
+    <summary class="bar"><%= t("club_fields.remove") %></summary>
+    <%= form_with url: admin_profile_field_path(@field), method: :delete, class: "editor" do |form| %>
+      <%= hidden_field_tag :revision, @field.lock_version %>
+      <p><%= t("club_fields.erases", count: @count) %></p>
+      <%= form.label :confirm_name, t("club_fields.confirm", name: @field.name_in_database) %>
+      <%= form.text_field :confirm_name, autocomplete: "off", maxlength: 32, required: true %>
+      <%= form.submit t("club_fields.remove"), class: "button acp-delete" %>
+    <% end %>
+  </details>
+<% end %>

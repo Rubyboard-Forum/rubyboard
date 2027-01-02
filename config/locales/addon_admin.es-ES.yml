@@ -1,0 +1,14 @@
+es-ES:
+  addon_admin:
+    features: "Funciones del foro"
+    features_hint: "Estos paneles vienen con RubyBoard. Un archivo JSON solo guarda sus ajustes."
+    author: "Complementos del servidor"
+    explain: "Los complementos incluyen su propio código. Quien administra el servidor los instala con bin/plugin."
+    need_code: "Faltan archivos. Instala primero el paquete revisado en el servidor."
+    needs_start: "Archivos instalados. Añade %{key} a RUBYBOARD_ADDONS y reinicia el foro."
+    restart: "Pendiente del servidor"
+    ready: "Cargado · listo para añadir"
+    off: "Añadido · listo para activar"
+    settings: "Configurar complemento"
+    manual: "Instalar un complemento con código"
+    same: "Otro paquete ya usa ese nombre."

@@ -3,10 +3,13 @@ class RegistrationSetting < ApplicationRecord
     "open" => "Verify by email",
     "automatic" => "No email · Activate immediately",
     "approval" => "No email · Admin approval",
-    "invite" => "Invitation only",
+    "invite" => "Email invitation only",
+    "code" => "Invitation code · Activate immediately",
+    "code_approval" => "Invitation code · Admin approval",
     "closed" => "Closed"
   }.freeze
-  EMAIL_LESS = %w[automatic approval].freeze
+  CODE_MODES = %w[code code_approval].freeze
+  EMAIL_LESS = (%w[automatic approval] + CODE_MODES).freeze
   MAIL_ENABLED = %w[open invite].freeze
 
   MAX_QUESTION_LENGTH = 160
@@ -54,8 +57,12 @@ class RegistrationSetting < ApplicationRecord
     supports_questions? ? where(id: 1).pick(:approval_question).to_s : ""
   end
 
+  def self.code_only?(mode = current) = CODE_MODES.include?(mode)
+  def self.approval?(mode) = mode == "approval" || mode == "code_approval"
+  def self.invitations?(mode = current) = code_only?(mode) || MAIL_ENABLED.include?(mode)
+
   def self.question_for(mode)
-    approval_question.presence if mode == "approval"
+    approval_question.presence if approval?(mode)
   end
 
   def self.configure!(mode, daily_limit: :unchanged, approval_question: :unchanged)
@@ -67,7 +74,8 @@ class RegistrationSetting < ApplicationRecord
       policy.daily_limit = daily_limit unless daily_limit == :unchanged
       policy.approval_question = approval_question.strip unless approval_question == :unchanged
       policy.update!(mode: mode)
-      # A retired link must not become usable again after another policy change.
+      # A retired invitation must not work after switching back.
+      InvitationCode.delete_all if policy.saved_change_to_mode? && InvitationCode.table_exists?
       if mode == "invite"
         Invitation.where(inviter_id: nil).delete_all
       elsif !MAIL_ENABLED.include?(mode)

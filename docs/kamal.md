@@ -6,7 +6,7 @@ You’ll need Kamal 2.12 or newer, Docker and Buildx on your computer. On the x8
 
 ## Set the hostname and registry
 
-Point DNS at your server. Reserve ports 80 and 443 for Kamal Proxy. Keep port 3000 private. Restrict SSH and use sample accounts on this alpha.
+Point DNS at your server. Reserve ports 80 and 443 for Kamal Proxy. Keep port 3000 private. Use SSH keys. [Check who can see each forum](server/launch.md) before you invite people.
 
 ```sh
 mkdir -p .kamal
@@ -22,7 +22,7 @@ In a private Bash terminal, use a registry token limited to that image. Choose a
 read -rs -p 'Registry token: ' KAMAL_REGISTRY_PASSWORD
 printf '\n'
 export KAMAL_REGISTRY_PASSWORD
-export VERSION=0.5.0-alpha.2
+export VERSION=0.5.0-beta.1
 kamal config
 kamal build deliver
 kamal proxy boot

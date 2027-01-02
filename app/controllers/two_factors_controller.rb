@@ -1,4 +1,6 @@
 class TwoFactorsController < ApplicationController
+  include DiscussionReturn
+  helper_method :discussion_target
   before_action :load_challenge
   rate_limit to: 5, within: 5.minutes, by: -> { @member.id }, with: :slow_down, only: :create
 
@@ -14,6 +16,7 @@ class TwoFactorsController < ApplicationController
 
   def create
     code = request.request_parameters[:otp_code].to_s.strip
+    target = session[:discussion_target]
     result = @member.with_lock do
       # Another login, revocation or account recovery may have won the lock.
       next :expired unless pending_member == @member
@@ -39,13 +42,14 @@ class TwoFactorsController < ApplicationController
       flash.now[:alert] = I18n.t("account_flow.second_factor.invalid")
       render :new, status: :unprocessable_content
     when :accepted
+      @destination = after_sign_in_path(@member, target)
       if @recovery_codes
         # The challenge form needs the usual same-site Origin on submit.
         # This one-time sheet has no credential form.
         response.headers["Referrer-Policy"] = "no-referrer"
         render :recovery_codes, layout: "recovery_codes"
       else
-        redirect_to root_path, status: :see_other
+        redirect_to @destination, status: :see_other
       end
     end
   end

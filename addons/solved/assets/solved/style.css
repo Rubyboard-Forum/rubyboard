@@ -1,0 +1,21 @@
+.solved-setting { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; justify-content:space-between; border-top:1px solid var(--line) }
+.solved-setting:target { background:var(--tint) }
+.solved-filter { display:flex; flex-wrap:wrap; align-items:center; gap:0 1.2em; font-size:.98rem; margin:.2rem 0 }
+.solved-filter > * { display:inline-flex; align-items:center; min-height:2.55rem }
+.solved-filter strong { border-bottom:2px solid currentColor }
+.solved-badge,.thread-heading .solved-link { display:inline-flex; gap:.32em; align-items:center; white-space:nowrap; text-decoration:none; font-weight:bold }
+.solved-badge::before,.solved-link::before { content:""; display:inline-block; box-sizing:content-box; width:.6em; height:.31em;
+  border:solid currentColor; border-width:0 0 .18em .18em; transform:translateY(-.1em) rotate(-45deg) }
+.solved-badge,.subject .solved-badge,.discussion-main .solved-badge {
+  font:700 .83rem/1.35 Arial,sans-serif; background:#e5f4ce; border:1px solid #6a9255; color:#204f20;
+  padding:.09em .43em; margin-right:.22em; border-radius:2px; vertical-align:middle
+}
+.thread-heading .solved-link { min-height:2.23rem; color:#236032 }
+[data-theme=midnight] .thread-heading .solved-link { color:#b3dfab }
+.solved-badge:hover,.solved-link:hover { text-decoration:underline }
+.thread .post-actions .solved-choose { font-weight:normal }
+.thread article:has(.post-actions .solved-badge) .message { box-shadow:inset 3px 0 #709752 }
+@media (max-width:680px) {
+  .thread .post-actions form:has(.solved-choose) { flex:1 0 52% }
+  .thread .solved-choose { text-align:left }
+}

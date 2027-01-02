@@ -7,7 +7,8 @@
   <nav class="library-index">
     <%= link_to t("extensions.on_board"), "#installed" %>
     <%= link_to t("extensions.themes"), "#themes" %>
-    <%= link_to t("extensions.plugins"), "#plugins" %>
+    <%= link_to t("addon_admin.features"), "#plugins" %>
+    <%= link_to t("addon_admin.author"), "#server-addons" %>
     <%= link_to t("extensions.install_package"), "#upload" %>
   </nav>
   <%= render "server_addons", addons: Rubyboard::Addons.definitions.except(*@installed).values %>
@@ -27,7 +28,9 @@
         <div>
           <strong><%= package.name %></strong> <%= package.manifest["version"] %>
           · <%= t("extensions.#{package.kind}") %>
-          <% if package.active? %>
+          <% if package.server? && !package.server_addon %>
+            <b><%= t("addon_admin.restart") %></b>
+          <% elsif package.active? %>
             <b class="extension-on"><%= t(package.theme? ? "member_themes.board" : "extensions.active") %></b>
           <% elsif !package.offered? %>
             <%= t("extensions.inactive") %>
@@ -40,21 +43,27 @@
             <% if package.theme? %>
               <p><%= package.options["font"] %> · <%= t("extensions.layouts.#{package.options['layout']}") %></p>
             <% else %>
-              <p><%= package.options["heading"] %> · <%= package_location(package) %> · <%= package_audience(package) %></p>
+              <% if package.plugin.panel? %>
+                <p><%= package.options["heading"] %> · <%= package_location(package) %> · <%= package_audience(package) %></p>
+              <% end %>
               <% if package.component == "members_picks" && !board_config.post_thanks_enabled? %>
                 <p><%= link_to t("library.enable_thanks"), admin_board_settings_path(anchor: "board_setting_post_thanks_enabled") %></p>
               <% end %>
             <% end %>
             <%= link_to t("extensions.edit"), edit_admin_extension_path(package) %> ·
+            <% if package.templates_editable? %>
+              <%= link_to t("templates.link"), admin_extension_template_path(package, "index") %> ·
+            <% end %>
             <% if package.theme? %><%= link_to t("extensions.preview"), preview_admin_extension_path(package) %> · <% end %>
-          <% else %>
+          <% elsif !package.server? || package.server_addon %>
             <p><%= t("extensions.missing_component") %></p>
           <% end %>
           <% if package.server? %>
             <small><%= t("addons.managed") %></small>
+            <%= render "addon_status", package: package %>
           <% else %>
             <%= link_to t("extensions.download"), download_admin_extension_path(package), download: true %>
-            <% unless package.live? %>
+            <% unless package.live? || package.child_theme? %>
               · <%= link_to t("replacement.link"), admin_extension_replacement_path(package) %>
             <% end %>
           <% end %>
@@ -96,8 +105,9 @@
     <%= render partial: "sample", collection: BoardExtension::SAMPLE_THEMES, as: :slug, locals: { group: "themes" } %>
   </section>
   <section class="panel" id="plugins">
-    <h2 class="bar"><%= t("extensions.plugins") %></h2>
-    <nav class="library-index plugin-categories" aria-label="<%= t("extensions.plugins") %>">
+    <h2 class="bar"><%= t("addon_admin.features") %></h2>
+    <p class="pad"><%= t("addon_admin.features_hint") %></p>
+    <nav class="library-index plugin-categories" aria-label="<%= t("addon_admin.features") %>">
       <% BoardExtension::SAMPLE_PLUGINS.each_key do |group| %>
         <%= link_to t("library.groups.#{group}"), "#plugins-#{group}" %>
       <% end %>

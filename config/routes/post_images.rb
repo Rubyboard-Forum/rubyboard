@@ -1,3 +1,5 @@
+resources :draft_photos, path: "draft-photos", only: :show, format: false
+
 resources :personal_photos, path: "profile/photos", only: :index
 
 resources :posts, only: [] do

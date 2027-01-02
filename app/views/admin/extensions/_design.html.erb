@@ -12,6 +12,9 @@
       <% end %>
     </select>
     <small><%= t("design.switch") %></small>
+    <% if @package.templates_editable? %>
+      <%= link_to t("templates.preview_post"), admin_extension_template_path(@package, "message"), target: "_blank", rel: "noopener" %>
+    <% end %>
     <div class="studio-states">
       <% t("design.examples").split("|").each_with_index do |description, index| %>
         <% state = %w[read unread locked pinned poll].fetch(index) %>

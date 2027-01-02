@@ -1,9 +1,10 @@
-<% content_for :title, "Review imported access" %>
+<% content_for :title, t("move_summary.audit") %>
 <%= render layout: "administration/shell" do %>
-  <h1>Review imported access</h1>
+  <h1><%= t("move_summary.audit") %></h1>
+  <%= render "summary" %>
   <section class="panel usage-panel">
     <h2 class="bar"><%= @source %></h2>
-    <p><%= pluralize @totals.fetch("forum", 0), "forum" %> · <%= pluralize @totals.fetch("topic", 0), "topic" %> · <%= pluralize @totals.fetch("post", 0), "post" %></p>
+    <p><%= t("move_summary.references", forum: @totals.fetch("forum", 0), topic: @totals.fetch("topic", 0), post: @totals.fetch("post", 0)) %></p>
     <% if @has_historical_reports %><p><%= link_to t("historical_reports.title"), admin_historical_reports_path(@source) %></p><% end %>
     <% if BoardMove::Guide::PROFILES.key?(@receipt&.engine) %>
       <p><%= link_to t("access_comparison.open", engine: BoardMove::Guide::PROFILES.fetch(@receipt.engine)), admin_import_access_comparison_path(@source) %></p>

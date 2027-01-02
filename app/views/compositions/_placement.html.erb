@@ -1,0 +1,11 @@
+<code class="photo-token"><%= marker %></code>
+<span class="photo-placement" hidden>
+  <button type="button" class="text-action" data-inline-photo="<%= marker %>"><%= t("draft_photos.place") %></button>
+  <% { up: "↑", down: "↓" }.each do |direction, arrow| %>
+    <% label = t("draft_photos.#{direction}") %>
+    <button type="button" class="text-action" data-move="<%= direction %>" aria-label="<%= label %>" title="<%= label %>">
+      <b aria-hidden="true"><%= arrow %></b><span> <%= label %></span>
+    </button>
+  <% end %>
+  <button type="button" class="text-action" data-move="unplace"><%= t("draft_photos.detach") %></button>
+</span>

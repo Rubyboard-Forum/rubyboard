@@ -52,6 +52,7 @@
       <% end %>
     </div>
   </div>
+  <%= render "details", answers: @profile_values if @profile_values.present? %>
   <% if @member.signature.present? && (!current_member || current_member.show_signatures?) %>
     <div class="profile-signature"><b><%= t(".signature") %></b><p><%= @member.signature %></p></div>
   <% end %>

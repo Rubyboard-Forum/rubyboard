@@ -22,6 +22,10 @@ class ImportAccessComparisonTest < ActionDispatch::IntegrationTest
     sign_in @owner
     get admin_import_audit_path("lake")
     assert_select "a[href=?]", @path, "Compare with MyBB 1.8"
+    assert_select "#import-summary", /Wider 1 · Narrower 1 · Unknown 1/
+    assert_select "#import-summary", /Forums 3 · Topics 3 · Posts 3/
+    assert_select "#import-summary", /Member records 2/
+    assert_select "#import-summary a[href=?]", admin_import_access_comparison_path("lake", filter: "review")
     assert_no_changes -> { [Forum.pluck(:access_mode), ForumGrant.count, Membership.count] } do
       get @path
       assert_response :success
@@ -62,6 +66,10 @@ class ImportAccessComparisonTest < ActionDispatch::IntegrationTest
     get @path
     assert_response :unprocessable_content
     assert_select "[role=alert]", /incomplete/
+    get admin_import_audit_path("lake")
+    assert_response :success
+    assert_select "#import-summary", /Earlier guest access is unknown/
+    assert_select "#import-summary", text: /Wider 0/, count: 0
   end
 
   test "anonymous posts have their own negative author reference outside the account inventory" do
@@ -80,6 +88,9 @@ class ImportAccessComparisonTest < ActionDispatch::IntegrationTest
     assert_equal 1, counts[:disabled]
     assert_equal 9, counts[:pairs]
     assert_equal 2, counts[:wider]
+    assert_equal 1, counts[:members_with_wider_access]
+    assert_equal 1, counts[:wider_guest_forums]
+    assert_operator counts[:uncertain_readers], :>=, 1
     assert_equal 0o600, path.stat.mode & 0o777
     refute_match(/Chris|Alex|Private group detail|Club records/, path.read)
     rows = path.readlines.map { |line| JSON.parse(line) }

@@ -1,0 +1,14 @@
+en:
+  addon_admin:
+    features: "Board features"
+    features_hint: "These panels come with RubyBoard. A JSON file just saves their settings."
+    author: "Server add-ons"
+    explain: "A server add-on brings its own code. The person running your server installs it with bin/plugin."
+    need_code: "Files missing. Install the reviewed package on this server first."
+    needs_start: "Files installed. Add %{key} to RUBYBOARD_ADDONS and restart the board."
+    restart: "Waiting for the server"
+    ready: "Loaded · ready to add"
+    off: "Added · ready to activate"
+    settings: "Manage add-on"
+    manual: "Install a code plugin"
+    same: "That name is taken by a different package."

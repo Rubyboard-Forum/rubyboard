@@ -1,0 +1,12 @@
+<% rows = latest_discussions.rows.first(5) %>
+<% if rows.any? %>
+  <section class="panel template-recent">
+    <h2 class="bar"><%= t("discussions.recent") %></h2>
+    <% rows.each do |entry| %>
+      <div>
+        <%= link_to entry.topic.title, entry.topic %>
+        <small><%= entry.topic.forum.name %></small>
+      </div>
+    <% end %>
+  </section>
+<% end %>

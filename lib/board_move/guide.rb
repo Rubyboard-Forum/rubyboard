@@ -14,7 +14,8 @@ module BoardMove
     def initialize(engine:, direction:, keep: [], restore: {})
       raise Invalid, "Choose a forum version and direction." unless PROFILES.key?(engine) && DIRECTIONS.key?(direction)
       @engine, @direction = engine, direction
-      @options = GuideOptions.for(engine, incoming: incoming?).freeze
+      choices = GuideOptions.for(engine, incoming: incoming?)
+      @options = (spanish? ? choices.map { |choice| spanish_option(choice) } : choices).freeze
       unless keep.is_a?(Array) && keep.length <= options.length && keep.all?(String)
         raise Invalid, "Choose options for this route."
       end
@@ -27,10 +28,40 @@ module BoardMove
       @restore = restorations.to_h { |option| [option.key, option.select_catalog(restore.fetch(option.key, nil))] }.compact.freeze
     end
 
-    def title = incoming? ? "#{profile} to RubyBoard" : "RubyBoard to #{profile}"
+    def title
+      from, to = incoming? ? [profile, "RubyBoard"] : ["RubyBoard", profile]
+      label(:towards, from: from, to: to)
+    end
+
+    def option_groups
+      options.chunk do |option|
+        case option.key
+        when "image_originals", "post_files", "hidden_files", "group_mail", "undeliverable_mail", "mail_files", "drafts"
+          :files
+        when "retained_mail", "inbox_records" then :inbox
+        when "artwork", "smiley_catalog", "ranks", "notices", "reasons", "forum_rules", "help", "calendar", "activity"
+          :board
+        when /\Arestore_/ then :restore
+        else :archive
+        end
+      end
+    end
+
+    def summary
+      choices = [label(:selected, chosen: selected.size, total: options.size)]
+      choices << label(:restoring, saved: restore.size) if restorations.any?
+      choices << label(selected.include?("retained_mail") ? :retained : :recent) if incoming?
+      [
+        [label(:carry), label(:base)],
+        [label(:choice), choices.join(" ")],
+        [label(:backup), label(incoming? ? :incoming_backup : :outgoing_backup)],
+        [label(:access), label(incoming? ? :inbound : :outbound)],
+        [profile, label("#{engine.delete('0-9')}_#{direction}")]
+      ]
+    end
 
     def steps
-      [
+      instructions = [
         Step.new("Make two offline copies",
           "Back up the original database, configuration, files and keys. Restore and test the backup first. " \
           "Use a stopped source clone and a fresh destination with outgoing mail disabled. " \
@@ -46,7 +77,7 @@ module BoardMove
         Step.new("Read #{incoming? ? profile : 'RubyBoard'}",
           "#{incoming? ? native_settings : rubyboard_settings} Check the inventory, history count and every exclusion. " \
           "Encrypt the complete transfer and send the key separately. Verify the checksum on the other host.",
-          (incoming? ? native : rubyboard) + [extract, 'bin/forum-move inspect "$DIRECTORY"'] + case_review),
+          (incoming? ? native : rubyboard) + [extract, summary_command, 'bin/forum-move inspect "$DIRECTORY"'] + case_review),
         Step.new("Try the move on #{incoming? ? 'RubyBoard' : profile}",
           "Repeat step 1's environment settings on the destination. Use the transferred directory and key. " \
           "#{incoming? ? rubyboard_settings : native_settings} #{trial_notes}",
@@ -54,7 +85,9 @@ module BoardMove
         Step.new("Check the result before committing",
           "Read every warning and check names, access, media and private data. The trial rolls back the imported rows. " \
           "Stop if anything looks wrong. To keep the changes, replace reviewed_digest with the APPLY value from the trial.",
-          ["APPLY=reviewed_digest #{write}"] + (incoming? ? ["bin/board task board:verify_access"] : ['bin/forum-move check-history ' + engine + ' "$HISTORY_KEY_FILE"'])),
+          ["APPLY=reviewed_digest #{write}"] + (incoming? ? ["bin/board task board:verify_access",
+            "install -d -m 700 /srv/private/reader-review-001",
+            "FILE=/srv/private/reader-review-001/initial.jsonl bin/board task board:compare_readers"] : ['bin/forum-move check-history ' + engine + ' "$HISTORY_KEY_FILE"'])),
         Step.new("Keep the original available for rollback",
           "#{after_move} Compare counts, permissions, search, attachments, poll results and private inbox copies. " \
           "#{photo_review} Follow an old post link and check a quoted reply. " \
@@ -66,16 +99,19 @@ module BoardMove
             'bin/forum-move compare-content "$DIRECTORY" /srv/private/return-001',
             'bin/forum-move compare-history "$DIRECTORY" /srv/private/return-001'] + access_check)
       ]
+      spanish? ? spanish_steps(instructions) : instructions
     end
 
     def text
-      lines = ["RubyBoard · #{title}", "Offline move checklist", ""]
+      lines = ["RubyBoard · #{title}", label(:subtitle), ""]
+      summary.each { |heading, detail| lines << "#{heading} · #{detail}" }
+      lines << label(:show_detail) << ""
       steps.each_with_index do |step, index|
         lines << "#{index + 1}. #{step.title}" << step.description
         step.commands.each { |command| lines << "    #{command}" }
         lines << ""
       end
-      lines << "Options for this route (reference only)"
+      lines << label(:reference)
       options.each do |option|
         mark = selected.include?(option.key) ? "x" : " "
         lines << "[#{mark}] #{option.title} (#{option.setting})" << option.description
@@ -85,7 +121,43 @@ module BoardMove
 
     private
 
+    def label(key, **data) = I18n.t("move_summary.route.#{key}", **data)
     def incoming? = direction == "in"
+    def spanish? = I18n.locale.to_s == "es-ES"
+
+    def spanish_option(option)
+      key = case option.key
+      when "message_reports" then "message_reports_#{direction}"
+      when "community", "configuration" then "#{option.key}_#{engine.delete('0-9')}"
+      when "inbox_records" then engine == "mybb18" ? "inbox_requests" : "inbox_records"
+      else option.key
+      end
+      title, description = I18n.t!("move_checklist.options.#{key}")
+      option.with(title: title, description: description)
+    end
+
+    # Commands come from the same validated choices in both languages.
+    def spanish_steps(instructions)
+      stages = %i[copies source extract trial commit compare]
+      source, destination = incoming? ? %i[native local] : %i[local native]
+      notes = {
+        copies: ([:install] if incoming?), source: ([:settings] unless incoming?),
+        extract: [source], trial: [destination, "trial_#{direction}"], compare: ["after_#{direction}", :media]
+      }
+      stages.zip(instructions).map do |stage, step|
+        title, description = I18n.t!("move_checklist.steps.#{stage}")
+        lines = [description]
+        Array(notes[stage]).each { |key| lines << I18n.t!("move_checklist.#{key}") }
+        references = step.description.scan(%r{docs/[a-z_/-]+\.md}).uniq
+        lines << references.join(" · ") if references.any?
+        step.with(title: title, description: lines.join("\n\n"))
+      end
+    end
+
+    def summary_command
+      'bin/forum-move summary "$DIRECTORY"' + (spanish? ? " --es" : "")
+    end
+
     def profile = PROFILES.fetch(engine)
     def preservation_commands
       options.filter_map do |option|
@@ -229,7 +301,7 @@ module BoardMove
 
     def after_move
       if incoming?
-        "Check the imported access evidence before releasing forums or accounts. Open Board settings to compare and choose which public settings to adopt. Review rules, unmapped memberships, " \
+        "Check wider and unknown permissions in the reader report. Use a new private report file each time. Open Board settings to choose which public settings to adopt. Review rules, unmapped memberships, " \
         "protected history and held post files in Import & export. Check original drafts. Review private files offline with bin/board task board:mail_files or bin/board task board:draft_files. Imported accounts start disabled."
       else
         "Check private file readers, unsent drafts and expiry against docs/imports/private-correspondence.md and docs/imports/forum-drafts.md. Rebuild native indexes, counts, permissions and caches. Read the result back into a new transfer directory."

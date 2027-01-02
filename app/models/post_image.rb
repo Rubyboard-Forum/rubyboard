@@ -25,15 +25,24 @@ class PostImage < ApplicationRecord
   end
 
   def self.bytes_for(author)
-    where(member_id: author.id).sum("length(jpeg)")
+    where(member_id: author.id).sum("length(jpeg)") + DraftPhoto.for_member(author).sum(:byte_size)
+  end
+
+  def self.check_quota!(member, bytes, thumbnail_size: 0)
+    if bytes_for(member) + bytes > MEMBER_QUOTA
+      raise Invalid, "This photo would exceed your 20 MB allowance. Try a smaller picture or remove another photo."
+    end
+    MediaBudget.check!(bytes + thumbnail_size)
   end
 
   # Both upload paths run the decoder before acquiring a write lock.
-  def self.prepare!(author, upload, description)
+  def self.prepare!(author, upload, description, draft: false)
     raise Invalid, "Choose a JPEG or PNG file." unless upload.is_a?(ActionDispatch::Http::UploadedFile)
     image = new(member: author, alt_text: description.to_s.strip)
-    image.validate
-    raise Invalid, image.errors.full_messages_for(:alt_text).to_sentence if image.errors[:alt_text].any?
+    unless draft && image.alt_text.blank?
+      image.validate
+      raise Invalid, image.errors.full_messages_for(:alt_text).to_sentence if image.errors[:alt_text].any?
+    end
     image.jpeg = BoardImage.process!(upload)
     image
   end
@@ -47,12 +56,7 @@ class PostImage < ApplicationRecord
     self.class.with_edit_lock(entry, member) do |actor|
       SpamProtection.check_edit!(actor, "", alt_text, forum_post: true)
       raise Invalid, "A post can hold up to four photos." if self.class.where(post_id: entry.id).count >= PER_POST
-      # Sum image lengths without transferring the contents to the application.
-      used = self.class.bytes_for(member)
-      if used + jpeg.bytesize > MEMBER_QUOTA
-        raise Invalid, "This photo would exceed your 20 MB allowance. Try a smaller picture or remove another photo."
-      end
-      MediaBudget.check!(jpeg.bytesize)
+      self.class.check_quota!(member, jpeg.bytesize)
       save!
     end
   end
@@ -72,10 +76,12 @@ class PostImage < ApplicationRecord
   end
 
   def self.remove!(post, author, image_id, version: nil)
-    with_edit_lock(post, author) do
-      image = descriptions.where(post: post, member: author).find(image_id)
+    with_edit_lock(post, author) do |actor|
+      image = descriptions.where(post: post, member: actor).find(image_id)
       raise StaleDescription if version && version != image.description_version
+
       image.delete
+      post.remove_photo_placement!(image, actor)
     end
   end
 

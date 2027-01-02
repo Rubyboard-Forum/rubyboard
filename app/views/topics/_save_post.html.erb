@@ -1,0 +1,10 @@
+<% saved = @saved_post_ids&.include?(post.id) %>
+<% save_label = t("discussion.save_short", number: number) %>
+<% unsave_label = t("discussion.unsave_short", number: number) %>
+<%= button_to saved_post_path(post), method: saved ? :delete : :put,
+    class: "text-action save-reply", title: saved ? unsave_label : save_label,
+    form: { class: "save-reply-form" }, aria: { label: saved ? unsave_label : save_label, pressed: saved },
+    data: { save: save_label, unsave: unsave_label, on: t("discussion.saved"), off: t("discussion.save"), error: t("discussion.save_error") } do %>
+  <span class="menu-icon bookmark" aria-hidden="true"></span>
+  <span class="reply-state"><%= t(saved ? "discussion.saved" : "discussion.save") %></span>
+<% end %>

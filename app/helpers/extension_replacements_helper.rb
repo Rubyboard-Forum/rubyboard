@@ -17,6 +17,13 @@ module ExtensionReplacementsHelper
           rows << [t("design.labels.#{part}"), t("design.choices.#{part}.#{old_design[part]}"),
             t("design.choices.#{part}.#{new_design[part]}")]
         end
+      when "templates"
+        ThemeTemplate::DEFAULTS.each do |part, default|
+          old, replacement = before.fetch(field, {}).fetch(part, default), after.fetch(field, {}).fetch(part, default)
+          next if old == replacement
+          rows << [t("templates.parts.#{part}"), safe_join(old.lines(chomp: true), tag.br),
+            safe_join(replacement.lines(chomp: true), tag.br)]
+        end
       when "entries"
         rows << [t("design.entries"), entry_list(before[field]), entry_list(after[field])]
       else

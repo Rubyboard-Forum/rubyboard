@@ -7,7 +7,7 @@ module Composing
       with: :publication_limit_reached
     rate_limit to: 20, within: 10.minutes, only: :create, scope: "post_images", name: "photo",
       by: -> { current_member.id },
-      if: -> { current_member && params[:image].present? && [nil, "publish"].include?(params[:intent]) },
+      if: -> { current_member && params[:image].present? && [nil, "save", "publish"].include?(params[:intent]) },
       with: -> { @photo_throttled = true }
   end
 
@@ -29,19 +29,37 @@ module Composing
     if (poll = @composition.poll_fields)
       return head :unprocessable_content if poll.question.length > 160 || poll.options.length > 1200
     end
-    if !@composition.new_topic? && params.key?(:reply_to_id) && params[:intent] != "save"
+    if @photo_throttled
+      response.set_header("Retry-After", "600")
+      return composition_error(I18n.t("spam_members.photo_wait"), :too_many_requests)
+    end
+    return forbidden if @composition.photos.uploading? && !forum_access.allowed?(@forum, :edit)
+    if !@composition.new_topic? && params.key?(:reply_to_id)
       unless @composition.select_reply(params[:reply_to_id])
         return composition_error(t("post_replies.unavailable"), :unprocessable_content)
       end
     end
     case params[:intent]
+    when "insert_quotes", "clear_quotes"
+      return head :bad_request if @composition.new_topic?
+      @composition.finish_selection!(insert: params[:intent] == "insert_quotes")
+      render "compositions/write"
+    when "quotes"
+      return head :bad_request unless request.format.json? && !@composition.new_topic?
+      render json: { quotes: @composition.selected_quotes.map { |post| { id: post.id.to_s, source: Composition.quote(post) } } }
     when "preview"
       @preview = true
       render "compositions/write"
     when "save"
+      original = @composition.body
       @composition.save!
       if request.format.json?
-        render json: { version: @composition.version }
+        payload = { version: @composition.version }
+        payload[:body] = @composition.body if original != @composition.body
+        if (photo = @composition.photos.added)
+          payload[:photo] = { id: photo.id.to_s, url: helpers.draft_image_src(photo) }
+        end
+        render json: payload
       else
         redirect_to drafts_path, notice: t(@composition.saved? ? "ui.draft_saved_notice" : "ui.draft_cleared_notice"), status: :see_other
       end
@@ -64,10 +82,6 @@ module Composing
   end
 
   def publish_composition
-    if @photo_throttled
-      response.set_header("Retry-After", "600")
-      return composition_error(I18n.t("spam_members.photo_wait"), :too_many_requests)
-    end
     if @composition.photo?
       return forbidden unless forum_access.allowed?(@forum, :edit)
     end
@@ -93,7 +107,7 @@ module Composing
     if request.format.json?
       render json: { error: message }, status: status
     else
-      message += " " + I18n.t("spam_members.photo_not_saved") if @composition.photo?
+      message += " " + I18n.t("spam_members.photo_not_saved") if @composition.photos.uploading?
       flash.now[:alert] = message
       render "compositions/write", status: status
     end

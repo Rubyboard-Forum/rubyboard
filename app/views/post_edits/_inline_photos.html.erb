@@ -1,16 +1,16 @@
 <% if @photos.any? %>
   <div class="inline-photo-options">
-    <p><%= t("editor.inline_photos.help", default: "Insert a photo on its own line. Only photos attached to this post can be placed inline.") %></p>
-    <ul>
-      <% @photos.each do |photo| %>
-        <% marker = "{{photo:#{photo.id}}}" %>
-        <li>
-          <%= tag.button t("editor.inline_photos.insert", description: photo.alt_text, default: "Insert %{description}"),
-            type: "button", class: "text-action", data: { inline_photo: marker }, hidden: true %>
-          <code><%= marker %></code>
-          <span><%= photo.alt_text %></span>
-        </li>
-      <% end %>
-    </ul>
+    <% @photos.each do |photo| %>
+      <% url = post_image_path(@post, photo) %>
+      <div class="compose-image" data-photo-id="<%= photo.id %>" data-photo-url="<%= url %>" data-show-images="<%= current_member.show_images? %>">
+        <% if current_member.show_images? %>
+          <%= image_tag url, alt: photo.alt_text, class: "compose-thumbnail", decoding: "async", loading: "lazy" %>
+        <% end %>
+        <div class="image-fields">
+          <strong class="published-description"><%= photo.alt_text %></strong>
+          <%= render "compositions/placement", marker: "{{photo:#{photo.id}}}" %>
+        </div>
+      </div>
+    <% end %>
   </div>
 <% end %>

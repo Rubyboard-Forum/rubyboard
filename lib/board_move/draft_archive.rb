@@ -67,19 +67,37 @@ module BoardMove
     def self.export(package)
       included = Set.new
       available = Draft.available
-      available.includes(:destination).find_each(batch_size: 25) do |draft|
-        topic = draft.destination_type == "Topic"
-        if !draft.destination || (topic && !draft.destination.posts.exists?)
-          next package.add("issue", kind: "draft", id: draft.id, reason: "destination unavailable")
+      omissions = Hash.new(0)
+      available.includes(:destination).find_in_batches(batch_size: 25) do |batch|
+        # Imported attachments and private editor photos have different
+        # release rules. Never turn a private paste into a native upload.
+        photos = DraftPhoto.where(draft_id: batch.map(&:id)).pluck(:draft_id, :id).group_by(&:first)
+        batch.each do |draft|
+          ids = photos.fetch(draft.id, []).map(&:last)
+          body = DraftPhoto.rewrite(draft.body, draft.markup, ids.index_with(nil))
+          context = draft.reply_context || {}
+          omissions["draft_photo"] += ids.size
+          omissions["draft_reply"] += 1 if context["reply_to_id"]
+          omissions["draft_quote"] += context.fetch("quote_ids", []).size
+          if !draft.imported? && body.blank? && draft.subject.blank? && !PollFields.new(draft).present?
+            omissions["empty_draft"] += 1
+            next
+          end
+          topic = draft.destination_type == "Topic"
+          if !draft.destination || (topic && !draft.destination.posts.exists?)
+            next package.add("issue", kind: "draft", id: draft.id, reason: "destination unavailable")
+          end
+          fields = { "id" => draft.id, "member" => draft.member_id, "topic" => topic ? draft.destination_id : 0,
+            "forum" => topic ? draft.destination.forum_id : draft.destination_id, "time" => draft.updated_at.to_i,
+            "subject" => draft.subject, "body" => body, "markup" => draft.markup, "question" => draft.poll_question,
+            "options" => draft.poll_options, "days" => draft.poll_days, "expires_at" => draft.expires_at&.to_i,
+            "smf_presentation" => draft.smf_presentation }.compact
+          package.add("draft", **PostDraft.validate!(fields))
+          included << draft.id if draft.imported?
         end
-        fields = { "id" => draft.id, "member" => draft.member_id, "topic" => topic ? draft.destination_id : 0,
-          "forum" => topic ? draft.destination.forum_id : draft.destination_id, "time" => draft.updated_at.to_i,
-          "subject" => draft.subject, "body" => draft.body, "markup" => draft.markup, "question" => draft.poll_question,
-          "options" => draft.poll_options, "days" => draft.poll_days, "expires_at" => draft.expires_at&.to_i,
-          "smf_presentation" => draft.smf_presentation }.compact
-        package.add("draft", **PostDraft.validate!(fields))
-        included << draft.id if draft.imported?
       end
+      omissions["pending_photo"] = DraftPhoto.where(post_review_id: PostReview.pending.select(:id)).count
+      report_omissions(package, omissions)
       DraftFile.where(draft_id: available.select(:id)).find_each(batch_size: 1) do |file|
         unless included.include?(file.draft_id)
           next package.add("issue", kind: "draft_file", id: file.id, reason: "original draft unavailable")
@@ -95,6 +113,20 @@ module BoardMove
         raise DraftFile::Invalid, "Draft file failed verification"
       end
     end
+
+    def self.report_omissions(package, counts)
+      labels = { "draft_photo" => "private draft photo", "pending_photo" => "photo awaiting approval",
+        "draft_reply" => "draft reply link", "draft_quote" => "uninserted quote",
+        "empty_draft" => "draft with no portable text or poll" }
+      plurals = { "pending_photo" => "photos awaiting approval", "empty_draft" => "drafts with no portable text or poll" }
+      counts.each do |kind, count|
+        next if count.zero?
+        description = labels.fetch(kind)
+        description = plurals.fetch(kind, "#{description}s") if count > 1
+        package.add("issue", kind: kind, id: 0, reason: "#{count} #{description} omitted. Keep the source backup.")
+      end
+    end
+    private_class_method :report_omissions
 
     private
 

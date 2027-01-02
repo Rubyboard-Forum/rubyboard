@@ -67,6 +67,7 @@ for (const sample of document.querySelectorAll(".studio-example")) {
   const choices = sample.querySelector(".studio-choices")
   const drawing = sample.querySelector(".studio-drawing")
   const select = choices.querySelector("select")
+  const entries = JSON.parse(drawing.dataset.entries)
   const looks = JSON.parse(choices.dataset.looks)
   const saved = JSON.parse(choices.dataset.saved)
   const parts = Array.from(form.querySelectorAll("[data-part]"))
@@ -89,6 +90,7 @@ for (const sample of document.querySelectorAll(".studio-example")) {
 
   function draw() {
     for (const part of parts) drawing.dataset[part.dataset.part] = part.value
+    if (drawing.dataset.entry === "auto") drawing.dataset.entry = entries[drawing.dataset.icons] || "classic"
     drawing.dataset.banner = field("banner").value
     drawing.dataset.mark = field("mark").value
     sample.dataset.icons = drawing.dataset.icons
@@ -115,7 +117,7 @@ for (const sample of document.querySelectorAll(".studio-example")) {
   })
   form.addEventListener("input", event => {
     if (event.target === select || event.target.type === "file" || event.target === field("name")) return
-    const views = { topics: "forum", authors: "topic", sidebar: "home", index: "home", categories: "home" }
+    const views = { topics: "forum", authors: "topic", entry: "topic", sidebar: "home", index: "home", categories: "home" }
     const page = views[event.target.dataset.part]
     if (page) showPage(page)
     select.value = ""

@@ -1,0 +1,12 @@
+<% if (addon = package.server_addon) %>
+  <% if package.active? && package.valid_options? %>
+    <% if addon.settings_path %>
+      <p><%= link_to t("#{addon.namespace}.settings", default: t("addon_admin.settings")), addon.settings_path %></p>
+    <% end %>
+  <% elsif package.valid_options? %>
+    <p><%= t("addon_admin.off") %></p>
+  <% end %>
+<% else %>
+  <p><%= t("addon_admin.need_code") unless @server_keys&.include?(package.server_key) %>
+    <%= t("addon_admin.needs_start", key: package.server_key) if @server_keys&.include?(package.server_key) %></p>
+<% end %>

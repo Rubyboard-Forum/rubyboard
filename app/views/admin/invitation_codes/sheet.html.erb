@@ -1,0 +1,22 @@
+<% content_for :title, t("club_invites.title") %>
+<section class="panel ticket-sheet">
+  <h1 class="bar"><%= t("club_invites.title") %></h1>
+  <div class="pad">
+    <p><%= t("club_invites.once") %></p>
+    <div class="recovery-actions">
+      <button type="button" class="button" data-print hidden><%= t("ui.print_save_pdf") %></button>
+      <%= link_to t("club_invites.back"), invitations_path %>
+    </div>
+  </div>
+  <ol>
+    <% @tickets.each do |ticket, code| %>
+      <li>
+        <div><strong><%= board_config.name %></strong><span><%= t("club_invites.ticket", id: ticket.id) %></span></div>
+        <p><%= new_registration_url %></p>
+        <code><%= code %></code>
+        <small><%= t("club_invites.single") %> · <%= t("invite_desk.expires") %>
+          <%= time_tag ticket.expires_at, ticket.expires_at.utc.strftime("%Y-%m-%d, %H:%M UTC") %></small>
+      </li>
+    <% end %>
+  </ol>
+</section>

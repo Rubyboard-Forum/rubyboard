@@ -1,0 +1,15 @@
+<% url = draft_image_src(photo) if photo.persisted? %>
+<div class="compose-image" data-photo-id="<%= photo.id %>" data-photo-url="<%= url %>">
+  <% if current_member.show_images? && url %>
+    <%= image_tag url, alt: photo.alt_text.to_s, class: "compose-thumbnail", decoding: "async", loading: "lazy" %>
+  <% end %>
+  <div class="image-fields">
+    <label>
+      <span class="sr"><%= t("ui.photo_alt") %></span>
+      <%= text_field_tag "photo_descriptions[#{photo.id}]", photo.alt_text, id: nil, class: "photo-description",
+        placeholder: t("draft_photos.describe"), maxlength: PostImage::ALT_LIMIT %>
+    </label>
+    <%= render "compositions/placement", marker: (photo.marker if photo.persisted?) %>
+    <label class="photo-delete"><%= check_box_tag "remove_photos[]", photo.id, false, id: nil %><%= t("member_forms.remove_photo") %></label>
+  </div>
+</div>

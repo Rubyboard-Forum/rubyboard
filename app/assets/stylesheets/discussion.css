@@ -1,0 +1,264 @@
+/* Thread navigation and the smaller actions share the board's own palette. */
+.discussion-page .trail { position:relative; padding-block:.06em; min-height:2.55rem }
+.discussion-tools,.discussion-tools > a,.discussion-tools summary,.topic-terms,.find-options,.discussion-jumps {
+  display:flex; align-items:center; gap:.4em
+}
+.discussion-tools { margin-left:auto; gap:.35rem; font-size:.96rem }
+.discussion-tools > a,.discussion-tools summary {
+  min-height:2.5rem; padding:.38em .6em; color:var(--link); text-decoration:none; font-weight:normal
+}
+.discussion-tools > a:hover,.discussion-tools summary:hover,.discussion-tools [open] summary { text-decoration:underline }
+.discussion-popup,.post-extra-menu {
+  background:var(--surface,#f9fbff); color:var(--navy); text-shadow:none; border:1px solid var(--line);
+  border-radius:3px; box-shadow:0 3px 8px #08182f42; padding:.55rem; z-index:4;
+  position:absolute; right:.3rem; top:100%; min-width:min(13rem,85vw); max-width:calc(100vw - 2rem);
+  font-size:1rem; line-height:1.4; font-weight:normal; text-align:left
+}
+.discussion-tools .discussion-popup { max-height:65vh; overflow:auto }
+.discussion-popup form,.thread .post-extra form { margin:0 }
+.discussion-popup .topic-following { display:block; margin:0 }
+.discussion-popup .topic-following button,.topic-options .discussion-popup > a,.post-extra .post-extra-menu :is(button,a) {
+  display:flex; gap:.43rem; align-items:center; width:100%; padding:.5rem .75rem; min-height:2.55rem;
+  font:inherit; font-weight:normal; text-align:left; text-decoration:none; white-space:normal;
+  color:var(--link); border:none; background:none
+}
+.discussion-popup .topic-following button:hover,.topic-options .discussion-popup > a:hover,
+.post-extra .post-extra-menu :is(button,a):hover { background:var(--tint); text-decoration:underline }
+.topic-find .discussion-popup { width:min(32rem,94vw); padding:1rem }
+.topic-find form > label { font-weight:bold; display:block; margin-bottom:.42rem }
+.topic-terms input { width:100%; min-width:0; color:var(--navy); background:var(--surface,#fff); border:1px solid var(--line);
+  padding:.42rem; border-radius:3px; min-height:2.55rem; font-size:max(16px,1rem) }
+.topic-terms .button { flex:none; white-space:nowrap; background:var(--bar); padding:.5em 1em; color:white; border:1px solid var(--line); min-height:2.55rem }
+.topic-find [role=status]:not(:empty) { font-weight:bold; padding:.62rem 0 }
+.topic-matches a { padding:.48rem .6rem; display:block; font-size:.96rem; border-top:1px dotted var(--line); text-decoration:none }
+.topic-matches a:hover { background:var(--tint) }
+.topic-matches a span { color:var(--navy); display:block; font-weight:normal }
+.find-options { justify-content:space-between; flex-wrap:wrap; padding:.65rem 0 0 }
+.find-options a[hidden] { display:none }
+.discussion-page main { padding-top:1rem }
+.thread-heading { margin:0 }
+.thread-heading h1 { line-height:1.32 }
+.thread-heading .staff-links { padding-block:.28rem; font-size:.94rem }
+.discussion-jumps { gap:1.1rem; flex-wrap:wrap; margin-top:.12rem }
+.discussion-jumps:empty { display:none }
+.discussion-jumps a { display:inline-flex; align-items:center; gap:.34rem; min-height:2.3rem; text-decoration:none }
+.discussion-jumps a:hover { text-decoration:underline }
+.resume-post:before { content:""; border-left:.46rem solid currentColor; border-block:.32rem solid transparent }
+.discussion-page .panel.thread { margin:.72rem 0; overflow:visible }
+.thread .thread-pager {
+  display:flex; justify-content:space-between; align-items:center; position:relative;
+  gap:.66rem; padding:.25rem .82rem; min-height:3.1rem; font-size:1rem
+}
+.thread-pager.upper { border-radius:5px 5px 0 0 }
+.thread-pager.lower { border-radius:0 0 5px 5px; border-bottom:0 }
+.thread .thread-pager .pages { flex:1; padding:0; gap:.16rem; flex-wrap:wrap; justify-content:center; min-width:0 }
+.thread-pager .pages > :is(strong,a),.thread-pager summary,.thread-pager .button {
+  background:none; border:1px solid transparent; color:white; text-decoration:none; font:inherit;
+  text-shadow:inherit; min-width:2.3rem; min-height:2.4rem; display:flex; align-items:center;
+  justify-content:center; padding:.3rem .6rem; border-radius:3px; margin:0
+}
+.thread-pager .pages a:hover,.thread-pager summary:hover { background:#ffffff31; text-decoration:underline }
+.thread .thread-pager .pages strong,.thread .thread-pager .topic-actions .button {
+  background:linear-gradient(white,#d6e8fe); color:#0a2b56; text-shadow:0 1px white;
+  border:1px solid #163765; font-weight:bold; box-shadow:none
+}
+.thread .thread-pager .topic-actions .button { padding:.4rem .89rem; text-align:center }
+.thread .thread-pager .topic-actions a:hover { text-decoration:underline }
+.thread-pager .jump-to { margin-right:auto }
+.thread-pager .jump-to summary { gap:.4rem; padding-left:0 }
+.thread-pager .discussion-popup { left:0; right:auto; min-width:0; width:min(22rem,90vw); padding:.75rem }
+.thread-pager.lower .discussion-popup { top:auto; bottom:100% }
+.thread-pager .page-jump { gap:.46rem; justify-content:center; margin:0; flex-wrap:wrap; font-weight:normal }
+.thread .page-jump .button { background:var(--bar); border:1px solid var(--line); font:inherit; padding:.32rem .7rem }
+.quick-pages { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; padding:.6rem 0 0; gap:.35rem }
+.thread-pager .pages .quick-pages a { font-weight:normal; background:var(--tint); color:var(--link); min-height:2.3rem; text-shadow:none }
+.new-replies:empty,.save-status:empty { display:none }
+.new-replies { text-align:center; font-weight:bold; padding:.62rem; border-top:1px solid var(--line) }
+.save-status { position:fixed; z-index:7; inset:auto 0 1.2rem; background:var(--navy); color:var(--surface,#fff);
+  width:fit-content; max-width:90vw; margin:auto; padding:.6rem 1rem; border-radius:3px; pointer-events:none }
+.thread .post-extra { position:relative; order:8 }
+.thread .post-extra summary { color:var(--link); padding:.45rem .43rem; font-size:1.05rem; font-weight:bold; line-height:1; letter-spacing:.06em }
+.thread .post-extra-menu { bottom:100%; top:auto; right:-.25rem; width:max-content; max-width:min(17rem,84vw); padding:.3rem }
+.thread .post-actions { gap:.16rem .76rem; align-items:center }
+.thread .post-actions .reply-links { display:contents }
+.thread .post-actions .reply-post { order:7 }
+.thread .signature > span:empty { display:none }
+.thread .save-reply { display:inline-flex; align-items:center; font-weight:bold; text-decoration:none; gap:.22rem; padding:.38rem 0; color:var(--link) }
+.thread .save-reply:hover,.thread .save-reply[aria-pressed=true] { text-decoration:underline }
+.thread .save-reply[aria-pressed=true] .menu-icon { filter:saturate(2) }
+.thread [data-post-end] { height:1px; display:block }
+.thread .compact-stamp,.multi-picture { display:none }
+.thread .message,.thread .body,.thread article > aside { min-width:0 }
+.thread .post-author a,.thread .post-author strong { text-decoration:none }
+.thread .post-author a:hover { text-decoration:underline }
+.thread .panel { overflow-wrap:anywhere }
+.thread article:target { outline:2px solid #bd7617; outline-offset:-2px }
+.thread article { scroll-margin-block-start:5px }
+.thread article:has(.post-extra[open]) { position:relative; z-index:2 }
+.thread .post-extra-menu { max-height:54vh; overflow:auto }
+@media (min-width:951px){
+ .thread .pages > a[rel="next"] { margin-right:auto }
+ .thread .pages:not(:has(>a[rel="next"])) .page-no:last-child { margin-right:auto }
+}
+@media (max-width:950px) {
+ .thread-pager .pages > :is(strong,a),.thread-pager summary { min-width:2.05rem; padding:.32rem .38rem }
+ .thread-pager .jump-to { margin-right:0 }
+}
+@media (max-width:780px) {
+ .thread .thread-pager { gap:.3rem; min-height:46px; padding:.2rem .42rem }
+ .thread .thread-pager .pages > .page-no { display:none }
+ .thread-pager .pages > a[rel="prev"] { order:-1 }
+ .thread .thread-pager .pages { flex:0 1 auto; gap:.12em }
+ .thread-pager .jump-to summary { gap:.18rem; white-space:nowrap; padding:.36rem .46rem; border:1px solid #ffffff8a; background:#06193226; font-weight:normal }
+ .thread-pager .jump-to summary > span { display:inline }
+ .thread .thread-pager .topic-actions .button { padding:.45rem .6rem; min-height:2.65rem; max-width:10rem }
+}
+@media (max-width:730px) {
+ .discussion-page main { padding:.84rem .42rem }
+ .discussion-page .board-nav .search-form { display:none }
+ .discussion-page .board-nav { padding-block:.12rem; min-height:43px; align-items:center }
+ .discussion-page .board-nav :is(.account,.guest-links) { margin-left:auto }
+ .discussion-page .trail { gap:.34rem; padding:.03rem .54rem; min-height:39px }
+ .discussion-page .trail > a:first-child:has(+ span) { font-size:0; min-width:19px; min-height:34px }
+ .discussion-page .trail > a:first-child .icon { font-size:1rem; margin:0 }
+ .discussion-page .trail > span:first-of-type { display:none }
+ .discussion-tools { gap:.13rem; font-size:.93rem }
+ .discussion-tools > a,.discussion-tools summary { padding:.36rem .35rem; min-height:2.56rem; gap:.21rem }
+ .thread article > aside { padding:.32rem .66rem; gap:.45rem; min-height:44px; flex-wrap:wrap }
+ .thread article > aside > .author-stats { display:none }
+ .thread article .compact-stamp { margin-left:auto; display:flex; align-items:center; gap:.54rem; font-size:.89rem; font-weight:normal }
+ .thread article .compact-stamp > a { display:flex; align-items:center; justify-content:center; min-width:26px; min-height:33px; font-weight:bold }
+ .thread article .compact-stamp time { color:var(--quiet); font-size:.96em }
+ .thread .posthead > span:first-child > time,.thread .posthead .post-corner > a:not(.post-tool) { display:none }
+ .thread .posthead:has(.post-tools) { padding:.35em 0; flex-wrap:wrap; justify-content:end }
+ .thread .posthead .post-tools { flex-wrap:wrap }
+ .thread .message { padding:.1rem .75rem .16rem }
+ .thread .message .body { padding:.72rem 0 1rem; line-height:1.53; font-size:1.07rem }
+ .thread .message .signature { padding-top:.35rem; gap:.05rem; display:block }
+ .thread .signature > span:not(:empty) { font-size:.94rem; display:block; padding:.12rem 0 }
+ .thread .post-actions { gap:.1rem .65rem; justify-content:flex-start; font-size:.97rem }
+ .thread .post-actions .reply-links {
+   display:flex; flex:1 0 100%; align-items:center; justify-content:space-between; gap:.1rem .45rem; flex-wrap:wrap
+ }
+ .thread .reply-links .post-extra { margin-left:auto }
+ .thread .reply-links .save-reply-form,.thread .reply-links .multi-quote,.thread .reply-links .quote-post { margin-right:auto }
+ .thread .post-actions :is(a,.text-action,.multi-quote,.post-extra summary) { min-height:38px; display:inline-flex; align-items:center }
+ .thread .post-actions [hidden] { display:none }
+ .thread .multi-quote { position:relative; padding:0; justify-content:center; min-width:35px; cursor:pointer }
+ .thread .multi-quote input { position:absolute; inset:0; opacity:0; width:100%; margin:0; height:100%; cursor:pointer }
+ .thread .multi-quote .multi-text { display:none }
+ .thread .multi-quote .multi-picture { display:flex; align-items:center; gap:.1rem; color:var(--link); font-size:1.04rem; font-weight:bold; padding:.28rem .19rem }
+ .thread .multi-picture::after { content:"+" }
+ .thread .multi-quote:has(:checked) .multi-picture { background:var(--bar); color:white; border-radius:3px }
+ .thread .multi-quote:has(:checked) .multi-picture::after { content:"✓" }
+ .thread .multi-quote:focus-within .multi-picture { outline:1px dotted currentColor }
+ .thread article > aside :is(.pixel,.avatar) { width:2.55rem }
+ .discussion-jumps a { min-height:2.43rem }
+}
+@media (max-width:420px) {
+ .thread .save-reply .menu-icon,.discussion-tools .menu-icon { display:none }
+ .thread .thread-pager { font-size:.94rem; gap:.24rem; padding-inline:.36rem }
+ .thread .thread-pager .topic-actions .button { font-size:.94rem; padding-inline:.52rem }
+ .thread-pager .pages > a,.thread-pager .jump-to summary { padding-inline:.35rem }
+ .thread .post-extra summary { padding-inline:.22rem }
+ .thread article .compact-stamp { font-size:.84rem }
+ .thread .post-actions .reply-links { column-gap:.27rem }
+}
+@media (max-width:370px) {
+ .discussion-tools { font-size:.86rem }
+ .discussion-tools > a,.discussion-tools summary { padding-inline:.21rem }
+ .thread .thread-pager .topic-actions a { max-width:7rem }
+ .thread .thread-pager .pages { font-size:.93em }
+ .thread-pager .jump-to summary,.thread-pager .pages > a { padding-inline:.24rem }
+}
+@media print {
+ .discussion-page .thread-pager,.discussion-page .discussion-tools,.discussion-page .save-status { display:none }
+}
+
+/* Compact log. Post numbers line up on the left on narrow screens. */
+[data-entry=ledger] .thread { border-color:var(--line); box-shadow:none; border-radius:0 }
+[data-entry=ledger] .thread .thread-pager { border-radius:0; background:var(--skin-accent); min-height:2.9rem }
+[data-entry=ledger] .thread .thread-pager :is(.button,.pages strong) {
+  border-radius:0; background:var(--skin-highlight); color:white; text-shadow:0 1px #142311;
+  border:1px solid var(--skin-accent); box-shadow:inset 1px 1px #ffffff42,inset -1px -1px #1114
+}
+[data-entry=ledger] .thread-heading h1 { font-size:1.38rem; line-height:1.25 }
+[data-entry=ledger] .thread article .posthead,[data-entry=ledger] .thread .compact-stamp,
+[data-entry=ledger] .thread article aside > div { font-family:Consolas,"DejaVu Sans Mono",monospace; font-size:.86rem }
+[data-entry=ledger] .thread .message { padding:.53rem .8rem .26rem }
+[data-entry=ledger] .thread .body { padding:.64rem 0 1rem; line-height:1.48 }
+[data-entry=ledger] .thread .signature { padding-top:.34rem }
+[data-entry=ledger] .thread article:not(:last-of-type) { border-bottom:1px solid var(--line) }
+[data-entry=ledger] .thread .post-actions { gap:.22rem .62rem }
+[data-entry=ledger] .thread .save-reply .menu-icon { display:none }
+[data-entry=ledger] .thread article .pixel:not(.member-photo) { image-rendering:pixelated }
+@media(min-width:731px) {
+ [data-entry=ledger][data-authors=left] .thread article { grid-template-columns:10.4rem minmax(0,1fr) }
+ [data-entry=ledger] .thread aside { padding:.7rem }
+ [data-entry=ledger] .thread aside .pixel { width:4.7rem }
+}
+@media(max-width:730px) {
+ [data-entry=ledger] .thread-heading h1 { font-size:1.27rem }
+ [data-entry=ledger] .thread article > aside { background:var(--skin-accent); color:white; padding:0 .45rem 0 0; gap:.36rem; min-height:35px }
+ [data-entry=ledger] .thread article > aside a { color:white }
+ [data-entry=ledger][data-theme=midnight] .thread article > aside a { color:var(--link) }
+ [data-entry=ledger] .thread article .post-author { font-size:.91rem; max-width:65% }
+ [data-entry=ledger] .thread article > aside .pixel { width:1.86rem; order:-1 }
+ [data-entry=ledger] .thread article .compact-stamp { display:contents }
+ [data-entry=ledger] .thread .compact-stamp time { margin-left:auto; color:#f2f4ff; font-size:.78rem }
+ [data-entry=ledger] .thread .compact-stamp a { order:-2; padding:.22rem .56rem; min-width:3.1rem; align-self:stretch;
+  font-size:.91rem; border-right:1px solid var(--line) }
+ [data-entry=ledger] .thread article .post-actions { justify-content:flex-end; margin-inline:-.76rem; gap:0 }
+ [data-entry=ledger] .thread .post-actions .reply-links { justify-content:flex-end; padding:0; gap:0 }
+ [data-entry=ledger] .thread .post-actions > :not(.reply-links) { padding-inline:.64rem }
+ [data-entry=ledger] .thread .reply-links > * { margin:0; padding-inline:.64rem; border-left:1px solid var(--line) }
+ [data-entry=ledger] .thread .reply-links > :first-child { border:0 }
+ [data-entry=ledger] .thread .post-thanks { margin-right:auto }
+ [data-entry=ledger] .thread article .profile-detail { flex-basis:100%; padding-inline:.75rem; color:#f2f4ff }
+ [data-entry=ledger] .thread .signature > span { margin-bottom:.3rem }
+}
+@media(max-width:400px) {
+ [data-entry=ledger] .thread .reply-links > * { padding-inline:.47rem }
+ [data-entry=ledger] .thread .compact-stamp time { font-size:.72rem }
+}
+
+/* Byline. Keep a wide measure for photos, a narrower one for paragraphs. */
+[data-entry=byline] .thread-heading h1 { font:700 1.84rem/1.17 Georgia,serif; letter-spacing:-.02em }
+[data-entry=byline] .thread .thread-pager { background:var(--skin-highlight); text-shadow:none;
+  border-block:3px double var(--line); box-shadow:none; min-height:3.1rem }
+[data-entry=byline] .thread .thread-pager :is(.button,.pages strong) { border-radius:1px; color:var(--link);
+  background:var(--surface); border-color:var(--skin-accent) }
+[data-entry=byline] .thread aside strong { font:700 1.45rem/1.26 Georgia,serif }
+[data-entry=byline] .thread .message .body { max-width:80ch; font-size:1.09rem; line-height:1.56 }
+[data-entry=byline] .thread .signature { border-top:1px dotted var(--line) }
+[data-entry=byline] .thread .signature > span { font:italic 1.03rem/1.46 Georgia,serif }
+[data-entry=byline] .thread .post-actions .menu-icon.bookmark { display:none }
+[data-entry=byline] .thread article { position:relative }
+@media(min-width:731px) {
+ [data-entry=byline][data-authors=top] .thread article[id] { padding:.8rem 1.36rem .9rem 6.7rem }
+ [data-entry=byline][data-authors=top] .thread article[id] > aside {
+   padding:0; border:0; flex-wrap:wrap; gap:.4rem 1rem; background:transparent
+ }
+ [data-entry=byline][data-authors=top] .thread article[id] > aside > .pixel { width:4.6rem; margin:0; position:absolute; left:1rem; top:.85rem }
+ [data-entry=byline][data-authors=top] .thread article[id] .compact-stamp { display:flex; margin-left:auto; align-items:center; gap:1rem }
+ [data-entry=byline][data-authors=top] .thread .posthead > span:first-child > time,
+ [data-entry=byline][data-authors=top] .thread .posthead .post-corner > a:not(.post-tool) { display:none }
+ [data-entry=byline][data-authors=top] .thread .compact-stamp a { font:bold 1.22rem Georgia,serif }
+ [data-entry=byline][data-authors=top] .thread .message { padding:0 }
+ [data-entry=byline][data-authors=top] .thread .message .body { padding:.6rem 0 1rem }
+ [data-entry=byline][data-authors=top] .thread .signature { padding-top:.32rem }
+}
+@media(max-width:730px) {
+ [data-entry=byline] .thread-heading h1 { font-size:1.52rem; line-height:1.13 }
+ [data-entry=byline] .thread article > aside { padding:.38rem .9rem .25rem; gap:.5rem; border-bottom:1px solid var(--line); background:transparent }
+ [data-entry=byline] .thread article .compact-stamp a { position:absolute; left:.85rem; top:calc(100% + .26rem);
+   font:700 1.22rem/1.33 Georgia,serif; justify-content:start; text-decoration:none }
+ [data-entry=byline] .thread article > aside { position:relative }
+ [data-entry=byline] .thread article .message { padding:.18rem .9rem .2rem 3.45rem }
+ [data-entry=byline] .thread .post-actions { margin-left:-2.55rem; gap:.1rem .37rem }
+ [data-entry=byline] .thread .body { padding:.46rem 0 .98rem }
+ [data-entry=byline] .thread .signature > span { margin-left:-2.5rem; font-size:.98rem }
+ [data-entry=byline] .thread article > aside .pixel { width:2.9rem }
+ [data-entry=byline] .thread article .compact-stamp a:not(.long-number) { width:2.55rem }
+ [data-entry=byline] .thread article .compact-stamp .long-number { position:static; width:auto }
+}

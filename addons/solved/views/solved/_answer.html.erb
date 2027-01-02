@@ -1,0 +1,3 @@
+<% if context&.answer_id %>
+  <%= link_to t("solved.answer", number: context.number), post_path(context.answer_id), class: "solved-link" %>
+<% end %>

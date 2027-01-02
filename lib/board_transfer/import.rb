@@ -1,6 +1,6 @@
 module BoardTransfer
   class Import
-    attr_reader :reader, :authors, :renamed
+    attr_reader :reader, :authors, :renamed, :holds
 
     def initialize(path, source:)
       raise Invalid, "Use a short lower-case source name" unless /\A[a-z0-9][a-z0-9_-]{0,39}\z/.match?(source)
@@ -27,6 +27,7 @@ module BoardTransfer
           end
           finish_topic
           finish_import
+          verify_holds!
           raise Invalid, "The file changed after the preview. Preview it again." if apply && approval != apply
           raise ActiveRecord::Rollback unless apply
         end
@@ -60,6 +61,25 @@ module BoardTransfer
 
     def prepare_import; end
     def finish_import; end
+
+    # Inspect the rows we actually wrote, including earlier batches on resume.
+    # A released forum or activated account must stop the final commit.
+    def verify_holds!
+      refs = ImportReference.where(source: @source)
+      forum_ids = refs.where(kind: "forum").select(:local_id)
+      group_ids = refs.where(kind: "group").select(:local_id)
+      author_ids = refs.where(kind: "author").select(:local_id)
+      forums = Forum.where(id: forum_ids, access_mode: "staff").count
+      disabled = Member.restricted.where(id: author_ids, role: "member", suspended_until: nil,
+        password_digest: nil, verified_at: nil, email: nil, email_less_status: nil).count
+      grants = ForumGrant.where(forum_id: forum_ids).or(ForumGrant.where(group_id: group_ids))
+      unless forums == reader.counts.fetch("forum") && disabled == authors.size &&
+          !refs.exists?(kind: "claimed_author") && !grants.exists?
+        raise Invalid, "Imported access changed. Keep this copy offline and check the forums and accounts."
+      end
+
+      @holds = { owner_only_forums: forums, disabled_authors: disabled }
+    end
 
     def remember(kind, old_id, id, name = nil)
       ImportReference.insert!({ source: @source, kind: kind, original_id: old_id, local_id: id, original_name: name })

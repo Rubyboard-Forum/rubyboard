@@ -9,6 +9,9 @@
     <div class="pad">
       <% if @problem %><div class="alert" role="alert" tabindex="-1"><%= @problem %></div><% end %>
       <p><%= t("replacement.requirements", slug: @package.slug, version: @package.manifest["version"]) %></p>
+      <% if @package.templates_editable? && @package.template_overrides.any? %>
+        <p><%= t("templates.local_updates") %></p>
+      <% end %>
       <% if @change %>
         <table class="replacement-rows">
           <thead>

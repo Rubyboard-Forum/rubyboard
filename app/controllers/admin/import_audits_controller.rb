@@ -30,6 +30,15 @@ class Admin::ImportAuditsController < Admin::BaseController
     @has_site_settings = ImportedSiteSetting.exists?(source: @source)
     @forums = Forum.where(id: refs.where(kind: "forum").select(:local_id)).in_board_order
     @guest = ForumAccess.new(nil)
+    @guest_readable = @forums.count { |forum| @guest.allowed?(forum, :read) }
+    @guest_listed = @forums.count { |forum| @guest.allowed?(forum, :view) } - @guest_readable
+    if @receipt
+      @summary = BoardMove::Summary.imported(@receipt.outcomes)
+      @backup = BoardMove::Summary.backup(@receipt.review) if @receipt.table_counts.present?
+      if BoardMove::Guide::PROFILES.key?(@receipt.engine)
+        @guest_changes = ImportedAccessComparison.guest_changes(@source)
+      end
+    end
     @evidence = ImportedAccessRecord.where(source: @source)
     @counts = @evidence.group(:kind).count
     @kind = params[:kind].to_s

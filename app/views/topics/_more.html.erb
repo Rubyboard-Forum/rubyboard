@@ -1,0 +1,19 @@
+<details class="post-extra" name="discussion-menu">
+  <summary title="<%= t("discussion.tools_for", number: number) %>" aria-label="<%= t("discussion.more", number: number) %>">•••</summary>
+  <div class="post-extra-menu">
+    <% if @message_recipients.include?(post.member_id) %>
+      <% label = t("ui.private_message_to", name: post.member.name) %>
+      <%= link_to new_conversation_path(recipient_id: post.member_id), class: "post-pm", title: label, aria: { label: label } do %>
+        <span class="menu-icon mail" aria-hidden="true"></span><%= t("member_forms.private_message_short") %> <%= post.member.name %>
+      <% end %>
+    <% end %>
+    <% if current_member.id != post.member_id %>
+      <%= link_to t("ui.report"), new_post_report_path(post), class: "report-post" %>
+    <% end %>
+    <%= button_to t("discussion.mark_unread"), unread_topic_reading_place_path(@topic), method: :put, params: { post_id: post.id }, class: "text-action" %>
+    <%= button_to t("discussion.mark_read"), through_topic_reading_place_path(@topic), method: :put, params: { post_id: post.id }, class: "text-action" %>
+    <% if forum_access.can_moderate_member?(post.member, @forum) && (!@topic.board_pin? || forum_access.owner?) %>
+      <%= link_to t("ui.review_recent"), spam_cleanup_path(member_id: post.member_id) %>
+    <% end %>
+  </div>
+</details>

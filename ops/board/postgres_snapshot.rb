@@ -9,6 +9,12 @@ module Board
     REVOKE = <<~SQL.freeze
       DELETE FROM public.sessions;
       DELETE FROM public.invitations;
+      DO $$
+      BEGIN
+        IF to_regclass('public.invitation_codes') IS NOT NULL THEN
+          DELETE FROM public.invitation_codes;
+        END IF;
+      END $$;
       DELETE FROM public.owner_setups;
       UPDATE public.members SET reset_nonce = NULL, pending_challenge_digest = NULL,
         otp_recovery_digests = '[]', password_recovery_digests = '[]';

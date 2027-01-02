@@ -6,7 +6,7 @@ class TopicTransfer
     @reason = fields[:reason].to_s.strip
   end
 
-  def apply!
+  def apply!(selected_ids: nil)
     @source.with_lock do
       @access = ForumWrite.check!(@actor, @source.forum_id, :moderate)
       validate_topic!(@source)
@@ -15,7 +15,7 @@ class TopicTransfer
 
       case @fields[:operation]
       when "move" then move!
-      when "split" then split!
+      when "split" then split!(selected_ids)
       when "merge" then merge!
       else reject!(I18n.t("moderation_forms.transfer_action"))
       end
@@ -63,20 +63,20 @@ class TopicTransfer
     forum.trail.reverse.find { |branch| branch.access_mode != "inherit" }&.id
   end
 
-  def split!
-    first = @source.posts.find(@fields[:post_id])
-    reject!(I18n.t("moderation_forms.transfer_first")) if first.id == @source.posts.first.id
-    destination = @source.forum.topics.create!(title: @fields[:title].to_s.strip, locked: @source.locked?)
-    previous = @source.posts.where("id < ?", first.id).maximum(:id)
-    marks = ReadMark.where(topic_id: @source.id, post_id: first.id..)
-    marks.in_batches do |batch|
-      rows = batch.pluck(:member_id, :post_id).map do |member_id, post_id|
-        { member_id: member_id, post_id: post_id, topic_id: destination.id }
-      end
-      ReadMark.insert_all!(rows) if rows.any?
-      batch.update_all(post_id: previous)
+  def split!(selected_ids)
+    if selected_ids
+      scope = @source.posts.where(id: selected_ids)
+      raise ActiveRecord::RecordNotFound unless selected_ids.any? && scope.ids == selected_ids
+      first_id = selected_ids.first
+    else
+      first_id = @source.posts.find(@fields[:post_id]).id
+      scope = @source.posts.where(id: first_id..)
     end
-    move_posts!(@source.posts.where(id: first.id..), destination)
+    reject!(I18n.t("moderation_forms.transfer_first")) if first_id == @source.posts.first.id
+    destination = @source.forum.topics.create!(title: @fields[:title].to_s.strip, locked: @source.locked?)
+    split_progress!(destination, first_id, selected_ids)
+    TopicFollow.where(topic: @source, bookmark_post_id: scope.reorder(nil).select(:id)).update_all(bookmark_post_id: nil)
+    move_posts!(scope, destination, first_id: first_id, selected_ids: selected_ids)
     # Detach crossing branches in either direction, including imported posts
     # whose parent may have a later local ID. Preserve both internal trees.
     if Post.reply_links?
@@ -84,8 +84,33 @@ class TopicTransfer
       Post.where(topic: destination, reply_to_id: @source.posts.select(:id)).update_all(reply_to_id: nil)
     end
     @source.touch
-    record!(:split_topic, destination.forum, "From post ##{first.id} to topic ##{destination.id}")
+    detail = selected_ids ? "#{selected_ids.size} selected replies" : "From post ##{first_id}"
+    record!(:split_topic, destination.forum, "#{detail} to topic ##{destination.id}")
     destination
+  end
+
+  # Work out both cursors before moving posts. A reader who reached #28
+  # has read #23 and #28 in the new topic, but hasn't yet read #31.
+  def split_progress!(destination, first_id, selected_ids)
+    marks = ReadMark.where(topic_id: @source.id, post_id: first_id..)
+    marks.in_batches do |batch|
+      rows = batch.pluck(:member_id, :post_id).map do |member_id, position|
+        if selected_ids
+          stop = selected_ids.bsearch_index { |id| id > position } || selected_ids.length
+          position = selected_ids[stop - 1]
+        end
+        { member_id: member_id, post_id: position, topic_id: destination.id }
+      end
+      ReadMark.insert_all!(rows) if rows.any?
+    end
+    if selected_ids
+      previous = @source.posts.where.not(id: selected_ids)
+      marks.where(post_id: selected_ids).distinct.pluck(:post_id).each do |id|
+        marks.where(post_id: id).update_all(post_id: previous.where("id < ?", id).maximum(:id))
+      end
+    else
+      marks.update_all(post_id: @source.posts.where("id < ?", first_id).maximum(:id))
+    end
   end
 
   def merge!
@@ -116,14 +141,22 @@ class TopicTransfer
     destination
   end
 
-  def move_posts!(scope, destination)
+  def move_posts!(scope, destination, first_id: nil, selected_ids: nil)
+    # Bulk changes bypass post callbacks. Invalidate references before a
+    # moved answer could be shown to the old topic's readers.
+    AddonLink.where(post_id: scope.reorder(nil).select(:id)).delete_all if AddonLink.table_exists?
     Submission.where(destination: @source, post_id: scope.reorder(nil).select(:id)).update_all(destination_id: destination.id)
     scope.reorder(nil).update_all(topic_id: destination.id)
+    movement = AddonEvents::Move.new(@source.id, destination.id, first_id, selected_ids&.dup&.freeze)
+    ActiveRecord.after_all_transactions_commit { Rubyboard::Addons.publish(:replies_moved, movement) }
   end
 
   def merge_follows!(destination)
     TopicFollow.where(topic: @source).find_in_batches do |batch|
-      rows = batch.map { |follow| { member_id: follow.member_id, topic_id: destination.id, kind: follow.kind } }
+      rows = batch.map do |follow|
+        { member_id: follow.member_id, topic_id: destination.id, kind: follow.kind,
+          bookmark_post_id: follow.bookmark_post_id }
+      end
       TopicFollow.insert_all(rows, unique_by: %i[member_id kind topic_id])
     end
     TopicFollow.where(topic: @source).delete_all
@@ -134,7 +167,7 @@ class TopicTransfer
   def merge_progress!(destination)
     left, right = [@source, destination].map { |topic| topic.posts.pluck(:id) }
     marks = ReadMark.where(topic_id: [@source.id, destination.id])
-    positions = marks.pluck(:member_id, :topic_id, :post_id).group_by(&:first)
+    positions = marks.pluck(:member_id, :topic_id, :post_id, :revision).group_by(&:first)
     marks.delete_all
     positions.each_slice(250) do |batch|
       rows = batch.filter_map do |member_id, entries|
@@ -145,7 +178,8 @@ class TopicTransfer
           stop = gap && ids.bsearch_index { |id| id >= gap }
           stop == 0 ? nil : ids[(stop || ids.size) - 1]
         end.max
-        { member_id: member_id, topic_id: destination.id, post_id: last } if last
+        revision = entries.find { |entry| entry[1] == destination.id }&.last.to_i + 1
+        { member_id: member_id, topic_id: destination.id, post_id: last || 0, revision: revision }
       end
       ReadMark.insert_all!(rows) if rows.any?
     end

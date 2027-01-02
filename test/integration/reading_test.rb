@@ -28,16 +28,22 @@ class ReadingTest < ActionDispatch::IntegrationTest
     assert_select "article", 10
     assert_select ".pages a[rel=next][href=?]", topic_path(@topic, page: 2)
     assert_select ".pages [aria-current=page]", "1"
+    finish_reading(@topic, @topic.posts.limit(10))
     phone.get unread_topic_path(@topic)
     phone.assert_redirected_to topic_path(@topic, page: 2, anchor: "post-#{ids[10]}")
     phone.follow_redirect!
+    phone.finish_reading(@topic, @topic.posts.offset(10).limit(10))
     get topic_path(@topic)
+    finish_reading(@topic, @topic.posts.limit(10))
     assert_equal ids[19], @reader.read_marks.sole.post_id
     assert_equal ids.first, @topic.first_unread(@author).id
     get new_posts_path
     assert_select ".row .count", "99"
     assert_select ".row .subject a", text: "Maple"
     get topic_path(@topic, page: 10)
+    finish_reading(@topic, @topic.posts.offset(90))
+    assert_equal ids[19], @reader.read_marks.sole.post_id
+    put through_topic_reading_place_path(@topic), params: { post_id: ids.last }
     get new_posts_path
     assert_select ".first-unread", 0
     phone.get unread_topic_path(@topic)
@@ -111,6 +117,7 @@ class ReadingTest < ActionDispatch::IntegrationTest
     post = topic.posts.create!(member: @reader, body: "Great")
     sign_in(@reader)
     get topic_path(@topic)
+    finish_reading(@topic, @topic.posts)
     get root_path
     assert_select ".row.grid", 2
     assert_select ".subforums a.has-new[href=?]", forum_path(child)
@@ -124,7 +131,8 @@ class ReadingTest < ActionDispatch::IntegrationTest
     assert_select ".subforums a[href=?]", forum_path(leaf)
     assert_select ".row.list", 1
     get topic_path(topic)
-    assert_equal ["Board index", "Making things", "Maps", "Trails"], css_select(".trail a").map(&:text)
+    assert_equal ["Board index", "Making things", "Maps", "Trails"], css_select(".trail > a").map(&:text)
+    finish_reading(topic, topic.posts)
     get root_path
     assert_select ".unread", 0
     assert_select ".subforums .has-new", 0

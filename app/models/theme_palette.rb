@@ -28,6 +28,10 @@ class ThemePalette
       ThemeDesign.validate!(@options["design"])
       keys += %w[design]
     end
+    if @api == 2 && @options.key?("templates")
+      ThemeTemplate.validate!(@options["templates"])
+      keys += %w[templates]
+    end
     unless @options.keys.sort == keys.sort && LAYOUTS.include?(@options["layout"]) &&
         BANNERS.include?(@options["banner"]) && FONTS.include?(@options["font"]) &&
         COLORS.all? { |key| color?(@options[key]) }

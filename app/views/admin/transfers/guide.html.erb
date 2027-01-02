@@ -1,63 +1,55 @@
-<% content_for :title, "Move a whole forum" %>
+<% content_for :title, t("move_summary.route.title") %>
 <%= render layout: "administration/shell" do %>
   <div class="move-heading">
-    <h1>Move a whole forum</h1>
+    <h1><%= t("move_summary.route.title") %></h1>
     <div class="field-guide-nav">
-      <%= link_to "Back to Import & export", admin_transfer_path %>
-      <%= link_to "Migration field guide", fields_admin_transfer_path %>
+      <%= link_to t("move_summary.route.back"), admin_transfer_path %>
+      <%= link_to t("discussion_move.fields"), fields_admin_transfer_path %>
     </div>
   </div>
   <section class="panel usage-panel">
-    <h2 class="bar">Choose a route</h2>
-    <p>Prepare instructions for a private copy. Nothing here connects to a server or changes your board.</p>
-    <%= form_with url: guide_admin_transfer_path, method: :get, class: "editor move-route" do |f| %>
+    <h2 class="bar"><%= t("move_summary.route.choose") %></h2>
+    <p><%= t("move_summary.route.about") %></p>
+    <%= form_with url: guide_admin_transfer_path(anchor: "move-plan"), method: :get, class: "editor move-route" do |f| %>
       <div>
-        <%= f.label :direction, "Direction" %>
-        <%= f.select :direction, BoardMove::Guide::DIRECTIONS.invert, selected: @guide&.direction %>
+        <%= f.label :direction, t("move_summary.route.direction") %>
+        <%= f.select :direction, [[t("move_summary.route.incoming"), "in"], [t("move_summary.route.outgoing"), "out"]],
+          selected: @guide&.direction %>
       </div>
       <div>
-        <%= f.label :engine, "Other forum and version" %>
+        <%= f.label :engine, t("move_summary.route.engine") %>
         <%= f.select :engine, BoardMove::Guide::PROFILES.invert, selected: @guide&.engine %>
       </div>
-      <%= f.submit "Show steps", name: nil, class: "button" %>
+      <%= f.submit t("move_summary.route.show"), name: nil, class: "button" %>
     <% end %>
-    <p>SMF 1.1 supports discussion text only. Keep an original backup for add-ons and settings that have no matching feature.</p>
+    <p><%= t("move_summary.route.old") %></p>
   </section>
   <% if @guide %>
-    <section class="panel usage-panel move-guide">
+    <section class="panel usage-panel move-guide" id="move-plan">
       <h2 class="bar"><%= @guide.title %></h2>
-      <%= form_with url: guide_admin_transfer_path, method: :get, class: "move-choices" do %>
-        <%= hidden_field_tag "direction", @guide.direction, id: nil %>
-        <%= hidden_field_tag "engine", @guide.engine, id: nil %>
-        <fieldset id="move-options">
-          <legend>Optional steps</legend>
-          <div class="move-options-list">
-            <% @guide.options.each do |option| %>
-              <label for="keep_<%= option.key %>">
-                <%= check_box_tag "keep[]", option.key, @guide.selected.include?(option.key), id: "keep_#{option.key}", autocomplete: "off" %>
-                <span><strong><%= option.title %></strong><small><%= option.description %></small></span>
-              </label>
-            <% end %>
-          </div>
-        </fieldset>
-        <%= render "restore" %>
-        <div class="move-actions">
-          <%= submit_tag "Update checklist", name: nil, class: "button" %>
-          <% download = { engine: @guide.engine, direction: @guide.direction, format: :txt } %>
-          <% download[:restore] = @guide.restore if @guide.restore.any? %>
-          <% download[:keep] = @guide.selected if @guide.selected.any? %>
-          <%= link_to "Save checklist as text", guide_admin_transfer_path(**download), download: "rubyboard-#{@guide.engine}-#{@guide.direction}.txt" %>
-          <span class="move-unsaved">Update the checklist before saving your changes.</span>
-        </div>
-      <% end %>
+      <div class="move-brief">
+        <dl>
+          <% @guide.summary.each do |heading, detail| %>
+            <dt><%= heading %></dt>
+            <dd><%= detail %></dd>
+          <% end %>
+        </dl>
+        <p>
+          <%= t("move_summary.route.show_detail") %>
+          <% if (version = BoardMove::FieldGuide::PROFILES[@guide.engine]) %>
+            <%= link_to t("move_summary.route.fields", engine: version), fields_admin_transfer_path(profile: @guide.engine) %>
+          <% end %>
+        </p>
+      </div>
+      <%= render "choices" %>
       <% @guide.steps.each_with_index do |step, index| %>
-        <div class="row">
-          <h3><%= index + 1 %>. <%= step.title %></h3>
+        <details class="row move-step" <%= "open" if index.zero? %>>
+          <summary><h3><%= index + 1 %>. <%= step.title %></h3></summary>
           <% step.description.each_line do |paragraph| %>
             <% if paragraph.present? %><p><%= paragraph.chomp %></p><% end %>
           <% end %>
           <% if step.commands.any? %><pre><code><%= step.commands.join("\n") %></code></pre><% end %>
-        </div>
+        </details>
       <% end %>
     </section>
   <% end %>

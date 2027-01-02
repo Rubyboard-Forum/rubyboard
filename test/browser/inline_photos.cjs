@@ -61,6 +61,8 @@ async function signin(p) {
   await screenshot(page,'inline-thread-desktop.png');
   await page.goto(base+editUrl);
   await page.locator('.ProseMirror').waitFor();
+  await page.locator('.editor-photo img').waitFor();
+  assert.doesNotMatch(await page.locator('.ProseMirror').innerText(), /\{\{photo:/);
   await page.locator('.ProseMirror').click();
   await page.keyboard.press('Control+End');await page.keyboard.type(' A note.');
   await page.locator('.source-toggle').click();
@@ -68,17 +70,18 @@ async function signin(p) {
   await page.getByRole('button',{name:'Save changes'}).click();
   await page.locator(`#post-${data.post} .body .inline-photo img`).waitFor();
   await page.locator('.quote-post').click();
-  await page.locator('.ProseMirror').waitFor();
-  assert((await page.locator('#body').inputValue()).includes(`${process.env.TEST_LOGIN} wrote`));
+  await page.locator('.ProseMirror blockquote').first().waitFor();
+  const author = (await page.locator('article .post-author strong').first().innerText()).trim();
+  assert((await page.locator('#body').inputValue()).includes(`${author} wrote`));
   const png = [...fs.readFileSync(path.resolve(__dirname,'../../public/icon.png'))];
   await page.locator('.ProseMirror').evaluate((el,bytes)=>{
     const transfer=new DataTransfer();transfer.items.add(new File([new Uint8Array(bytes)],'clipboard.png',{type:'image/png'}));
     el.dispatchEvent(new ClipboardEvent('paste',{clipboardData:transfer,bubbles:true,cancelable:true}));
   },png);
-  await page.locator('.compose-photo[open]').waitFor();
-  assert.equal(await page.locator('.compose-photo input[type=file]').evaluate(el=>el.files.length),1);
-  assert.equal(await page.evaluate(()=>document.activeElement?.id),'alt_text');
-  await page.locator('.compose-photo input[name=alt_text]').fill('Pasted fixture');
+  await page.locator('.photo-description').waitFor();
+  assert(await page.evaluate(()=>document.activeElement?.matches('.photo-description')));
+  await page.locator('.photo-description').fill('Pasted fixture');
+  await page.locator('.editor-photo img[alt="Pasted fixture"]').waitFor();
   await page.locator('.draft-state').filter({hasText:'Draft saved'}).waitFor();
   const quoted = await page.locator('#body').inputValue();
   const mobile = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
@@ -87,6 +90,8 @@ async function signin(p) {
   await mobile.goto(base+`/topics/${data.topic}`);
   await mobile.locator('.ProseMirror').waitFor();
   assert.equal(await mobile.locator('#body').inputValue(),quoted);
+  await mobile.locator('.editor-photo img[alt="Pasted fixture"]').waitFor();
+  assert.equal(await mobile.locator('.photo-description').inputValue(), 'Pasted fixture');
   assert.equal(await mobile.locator('.compose-photo input[type=file]').evaluate(el=>el.files.length),0);
   assert.equal(await mobile.evaluate(()=>document.documentElement.scrollWidth),390);
   await screenshot(mobile,'inline-thread-mobile.png');

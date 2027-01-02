@@ -48,7 +48,7 @@
       <% end %>
       <div class="member-links">
         <%= member_shortcut :register, t("ui.registration"), registration_settings_path, Member.pending_registration.count %>
-        <% if RegistrationSetting::MAIL_ENABLED.include?(Member.registration_mode) %>
+        <% if RegistrationSetting.invitations? %>
           <%= member_shortcut :ticket, t("ui.invitations"), invitations_path %>
         <% end %>
       </div>

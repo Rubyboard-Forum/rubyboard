@@ -1,0 +1,62 @@
+<% previous = @editor.history.to_a %>
+<% base = @editor.base_source %>
+<% kind = @editor.parent ? "templates.diff" : "templates.diff_package" %>
+<%= tag.details id: "templates-compare", class: "template-changes panel", open: @editor.changed? || @source != @editor.source do %>
+  <summary class="bar"><%= t(kind) %></summary>
+  <div class="pad">
+    <p><%= t("templates.diff_hint") %></p>
+    <table class="template-diff">
+      <thead>
+        <tr>
+          <th scope="col"><%= @editor.parent&.name || @package.name %> <%= @editor.base_version %></th>
+          <th scope="col"><%= t("templates.own") %></th>
+        </tr>
+      </thead>
+      <tbody data-base="<%= base %>">
+        <% before, after = base.lines(chomp: true), @source.lines(chomp: true) %>
+        <% [before.length, after.length].max.times do |index| %>
+          <tr data-different="<%= before[index] != after[index] %>">
+            <td><%= before[index] %></td><td><%= after[index] %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    <% if @editor.changed? %>
+      <details>
+        <summary><%= t("templates.previous_base", version: @editor.override.fetch("version")) %></summary>
+        <pre><%= @editor.override.fetch("base") %></pre>
+      </details>
+    <% end %>
+    <% if @source != @editor.source %>
+      <details>
+        <summary><%= t("templates.last_saved") %></summary>
+        <pre><%= @editor.source %></pre>
+      </details>
+    <% end %>
+    <% if @editor.override %>
+      <details>
+        <summary><%= t("templates.revert") %></summary>
+        <p><%= t("templates.revert_hint") %></p>
+        <%= button_to t(@editor.parent ? "templates.confirm_revert" : "templates.confirm_package"),
+            admin_extension_template_path(@package, @editor.part), method: :delete,
+            params: { revision: @editor.revision }, class: "button secondary" %>
+      </details>
+    <% end %>
+  </div>
+<% end %>
+<% if previous.any? %>
+  <details class="template-changes panel" id="template-history">
+    <summary class="bar"><%= t("templates.revisions") %> (<%= previous.size %>)</summary>
+    <div class="pad">
+      <p><%= t("templates.history_hint") %></p>
+      <% previous.each do |version| %>
+        <details>
+          <summary><%= stamp(version) %> · #<%= version.id %></summary>
+          <pre><%= version.source %></pre>
+          <%= button_to t("templates.restore"), restore_admin_extension_template_path(@package, @editor.part),
+              params: { revision: @editor.revision, version: version.id }, class: "button secondary" %>
+        </details>
+      <% end %>
+    </div>
+  </details>
+<% end %>

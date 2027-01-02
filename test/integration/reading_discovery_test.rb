@@ -29,6 +29,9 @@ class ReadingDiscoveryTest < ActionDispatch::IntegrationTest
     assert_empty @reader.read_marks
     assert_nil alert.reload.read_at
     get topic_path(@topic), headers: { "Accept" => "*/*", "Sec-Fetch-Dest" => "document" }
+    assert_empty @reader.read_marks
+    assert_select "[data-reading-place=?]", topic_reading_place_path(@topic)
+    finish_reading(@topic, post)
     assert_equal post.id, @reader.read_marks.sole.post_id
     assert alert.reload.read_at
   end
@@ -42,13 +45,18 @@ class ReadingDiscoveryTest < ActionDispatch::IntegrationTest
     assert_select "input#jump-page-top", 1
     assert_select "input#jump-page", 1
     assert_select "label[for=jump-page-top]", 1
-    assert_select "a[href=?]", post_path(next_post), text: "Continue to first unread post"
+    finish_reading(@topic, @topic.posts.limit(10))
+    get topic_path(@topic)
+    assert_select "a[href=?]", post_path(next_post), text: "Resume at #11"
     get topic_path(@topic, page: 3)
-    assert_select "a", text: "Continue to first unread post", count: 0
+    assert_select "a.resume-post", text: "Resume at #11"
+    finish_reading(@topic, @topic.posts.offset(10))
+    get topic_path(@topic, page: 3)
+    assert_select ".resume-post", count: 0
     guest = open_session
     guest.get topic_path(@topic)
     guest.assert_select ".pages", 2
-    guest.assert_select "a", text: "Continue to first unread post", count: 0
+    guest.assert_select ".resume-post", count: 0
   end
 
   test "unread and recent lists explain mutes and guests see recent topics" do

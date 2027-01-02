@@ -48,6 +48,7 @@ async function check(page) {
     assert.equal(await example.getAttribute("data-page"), view)
     assert.equal(await pending.isVisible(), false)
   }
+  assert.equal(await example.getAttribute("data-entry"), "byline")
   const initial = await drawing()
   await page.locator("#remove_banner").check()
   await banner.waitFor({ state: "hidden" })
@@ -78,6 +79,9 @@ async function check(page) {
   const background = await page.locator(".studio-title span").evaluate(el => getComputedStyle(el).backgroundColor)
   assert.equal(background, "rgb(255, 254, 250)")
   await page.locator('[data-part="authors"]').selectOption("right")
+  assert.equal(await example.getAttribute("data-page"), "topic")
+  await page.locator('[data-part="entry"]').selectOption("ledger")
+  assert.equal(await example.getAttribute("data-entry"), "ledger")
   assert.equal(await example.getAttribute("data-page"), "topic")
   await page.locator('[data-part="topics"]').selectOption("extracts")
   assert.equal(await example.getAttribute("data-page"), "forum")

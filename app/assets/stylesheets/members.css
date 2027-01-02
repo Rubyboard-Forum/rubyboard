@@ -154,3 +154,29 @@
   .profile-jumps .profile-options a:nth-child(even) { border-left:1px solid var(--line) }
   .profile-jumps .profile-options a:nth-child(n+3) { border-top:1px dotted var(--line) }
 }
+
+.profile-details .profile-answer {
+  display:grid; grid-template-columns:minmax(0, 1fr) minmax(9rem, auto);
+  border-top:1px dotted var(--line); padding-block:.8rem; gap:.3rem 1rem; margin-top:.6rem
+}
+.profile-form .profile-details :is(input[type=text],select) { width:100%; min-width:0; margin-bottom:.2rem }
+.profile-answer .show-beside { grid-column:1/-1; display:flex; gap:.45rem; align-items:baseline }
+.profile-answer .show-beside input { flex:none }
+.profile-answer small { display:block }
+.member-details {
+  display:grid; grid-template-columns:minmax(7rem, max-content) 1fr;
+  border-top:1px solid var(--line); margin:0; gap:.35rem 1.2rem; padding:.75rem 1.2rem
+}
+.member-details dt,.member-details small { color:var(--quiet) }
+.member-details dt { font-weight:bold; max-width:15rem }
+.member-details dd { margin:0; min-width:0 }
+.profile-detail { display:block; font-size:.95em; margin-top:.42em }
+.member-details,.profile-detail,.profile-answer { overflow-wrap:anywhere }
+@media (max-width:730px) {
+  article aside:has(.profile-detail) { flex-wrap:wrap }
+  article aside .profile-detail { flex-basis:100%; margin-top:0; order:2 }
+  .member-details { grid-template-columns:minmax(0, 1fr) minmax(0, 2fr); gap:.4rem .8rem; padding:.7rem 1rem }
+}
+@media (max-width:540px) {
+  .profile-details .profile-answer { grid-template-columns:minmax(0, 1fr) }
+}

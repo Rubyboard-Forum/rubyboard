@@ -24,6 +24,9 @@ namespace :board do
       job.run(apply: apply)
     end
     puts job.package.counts.to_json
+    puts JSON.generate(move_summary: { stage: apply ? "committed" : "rolled_back",
+      results: BoardMove::Summary.imported(job.outcomes), holds: job.holds,
+      warnings: job.issues.size, renamed: job.renamed, audience: apply ? "owner_only" : "unchanged" })
     puts JSON.generate(import_outcomes: job.outcomes)
     puts "#{job.renamed} renamed, #{job.issues.size} warnings to review"
     job.issues.each { |issue| puts issue.to_json }

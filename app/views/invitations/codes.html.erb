@@ -1,0 +1,42 @@
+<% content_for :title, t("club_invites.title") %>
+<%= render layout: "administration/shell" do %>
+  <section class="panel">
+    <h1 class="bar"><%= t("club_invites.title") %></h1>
+    <% if RegistrationCount.full? %>
+      <p class="pad"><%= t("spam_members.registration_daily_limit") %></p>
+    <% else %>
+      <%= form_with url: admin_invitation_codes_path, class: "editor" do |f| %>
+        <p><%= t("club_invites.about") %></p>
+        <p><%= t(RegistrationSetting.approval?(Member.registration_mode) ? "club_invites.approval" : "club_invites.immediate") %>
+          <%= link_to t("invite_desk.change"), registration_settings_path %></p>
+        <div class="acp-inline">
+          <div>
+            <%= f.label :count, t("club_invites.how_many") %>
+            <%= f.select :count, (1..InvitationCode::MAX_BATCH).to_a %>
+          </div>
+          <div>
+            <%= f.label :days, t("club_invites.expires") %>
+            <%= f.select :days, InvitationCode::LIFETIMES.map { |days| [t("club_invites.days", count: days), days] }, selected: 7 %>
+          </div>
+          <%= f.submit t("club_invites.generate"), class: "button" %>
+        </div>
+        <p class="acp-note"><%= t("club_invites.keep") %></p>
+      <% end %>
+    <% end %>
+  </section>
+  <section class="panel">
+    <h2 class="bar"><%= t("club_invites.pending") %></h2>
+    <% @codes.each do |ticket| %>
+      <div class="row heading pad">
+        <div>
+          <strong><%= t("club_invites.ticket", id: ticket.id) %></strong><br>
+          <%= t("invite_desk.expires") %> <%= time_tag ticket.expires_at, ticket.expires_at.utc.strftime("%Y-%m-%d, %H:%M UTC") %>
+        </div>
+        <%= button_to t("invite_desk.revoke"), admin_invitation_code_path(ticket), method: :delete, class: "button",
+          params: { page: @page }, aria: { label: t("club_invites.revoke", id: ticket.id) } %>
+      </div>
+    <% end %>
+    <% if @codes.empty? %><p class="pad"><%= t("club_invites.none") %></p><% end %>
+    <%= render "shared/pages", page: @page, pages: @pages, jump_path: invitations_path %>
+  </section>
+<% end %>

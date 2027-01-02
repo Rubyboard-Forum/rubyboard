@@ -1,6 +1,7 @@
 <% title = @bookmarks ? t("ui.bookmarks") : t("ui.subscriptions") %>
 <% content_for :title, title %>
 <h1><%= title %></h1>
+<% if @bookmarks %><p class="feed-links"><%= link_to t("discussion.saved_posts"), saved_posts_path %></p><% end %>
 <% if @list.rows.empty? %>
   <div class="panel pad">
     <% if @bookmarks %>

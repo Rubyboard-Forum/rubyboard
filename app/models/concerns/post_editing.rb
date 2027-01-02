@@ -67,6 +67,19 @@ module PostEditing
     raise
   end
 
+  # PostImage holds the post and member locks. This operation only strips a
+  # deleted photo's placement. It accepts no replacement text from the form.
+  def remove_photo_placement!(image, author)
+    unless image.destroyed? && image.post_id == id && image.member_id == author.id && editable_by?(author)
+      raise NotAllowed
+    end
+
+    text = DraftPhoto.rewrite(body, markup, image.id => nil)
+    return if text == body
+
+    save_revision!(text.presence || I18n.t("photos.removed"), markup, editor: author, context: :photo_removal)
+  end
+
   def staff_revise!(actor, text, revision:, markup:, reason:)
     self.class.uncached do
       with_locked_post do
@@ -113,12 +126,13 @@ module PostEditing
 
   private
 
-  def save_revision!(text, format, editor:)
-    PostingPolicy.check_links!(text)
+  def save_revision!(text, format, editor:, context: :update)
+    PostingPolicy.check_links!(text) unless context == :photo_removal
     previous = { body: body, markup: markup }
     edited_at = Time.current
-    update!(body: text, markup: format, revision_number: revision_number + 1,
+    assign_attributes(body: text, markup: format, revision_number: revision_number + 1,
       last_edited_at: [last_edited_at, edited_at].compact.max)
+    save!(context: context)
     revisions.create!(previous.merge(editor: editor, created_at: edited_at))
   end
 

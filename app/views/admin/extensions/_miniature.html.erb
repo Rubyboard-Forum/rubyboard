@@ -4,7 +4,7 @@
       <button type="button" data-sample-page="<%= page %>" aria-pressed="<%= page == "home" %>"><%= t("design.#{page}") %></button>
     <% end %>
   </div>
-  <div class="studio-drawing" data-page="home" aria-hidden="true">
+  <div class="studio-drawing" data-page="home" data-entries="<%= ThemeDesign::ENTRY_BY_ICONS.to_json %>" aria-hidden="true">
     <canvas data-picture="background" hidden></canvas>
     <div class="studio-title">
       <canvas data-picture="banner" hidden></canvas><canvas data-picture="logo" hidden></canvas><i class="studio-ruby"></i><span><%= board_config.name %></span>

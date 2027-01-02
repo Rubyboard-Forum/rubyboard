@@ -47,7 +47,8 @@ module Qualification
       readers = Member.insert_all!((1..248).map { |i| { name: "Reader#{i}" } }).rows.flatten
       hidden = Forum.last
       hidden.update!(access_mode: "staff")
-      ids = Forum.visible_to(nil).order(:id).ids
+      ids = Forum.visible_to(nil).where(id: ForumAccess.new(@writers.first).ids_for(:reply)).order(:id).ids
+      raise "Need a public forum where members can reply" if ids.empty?
       topics = Topic.insert_all!(500.times.map do |i|
         { forum_id: i == 499 ? hidden.id : ids[i % ids.size], title: "Club outing number #{i}" }
       end).rows.flatten

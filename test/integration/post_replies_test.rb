@@ -50,13 +50,13 @@ class PostRepliesTest < ActionDispatch::IntegrationTest
     assert_redirected_to topic_path(@topic, page: 1, anchor: "post-#{@second.id}")
   end
 
-  test "a normal quote or a draft does not choose a reply target" do
+  test "a quote preserves the saved reply target until the writer unchecks it" do
     sign_in(@author)
     post topic_posts_path(@topic), params: @params.merge(intent: "save")
     draft = Draft.sole
     get topic_path(@topic, quote: @first.id)
     assert_select "#body", /First post/
-    assert_select ".reply-target input[checked]", 0
+    assert_select ".reply-target input[checked][value='#{@params[:reply_to_id]}']"
     get topic_path(@topic, reply_to_id: @second.id)
     assert_select "#body", @params[:body]
     post topic_posts_path(@topic), params: @params.except(:reply_to_id).merge(draft_version: draft.version)

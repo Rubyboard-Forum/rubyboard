@@ -5,6 +5,7 @@ class ThemeDesign
     "index" => %w[table letters tiles gallery gazette terminal directory activity edition],
     "topics" => %w[table stream compact extracts],
     "authors" => %w[left right top],
+    "entry" => %w[auto classic ledger byline],
     "sidebar" => %w[inline left right],
     "width" => %w[standard narrow wide],
     "density" => %w[normal tight spacious],
@@ -18,7 +19,8 @@ class ThemeDesign
     "paper" => %w[plain dots grid cloth diagonal]
   }.transform_values(&:freeze).freeze
   DEFAULTS = CHOICES.transform_values(&:first).freeze
-  GROUPS = [%w[index topics authors sidebar width density], %w[navigation masthead wordmark backing headings icons categories paper]].freeze
+  ENTRY_BY_ICONS = { "supply" => "ledger", "vinyl" => "byline" }.freeze
+  GROUPS = [%w[index topics authors entry sidebar width density], %w[navigation masthead wordmark backing headings icons categories paper]].freeze
   SCENES = {
     "coast" => "#f8eabd", "sunset" => "#251742", "radio" => "#0b201d",
     "airmail" => "#f7ebcf", "film" => "#232326", "fuji" => "#f2e7cb"

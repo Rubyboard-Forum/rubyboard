@@ -33,6 +33,7 @@ module BoardMove
 
     def initialize(key, title, variable, documentation, description, records)
       @key, @title, @variable, @documentation, @description = key, title, variable, documentation, description
+      @title, @description = I18n.t!("move_checklist.restore.#{key}") if I18n.locale.to_s == "es-ES"
       groups = records.group(:source, :engine, :catalog).order(:source, :engine, :catalog).count
       @copies = groups.map { |identity, rows| Copy.new(*identity, rows) }.uniq(&:catalog).freeze
     end

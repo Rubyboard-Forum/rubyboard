@@ -1,5 +1,5 @@
 class Post < ApplicationRecord
-  after_create_commit { Rubyboard::Addons.publish(:post_created, self) }
+  include AddonEvents::PostEvents
   # Public associations, quotes, counters, read marks and search must all
   # omit hidden posts, including when a caller starts from topic.posts.
   default_scope { where(removed_at: nil) }
@@ -30,13 +30,18 @@ class Post < ApplicationRecord
   belongs_to :member
   has_many :post_thanks
   # Holding, restoring or moving a historical post does not rewrite it.
-  validates :body, presence: true, length: { maximum: 10_000 },
+  validates :body, presence: true, length: { maximum: :body_limit },
     if: -> { new_record? || will_save_change_to_body? }
   validate :topic_open, on: :create
 
   before_destroy { PostRedirect.create!(post_id: id, topic_id: topic_id) }
 
   private
+
+  def body_limit
+    # A legacy post may already be longer than today's editor allows.
+    validation_context == :photo_removal ? [10_000, body_in_database.to_s.length].max : 10_000
+  end
 
   def topic_open
     errors.add(:base, "This topic is locked.") if topic&.locked?

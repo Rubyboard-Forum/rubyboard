@@ -11,7 +11,7 @@ if [[ -n "${RUBYBOARD_TEST_DATABASE_URL:-}" ]]; then
 fi
 bin/rails zeitwerk:check
 bin/rails test
-RUBYBOARD_ADDONS=harbour,pinboard bin/rails test test/integration/server_addons_test.rb
+RUBYBOARD_ADDONS=harbour,pinboard,solved bin/rails test test/integration/{server_addons,solved_addon}_test.rb test/models/addon_events_test.rb
 bundle exec brakeman --quiet --no-pager
 if [[ -n "${RUBY_ADVISORY_DB:-}" ]]; then
   bundle exec bundle-audit check --no-update --database "$RUBY_ADVISORY_DB"

@@ -1,8 +1,9 @@
 <% content_for :title, t("ui.signed_in") %>
 <section class="panel account-panel">
   <h1 class="bar"><%= icon :key %><%= t("ui.signed_in") %></h1>
-  <%= render "shared/account_language", path: new_session_path %>
+  <%= render "shared/account_language", path: new_session_path(discussion_target) %>
   <%= form_with url: session_path, class: "editor account-form" do |f| %>
+    <% discussion_target.each do |name, value| %><%= hidden_field_tag name, value %><% end %>
     <%= render "shared/account_field", form: f, name: :email, label: t("ui.name_or_email"),
       options: { autocapitalize: "none", spellcheck: false, value: params[:email].to_s.first(254),
         required: true, autocomplete: "username", maxlength: 254 } %>

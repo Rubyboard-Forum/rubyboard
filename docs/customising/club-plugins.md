@@ -1,6 +1,6 @@
 # Give your club a diary, a webring or an FAQ
 
-Open **Administration → Themes & plugins → Included plugins**. Install **Club diary**, **Webring** or **Club FAQ**, then open **Settings**. Give the panel a heading and choose its position and audience.
+Open **Administration → Themes & plugins → Board features**. Install **Club diary**, **Webring** or **Club FAQ**, then open **Settings**. Give the panel a heading and choose its position and audience.
 
 Open an **Add** row, put in your first entry and save, then **Activate**. Each panel holds up to five entries.
 

@@ -1,11 +1,14 @@
 <% fields = review.fields %>
 <div class="pad">
+  <%= topic_prefix(review.forum.topic_prefixes.find_by(id: fields[:topic_prefix_id])) if fields[:topic_prefix_id] %>
   <strong><%= review.topic_id ? t("spam_staff.queue.reply", id: review.topic_id) : fields[:title] %></strong> · <%= stamp review %>
   <%= link_to t("spam_staff.queue.discussion"), topic_path(review.topic_id), class: "review-link" if review.topic_id %>
   <% if review.spam_signal? %>
     <p><strong><%= t("spam_staff.settings.title") %> ·</strong> <%= t("spam_staff.signals.#{review.spam_signal}") %></p>
   <% end %>
-  <%= render "posts/body", body: fields[:body], markup: fields[:markup] %>
+  <% placed = [] %>
+  <%= render "posts/body", body: fields[:body], markup: fields[:markup], inline_photo: draft_photo_renderer(review.photo_headers, placed) %>
+  <%= unplaced_photos(review.photo_headers, placed) %>
   <% if fields[:poll_question].present? %>
     <p><%= t("ui.poll") %> · <%= fields[:poll_question] %></p><p><%= fields[:poll_options].lines.join(" · ") %></p>
   <% end %>

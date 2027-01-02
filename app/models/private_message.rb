@@ -125,6 +125,7 @@ class PrivateMessage < ApplicationRecord
     where(imported_until: nil).where("created_at <= ?", now - RETENTION).or(where("imported_until <= ?", now)).in_batches.delete_all
     ImportedMessage.purge_expired!(now)
     Draft.originals.where("expires_at <= ?", now).in_batches.delete_all
+    DraftPhoto.purge_expired!(now)
     ImportedMailDraft.where("expires_at <= ?", now).in_batches.delete_all
     MessageReport.where("created_at <= ?", MessageReport::RETENTION.ago).in_batches.delete_all
   end

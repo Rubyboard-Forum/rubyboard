@@ -10,6 +10,22 @@ Use **Daily signup limit** if you want to open in batches. It resets at midnight
 
 When the board uses email registration, the applicant follows the link sent to the submitted address to choose a name and password. Use the local development inbox with fictional data on a trusted machine. [Check outgoing mail](../server/operator.md#outgoing-mail) before relying on real addresses.
 
+## Hand out invitations in person
+
+Having a club night? Choose **Invitation code · Admin approval** or **Invitation code · Activate immediately** and save. Open **Print or revoke invitation codes**, pick how many you need and choose when they expire. Keep a copy of the sheet if you need it later. The forum only shows the codes once.
+
+The guest opens the registration address on the ticket, enters the code and chooses a name and password. Each ticket works once. Nobody needs an email address. Encourage members to keep their password recovery codes somewhere safe.
+
+You can revoke a lost ticket by number. Changing registration modes cancels unused codes. Each successful signup counts towards the daily limit, including one waiting for approval.
+
+## Give the club its own profile fields
+
+Open **Administration → Profile fields**. Add “Current build” or “Favourite album”. New fields start as members only. You can let members share a particular field with guests too.
+
+One field at a time can appear beside posts. Each member still has to opt in on their own profile. Switching the field clears earlier opt-ins. Visitors can only see answers their authors chose to make public.
+
+Deleting a field removes its answers too. Any profile data saved during a move stays separate and private.
+
 ## Help with a sign-in problem
 
 Member names are also sign-in names. Use 2–24 ASCII letters, numbers, underscores, dots or dashes, with a letter or number first. Passwords need at least 12 characters and fit within 72 bytes.

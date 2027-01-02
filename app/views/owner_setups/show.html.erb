@@ -45,6 +45,7 @@
       <%= form.label :tagline, t("account_flow.setup.tagline") %>
       <%= form.text_field :tagline, value: @details[:tagline], placeholder: t("installer.motto"),
         maxlength: 80, autocomplete: "off" %>
+      <%= render "announcement", form: form if @starter_announcement %>
       <p class="note"><%= t("account_flow.setup.closed") %></p>
     </section>
 

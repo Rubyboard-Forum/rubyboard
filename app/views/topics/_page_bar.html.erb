@@ -1,0 +1,54 @@
+<% position = t("ui.page_position", page: @page, total: @pages) %>
+<% page_path = ->(n) { topic_path(@topic, page: n, theme_preview: @preview_extension&.id) } %>
+<div class="bar thread-pager <%= placement %>">
+  <% if @pages > 1 %>
+    <% jump_id = placement == "upper" ? "jump-page-top" : "jump-page" %>
+    <nav class="pages" aria-label="<%= t("ui.pages") %>">
+      <details class="jump-to" name="discussion-menu">
+        <summary><%= position %> <span aria-hidden="true">▾</span></summary>
+        <div class="discussion-popup">
+          <%= form_with url: topic_path(@topic), method: :get, class: "page-jump" do |f| %>
+            <%= f.hidden_field :theme_preview, value: @preview_extension.id, id: nil if @preview_extension %>
+            <%= f.label :page, t("ui.jump_to_page"), for: jump_id %>
+            <%= f.number_field :page, id: jump_id, min: 1, max: @pages, required: true, inputmode: "numeric", value: @page %>
+            <%= f.button t("ui.go"), name: nil, class: "button" %>
+          <% end %>
+          <div class="quick-pages">
+            <% (@pages <= 9 ? (1..@pages) : ([1, @pages] + ((@page - 3)..(@page + 3)).to_a).uniq.sort).each do |n| %>
+              <% next unless n.between?(1, @pages) && n != @page %>
+              <%= link_to n, page_path.call(n), aria: { label: t("ui.page_number", number: n) } %>
+            <% end %>
+          </div>
+        </div>
+      </details>
+      <% if @page > 1 %>
+        <%= link_to t("discussion.previous"), page_path.call(@page - 1), rel: "prev", aria: { label: t("ui.previous") } %>
+      <% end %>
+      <% numbers = @pages <= 9 ? (1..@pages).to_a : ([1, @pages] + ((@page - 2)..(@page + 2)).to_a).select { |n| n.between?(1, @pages) }.uniq.sort %>
+      <% numbers.each_with_index do |n, i| %>
+        <% if i > 0 && n > numbers[i-1] + 1 %><span class="page-no" aria-hidden="true">…</span><% end %>
+        <% if n == @page %>
+          <strong aria-current="page" class="page-no"><%= n %></strong>
+        <% else %>
+          <%= link_to n, page_path.call(n), class: "page-no", aria: { label: t("ui.page_number", number: n) } %>
+        <% end %>
+      <% end %>
+      <% if @page < @pages %>
+        <%= link_to t("discussion.next"), page_path.call(@page + 1), rel: "next", aria: { label: t("ui.next") } %>
+      <% end %>
+    </nav>
+  <% else %>
+    <strong class="forum-name"><%= @forum.name %></strong>
+  <% end %>
+  <div class="topic-actions">
+    <% if @topic.locked? %>
+      <b><%= t("ui.locked") %></b>
+    <% elsif @composition %>
+      <a class="button" href="#reply"><%= draft_only? ? t("ui.write_draft") : t("ui.post_reply") %></a>
+    <% elsif current_member || board_config.read_only? %>
+      <b><%= t("ui.read_only") %></b>
+    <% else %>
+      <%= link_to t("ui.sign_in_to_reply"), new_session_path(back_topic: @topic.id, back_page: @page, back_reply: 1), data: { return_to_topic: true }, class: "button" %>
+    <% end %>
+  </div>
+</div>

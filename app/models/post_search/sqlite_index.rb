@@ -29,8 +29,9 @@ class PostSearch
       SQL
     }.freeze
 
-    def self.filter(scope, words)
-      expression = words.map { |word| %Q{"#{word}"*} }.join(" AND ")
+    def self.filter(scope, words, body: nil)
+      expression = words.map { |word| %Q{"#{word}"*} }.join(body == :any ? " OR " : " AND ")
+      expression = "body : (#{expression})" if body
       scope.where("posts.id IN (SELECT rowid FROM post_search_index WHERE post_search_index MATCH ?)", expression)
     end
 

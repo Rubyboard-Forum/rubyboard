@@ -1,0 +1,81 @@
+es-ES:
+  move_summary:
+    package: "¿Qué contiene el paquete? No se ha modificado nada."
+    discussions: "Foros %{forum} · Temas %{topic} · Mensajes %{post}"
+    extras: "Fichas de usuario %{member} · Fotos %{image} · Archivos %{attachment} · Encuestas %{poll}"
+    warnings: "Avisos que debes revisar en el informe completo · %{total}"
+    table_counts: "Tablas sin equivalencia %{unmapped} · Con equivalencia parcial %{partial} · Con diferencias %{different}"
+    details: Consultar el recibo
+    unknown_tables: "No hay inventario de tablas. Compara la base de datos original con este paquete."
+    package_audience: "Falta comparar los permisos. Mantén ambas copias sin conexión. Revisa la copia de seguridad y el informe completo."
+    preview: "Solo es una prueba. Foros reservados a los administradores %{owner_only_forums} · Autores desactivados %{disabled_authors}"
+    audit: Revisar permisos importados
+    heading: "¿Qué ha llegado de %{source}?"
+    received: Se ha conservado
+    references: "Enlaces actuales · Foros %{forum} · Temas %{topic} · Mensajes %{post}"
+    no_receipt: "No hay recibo detallado. Consulta el archivo original y el registro de importación."
+    decision: Antes de abrir
+    decisions: "Registros omitidos %{skipped} · Archivos retenidos %{held} · Autores renombrados %{renamed} · Avisos %{warnings}"
+    original: Guarda la copia
+    table_help: "Son cantidades de tablas. Puede haber cuentas de invitados o mensajes eliminados."
+    audience: ¿Quién puede verlo ahora?
+    guests: "Invitados hoy · Pueden leer %{read} · Solo ven el nombre %{listed}"
+    compare: "Acceso de invitados por foro · Ampliado %{wider} · Reducido %{reduced} · Desconocido %{uncertain}"
+    no_evidence: "Se desconoce el acceso anterior de los invitados. Revisa los permisos originales antes de abrir el foro."
+    concern: "No abras el foro todavía. Comprueba los permisos ampliados o desconocidos."
+    members: "Revisa por separado el acceso de los miembros. Compara una cuenta más abajo o ejecuta board:compare_readers en la copia detenida."
+    check_guest: Comprobar cambios para invitados
+    route:
+      title: Trasladar el foro completo
+      back: Volver a importar y exportar
+      choose: Elige el traslado
+      about: Prepara los pasos para dos copias detenidas. Esta página no se conecta a ningún servidor.
+      direction: Dirección
+      incoming: Traer un foro a RubyBoard
+      outgoing: Salir de RubyBoard
+      engine: Otro foro y versión
+      show: Ver pasos
+      old: SMF 1.1 solo admite el texto de los debates.
+      towards: "De %{from} a %{to}"
+      carry: ¿Qué se traslada?
+      choice: Tu selección
+      backup: Guarda el original
+      access: ¿Quién puede entrar?
+      base: "Estructura, fichas de usuario, debates y mensajes publicados, encuestas compatibles, fotos y adjuntos."
+      inbound: "Las cuentas quedan desactivadas. Solo los administradores pueden leer los foros nuevos. Compara los permisos antes de abrirlos."
+      outbound: "Las cuentas quedan desactivadas. Prueba los permisos de invitados, miembros y moderadores en el destino. El paquete por sí solo no confirma el acceso."
+      incoming_backup: "Conserva las contraseñas, sesiones y el código de extensiones en la copia original. Revisa los archivos y campos omitidos."
+      outgoing_backup: "Guarda las contraseñas, sesiones, temas visuales, extensiones y datos privados en la copia de RubyBoard. El destino conserva sus propios ajustes por defecto."
+      selected: "Pasos opcionales seleccionados %{chosen} de %{total}."
+      restoring: "Copias que se restaurarán %{saved}."
+      recent: "Por defecto se incluyen solo los mensajes privados recientes. Revisa el límite de 180 días."
+      retained: "Los mensajes antiguos conservados se podrán leer durante otros 180 días. Revisa tu política de retención."
+      phpbb_in: "Puedes guardar las denuncias de phpBB, las normas de cada foro y los códigos BBCode personalizados para revisarlos."
+      phpbb_out: "Revisa las contraseñas de los foros, los grupos principales y la bandeja de entrada. Ignorar a alguien en phpBB no impide que envíe mensajes."
+      smf_in: "Puedes guardar en privado las visitas a los foros de SMF, las encuestas confidenciales y los avisos de moderación."
+      smf_out: "SMF no permite el acceso a ningún grupo al principio. Puedes restaurar visitas compatibles y festivos guardados."
+      mybb_in: "Puedes conservar la ayuda, los acuses de recibo, los blocs de notas y las notas del equipo de MyBB por separado."
+      mybb_out: "Comprueba el grupo 7 y las contraseñas de los foros. Si quieres, restaura las valoraciones verificadas y los acuses confirmados."
+      options: Elegir datos opcionales
+      files: Archivos, mensajes y borradores
+      archive: Cuentas, normas e historial
+      inbox: Bandeja de entrada y conservación
+      board: Imágenes y datos del foro
+      restore: Restaurar preferencias compatibles
+      update: Actualizar los pasos
+      save: Guardar los pasos como texto
+      unsaved: Actualiza los pasos antes de guardar tus cambios.
+      saved: Usar una copia guardada en el destino
+      saved_help: Estas opciones añaden pasos. Las copias originales viajan en el historial protegido en ambos casos.
+      protected: Conservar solo en el historial protegido
+      review: Revisar
+      review_label: "Revisar %{title} de %{source} en otra pestaña"
+      entries:
+        one: 1 elemento
+        other: "%{count} elementos"
+      open: Ver todos los pasos
+      fold: Ocultar los detalles
+      fields: "Consultar campos de %{engine}"
+      show_detail: "Esto es un plan. Comprueba las cantidades reales con bin/forum-move summary en la copia detenida."
+      reference: Opciones de este traslado (solo como referencia)
+      subtitle: Pasos para el traslado sin conexión

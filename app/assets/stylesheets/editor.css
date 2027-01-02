@@ -34,7 +34,22 @@
 .ProseMirror-hideselection { caret-color:transparent }
 .editor-warning:not(:empty) { padding:.5em; color:#8a2c20; background:#fff4e3 }
 .preview-photo { margin:.6em 0 0; overflow-wrap:anywhere }
-.preview-photo canvas:not([hidden]) { display:block; max-width:100%; height:auto; margin:0 0 .25em }
+.visual-editor .editor-photo { display:block; width:fit-content; max-width:100%; margin:.5em 0; border:1px solid var(--line); padding:3px; background:var(--tint) }
+.editor-photo img { display:block; max-height:12rem; max-width:100%; height:auto; width:auto }
+.editor-photo figcaption { font-size:.9em; margin:.2em .3em; color:var(--quiet) }
+.visual-editor blockquote { position:relative; padding-right:2.5rem }
+.visual-editor .remove-quote { position:absolute; right:.12rem; top:.1rem; width:2rem; height:2rem; color:var(--link); font-size:1.35rem; padding:0; border:1px solid transparent; background:transparent }
+.visual-editor .remove-quote:is(:hover,:focus-visible) { color:var(--danger); background:var(--tint); border-color:var(--line) }
+.quote-post[aria-busy] { cursor:progress; opacity:.65 }
+.quote-tray .quote-numbers { display:flex; flex-wrap:wrap; gap:.3em }
+.quote-tray .quote-numbers button { padding:.3em .45em; border:1px solid var(--line); text-decoration:none; font-weight:bold }
+.quote-tray [role=status]:empty { display:none }
+.quote-tray [role=status] { font-size:.9em; max-width:22em }
+@media (max-width:640px) {
+  .quote-tray:not([hidden]) { justify-content:center; padding:.45rem; gap:.35rem .7rem }
+  .quote-tray .quote-numbers { flex-basis:100%; justify-content:center }
+  .quote-tray .quote-numbers button { min-height:2.2rem }
+}
 .insert-link:not([hidden]),.picker-head { display:flex; align-items:center; gap:.6em; flex-wrap:wrap }
 .insert-link:not([hidden]) { align-items:flex-end; padding:.6em; border:1px solid var(--line); background:var(--tint) }
 .insert-link label { flex:1 1 11em; font-size:.94rem }

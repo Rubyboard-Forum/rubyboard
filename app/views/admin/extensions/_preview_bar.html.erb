@@ -7,6 +7,9 @@
     <% if sample_forum %><%= link_to t("design.forum"), forum_path(sample_forum, theme_preview: package.id) %><% end %>
     <% if sample_topic %><%= link_to t("design.topic"), topic_path(sample_topic, theme_preview: package.id) %><% end %>
     <%= link_to t("extensions.edit"), edit_admin_extension_path(package) %>
+    <% if package.templates_editable? %>
+      <%= link_to t("templates.link"), admin_extension_template_path(package, @topic ? "message" : "index") %>
+    <% end %>
     <%= link_to t("extensions.back"), admin_extensions_path %>
   </div>
 </div>

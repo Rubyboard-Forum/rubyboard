@@ -1,0 +1,17 @@
+en:
+  draft_photos:
+    quotes:
+      one: "1 quote selected"
+      other: "%{count} quotes selected"
+    choose: "Choose or paste up to four photos. Add a description to each before posting."
+    retention: "Draft photos are private. After 30 days without a save, we remove the photos and keep your writing."
+    full: "A post can hold up to four photos."
+    expired: "The photos expired after 30 days. Your text is safe. Choose the files again to include them."
+    no_description: "Photo awaiting a description"
+    describe: "Describe this photo"
+    place: "Insert here"
+    up: "Move up"
+    down: "Move down"
+    detach: "Below text"
+    use_quotes: "Add the selected quotes or clear the selection before posting."
+    selection_changed: "A post you chose is no longer available. Check the reply before posting."

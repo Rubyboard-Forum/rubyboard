@@ -7,6 +7,8 @@
   </div>
   <% icons = discussion_icons(:topic, @list.rows.map(&:topic)) %>
   <% polls = board_skin ? Poll.where(topic_id: @list.rows.map { |r| r.topic.id }).pluck(:topic_id).to_set : Set.new %>
+  <% data = prepare_addons(:topic_list, topics: @list.rows.map(&:topic)) %>
+  <% labels = TopicLabel.for_topics(@list.rows.map(&:topic)) %>
   <% @list.rows.each do |row| %>
     <% topic = row.topic %>
     <% views = number_with_delimiter(topic.view_count) %>
@@ -27,7 +29,9 @@
           <%= folder false %>
         <% end %>
         <div>
-          <strong><%= icons[topic.id] %><%= link_to topic.title, topic %></strong>
+          <%= addon_slot(:topic_marker, prepared: data, topic: topic) %>
+          <%= topic_prefix(labels[topic.id]) %>
+          <strong><%= icons[topic.id] %><%= link_to topic.title, @bookmark_places&.key?(topic.id) ? post_path(@bookmark_places.fetch(topic.id)) : topic %></strong>
           <div>
             <% if topic.board_pin? %><b><%= t("ui.board_announcement") %> · </b><% elsif topic.pinned? %><b><%= t("ui.pinned") %> · </b><% end %>
             <% if topic.locked? %><b><%= t("ui.locked") %> · </b><% end %>

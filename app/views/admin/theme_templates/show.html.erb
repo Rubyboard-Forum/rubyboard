@@ -1,0 +1,32 @@
+<% content_for :title, t("templates.title", name: @package.name) %>
+<%= stylesheet_link_tag "template_editor" %>
+<%= javascript_include_tag "template_editor", defer: true %>
+<%= render layout: "administration/shell" do %>
+  <div class="heading">
+    <h1><%= t("templates.title", name: @package.name) %></h1>
+    <div><%= link_to t("templates.settings"), edit_admin_extension_path(@package) %>
+      · <%= link_to t("extensions.back"), admin_extensions_path %></div>
+  </div>
+  <div class="template-studio" data-template-editor>
+    <nav aria-label="<%= t("templates.link") %>" class="template-tabs">
+      <% @parts.each do |part, editor| %>
+        <%= link_to admin_extension_template_path(@package, part), aria: { current: ("page" if @editor.part == part) } do %>
+          <%= t("templates.parts.#{part}") %>
+          <% if editor.changed? %><small><%= t("templates.review") %></small>
+          <% elsif editor.override %><small><%= t("templates.custom") %></small><% end %>
+        <% end %>
+      <% end %>
+    </nav>
+    <%= render "family" %>
+    <% if @editor.changed? %>
+      <p class="notice"><%= t("templates.changed") %>
+        <a href="#templates-compare"><%= t(@editor.parent ? "templates.diff" : "templates.diff_package") %></a>
+      </p>
+    <% end %>
+    <div class="template-workbench" data-screen="phone">
+      <%= render "edit" %>
+      <%= render "preview" %>
+    </div>
+    <%= render "comparison" %>
+  </div>
+<% end %>

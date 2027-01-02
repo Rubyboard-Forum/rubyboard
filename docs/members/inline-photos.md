@@ -1,16 +1,16 @@
 # Put a picture between two paragraphs
 
-[Attach the photo](post-images.md) and publish the post first. Open the post for editing and find the photo below the message. Put the cursor where you want it and choose **Insert** in Source or Visual.
+Place your cursor between two paragraphs and [add a photo](post-images.md). In **Visual** you’ll see it right in the message.
 
-You can also copy the marker beside the photo, such as `{{photo:42}}`, onto its own line. Check **Preview** and save the edit.
+Wrong spot? Click where you want the photo, then choose **Insert here** beside its description. Use the up and down arrows to move it a paragraph at a time. This also works when editing a published post.
 
-It works in Plain text, Markdown and BBCode. Each photo displays once. Photos you leave unplaced sit below the text. A marker sitting inside a quote or code sample stays as text.
+**Below text** puts the photo back under your message. **Remove** deletes it from the draft. You can [remove a published photo](post-images.md) on the post itself.
 
-Delete the marker to take the photo out of the paragraph, or use **Remove photo** if you want to delete the actual attachment.
+## Working in Source
 
-You can also paste a JPEG or PNG from your clipboard when writing a new topic or reply. The editor opens the photo panel for its description.
+Each picture has a marker, like `{{photo:42}}`. Put it on a line of its own in Markdown, BBCode or Plain text. Use **Preview** to check where it lands.
 
-Keep the tab open if you're coming back to the draft later. The pasted file lives in that tab and is subject to the usual upload limits.
+Each photo displays once. A marker inside a quote or code sample stays as text. Use the marker shown in the current editor. Its number can change when you publish.
 
 ## Check photos after a move
 

@@ -1,0 +1,28 @@
+<% content_for :title, t("templates.example") %>
+<section class="panel thread">
+  <h2 class="bar"><%= t("templates.example") %></h2>
+  <article id="post-example">
+    <%= render "topics/post_author", author: current_member, post_count: Post.visible_to(current_member).counted.where(member_id: current_member.id).count %>
+    <div class="message">
+      <div class="posthead"><%= stamp current_member %> <span class="post-corner">#2</span></div>
+      <% theme_message_slots.each do |slot| %>
+        <% if slot == "reply" %>
+          <small class="reply-link"><%= t("post_replies.link", number: 1) %></small>
+        <% elsif slot == "subject" %>
+          <div class="post-subject"><%= t("templates.example_subject") %></div>
+        <% elsif slot == "body" %>
+          <div class="body"><blockquote><%= t("templates.example_quote") %></blockquote><%= t("templates.example_reply") %></div>
+        <% elsif slot == "line" %>
+          <hr class="template-line">
+        <% elsif %w[footer signature actions].include?(slot) %>
+          <div class="signature">
+            <% unless slot == "actions" %><span><%= t("templates.example_signature") %></span><% end %>
+            <% unless slot == "signature" %>
+              <div class="post-actions"><b><%= t("post_replies.reply") %></b><b><%= t("ui.quote") %></b></div>
+            <% end %>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  </article>
+</section>

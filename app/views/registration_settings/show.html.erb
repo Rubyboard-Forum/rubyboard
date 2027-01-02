@@ -2,6 +2,9 @@
 <%= render layout: "administration/shell" do %>
 <section class="panel">
   <h1 class="bar"><%= t("signup_review.title") %></h1>
+  <% if @mode == "closed" %>
+    <p class="pad"><%= t("signup_review.access_html", link: link_to(t("signup_review.preview"), admin_preview_path)) %></p>
+  <% end %>
   <% if RegistrationSetting.tracks_signups? %>
     <p class="pad">
       <strong><%= t("signup_review.today") %></strong>
@@ -38,7 +41,9 @@
       <%= f.submit t("signup_review.save"), class: "button" %>
     <% end %>
   <% end %>
-  <% if RegistrationSetting::MAIL_ENABLED.include?(Member.registration_mode) %>
+  <% if RegistrationSetting.code_only? %>
+    <p class="pad"><%= link_to t("club_invites.manage"), invitations_path, class: "button" %></p>
+  <% elsif RegistrationSetting::MAIL_ENABLED.include?(Member.registration_mode) %>
     <p class="pad"><%= link_to t("signup_review.manage_invitations"), invitations_path %></p>
   <% end %>
 </section>

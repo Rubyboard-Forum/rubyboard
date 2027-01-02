@@ -3,6 +3,13 @@ class InvitationsController < ApplicationController
   rate_limit to: 20, within: 10.minutes, only: :create, by: -> { current_member.id }
 
   def index
+    if RegistrationSetting.code_only?
+      codes = InvitationCode.active.order(created_at: :desc, id: :desc)
+      set_pagination(codes.count, per_page: 50)
+      @codes = codes.offset(@offset).limit(50)
+      return render :codes
+    end
+
     pending = Invitation.staff_issued.active.order(created_at: :desc, id: :desc)
     set_pagination(pending.count, per_page: 50)
     @invitations = pending.offset(@offset).limit(50)

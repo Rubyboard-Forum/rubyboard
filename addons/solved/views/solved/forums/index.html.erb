@@ -1,0 +1,12 @@
+<% content_for :title, t("solved.title") %>
+<div class="account-page">
+  <h1><%= t("solved.title") %></h1>
+  <section class="panel">
+    <h2 class="bar"><%= t("solved.forums") %></h2>
+    <p class="pad"><%= t("solved.description") %> <%= t("solved.help") %></p>
+    <% @forums.each do |forum| %>
+      <%= render "solved/forum_settings", forum: forum, plugin: @addon, enabled: @enabled.include?(forum.id), back: "settings" %>
+    <% end %>
+  </section>
+  <%= link_to t("extensions.back"), admin_extensions_path(anchor: dom_id(@addon)) %>
+</div>

@@ -1,4 +1,4 @@
 <% content_for :title, t("account_flow.second_factor.codes_title") %>
 <%= render "shared/authenticator_codes", heading: t("account_flow.second_factor.save_codes"),
   instructions: t("account_flow.second_factor.codes_help"), purpose: "account_flow.second_factor.separate_html",
-  done: t("account_flow.second_factor.continue"), destination: root_path %>
+  done: t("account_flow.second_factor.continue"), destination: @destination || root_path %>

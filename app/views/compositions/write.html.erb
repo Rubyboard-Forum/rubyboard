@@ -1,3 +1,9 @@
 <% content_for :title, @composition.new_topic? ? t("ui.new_topic") : t("ui.post_reply") %>
 <% if @topic %><h1><%= link_to @topic.title, @topic %></h1><% end %>
+<% if @topic %>
+  <div class="quote-tray" hidden>
+    <button class="button" type="button" id="add-quotes"><%= t("ui.quote_selected") %></button>
+    <button class="text-action" type="button" id="clear-quotes"><%= t("ui.quote_clear") %></button>
+  </div>
+<% end %>
 <%= render "compositions/form", standalone: true %>

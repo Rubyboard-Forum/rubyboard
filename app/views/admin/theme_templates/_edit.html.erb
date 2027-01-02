@@ -1,0 +1,50 @@
+<% part = @editor.part %>
+<% required = ThemeTemplate::REQUIRED.fetch(part) %>
+<% optional = ThemeTemplate::OPTIONAL.fetch(part) %>
+<section class="panel template-layout">
+  <h2 class="bar"><%= t("templates.parts.#{part}") %></h2>
+  <%= form_with url: admin_extension_template_path(@package, part), method: :patch, id: "template-save",
+        data: { optional: optional, required: required, names: t("templates.slots"), saved: @editor.source,
+                invalid: t("templates.source_invalid"), new_heading: t("templates.new_heading") } do %>
+    <%= hidden_field_tag :revision, @editor.revision %>
+    <div class="template-mode">
+      <strong><%= t("templates.guide.#{part}") %></strong>
+      <button type="button" class="text-action" data-toggle-source data-arrange="<%= t("templates.arrange") %>" hidden><%= t("templates.source") %></button>
+    </div>
+    <div class="template-arrange" hidden>
+      <ol class="template-blocks"></ol>
+      <div class="template-add">
+        <select aria-label="<%= t("templates.offer_slot") %>">
+          <option value=""><%= t("templates.offer_slot") %></option>
+        </select>
+        <button type="button" class="text-action" disabled><%= t("templates.add") %></button>
+      </div>
+      <template id="template-block">
+        <li>
+          <span class="template-block-label"></span>
+          <button type="button" class="text-action" data-shift="hide" data-label="<%= t("templates.hide_named", label: "@") %>"><%= t("templates.hide") %></button>
+          <button type="button" class="template-up" data-shift="up" data-label="<%= t("templates.move_up", label: "@") %>"><%= icon(:down) %></button>
+          <button type="button" data-shift="down" data-label="<%= t("templates.move_down", label: "@") %>"><%= icon(:down) %></button>
+        </li>
+      </template>
+      <label class="template-heading-field" hidden>
+        <%= t("templates.edit_heading") %><input type="text" maxlength="70" autocomplete="off">
+      </label>
+    </div>
+    <div class="template-source">
+      <label for="template-source"><%= t("templates.source") %></label>
+      <%= text_area_tag :source, @source, id: "template-source", rows: 11, required: true,
+            maxlength: ThemeTemplate::LIMIT, spellcheck: false, autocapitalize: "none", autocomplete: "off" %>
+      <p><%= t("templates.help") %></p>
+      <p><b><%= t("templates.required") %></b> <code><%= required.map { |name| "[#{name}]" }.join(" ") %></code></p>
+      <p><b><%= t("templates.optional") %></b> <code><%= optional.map { |name| "[#{name}]" }.join(" ") %></code></p>
+      <% if part == "index" %><p><%= t("templates.heading_help") %></p><% end %>
+    </div>
+    <p role="status" class="template-invalid"></p>
+    <div class="template-save">
+      <button type="submit" class="button"><%= t(@package.live? ? "templates.save_live" : "templates.save") %></button>
+      <button type="button" class="text-action" data-undo hidden><%= t("templates.reset") %></button>
+      <small hidden role="status"><%= t("templates.unsaved") %></small>
+    </div>
+  <% end %>
+</section>

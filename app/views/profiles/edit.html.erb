@@ -31,6 +31,8 @@
         <% end %>
       </fieldset>
 
+      <%= render "details", details: @profile_details if @profile_details.fields.any? %>
+
       <%= f.label :signature, t("ui.public_signature") %>
       <%= f.text_area :signature, rows: 3, maxlength: 160 %>
       <div class="signature-preview" hidden>

@@ -6,4 +6,4 @@ Tell me which version you’re using, what kind of account you had, what you exp
 
 If you see somebody else’s private data, stop there. Please don’t send passwords, keys, cookies, recovery codes, databases, backups or private messages. Crop personal details out of screenshots.
 
-I’m reviewing reports for the current alpha. There’s no guaranteed response time.
+I’m reviewing reports for the current beta. There’s no guaranteed response time.

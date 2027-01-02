@@ -1,0 +1,51 @@
+<% content_for :title, t("reply_selection.review") %>
+<% label = t(@selection.split? ? "reply_selection.confirm_split" : "reply_selection.confirm_hide") %>
+<div class="account-page transfers selection">
+  <h1><%= label %></h1>
+  <section class="panel">
+    <h2 class="bar"><%= @forum.name %></h2>
+    <div class="selection-summary pad">
+      <p><b><%= t("reply_selection.before") %></b> · <%= @topic.title %></p>
+      <% if @selection.split? %>
+        <p><b><%= t("reply_selection.to") %></b> · <%= @selection.title %></p>
+        <p><%= t("reply_selection.locked") if @topic.locked? %> <%= t("reply_selection.audience_hint") %></p>
+        <div class="selection-audience">
+          <b><%= t("reply_selection.audience") %></b>
+          <p><%= t(@selection.guest_access? ? "reply_selection.guest" : "reply_selection.no_guest") %></p>
+          <% if @selection.groups.empty? %>
+            <%= t("reply_selection.member") %>
+          <% elsif @selection.groups.any?(&:empty?) %>
+            <%= t("reply_selection.private") %>
+          <% else %>
+            <%= t("reply_selection.groups") %>
+            <ul><% @selection.groups.each do |choices| %><li><%= choices.join(" / ") %></li><% end %></ul>
+          <% end %>
+        </div>
+      <% else %>
+        <p><%= t("reply_selection.hidden") %></p>
+      <% end %>
+      <p><%= t("reply_selection.media", photos: @selection.photos, files: @selection.files, held: @selection.held) %></p>
+    </div>
+    <% @selection.posts.each do |post| %>
+      <div class="select-reply">
+        <span>
+          <b><%= link_to "##{post.reply_number}", post_path(post) %> · <%= post.member.name %></b>
+          <span><%= post.body.truncate(300) %></span>
+        </span>
+      </div>
+    <% end %>
+    <%= form_with url: topic_reply_selection_path(@topic), class: "editor" do |f| %>
+      <% @selection.ids.each do |id| %><%= hidden_field_tag "posts[]", id, id: nil %><% end %>
+      <% %i[title reason operation confirmation].each do |field| %>
+        <%= f.hidden_field field, value: @selection.public_send(field) %>
+      <% end %>
+      <%= f.hidden_field :page, value: params[:page] %>
+      <p><b><%= t("moderation_forms.log_reason") %></b> · <%= @selection.reason %></p>
+      <div class="selection-pages">
+        <%= f.submit label, class: "button" %>
+        <%= button_tag t("reply_selection.edit"), name: "edit", value: "1", class: "button secondary" %>
+        <%= link_to t("ui.cancel"), @topic %>
+      </div>
+    <% end %>
+  </section>
+</div>

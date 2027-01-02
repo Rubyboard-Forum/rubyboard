@@ -11,10 +11,21 @@ class TopicFollowsController < ApplicationController
     end
     topics = TopicFollow.topics_for(current_member, kind).recent
     @list = TopicList.new(topics, current_member, params[:page], per_page: board_config.topics_per_page)
+    if @bookmarks
+      ids = @list.rows.map { |row| row.topic.id }
+      @bookmark_places = TopicFollow.joins("INNER JOIN posts ON posts.id = topic_follows.bookmark_post_id AND posts.topic_id = topic_follows.topic_id")
+        .where(member: current_member, kind: kind, topic_id: ids, posts: { removed_at: nil })
+        .pluck(:topic_id, :bookmark_post_id).to_h
+    end
   end
 
   def update
-    TopicFollow.find_or_create_by!(member: current_member, topic: @topic, kind: kind)
+    follow = TopicFollow.find_or_initialize_by(member: current_member, topic: @topic, kind: kind)
+    if kind == "bookmark"
+      page = Pagination.new(@topic.posts.count, per_page: board_config.posts_per_page, requested: params[:page])
+      follow.bookmark_post_id = @topic.posts.offset(page.offset).first&.id if page.page > 1
+    end
+    follow.save!
     if kind == "bookmark"
       finish("Topic bookmarked.")
     elsif ForumMute.exists?(member: current_member, forum_id: @topic.forum_id)

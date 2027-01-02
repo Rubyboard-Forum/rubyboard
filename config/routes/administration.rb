@@ -24,6 +24,7 @@ namespace :admin do
   resources :imported_reasons, only: %i[index show], constraints: { id: /[1-9]\d*/ } do
     post :adopt, on: :member
   end
+  resources :profile_fields, except: %i[new show], constraints: { id: /[1-9]\d*/ }
   resources :ranks, except: %i[new show] do
     member do
       post :assign

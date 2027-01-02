@@ -1,0 +1,71 @@
+es-ES:
+  move_checklist:
+    options:
+      image_originals: ["Fotos originales", "Conserva los archivos de origen, incluidos los datos de ubicación o de la cámara."]
+      post_files: ["Adjuntos retenidos y detalles originales", "Guarda para revisión los adjuntos, sus nombres, comentarios y fechas. phpBB y MyBB pueden mostrar las fechas de subida."]
+      hidden_files: ["Archivos de mensajes ocultos", "Conserva en privado los adjuntos de mensajes pendientes o eliminados."]
+      group_mail: ["Mensajes de grupo", "Guarda en el historial privado los mensajes con destinatarios de grupo incompatibles."]
+      undeliverable_mail: ["Mensajes sin entrega posible", "Conserva en privado los compatibles para devolverlos más adelante. Selecciona también los adjuntos si los necesitas."]
+      mail_files: ["Adjuntos de mensajes privados", "Consérvalos para devolverlos después. Para mensajes a grupos, selecciona también esa opción."]
+      drafts: ["Borradores y archivos", "Conserva los datos de borradores y adjuntos en el historial cifrado. Revisa los destinatarios y la caducidad de mensajes privados pendientes."]
+      visibility: ["Preferencias de privacidad", "El titular podrá consultarlas tras recuperar la cuenta. El correo y el estado en línea siguen ocultos."]
+      smf_cases: ["Aprobaciones y advertencias", "Guarda la cola y las advertencias de SMF para revisarlas en privado. No se aprueba ni envía nada. Sin caducidad automática."]
+      mail_receipts: ["Acuses de recibo", "Conserva los acuses pendientes y confirmados de MyBB sin volver a solicitarlos."]
+      message_reports_in: ["Denuncias de mensajes privados", "Conserva las denuncias de phpBB y las marcas sin correspondencia. Solo para revisión independiente, autorizada y sin conexión. Sin caducidad automática."]
+      message_reports_out: ["Denuncias de mensajes privados", "Guarda las denuncias vigentes de RubyBoard con su plazo original de 90 días. Solo para revisión independiente, autorizada y sin conexión."]
+      access: ["Permisos anteriores", "Copia cifrada de grupos, miembros, normas y bloqueos. Incluye direcciones privadas y no caduca automáticamente."]
+      restore_watches: ["Restaurar seguimientos", "Aplica las preferencias compatibles en la copia detenida. No se crean suscripciones ni se envían avisos."]
+      restore_mail_smileys: ["Restaurar emoticonos en mensajes privados", "Recupera el ajuste en las copias verificadas. Algunos códigos pueden aparecer como texto."]
+      restore_mail_receipts: ["Restaurar acuses confirmados", "El remitente original verá los acuses verificados de MyBB. Los pendientes quedan inactivos."]
+      restore_notepads: ["Restaurar blocs de notas", "Copia el texto privado a las nuevas cuentas de MyBB sin sustituir el existente."]
+      restore_staff_notes: ["Restaurar notas del equipo", "Estas notas serán visibles para el equipo de MyBB con los permisos adecuados. Comprueba quién puede leerlas."]
+      restore_topic_ratings: ["Restaurar valoraciones", "Reconstruye las puntuaciones de MyBB con votos verificados. Los votos en disputa siguen ocultos. No se sustituye ningún voto actual."]
+      restore_board_reads: ["Restaurar visitas a los foros de SMF", "Usa mensajes coincidentes sin alterar las visitas existentes ni la posición de lectura de cada tema."]
+      notepads: ["Blocs de notas", "Solo el titular podrá abrir su bloc privado tras recuperar la cuenta."]
+      staff_notes: ["Notas del equipo", "Guarda cifradas las notas internas de MyBB. Se excluyen de la descarga personal."]
+      community_phpbb: ["Datos de la comunidad", "Distribución, temas, filtros de palabras, nombres reservados y códigos BBCode. Solo para revisión privada. Sin caducidad automática."]
+      community_mybb: ["Datos de la comunidad", "Distribución, encuestas, etiquetas, puntuaciones, anuncios, notas, solicitudes, reputación y reglas del editor. Solo para revisión privada. Sin caducidad automática."]
+      community_smf: ["Datos de la comunidad", "Categorías, foros, temas, encuestas, moderadores de grupo y solicitudes. Solo para revisión privada. Sin caducidad automática."]
+      configuration_phpbb: ["Configuración original", "Extensiones de archivo y directorio del equipo. No se aplican los ajustes. Sin caducidad automática."]
+      configuration_mybb: ["Configuración original", "Plantillas, diseños, adjuntos, herramientas, normas, vistas de administración y notas privadas. No se aplican los ajustes. Sin caducidad automática."]
+      configuration_smf: ["Configuración original", "Planes de pago, precios y mensajes de confirmación, sin los pagos. No se aplican los ajustes. Sin caducidad automática."]
+      watches: ["Seguimientos anteriores", "Conserva en privado las suscripciones o temas silenciados compatibles. Sin caducidad automática."]
+      alerts: ["Avisos anteriores", "Los miembros pueden consultar la fecha, la categoría y el estado de lectura. No se envían avisos. Sin caducidad automática."]
+      hidden_polls: ["Encuestas confidenciales", "Resultados y votos ocultos para revisión privada sin conexión. Sin caducidad automática."]
+      board_reads: ["Visitas a foros de SMF", "Conserva la última visita de cada foro sin marcar temas como leídos."]
+      subscriptions: ["Historial de suscripciones de pago", "Fechas, identificadores y estado para revisión privada. Sin cargos ni cambios de acceso. Sin caducidad automática."]
+      crawlers: ["Visitas de buscadores", "Totales diarios por rastreador. Se omiten las peticiones y las direcciones de red."]
+      staff_history: ["Actividad del equipo y envíos", "Conserva las acciones, ascensos, moderación programada y mensajes masivos en privado. No se ejecutan tareas ni se envía correo. Sin caducidad automática."]
+      retained_mail: ["Mensajes privados antiguos", "Permite leer durante otros 180 días las copias conservadas si tu política lo permite."]
+      inbox_records: ["Filtros de mensajes", "Cada miembro podrá consultarlos en privado. Todas las reglas quedan inactivas, incluida la eliminación automática."]
+      inbox_requests: ["Solicitudes de amistad pendientes", "Solo las verá el remitente. No se crearán contactos ni invitaciones."]
+      artwork: ["Emoticonos e iconos de mensajes", "Copia las imágenes para revisarlas. Comprueba la licencia antes de publicarlas."]
+      smiley_catalog: ["Lista de emoticonos de SMF", "Conserva códigos, archivos asociados y nombres de colecciones en privado. Selecciona también las imágenes si quieres copiarlas."]
+      ranks: ["Rangos de miembros", "Guarda los títulos y los requisitos para que los revise el administrador."]
+      notices: ["Aviso de contacto", "Guarda el texto y el estado del formulario, aunque esté desactivado."]
+      reasons: ["Motivos de denuncia", "Conserva las opciones para revisarlas. Solo un administrador puede activarlas."]
+      forum_rules: ["Normas de cada foro", "Conserva el texto en privado hasta que decidas dónde mostrarlo."]
+      help: ["Ayuda", "Conserva las secciones y páginas de MyBB. Guarda los archivos de idioma por separado."]
+      calendar: ["Calendario", "Guarda eventos y festivos en privado. Algunos eventos pueden contener datos personales."]
+      activity: ["Estadísticas del foro", "Guarda las cifras diarias de SMF o los totales acumulados de MyBB."]
+    restore:
+      notices: ["Aviso de contacto", "Deja el aviso vacío y el formulario de destino desactivado hasta comprobar el formato."]
+      activity: ["Estadísticas anteriores", "Añade solo las cifras antiguas que falten. Se conservan las existentes y las recientes."]
+      holidays: ["Festivos", "Desactiva el calendario antes de añadir festivos. Los eventos y los permisos seguirán siendo privados."]
+      help: ["Secciones y páginas de ayuda", "Mantén las numeraciones originales y revisa cada entrada desactivada antes de publicarla."]
+    steps:
+      copies: ["Prepara dos copias sin conexión", "Copia la base de datos, la configuración, los archivos y las claves. Prueba que puedas restaurarlos. Detén el origen, prepara un destino limpio y desactiva el correo saliente. Abre una terminal nueva en cada servidor y sustituye los ejemplos por tus rutas privadas."]
+      source: ["Prepara el origen", "Usa un directorio nuevo fuera de la raíz pública. Crea la clave de historial solo una vez. Si el origen ya tiene un archivo protegido, usa su clave y omite la creación. Revisa la política de conservación y guarda la tabla de historial y su clave para poder volver."]
+      extract: ["Lee el origen", "Comprueba el inventario, las exclusiones y el historial. Cifra el paquete completo, envía la clave por separado y verifica la suma de comprobación en el destino."]
+      trial: ["Prueba en el destino", "Repite las variables del primer paso en el destino y usa el directorio transferido y su clave. Comprueba las diferencias antes de guardar nada."]
+      commit: ["Revisa y confirma", "La prueba deshace los cambios. Revisa los avisos, nombres, permisos, archivos y datos privados. Si todo encaja, sustituye reviewed_digest por el valor de APPLY que obtuviste en la prueba."]
+      compare: ["Comprueba el resultado y conserva la copia", "Revisa búsquedas, totales, encuestas, adjuntos, fotos, enlaces antiguos, citas y mensajes privados. Prueba como invitado, miembro, moderador y usuario restringido. No abras los foros hasta entender las diferencias. Usa compare-history solo si el paquete contiene historial protegido. Programa la limpieza de datos caducados."]
+    install: Para un destino nuevo ejecuta bin/board init --empty, completa /setup con una cuenta de administrador distinta y detén el foro antes de importar.
+    settings: Por defecto se exportan los ajustes actuales. Para recuperar los originales, define SITE_SETTINGS_SOURCE=club-archive antes de leer.
+    native: En la copia PHP revisa el socket, la cuenta, el prefijo y las rutas de archivos. Instala Trilogy 2.13.3. Si te autenticas por socket, omite DB_PASSWORD_FILE. Revisa PRESERVE_GROUP_MAIL, PRESERVE_MAIL_FILES y la conservación de borradores.
+    local: Usa el nombre del servidor y el directorio de datos de la copia detenida de RubyBoard.
+    trial_in: Elige un nombre de origen nuevo. Revisa los enlaces antiguos y quién podrá leer los anuncios generales.
+    trial_out: prepare-history crea una tabla InnoDB que permanece tras la prueba. Si ya existe, omite ese paso y comprueba la clave. Los ajustes del destino se conservan por defecto. Comprueba los campos privados y las copias seleccionadas.
+    after_in: Revisa los permisos, las cuentas desactivadas, los borradores y los archivos retenidos. Guarda el informe de lectores en una ruta privada nueva fuera del paquete.
+    after_out: Revisa los mensajes, los borradores y la caducidad. Reconstruye índices, permisos, contadores y cachés. Vuelve a leer el destino en un directorio vacío.
+    media: Comprueba la posición de las fotos y los archivos descargables. SMF 2.0 muestra las fotos debajo del mensaje. SMF 2.1 necesita el código de adjuntos activado para mostrarlas dentro del texto.

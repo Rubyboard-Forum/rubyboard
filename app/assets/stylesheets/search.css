@@ -34,3 +34,39 @@
   .save-search .button,.saved-search button,.forum-mute button { min-height:44px }
   .save-search input { font-size:16px }
 }
+
+.find-posts { grid-template-columns:minmax(12rem,1fr) max-content; align-items:end; gap:.68rem 1.2rem }
+.find-posts .search-decisions,.find-posts .search-view,.find-posts .search-view label {
+  display:flex; flex-wrap:wrap; align-items:center; gap:.35rem .86rem
+}
+.find-posts .search-view { border:0; margin:0; padding:0; align-self:center; justify-self:end; grid-row:2; grid-column:2 }
+.search-view legend { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+.find-posts .search-view label { font-weight:normal; cursor:pointer; padding:.25em 0; gap:.4rem; margin:0 }
+.find-posts .search-view input { margin:0; width:1.04rem; height:1.04rem; padding:0; accent-color:var(--link) }
+.find-posts .keywords { grid-column:1; grid-row:1 }
+.find-posts .search-decisions { grid-row:1; grid-column:2 }
+.find-posts .search-scope { grid-column:1/-1 }
+.search-filters-panel { grid-row:2; grid-column:1/-1; pointer-events:none }
+.search-filters-panel > * { pointer-events:auto }
+.search-filters-panel > summary { color:var(--link); display:flex; align-items:center; width:fit-content; min-height:2.2rem; max-width:55% }
+.search-filters-panel > small { color:var(--quiet) }
+.search-filters-panel[open] + .alert { grid-row:auto }
+.find-posts:has(.search-filters-panel[open]) .search-view { align-self:start }
+.filter-options { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.78rem; padding-block:.62rem }
+.filter-options > div { min-width:0 }
+@media(max-width:730px){
+ .find-posts { grid-template-columns:minmax(0,1fr); gap:.48rem; padding:.72rem .8rem }
+ .find-posts .search-decisions { grid-column:1; grid-row:2; font-size:.94rem }
+ .find-posts .search-view { grid-column:1; grid-row:3; gap:.54rem; font-size:.94rem }
+ .search-filters-panel { grid-row:3 }
+ .search-filters-panel > summary { max-width:50%; font-size:.94rem }
+ .filter-options { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.52rem .6rem }
+ .filter-options input[type=date] { min-width:0; max-width:100%; padding-inline:.2rem }
+ .find-posts .search-view label { min-height:2.25rem }
+}
+@media(max-width:376px){
+ .filter-options { grid-template-columns:minmax(0,1fr) }
+ .find-posts .search-view { justify-self:start; grid-row:auto }
+ .search-filters-panel { grid-row:auto }
+ .search-filters-panel > summary { max-width:none }
+}

@@ -13,3 +13,19 @@ body.recovery-print-view { max-width:42rem; margin:1.5rem auto }
   }
   .recovery-actions { display:none }
 }
+
+.ticket-sheet .recovery-actions { display:flex; flex-wrap:wrap; align-items:center }
+.ticket-sheet ol { margin:0; padding:0 .9rem .9rem; list-style:none }
+.ticket-sheet li { break-inside:avoid; padding:1rem; border:1px dashed #7894b0; overflow-wrap:anywhere }
+.ticket-sheet li + li { border-top:0 }
+.ticket-sheet li div { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.3rem 1rem }
+.ticket-sheet li code { display:block; font-size:clamp(.95rem, 3.8vw, 1.35rem); font-weight:bold; margin:.4rem 0; user-select:all }
+.ticket-sheet li span, .ticket-sheet small { color:#435872 }
+@media print {
+  .ticket-sheet { border:none; background:white; box-shadow:none }
+  .ticket-sheet h1,.ticket-sheet .pad { display:none }
+  .ticket-sheet ol { padding:0 }
+  .ticket-sheet li { font-size:11pt; border:1px dashed black }
+  .ticket-sheet li + li { border-top:1px dashed black }
+  .ticket-sheet li code { font-size:16pt }
+}

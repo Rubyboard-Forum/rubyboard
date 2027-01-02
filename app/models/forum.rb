@@ -19,6 +19,7 @@ class Forum < ApplicationRecord
   belongs_to :parent, class_name: "Forum", optional: true, inverse_of: :children
   has_many :children, class_name: "Forum", foreign_key: :parent_id, inverse_of: :parent
   has_many :topics
+  has_many :topic_prefixes
   has_many :posts, through: :topics
 
   validates :name, presence: true, length: { maximum: :name_limit }

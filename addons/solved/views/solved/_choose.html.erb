@@ -1,0 +1,10 @@
+<% if context && number > 1 %>
+  <% accepted = context.answer_id == post.id %>
+  <% if accepted %><b class="solved-badge"><%= t("solved.this_answer") %></b><% end %>
+  <% if context.can_choose && !board_config.read_only? %>
+    <% label = t(accepted ? "solved.remove" : context.answer_id ? "solved.replace" : "solved.choose") %>
+    <%= button_to label, addon_solved_answer_path(topic), method: accepted ? :delete : :put,
+          class: "text-action solved-choose", aria: { label: t("solved.choose_number", action: label, number: number) },
+          params: { previous: context.answer_id.to_s, post_id: post.id } %>
+  <% end %>
+<% end %>

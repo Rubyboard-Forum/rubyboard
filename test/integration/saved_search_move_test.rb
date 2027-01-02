@@ -13,6 +13,24 @@ class SavedSearchMoveTest < ActionDispatch::IntegrationTest
 
   teardown { FileUtils.remove_entry_secure(@root.to_s) }
 
+  test "saving a grouped search keeps the view on the board and in a private move" do
+    member = create_member
+    forum = Category.create!(name: "Club").forums.create!(name: "Lenses")
+    topic = forum.start_topic(member, "Lenses", "My telephoto lens")
+    reply = topic.posts.create!(member: member, body: "Which telephoto?")
+    sign_in(member)
+    get search_path(q: "telephoto", view: "topics")
+    assert_select "input[name='saved_search[view]'][value=topics]"
+    post saved_searches_path, params: { saved_search: { q: "telephoto", name: "Long lenses", view: "topics" } }
+    follow_redirect!
+    assert_select "input[name=view][value=topics][checked]"
+    assert_select ".row", 1
+    assert_select ".row a[href=?]", post_path(reply)
+    path = directory("scoped")
+    BoardMove::Export.run(path)
+    assert_equal({ "q" => "telephoto", "view" => "topics" }, search_rows(path).sole.fetch("filters"))
+  end
+
   test "private export preserves original criteria including revoked forum scopes and binds only attributed authors" do
     reader = create_member(name: "Reader")
     author = create_member(name: "Author")
@@ -145,6 +163,8 @@ class SavedSearchMoveTest < ActionDispatch::IntegrationTest
     invalid = [@base.merge(member: 99), @base.merge(member: 3), @base.merge(forum: 99), @base.merge(forum: "11"),
       @base.merge(forum: -1), @base.merge(name: ""), @base.merge(name: "\u00a0"), @base.merge(name: "trim me "),
       @base.merge(name: "x" * 49), @base.merge(filters: []), @base.merge(filters: { "forum_id" => "11" }),
+      @base.except(:author_id).merge(forum: 0, filters: { "view" => "topics" }),
+      @base.merge(filters: { "author" => "Author", "view" => "other" }),
       @base.merge(filters: { "author" => "Author", "page" => "1" }), @base.merge(filters: { "author" => ["Author"] }),
       @base.merge(filters: { "author" => "x" * 25 }), @base.merge(filters: { "q" => "x" * 101 }),
       @base.merge(filters: { "author" => "Author", "q" => "a\0b" }), @base.merge(filters: { "author" => "Author", "from" => "2024-02-30" }),

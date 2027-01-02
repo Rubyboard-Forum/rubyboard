@@ -17,9 +17,15 @@ class RegistrationsController < ApplicationController
 
     notice = Member.transaction do
       PostingPolicy.check_open!
+      RegistrationSetting.lock.find_by(id: 1) if params.key?(:invitation_code)
       mode = Member.registration_mode
       if !params.key?(:token) && RegistrationSetting::EMAIL_LESS.include?(mode)
-        pending = mode == "approval"
+        if RegistrationSetting.code_only?(mode)
+          InvitationCode.consume!(submitted_secret(:invitation_code))
+        elsif params.key?(:invitation_code)
+          raise InvitationCode::Invalid
+        end
+        pending = RegistrationSetting.approval?(mode)
         fields = request.request_parameters
         answer = RegistrationAnswer.for_signup(mode: mode, revision: fields["question_revision"],
           answer: fields["application_answer"])
@@ -61,6 +67,9 @@ class RegistrationsController < ApplicationController
     else
       render :new, status: :unprocessable_content
     end
+  rescue InvitationCode::Invalid
+    flash.now[:alert] = t("club_invites.invalid_code")
+    render :new, status: :unprocessable_content
   rescue RegistrationAnswer::ChangedQuestion
     flash.now[:alert] = t("signup_review.prompt_changed")
     render :new, status: :unprocessable_content

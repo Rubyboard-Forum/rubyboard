@@ -1,25 +1,55 @@
-<%= render "boards/extensions", hook: "after_forums" %>
-<%= javascript_include_tag "chat", defer: true if current_member && active_plugins.any?(&:chat?) %>
-<section class="panel board-totals">
-  <h2 class="bar"><%= t("board.stats") %></h2>
-  <div class="stats">
-    <span><%= icon :members %><b><%= @member_count %></b> <%= t("navigation.members").downcase %></span>
-    <span><%= icon :posts %><b><%= @tree.topic_count %></b> <%= t("board.topics").downcase %></span>
-    <span><%= icon :forums %><b><%= @tree.post_count %></b> <%= t("board.posts").downcase %></span>
-    <% if @newest %><span><%= icon :star %><%= t("board.newest") %>: <%= link_to @newest.name, @newest %></span><% end %>
-  </div>
-</section>
-<% if @online.any? %>
-  <section class="panel presence">
-    <h2 class="bar"><%= t("board.online") %></h2>
-    <p>
-      <%= t("board.recently_active", minutes: ReadingPreferences::ONLINE_WINDOW.in_minutes.to_i) %>
-      · <%= link_to t("board.all_members"), members_path %>
-    </p>
-    <ul>
-      <% @online.each do |member| %>
-        <li class="online"><%= link_to member.name, member %></li>
+<%# An older server theme may call this partial directly for the usual footer. %>
+<% slots = local_assigns[:slots] || theme_slots("index").select { |slot| %w[after statistics online].include?(slot.name) } %>
+<% slots.each do |slot| %>
+  <% if slot.name == "announcement" && board_config.announcement.present? %>
+    <section class="panel board-announcement">
+      <h2 class="bar"><%= t("board.announcement") %></h2>
+      <p class="pad"><%= board_config.announcement %></p>
+    </section>
+  <% elsif slot.name == "before" %>
+    <%= render "boards/extensions", hook: "before_forums" %>
+  <% elsif slot.name == "edition" && board_design["index"] == "edition" %>
+    <%= render "boards/edition" %>
+  <% elsif slot.name == "forums" %>
+    <%= render(board_design["index"] == "activity" ? "boards/activity" : "boards/categories") %>
+  <% elsif slot.name == "sections" && theme_sidebar? && @categories.many? %>
+    <nav class="panel section-links" aria-label="<%= t("design.jump") %>">
+      <h2 class="bar"><%= t("design.jump") %></h2>
+      <% @categories.each do |category| %>
+        <%= link_to "##{dom_id(category)}" do %><%= category_symbol(category) %><%= category.name %><% end %>
       <% end %>
-    </ul>
-  </section>
+    </nav>
+  <% elsif slot.name == "after" %>
+    <%= render "boards/extensions", hook: "after_forums" %>
+    <%= javascript_include_tag "chat", defer: true if current_member && active_plugins.any?(&:chat?) && !@template_drafts %>
+  <% elsif slot.name == "statistics" %>
+    <section class="panel board-totals">
+      <h2 class="bar"><%= t("board.stats") %></h2>
+      <div class="stats">
+        <span><%= icon :members %><b><%= @member_count %></b> <%= t("navigation.members").downcase %></span>
+        <span><%= icon :posts %><b><%= @tree.topic_count %></b> <%= t("board.topics").downcase %></span>
+        <span><%= icon :forums %><b><%= @tree.post_count %></b> <%= t("board.posts").downcase %></span>
+        <% if @newest %><span><%= icon :star %><%= t("board.newest") %>: <%= link_to @newest.name, @newest %></span><% end %>
+      </div>
+    </section>
+  <% elsif slot.name == "online" && @online.any? %>
+    <section class="panel presence">
+      <h2 class="bar"><%= t("board.online") %></h2>
+      <p>
+        <%= t("board.recently_active", minutes: ReadingPreferences::ONLINE_WINDOW.in_minutes.to_i) %>
+        · <%= link_to t("board.all_members"), members_path %>
+      </p>
+      <ul>
+        <% @online.each do |member| %>
+          <li class="online"><%= link_to member.name, member %></li>
+        <% end %>
+      </ul>
+    </section>
+  <% elsif slot.name == "recent" %>
+    <%= render "boards/template_recent" %>
+  <% elsif slot.name == "heading" %>
+    <h2 class="template-heading"><%= slot.text %></h2>
+  <% elsif slot.name == "line" %>
+    <hr class="template-line">
+  <% end %>
 <% end %>

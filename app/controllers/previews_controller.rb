@@ -17,9 +17,21 @@ class PreviewsController < ApplicationController
         photos = PostImage.for_page([post]).fetch(post.id, [])
         inline_photo = helpers.inline_photo_renderer(post, photos, [])
       end
+    elsif params[:submission_key].is_a?(String) && params[:photo_descriptions].present?
+      draft = Draft.visible_to(current_member).working.find_by(submission_key: params[:submission_key])
+      if draft && draft.version == params[:draft_version]
+        private_photos = CompositionPhotos.new(current_member, params).for_editor(draft)
+        removals = params[:remove_photos]
+        private_photos.reject! { |photo| removals.include?(photo.id.to_s) } if removals.is_a?(Array)
+        placed = []
+        inline_photo = helpers.draft_photo_renderer(private_photos, placed)
+      end
     end
     options = post&.rendering_options || {}
     smileys = options[:smileys_enabled] == false ? {} : helpers.smiley_shortcuts
-    render json: { html: PostMarkup.render(body.gsub(/\r\n?/, "\n"), markup, smileys: smileys, inline_photo: inline_photo, **options) }
+    html = PostMarkup.render(body.gsub(/\r\n?/, "\n"), markup, smileys: smileys, inline_photo: inline_photo, **options)
+    result = { html: html }
+    result[:attachments] = helpers.unplaced_photos(private_photos, placed) if private_photos
+    render json: result
   end
 end

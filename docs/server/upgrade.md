@@ -11,7 +11,11 @@ bin/board upgrade
 bin/board status
 ```
 
-Start the copy privately. Check a login, an old reply, a private attachment and a search. Try the attachment signed out too.
+Coming from alpha.2? PostgreSQL rebuilds the search indexes during this upgrade. Time it on the copy and leave enough free space for the rebuild.
+
+Bring over any server add-ons you installed yourself. Use the same `RUBYBOARD_ADDONS` list on every process. Keep a private copy of the exact plugin versions alongside your backup.
+
+Start the copy privately. Try a login, an old reply, a private attachment and a search. Check your theme and plugins. Try the attachment signed out too. Existing forums keep their permissions, including Announcements.
 
 ## Updating the actual board
 

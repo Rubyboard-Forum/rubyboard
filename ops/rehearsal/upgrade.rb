@@ -146,6 +146,8 @@ module Board
           /MemberIgnore\.collapsed_post_ids\(current_member, @posts\.to_a\)/ => "Set.new"
         },
         "app/controllers/topics_controller.rb" => {
+          /^    @saved_post_ids = .*$/ => "    @saved_post_ids = Set.new",
+          /^    @place = ReadingPlace.*$/ => "",
           /^    @collapsed_authors = MemberIgnore.*$/ => "    @collapsed_authors = Set.new",
           /^    @post_attachments = PostAttachment.*$/ => "    @post_attachments = {}"
         },

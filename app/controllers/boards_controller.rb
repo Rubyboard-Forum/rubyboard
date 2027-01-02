@@ -1,4 +1,6 @@
 class BoardsController < ApplicationController
+  include BoardOverview
+
   before_action :require_member, only: :mark_read
 
   before_action :require_staff, only: :preview
@@ -10,13 +12,7 @@ class BoardsController < ApplicationController
   end
 
   def show
-    @tree = ForumTree.new(current_member)
-    @categories = Category.in_board_order
-    # Keep genuinely empty categories without hinting at hidden forums.
-    @categories = @categories.where(id: @tree.category_ids).or(@categories.where.not(id: Forum.select(:category_id)))
-    @online = Member.online_for(current_member).order(:name).limit(20).select(:id, :name)
-    @member_count = Member.directory.count
-    @newest = Member.directory.order(created_at: :desc, id: :desc).first
+    load_board_index
     public_page(root_path)
   end
 
@@ -34,6 +30,23 @@ class BoardsController < ApplicationController
     @search = PostSearch.new(current_member, params)
     @query = @search.query
     @posts = @search.posts
+    return render_topic_matches if request.format.json? && @search.topic
     @forums = Forum.visible_to(current_member).order(:name)
+  end
+
+  private
+
+  def render_topic_matches
+    posts = @posts.limit(5).to_a
+    ignored = MemberIgnore.collapsed_post_ids(current_member, posts)
+    results = posts.map do |post|
+      excerpt = if ignored.include?(post.id)
+        t("reading_discovery.collapsed_result")
+      else
+        helpers.search_excerpt(post, @query)
+      end
+      { author: post.member.name, path: post_path(post), excerpt: excerpt }
+    end
+    render json: { matches: results, count: @search.count, label: t("reading_discovery.result_count", count: @search.count) }
   end
 end

@@ -1,6 +1,8 @@
 en:
   signup_review:
     title: Registration
+    access_html: "Before you open registration, %{link} to check who can read and post."
+    preview: preview access
     today: Signups today (UTC)
     unlimited: "%{used} (unlimited)."
     counted: "%{used} of %{limit}."
@@ -11,10 +13,12 @@ en:
       open: Verify by email
       automatic: No email · Activate immediately
       approval: No email · Admin approval
-      invite: Invitation only
+      invite: Email invitation only
+      code: Invitation code · Activate immediately
+      code_approval: Invitation code · Admin approval
       closed: Closed
-    mail_missing: Set up outgoing mail on the server to enable invitations and email verification.
-    policy_change: Pending requests still need a decision. Invitation only cancels public signup links. Closing registration or switching to no email cancels invitations too.
+    mail_missing: Invitation codes work without email. Set up outgoing mail to enable email invitations and verification.
+    policy_change: Switching modes cancels printed codes. Choosing email invitations cancels public links. Disabling email signup cancels email invites too. Pending requests still need a decision.
     question_label: Question for admin approval (optional)
     question_hint: Only shown with admin approval. Ask something simple, such as “What do you collect?” Leave blank to accept requests by name alone. Never ask for private information.
     limit: Daily signup limit

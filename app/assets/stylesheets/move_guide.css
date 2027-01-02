@@ -86,3 +86,29 @@
   .transfer-preview th,.transfer-preview td { padding:.34rem }
   #discussion-import input[type=submit] { white-space:normal; max-width:100% }
 }
+.move-brief dl { display:grid; gap:0; align-items:stretch; grid-template-columns:minmax(8rem,22%) minmax(0,1fr); margin:0 }
+.move-brief :is(dt,dd) { margin:0; border-bottom:1px solid var(--line); padding:.55rem .85rem; overflow-wrap:anywhere }
+.move-brief dl dd { font-weight:normal; text-align:left; text-wrap:pretty }
+.move-brief dt,.move-counts { color:var(--navy); font-weight:bold }
+.move-brief dt { background:var(--tint) }
+.move-brief small { display:block; font-size:.95em; color:var(--quiet); margin-block:.3rem 0 }
+.move-guide :is(.move-choice-group,.move-step) > summary {
+  display:list-item; color:var(--link); font-weight:bold; list-style:revert; cursor:pointer; padding:.65rem .85rem;
+}
+.move-guide summary::-webkit-details-marker { display:inline-block }
+.move-choice-group + .move-choice-group { border-top:1px solid var(--line) }
+.move-choice-group summary span { color:var(--quiet); font-weight:normal; margin-left:.45rem; white-space:nowrap }
+.move-choice-group[open] > summary, .move-guide summary:hover { background:var(--tint) }
+.move-choice-group:has(input:checked:not([checked]),input[checked]:not(:checked)) summary span { display:none }
+.move-guide .row.move-step { padding:0; display:block }
+.move-step h3 { display:inline; font-size:1.04em }
+.move-guide .move-step :is(p,pre) { margin-inline:.85rem; overflow-wrap:anywhere }
+.move-guide .move-step pre { white-space:pre-wrap; overflow-wrap:anywhere }
+.move-guide :is(.move-actions,.move-options-list) { overflow-wrap:anywhere }
+#move-plan { scroll-margin-block:1rem }
+@media (max-width:38rem) {
+  .move-brief dl { display:block }
+  .move-brief dt { padding-block:.3rem }
+  .move-brief dd { padding-block:.5rem }
+  .move-choice-group summary { min-height:44px }
+}

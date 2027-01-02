@@ -5,6 +5,7 @@ class MembersController < ApplicationController
 
   def show
     @member = Member.attributed.preload(:groups).find(params[:id])
+    @profile_values = ProfileValue.on_profile(@member, current_member)
     visible = @member.posts.visible_to(current_member)
     @visible_count = visible.counted.count
     @topic_count = visible.distinct.count(:topic_id)

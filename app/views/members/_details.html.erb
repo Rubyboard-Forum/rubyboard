@@ -1,0 +1,11 @@
+<dl class="member-details">
+  <% answers.each do |answer| %>
+    <dt><%= answer.label %></dt>
+    <dd>
+      <bdi><%= answer.body %></bdi>
+      <% if @member == current_member %>
+        <small> · <%= t("club_fields.audience.#{answer.audience}") %></small>
+      <% end %>
+    </dd>
+  <% end %>
+</dl>

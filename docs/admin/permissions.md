@@ -1,5 +1,7 @@
 # Give the right people access to a forum
 
+On a new starter board, guests can read **Announcements** and only staff can start topics there. To open or close replies later, go to **Permissions → Announcements**. Toggle **Reply** on the Members row, save and check **Preview access** with a member’s name.
+
 Say your club needs a private space for trail guides. In **Administration → Groups**, create Trail guides and add the active members by name. Leave the badge blank if membership should stay private. A badge and its colour appear publicly.
 
 1. Open **Forums**, choose **New forum** or **Add subforum** and set it to **Selected groups**. It starts visible to owners only.

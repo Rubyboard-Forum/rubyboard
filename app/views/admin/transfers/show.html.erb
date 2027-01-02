@@ -25,6 +25,7 @@
   <section class="panel usage-panel" id="export">
     <h2 class="bar"><%= t("discussion_move.export") %></h2>
     <% if @forums.any? %>
+      <p class="move-counts"><%= t("move_summary.discussions", **@public_counts) %></p>
       <p><%= t("discussion_move.export_hint") %></p>
       <details class="transfer-list">
         <summary><%= t("discussion_move.public_list", total: @forums.size) %></summary>

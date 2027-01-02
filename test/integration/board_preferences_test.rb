@@ -38,6 +38,7 @@ class BoardPreferencesTest < ActionDispatch::IntegrationTest
     sign_in(@reader)
     get topic_path(@topic)
     assert_select "article", 2
+    finish_reading(@topic, @topic.posts.limit(2))
     get unread_topic_path(@topic)
     assert_redirected_to topic_path(@topic, page: 2, anchor: "post-#{last.id}")
     get post_path(last)

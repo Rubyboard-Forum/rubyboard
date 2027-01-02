@@ -2,6 +2,7 @@
   <h2 class="bar" id="profile-links-title"><%= t("profile_panel.shortcuts") %></h2>
   <div class="profile-options">
     <%= member_shortcut :pencil, t("profile_panel.identity"), "#member_name" %>
+    <%= member_shortcut :starred, t("club_fields.title"), "#profile-details" if @profile_details&.fields&.any? %>
     <%= member_shortcut :draft, t("profile_panel.signature"), "#member_signature" %>
     <%= member_shortcut :computer, t("reading.heading"), "#member_time_zone" %>
     <%= member_shortcut :mail, t("ui.messaging_preferences"), "#member_receive_private_messages" %>

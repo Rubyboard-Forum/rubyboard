@@ -1,12 +1,22 @@
-<%= tag.details class: "post-photo-add compose-photo", open: @composition.photo? do %>
-  <summary><%= t("ui.add_photo") %></summary>
-  <div class="pad">
-    <%= f.label :image, t("ui.photo_format") %>
-    <%= f.file_field :image, accept: "image/jpeg,image/png", aria: { describedby: "photo-help" } %>
-    <%= f.label :alt_text, t("ui.photo_alt") %>
-    <%= f.text_field :alt_text, value: @composition.alt_text, maxlength: PostImage::ALT_LIMIT %>
-    <button type="button" class="text-action" hidden><%= t("ui.clear_photo") %></button>
-    <small id="photo-help"><%= t("ui.photo_draft_help") %></small>
-    <% if @composition.photo? %><small><%= t("ui.choose_photo_again") %></small><% end %>
+<div class="composer-photos" data-limit="<%= PostImage::PER_POST %>" data-show-images="<%= current_member.show_images? %>">
+  <div class="photo-list">
+    <%= render partial: "compositions/photo_row", collection: photos, as: :photo %>
   </div>
-<% end %>
+  <% if can_attach %>
+    <template class="empty-photo"><%= render "compositions/photo_row", photo: DraftPhoto.new %></template>
+    <%= tag.details class: "post-photo-add compose-photo", open: @composition.photos.uploading? do %>
+      <summary><%= t("ui.add_photo") %></summary>
+      <div class="pad">
+        <%= f.label :image, t("ui.photo_format") %>
+        <%= f.file_field :image, accept: "image/jpeg,image/png", aria: { describedby: "photo-help" } %>
+        <div class="photo-fallback">
+          <%= f.label :alt_text, t("ui.photo_alt") %>
+          <%= f.text_field :alt_text, value: @composition.alt_text, maxlength: PostImage::ALT_LIMIT %>
+        </div>
+        <small id="photo-help"><%= t("draft_photos.choose") %></small>
+      </div>
+    <% end %>
+  <% end %>
+  <div class="photo-feedback" role="status"></div>
+  <small class="photo-expiry" <%= "hidden" if photos.empty? %>><%= t("draft_photos.retention") %></small>
+</div>

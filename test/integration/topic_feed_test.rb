@@ -32,6 +32,7 @@ class TopicFeedTest < ActionDispatch::IntegrationTest
 
   test "recent includes read topics, mine includes muted discussions but respects access" do
     get topic_path(@topic)
+    finish_reading(@topic, @topic.posts)
     put forum_mute_path(@other)
     get new_posts_path
     assert_select ".row.list", count: 0
@@ -78,7 +79,8 @@ class TopicFeedTest < ActionDispatch::IntegrationTest
     session.sign_in(newcomer)
     session.get topic_path(@topic)
     session.assert_select "#composer button[value=publish]", "Send for review"
-    session.assert_select ".post-pm, #composer input[type=file]", count: 0
+    session.assert_select ".post-pm", count: 0
+    session.assert_select "#composer input[type=file]", count: 1
     session.post topic_posts_path(@topic), params: { body: "Count me in", submission_key: SecureRandom.uuid }
     session.assert_redirected_to my_submissions_path
     session.get topic_path(@topic)
@@ -101,6 +103,8 @@ class TopicFeedTest < ActionDispatch::IntegrationTest
     assert_select ".board-alert", count: 1
     assert_not_includes response.body, "Staff secret"
     get topic_path(@topic)
+    assert_predicate Alert.find_by!(member: @reader, post: @topic.posts.first).read_at, :nil?
+    finish_reading(@topic, @topic.posts)
     get alerts_path(unread: 1)
     assert_select ".board-alert", count: 0
     assert_select "main", /read all your alerts/

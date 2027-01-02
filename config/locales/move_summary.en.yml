@@ -1,0 +1,81 @@
+en:
+  move_summary:
+    package: "What’s in the package? No changes made."
+    discussions: "Forums %{forum} · Topics %{topic} · Posts %{post}"
+    extras: "Member records %{member} · Photos %{image} · Files %{attachment} · Polls %{poll}"
+    warnings: "Warnings to review in the full report · %{total}"
+    table_counts: "Tables with no mapping %{unmapped} · Partial mappings %{partial} · Different totals %{different}"
+    details: Check the receipt
+    unknown_tables: "No table inventory. Compare the original database with this package."
+    package_audience: "Access has not been compared. Keep both copies offline. Check the original backup and run the full inspection."
+    preview: "Trial only. Forums held for owners %{owner_only_forums} · Disabled author records %{disabled_authors}"
+    audit: Review imported access
+    heading: "What came across from %{source}?"
+    received: Kept at import
+    references: "Current links · Forums %{forum} · Topics %{topic} · Posts %{post}"
+    no_receipt: "No detailed receipt. Use the original file and log to check what arrived."
+    decision: Check before opening
+    decisions: "Skipped records %{skipped} · Held files %{held} · Renamed authors %{renamed} · Warnings %{warnings}"
+    original: Keep the backup
+    table_help: "These are table counts. A difference may be a guest account or a removed post."
+    audience: Who can see it now?
+    guests: "Guests today · Read discussions %{read} · See names only %{listed}"
+    compare: "Guest access by forum · Wider %{wider} · Narrower %{reduced} · Unknown %{uncertain}"
+    no_evidence: "Earlier guest access is unknown. Check the original permissions before opening the board."
+    concern: "Stop here. Check the forums with wider or uncertain access first."
+    members: "Member access needs a separate check. Compare an account below or run board:compare_readers on the stopped copy."
+    check_guest: Check guest changes
+    route:
+      title: Move a whole forum
+      back: Back to Import & export
+      choose: Choose a route
+      about: Make a checklist for two stopped copies. This page never connects to either server.
+      direction: Direction
+      incoming: Bring a forum into RubyBoard
+      outgoing: Move from RubyBoard
+      engine: Other forum and version
+      show: Show steps
+      old: SMF 1.1 supports discussion text only.
+      towards: "%{from} to %{to}"
+      carry: What comes across?
+      choice: Your choices
+      backup: Keep the original
+      access: Who gets in?
+      base: "Forum structure, member records, published topics and posts, supported polls, photos and attachments."
+      inbound: "Imported accounts are disabled. Only owners can read the new forums. Compare previous permissions before opening them."
+      outbound: "Accounts start disabled. Check guests, members and staff on the destination. A package alone cannot confirm access."
+      incoming_backup: "Passwords, sessions and add-on code stay behind. Check the package for missing files and unsupported fields."
+      outgoing_backup: "Keep passwords, sessions, themes, plugins and private records in the RubyBoard backup. The destination uses its own settings by default."
+      selected: "You’ve chosen %{chosen} of %{total} optional steps."
+      restoring: "Saved copies to restore %{saved}."
+      recent: "Only recent private messages are included by default. Check the 180-day limit."
+      retained: "Older surviving messages get a new 180-day reading period. Check your retention policy."
+      phpbb_in: "You can keep phpBB reports, forum rules and custom BBCode definitions for review."
+      phpbb_out: "Check forum password holds, primary groups and inbox restrictions. A phpBB foe cannot enforce a message block."
+      smf_in: "You can keep SMF board visits, confidential polls and moderation notices privately."
+      smf_out: "SMF starts with no allowed groups. You can restore matching board visits and saved holidays."
+      mybb_in: "You can keep MyBB help pages, receipts, notepads and staff notes separately."
+      mybb_out: "Check group 7 and forum password holds. Restore verified ratings or completed receipts only if wanted."
+      options: Choose optional records
+      files: Files, letters and drafts
+      archive: Accounts, rules and history
+      inbox: Inbox and retention
+      board: Artwork and board records
+      restore: Restore matching preferences
+      update: Update checklist
+      save: Save checklist as text
+      unsaved: Update the checklist before saving your changes.
+      saved: Use a saved copy on the destination
+      saved_help: These choices add steps to your checklist. The original copies travel in protected history either way.
+      protected: Keep in protected history only
+      review: Review
+      review_label: "Review %{title} from %{source} in a new tab"
+      entries:
+        one: 1 entry
+        other: "%{count} entries"
+      open: Show all steps
+      fold: Hide extra detail
+      fields: "Check fields for %{engine}"
+      show_detail: "The checklist is a plan. Check actual totals with bin/forum-move summary on the stopped copy."
+      reference: Options for this route (reference only)
+      subtitle: Offline move checklist

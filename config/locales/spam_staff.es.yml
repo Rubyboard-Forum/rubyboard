@@ -136,6 +136,7 @@ es-ES:
       chat_rate: "Límite de chat para miembros nuevos"
     surfaces:
       profile_name: "Cambio de nombre bloqueado"
+      profile_answer: "Respuesta de perfil bloqueada"
       registration: "Registro bloqueado"
       post_review: "Mensaje enviado a revisión"
       post_edit: "Edición bloqueada"

@@ -136,6 +136,17 @@
 .studio-drawing[data-authors=top] .studio-posts i::before { width:.9rem }
 .studio-drawing[data-authors=top] .studio-posts i::after { width:25%; margin:0 }
 .studio-drawing[data-authors=top] .studio-posts span { padding-block:calc(.55rem + var(--sample-gap)) var(--sample-gap) }
+.studio-drawing[data-entry=ledger] .studio-posts > div { border-bottom-width:1px }
+.studio-drawing[data-entry=ledger] .studio-posts span { padding-block:calc(.5rem + var(--sample-gap)) var(--sample-gap) }
+.studio-drawing[data-entry=ledger] .studio-posts i { flex-basis:18%; background:var(--swatch-accent) }
+.studio-drawing[data-entry=ledger] .studio-posts i::before,
+.studio-drawing[data-entry=ledger] .studio-posts i::after { background:white }
+.studio-drawing[data-entry=ledger] .studio-posts b { margin-bottom:.4rem }
+.studio-drawing[data-entry=byline] .studio-posts i { background:transparent }
+.studio-drawing[data-entry=byline] .studio-posts i::after { height:.36rem }
+.studio-drawing[data-entry=byline] .studio-posts > div { border-bottom:3px double var(--swatch-highlight) }
+.studio-drawing[data-entry=byline] .studio-posts b { margin-bottom:.8rem }
+.studio-drawing[data-entry=byline][data-authors=top] .studio-posts span { padding-left:2.5rem }
 
 .studio-choices { min-width:0 }
 .studio-choices > select { width:100%; margin-bottom:.3rem }

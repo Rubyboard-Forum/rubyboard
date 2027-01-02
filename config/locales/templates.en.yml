@@ -1,0 +1,120 @@
+en:
+  templates:
+    link: Edit templates
+    title: "%{name} · Templates"
+    parts:
+      index: Board index
+      author: Author details
+      message: Post layout
+    guide:
+      index: Blocks below “Start of sidebar” sit beside the forums if your theme has a sidebar.
+      author: Try the avatar above the name. Some details only appear when a member has filled them in.
+      message: Keep the signature immediately above the buttons to share a row. Move either to put them on separate lines.
+    slots:
+      announcement: Announcement
+      before: Upper plugins
+      edition: Newspaper cover
+      forums: Forums
+      sidebar: Start of sidebar
+      sections: Section links
+      after: Lower plugins
+      statistics: Board totals
+      online: Who’s online
+      heading: Heading
+      line: Divider
+      recent: Five recent topics
+      name: Name and rank
+      badges: Badges
+      avatar: Avatar
+      stats: Joined and posts
+      profile: Profile detail
+      plugins: Plugin extras
+      reply: In reply to
+      subject: Subject
+      body: Message
+      photos: Photo strip
+      files: Attachments
+      signature: Signature
+      actions: Post buttons
+    settings: Theme settings
+    active: In use
+    custom: Edited
+    own: Your version
+    base: Package
+    inherited: Inherited
+    parent: Parent
+    review: Review
+    changed: "The original template or its version changed since your last edit. Compare the two versions below. Your edits are still in place."
+    previous_base: "Original before the update · %{version}"
+    last_saved: Last saved version
+    family: Child themes
+    inherit: A child starts with a copy of the colours and artwork. Its templates follow this theme until you edit them.
+    make_child: Create a child theme
+    child_name: "%{name} child"
+    created: You’re working on an inactive child theme. Check how it looks before you activate it.
+    also_used: "Saving this template also changes %{names}."
+    detach: Make independent
+    detach_hint: Keep today’s templates and stop inheriting updates. This theme keeps its name, artwork and members.
+    detached: This theme now has its own templates.
+    local_updates: Your edited templates stay in place when you update the package. Check any changes in Edit templates.
+    defaults: RubyBoard defaults
+    arrange: Arrange
+    source: Source
+    help: One block per line. Only the names below are allowed.
+    required: Keep these
+    optional: Optional
+    heading_help: "For a heading, add plain text after [heading]."
+    move_up: "Move %{label} up"
+    move_down: "Move %{label} down"
+    hide: Hide
+    hide_named: "Hide %{label}"
+    add: Add
+    offer_slot: Add a block…
+    edit_heading: Heading text
+    new_heading: Around the board
+    source_invalid: Check the block names and heading text before previewing. Undo changes restores your saved version.
+    save: Save template
+    save_live: Save for members
+    saved: Template saved.
+    reset: Undo changes
+    unsaved: Unsaved changes
+    preview: Private preview
+    preview_post: Try the saved theme on a real post
+    refresh: Refresh preview
+    sizing: Preview size
+    phone: Phone
+    desktop: Desktop
+    sample_topic: Discussion to preview
+    example: Sample with a long quote
+    example_subject: Who has the March newsletter?
+    example_quote: We found the first three binders behind the shelves in the meeting room. February and April are there, but somebody borrowed the March issue for the local history exhibition. Has anybody still got their copy? The piece about the old station was on page four.
+    example_reply: I’ve still got mine. I’ll bring it on Saturday.
+    example_signature: Usually in the darkroom.
+    frozen: Read-only. Only you can see these unsaved changes.
+    full: Open saved theme
+    diff: Compare with parent
+    diff_package: Compare with package
+    diff_hint: Changed lines are marked with a dot.
+    revisions: Previous versions
+    restore: Restore this version
+    restored: Restored. Your previous version is in the history.
+    history_hint: The last ten versions of this template are kept on this board.
+    revert: Revert this template
+    revert_hint: This removes your override and follows future changes again. Your current version goes into the history.
+    confirm_revert: Use the parent version
+    confirm_package: Use the package version
+    reverted: Reverted to the original template.
+    errors:
+      name: Use a name of up to 50 plain characters.
+      unknown: Choose the board index, author details or post layout.
+      size: "Choose a template up to %{size} bytes."
+      line: "Check line %{line}. Use one block per line."
+      heading: "On line %{line}, add up to 70 plain characters after [heading]. Leave out brackets and tags."
+      duplicate: "Use [%{slot}] only once."
+      missing: "Keep [%{slot}] in this template."
+      sidebar: "Put [sidebar] below [forums]."
+      parent: Choose an installed theme that has no parent.
+      stale: This theme or its parent changed in another window. Check the comparison before saving again.
+      in_use: Make the child themes independent before deleting their parent.
+      child_file: Make the theme independent before replacing its package.
+      live_child: A child theme is in use. Take it out of circulation before replacing the parent.

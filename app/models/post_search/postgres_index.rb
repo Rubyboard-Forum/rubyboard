@@ -30,11 +30,21 @@ class PostSearch
       $$
     SQL
 
-    def self.filter(scope, words)
-      expression = words.map { |word| "'#{word}':*" }.join(" & ")
-      scope.where(<<~SQL.squish, expression)
+    def self.filter(scope, words, body: nil)
+      expression = words.map { |word| "'#{word}':*" }.join(body == :any ? " | " : " & ")
+      unless body
+        return scope.where(<<~SQL.squish, expression)
+          posts.id IN (SELECT post_id FROM post_search_index
+            WHERE document @@ to_tsquery('simple'::regconfig, ?))
+        SQL
+      end
+
+      # Keep the expression identical to index_post_search_text. Unwrap
+      # punctuation so a literal <edition> in a subject remains searchable.
+      scope.where(<<~'SQL'.squish, expression)
         posts.id IN (SELECT post_id FROM post_search_index
-          WHERE document @@ to_tsquery('simple'::regconfig, ?))
+          WHERE to_tsvector('simple'::regconfig, regexp_replace(body, '[[:space:][:punct:]\u2000-\u206f]+', ' ', 'g'))
+            @@ to_tsquery('simple'::regconfig, ?))
       SQL
     end
 

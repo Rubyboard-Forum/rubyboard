@@ -29,6 +29,21 @@ class ImportedAccessComparison
 
   attr_reader :engine
 
+  # One reader only. Comparing every account belongs to the offline report.
+  def self.guest_changes(source)
+    comparison = new(source)
+    counts = { wider: 0, uncertain: 0, reduced: 0 }
+    comparison.entries(comparison.reader("")) do |entry|
+      changes = ForumAccess::GUEST_DEFAULT.map { |action| entry.change(action) }
+      counts[:wider] += 1 if changes.include?(:wider)
+      counts[:reduced] += 1 if changes.include?(:reduced)
+      counts[:uncertain] += 1 if changes.include?(:unknown)
+    end
+    counts
+  rescue Incomplete, ActiveRecord::RecordNotFound
+    nil
+  end
+
   def family = @engine.sub(/\d+\z/, "")
 
   def initialize(source, package: nil)

@@ -6,7 +6,9 @@ Keep `keys/rails` and `keys/backup` together in an encrypted vault, separate fro
 
 ## Take a copy
 
-Pause the web service and jobs so photos and posts stay in step. Run this from the installed release as the board user. Replace both example values with your own.
+Using Docker? Follow [the Compose backup steps](../container.md#check-the-board-and-make-a-backup).
+
+For a regular Linux installation, pause the web service and jobs so photos and posts stay in step. Run this from the installed release as the board user. Replace both example values with your own.
 
 ```sh
 export RUBYBOARD_HOST=forum.example.test
@@ -20,7 +22,7 @@ Copy it off the machine. Compare the SHA-256 at each end. Take one daily and ano
 
 ## Restore it somewhere private
 
-Use the release and `Gemfile.lock` that created the backup. Leave the live board alone. On a replacement host, point `RUBYBOARD_DATA` at a private folder with the original `keys/rails` and `keys/backup`.
+Use the release and `Gemfile.lock` that created the backup. Leave the live board alone. On a replacement host, point `RUBYBOARD_DATA` at a private folder containing the original `keys/rails` and `keys/backup`. The board user must own the folder and keys. Use mode 0700 on the directories and 0600 on both files. Set `RUBYBOARD_HOST` to the forum hostname.
 
 For **PostgreSQL**, prepare a separate empty database with its own non-superuser login. In Bash set `snapshot` to the full path of your backup, for example `snapshot="$HOME/safe/club.rbs"`. Choose a new destination directory.
 
@@ -29,7 +31,7 @@ For **PostgreSQL**, prepare a separate empty database with its own non-superuser
   read -r -s -p 'Restore PostgreSQL URI: ' RUBYBOARD_DATABASE_URL
   printf '\n'
   export RUBYBOARD_DATABASE_URL
-  bin/board restore "$snapshot" "$HOME/boards/club-recovery"
+  bin/board --database postgresql restore "$snapshot" "$HOME/boards/club-recovery"
 )
 ```
 

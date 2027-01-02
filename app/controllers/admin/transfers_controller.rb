@@ -6,6 +6,9 @@ class Admin::TransfersController < Admin::BaseController
 
   def show
     @forums = Forum.visible_to(nil).order(:id)
+    # Use the same guest scope, hidden posts and empty topic rules as Export.
+    posts = Post.where(topic_id: Topic.where(forum_id: @forums.select(:id)).select(:id))
+    @public_counts = { forum: @forums.size, topic: posts.distinct.count(:topic_id), post: posts.count }
     imported = ImportReference.where(kind: "forum")
     @sources = imported.distinct.order(:source).pluck(:source)
     @imports = imported.order(id: :desc).limit(50)
@@ -77,6 +80,7 @@ class Admin::TransfersController < Admin::BaseController
       @counts = job.run(max_records: MAX_RECORDS) { |row| @preview.record(row) }
       @engine = job.reader.engine
       @aliases = job.renamed
+      @holds = job.holds
       @filename = upload.original_filename.to_s.truncate(120)
       session[:reviewed_import] = [current_login.id, @source, job.reader.digest, Time.current.to_i]
       show_import

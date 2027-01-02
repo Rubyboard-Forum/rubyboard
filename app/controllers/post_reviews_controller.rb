@@ -18,7 +18,7 @@ class PostReviewsController < ApplicationController
     @oldest_waiting = ActiveRecord::Type::DateTime.new.deserialize(oldest)
     set_pagination(@total, per_page: ReviewBatch::MAX)
     @queue_params = @review_filters.params.merge(page: (@page if @page > 1)).compact
-    @reviews = pending.includes(:member, :forum).order(:id).offset(@offset).limit(ReviewBatch::MAX)
+    @reviews = pending.includes(:member, :forum, :photo_headers).order(:id).offset(@offset).limit(ReviewBatch::MAX)
   end
 
   def selection
@@ -42,7 +42,7 @@ class PostReviewsController < ApplicationController
   def mine
     submissions = PostReview.status_for(current_member)
     set_pagination(submissions.count, per_page: 25)
-    @reviews = submissions.includes(:forum).order(id: :desc).offset(@offset).limit(25)
+    @reviews = submissions.includes(:forum, :photo_headers).order(id: :desc).offset(@offset).limit(25)
     @pending_recovery = {}
     @reviews.reject(&:decision?).each do |pending|
       next unless forum_access.allowed?(pending.forum_id, :read)

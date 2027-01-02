@@ -16,7 +16,7 @@ class ReviewBatch
 
     filters = Moderation::PendingFilters.new(actor, filters)
     @criteria = filters.criteria
-    @reviews = filters.apply(PostReview.queue_for(actor)).where(id: ids).order(:id).lock(lock).preload(:member, :forum).to_a
+    @reviews = filters.apply(PostReview.queue_for(actor)).where(id: ids).order(:id).lock(lock).preload(:member, :forum, :photo_headers).to_a
     raise Changed if reviews.length != ids.length
   end
 
@@ -46,7 +46,8 @@ class ReviewBatch
   def fingerprint
     Digest::SHA256.hexdigest(reviews.map do |review|
       [review.id, review.member_id, review.member.name, review.forum_id, review.forum.name,
-        review.topic_id, review.spam_signal, review.submission_key, review.payload]
+        review.topic_id, review.spam_signal, review.submission_key, review.payload,
+        review.photo_headers.map { |photo| [photo.id, photo.alt_text, photo.byte_size] }]
     end.to_json)
   end
 end

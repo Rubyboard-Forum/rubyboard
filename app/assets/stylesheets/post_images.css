@@ -23,7 +23,6 @@
 .body .inline-photo { display:block; margin:.8rem 0; max-width:100%; }
 .body .inline-photo img { display:block; max-width:100%; max-height:24rem; width:auto; height:auto; }
 .inline-photo-options { font-size:.9em; margin:.75rem 0 }
-.inline-photo-options ul { padding-left:1.2rem }
 .inline-photo-options code { white-space:nowrap }
 .post-photos .button_to { margin:.25rem 0 0; font-size:.9em }
 .post-photo-add { margin:.8em 0; max-width:35rem }
@@ -38,7 +37,34 @@
   .post-photo-add input { font-size:16px }
 }
 .compose-photo .pad { margin-top:.4rem; border:1px solid var(--line); background:var(--tint) }
-.compose-photo canvas { max-width:100%; height:auto; margin-bottom:.75rem; border:1px solid var(--line) }
+.compose-image:not([hidden]) { display:flex; align-items:start; gap:.8rem; border-block-start:1px solid var(--line); padding-block:.7rem; overflow-wrap:anywhere }
+.compose-image:last-child { border-block-end:1px solid var(--line) }
+.compose-image .compose-thumbnail { max-width:7rem; max-height:6rem; width:auto; height:auto; padding:2px; border:1px solid var(--line); background:white }
+.compose-image > small { max-width:7rem; color:var(--quiet) }
+.compose-image .image-fields { min-width:0; flex:1 }
+.editor .compose-image label { display:block; margin:0; font-size:.95em }
+.editor .compose-image input.photo-description { width:100%; max-width:40rem; display:block; margin:0; font-weight:normal }
+.compose-image .photo-placement:not([hidden]) { display:inline-flex; flex-wrap:wrap; align-items:center; gap:0 1em; margin-right:1em }
+.compose-image .photo-token { margin-right:.6em }
+.compose-image .text-action { font-size:.94em; min-height:2rem }
+.compose-image [data-move] b { font-size:1.13em; line-height:1 }
+.compose-image .discard-image { color:var(--danger); margin-left:.1em }
+.compose-image .retry-image { display:inline; margin-right:1em }
+.compose-image .upload-error { display:block; color:var(--danger); margin-top:.3em }
+.compose-image .text-action:disabled { opacity:.5; cursor:wait }
+.editor .compose-image label.photo-delete { display:inline-flex; gap:.3rem; padding:.35em 0; color:var(--danger); cursor:pointer; font-weight:normal }
+.photo-feedback:not(:empty) { font-weight:bold; margin-block:.45em }
+.composer-photos .photo-expiry:not([hidden]) { display:block; margin:.5em 0 1em; color:var(--quiet) }
+@media (max-width:640px) {
+  .compose-image:not([hidden]) { gap:.5rem; padding:.5rem 0 .1rem }
+  .compose-image [data-move] span { display:none }
+  .compose-image .photo-placement:not([hidden]) { gap:0 .4rem; margin-right:.35rem }
+  .compose-image [data-move]:is([data-move=up], [data-move=down]) { min-width:2rem; text-decoration:none }
+  .compose-image [data-move] b { font-size:1.5rem }
+  .compose-image .compose-thumbnail, .compose-image > small { max-width:4rem; max-height:5rem }
+  .editor .compose-image input.photo-description { font-size:16px }
+  .editor .compose-image .text-action, .editor .compose-image label.photo-delete { min-height:2.35rem }
+}
 
 .photo-download { display:block; font-size:.9em; color:var(--quiet); margin:.3em 0; overflow-wrap:anywhere }
 

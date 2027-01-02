@@ -1,0 +1,23 @@
+<% target = preview_admin_extension_template_path(@package, @editor.part) %>
+<section class="panel template-preview">
+  <h2 class="bar" tabindex="-1"><%= t("templates.preview") %></h2>
+  <div class="template-size">
+    <div role="group" aria-label="<%= t("templates.sizing") %>" hidden>
+      <button type="button" data-device="phone" aria-pressed="true"><%= t("templates.phone") %></button>
+      <button type="button" data-device="desktop" aria-pressed="false"><%= t("templates.desktop") %></button>
+    </div>
+    <%= link_to t("templates.full"), preview_admin_extension_path(@package), target: "_blank", rel: "noopener" %>
+  </div>
+  <%= form_with url: target, method: :post, html: { id: "template-proof", target: "template-proof-window", hidden: true } do |f| %>
+    <%= f.hidden_field :source, value: @source, id: "template-copy" %>
+    <% if @topics %>
+      <%= f.label :topic, t("templates.sample_topic"), class: "sr" %>
+      <%= f.select :topic, @topics + [[t("templates.example"), "example"]] %>
+    <% end %>
+    <button type="submit" class="text-action"><%= t("templates.refresh") %></button>
+  <% end %>
+  <div class="template-glass">
+    <iframe src="<%= target %>" title="<%= t("templates.preview") %>" name="template-proof-window" sandbox="allow-same-origin"></iframe>
+  </div>
+  <p><%= t("templates.frozen") %></p>
+</section>

@@ -1,0 +1,46 @@
+en:
+  club_fields:
+    title: Profile fields
+    on_board: On member profiles
+    new: Add a field
+    empty: What do your members like to talk about? Try a field like “Current build”, “Camera” or “Favourite record”.
+    limit: You can have up to %{max} fields. Remove one before adding another.
+    name: Field name
+    example: Camera
+    hint: Help text (optional)
+    hint_help: Give a short example. Never ask for passwords, addresses or other sensitive details.
+    allowed: Who can members share this with?
+    maximum:
+      members: Members only
+      public: Members and guests
+    help: Members can always choose a smaller audience. Opening a field to guests keeps existing answers private until their authors opt in.
+    offer: Let members show this field beside their posts
+    beside_help: Only one field goes beside posts. Switching fields clears the old selection. Members decide whether to show their answer.
+    beside: Offered beside posts
+    fill_in: Fill in your own profile
+    answers:
+      one: 1 answer
+      other: "%{count} answers"
+    edit_field: "Edit %{name}"
+    edit: Edit
+    all: All fields
+    save: Save changes
+    create: Add field
+    created: Profile field added.
+    saved: Profile field updated.
+    remove: Delete field
+    erases:
+      one: This also permanently deletes one member’s answer.
+      other: "This also permanently deletes %{count} answers."
+    confirm: "Type %{name} to confirm"
+    confirm_exact: Type the field name exactly as shown.
+    deleted: Field and answers deleted.
+    optional: "These details are optional. Write up to %{max} characters in each box. Clear a box to remove that answer."
+    shared_with: Who can see this?
+    audience:
+      private: Only me
+      members: Members
+      public: Everyone
+    show: "Show my %{name} beside my posts when shared"
+    changed: These fields have changed since you opened the page. Check them again before saving.
+    invalid: "Check %{name}. Use a single line of plain text, up to %{max} characters, and choose who can see it."

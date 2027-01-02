@@ -1,0 +1,37 @@
+<div class="template-family">
+  <% if (parent = @editor.parent) %>
+    <p>
+      <%= t("templates.parent") %> · <%= link_to parent.name, admin_extension_template_path(parent, @editor.part) %> <%= @editor.base_version %>
+      · <%= @editor.override ? t("templates.custom") : t("templates.inherited") %>
+      <% if @package.live? %> · <strong><%= t("templates.active") %></strong><% end %>
+    </p>
+    <details>
+      <summary><%= t("templates.detach") %></summary>
+      <p><%= t("templates.detach_hint") %></p>
+      <%= button_to t("templates.detach"), detach_admin_extension_templates_path(@package), method: :patch,
+              params: { revision: @parts["index"].revision }, class: "button secondary" %>
+    </details>
+  <% else %>
+    <p><%= t("templates.base") %> · <%= @package.name %> <%= @editor.base_version %>
+      <% if @package.live? %> · <strong><%= t("templates.active") %></strong><% end %>
+    </p>
+    <%= tag.details open: action_name == "child" do %>
+      <summary><%= @children.any? ? t("templates.family") : t("templates.make_child") %></summary>
+      <% @children.each do |child| %>
+        <p><%= link_to child.name, admin_extension_template_path(child, @editor.part) %>
+          · <%= child.template_overrides.key?(@editor.part) ? t("templates.custom") : t("templates.inherited") %></p>
+      <% end %>
+      <p><%= t("templates.inherit") %></p>
+      <%= form_with url: child_admin_extension_templates_path(@package) do |f| %>
+        <%= f.label :child_name, t("extensions.name") %>
+        <%= f.text_field :child_name, maxlength: 50, required: true,
+            value: @child_name || t("templates.child_name", name: @package.name).truncate(50, omission: "…") %>
+        <button type="submit" class="button secondary"><%= t("templates.make_child") %></button>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>
+<% inherited = Array(@children).reject { |child| child.template_overrides.key?(@editor.part) } %>
+<% if inherited.any? %>
+  <p class="notice"><%= t("templates.also_used", names: inherited.map(&:name).to_sentence) %></p>
+<% end %>

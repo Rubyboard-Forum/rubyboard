@@ -5,24 +5,38 @@
         aria: { label: t("ui.show_post_once", number: number) } %>
   </div>
 <% else %>
-  <% if parent %>
-    <small class="reply-link"><%= link_to t("post_replies.link", number: parent.reply_number), post_path(parent) %></small>
-  <% end %>
-  <%= post_subject(post, topic) %>
+  <%# Locate inline images first, even when the photo strip sits above the text. %>
   <% inline_ids = [] %>
-  <% if post.body.blank? && photos.blank? && attachments.blank? %>
-    <div class="body"><em><%= t("ui.original_post_empty") %></em></div>
-  <% else %>
-    <% photo_renderer = inline_photo_renderer(post, photos, inline_ids, downloads: true) %>
-    <%= render "posts/body", post: post, body: post.body, markup: post.markup, inline_photo: photo_renderer, citations: citations %>
+  <% message = capture do %>
+    <% if post.body.blank? && photos.blank? && attachments.blank? %>
+      <div class="body"><em><%= t("ui.original_post_empty") %></em></div>
+    <% else %>
+      <% photo_renderer = inline_photo_renderer(post, photos, inline_ids, downloads: true) %>
+      <%= render "posts/body", post: post, body: post.body, markup: post.markup, inline_photo: photo_renderer, citations: citations %>
+    <% end %>
   <% end %>
-  <%= render "posts/images", post: post, inline_ids: inline_ids %>
-  <% if attachments %>
-    <%= render "posts/attachments", post: post, attachments: attachments %>
+  <% theme_message_slots.each do |slot| %>
+    <% if slot == "reply" && parent %>
+      <small class="reply-link"><%= link_to t("post_replies.link", number: parent.reply_number), post_path(parent) %></small>
+    <% elsif slot == "subject" %>
+      <%= post_subject(post, topic) %>
+    <% elsif slot == "body" %>
+      <%= message %>
+    <% elsif slot == "photos" %>
+      <%= render "posts/images", post: post, inline_ids: inline_ids %>
+    <% elsif slot == "files" && attachments %>
+      <%= render "posts/attachments", post: post, attachments: attachments %>
+    <% elsif slot == "plugins" %>
+      <%= addon_slot(:after_post, post: post) %>
+    <% elsif slot == "line" %>
+      <hr class="template-line">
+    <% elsif %w[footer signature actions].include?(slot) %>
+      <div class="signature">
+        <% unless slot == "actions" %>
+          <span><%= post.member.signature if post.show_signature? && (!current_member || current_member.show_signatures?) %></span>
+        <% end %>
+        <%= render "topics/post_actions", post: post, number: number unless slot == "signature" %>
+      </div>
+    <% end %>
   <% end %>
-  <%= addon_slot(:after_post, post: post) %>
-  <div class="signature">
-    <span><%= post.member.signature if post.show_signature? && (!current_member || current_member.show_signatures?) %></span>
-    <%= render "topics/post_actions", post: post, number: number %>
-  </div>
 <% end %>

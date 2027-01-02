@@ -92,6 +92,7 @@ class SnapshotIO
       db.transaction do
         db.execute("DELETE FROM sessions")
         db.execute("DELETE FROM invitations")
+        db.execute("DELETE FROM invitation_codes") if db.table_info("invitation_codes").any?
         db.execute("UPDATE members SET reset_nonce = NULL, pending_challenge_digest = NULL, otp_recovery_digests = '[]'")
         if db.table_info("members").any? { |column| column["name"] == "password_recovery_digests" }
           db.execute("UPDATE members SET password_recovery_digests = '[]'")

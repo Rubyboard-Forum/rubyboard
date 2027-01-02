@@ -1,0 +1,29 @@
+es-ES:
+  club_invites:
+    title: Códigos de invitación
+    manage: Imprimir o revocar códigos de invitación
+    about: Dale un código a cada persona. Podrá registrarse sin correo electrónico.
+    immediate: Podrá iniciar sesión en cuanto se registre.
+    approval: Revisarás cada solicitud antes de que pueda iniciar sesión.
+    how_many: ¿Cuántos códigos?
+    expires: Validez
+    days:
+      one: 1 día
+      other: "%{count} días"
+    generate: Crear códigos
+    keep: Podrás imprimir o copiar los códigos en la página siguiente. Guárdalos en privado.
+    pending: Códigos sin usar
+    ticket: "Invitación n.º %{id}"
+    once: Imprime esta hoja, recorta por las líneas de puntos y entrega una invitación a cada persona. Los códigos solo se muestran esta vez.
+    single: Un solo uso
+    back: Volver a las invitaciones
+    none: No hay códigos sin usar.
+    revoke: "Revocar la invitación n.º %{id}"
+    revoked: Código de invitación revocado.
+    code: Código de invitación
+    hint: Escribe el código de la invitación. Puedes omitir los guiones.
+    help: Pide un código de invitación de un solo uso a quien administra el foro.
+    disabled: Elige una opción de registro con códigos de invitación.
+    invalid_code: El código no ha funcionado. Comprueba las letras y los números o pide uno nuevo.
+    invalid_batch: Elige entre 1 y %{max} códigos y un plazo válido.
+    limit: Puedes tener hasta %{max} códigos sin usar. Revoca algunos o pide menos.

@@ -23,3 +23,32 @@
 .feed-links a { padding:.28rem .6rem; border:1px solid transparent; border-radius:3px; text-decoration:none }
 .feed-links a[aria-current], .feed-links a:hover { background:var(--tint); border-color:var(--line) }
 .feed-links a[aria-current] { color:inherit; font-weight:bold }
+
+/* Forum-specific labels, including those on older topics. */
+.topic-prefix {
+  display:inline-block; max-width:100%; vertical-align:middle; margin-right:.44em; padding:.12em .53em;
+  font:700 .88rem/1.26 Verdana,sans-serif; text-shadow:0 1px #ffffff90;
+  border:1px solid; border-radius:3px; box-shadow:inset 0 1px #ffffffbd
+}
+.topic-prefix.prefix-blue { color:#153863; background:#deedff; border-color:#7498c6 }
+.topic-prefix.prefix-green { color:#17491d; background:#dcf2d4; border-color:#689962 }
+.topic-prefix.prefix-amber { color:#654112; background:#ffedc9; border-color:#bd904c }
+.topic-prefix.prefix-red { color:#761627; background:#ffdee4; border-color:#c46f7d }
+.topic-prefix.prefix-grey { color:#303944; background:#eaedf0; border-color:#8993a0 }
+.prefix-filter { display:flex; flex-wrap:wrap; align-items:center; gap:0 .6rem; margin:.42rem 0 }
+.prefix-filter > a { display:inline-flex; align-items:center; min-height:2.55rem; text-decoration:none; border-bottom:2px solid transparent }
+.prefix-filter > a:is(:hover,[aria-current]) { border-bottom-color:currentColor }
+.prefix-filter > a[aria-current] { font-weight:bold }
+.prefix-filter .topic-prefix { margin:0 }
+.prefix-row { border-top:1px solid var(--line) }
+.prefix-row summary { padding:.85rem 1rem }
+.prefix-row[open] summary { background:var(--tint) }
+.prefix-edit { margin-left:.6em; color:var(--link); text-decoration:underline }
+.prefix-fields { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) 6rem; gap:0 .7rem }
+.prefix-fields input[type=number] { width:100%; min-width:0; padding:.6rem; border:1px solid var(--line); margin:.4rem 0 1rem; border-radius:3px }
+.prefix-settings .editor .lock-topic { font-weight:normal; margin-bottom:.9em }
+@media (max-width:570px) {
+  .prefix-fields { grid-template-columns:minmax(0,1fr) 6rem }
+  .prefix-fields > div:first-child { grid-column:1/-1 }
+}
+

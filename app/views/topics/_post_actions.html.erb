@@ -1,4 +1,5 @@
 <div class="post-actions">
+  <%= addon_slot(:post_actions, topic: @topic, post: post, number: number, prepared: @discussion_addons || {}) %>
   <% if @thanks_counts %>
     <%= render "posts/thanks", post: post, number: number %>
   <% end %>
@@ -19,26 +20,22 @@
       <%= link_to t("ui.remove"), remove_post_path(post) %>
     <% end %>
   <% end %>
-  <% if @message_recipients.include?(post.member_id) %>
-    <% label = t("ui.private_message_to", name: post.member.name) %>
-    <%= link_to new_conversation_path(recipient_id: post.member_id), class: "post-pm", title: label, aria: { label: label } do %>
-      <span class="menu-icon mail" aria-hidden="true"></span><%= t("member_forms.private_message_short") %>
-    <% end %>
-  <% end %>
-  <% if current_member && current_member.id != post.member_id %>
-    <%= link_to t("ui.report"), new_post_report_path(post), class: "report-post" %>
-  <% end %>
-  <% if forum_access.can_moderate_member?(post.member, @forum) && (!@topic.board_pin? || forum_access.owner?) %>
-    <%= link_to t("ui.review_recent"), spam_cleanup_path(member_id: post.member_id) %>
-  <% end %>
-  <% if @composition %>
-    <% if Post.reply_links? && !draft_only? %>
-      <%= link_to t("post_replies.reply"), topic_path(@topic, page: @page, reply_to_id: post.id, anchor: "reply"),
-        class: "reply-post", aria: { label: t("post_replies.choose", number: number) },
-        data: { parent_id: post.id, parent_label: t("post_replies.link", number: number) } %>
-    <% end %>
-    <label class="multi-quote" hidden><input type="checkbox" aria-label="<%= t("ui.select_multi_quote", number: number) %>"> <%= t("ui.multi_quote") %></label>
-    <%= link_to t("ui.quote"), topic_path(@topic, page: @page, quote: post.id, anchor: "reply"), class: "quote-post" %>
-    <template class="quotation"><%= Composition.quote(post) %></template>
+  <% if current_member || @composition %>
+    <div class="reply-links">
+      <% if current_member %>
+        <%= render "topics/save_post", post: post, number: number %>
+        <%= render "topics/more", post: post, number: number %>
+      <% end %>
+      <% if @composition %>
+        <% if Post.reply_links? && !draft_only? %>
+          <%= link_to t("post_replies.reply"), topic_path(@topic, page: @page, reply_to_id: post.id, anchor: "reply"),
+            class: "reply-post", aria: { label: t("post_replies.choose", number: number) },
+            data: { parent_id: post.id, parent_label: t("post_replies.link", number: number) } %>
+        <% end %>
+        <label class="multi-quote" title="<%= t("ui.multi_quote") %>" hidden><input type="checkbox" data-number="<%= number %>" aria-label="<%= t("ui.select_multi_quote", number: number) %>"> <span class="multi-text"><%= t("ui.multi_quote") %></span><span class="multi-picture" aria-hidden="true"><%= icon :quote %></span></label>
+        <%= link_to t("ui.quote"), topic_path(@topic, page: @page, quote: post.id, anchor: "reply"), class: "quote-post" %>
+        <template class="quotation"><%= Composition.quote(post) %></template>
+      <% end %>
+    </div>
   <% end %>
 </div>

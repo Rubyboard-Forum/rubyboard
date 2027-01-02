@@ -36,6 +36,7 @@ class AccountClosure
       time_zone: "UTC", show_online: false, **ReadingPreferences::MEDIA_FIELDS.index_with(true),
       alert_on_mention: false, alert_on_reply: false, alert_on_new_topic: false)
     member.memberships.delete_all
+    ProfileValue.where(member: member).delete_all if ProfileValue.table_exists?
     PostThank.where(member: member).delete_all if PostThank.table_exists?
     # Keep the published media, but remove private upload details even on
     # withdrawn posts that might later be restored.
@@ -43,7 +44,7 @@ class AccountClosure
     authored = Post.with_removed.where(member: member).select(:id)
     PostAttachment.where(post_id: authored).where.not(source_file: nil).update_all(source_file: nil)
 
-    [Avatar, ImportedImageOriginal, MemberNote, Draft, ImportedMailDraft, ImportedProfileValue, SavedSearch, TopicFollow, ForumWatch, ForumMute, ReadMark, Alert, AlertMail, ChatLine,
+    [Avatar, ImportedImageOriginal, MemberNote, Draft, ImportedMailDraft, ImportedProfileValue, SavedSearch, SavedPost, TopicFollow, ForumWatch, ForumMute, ReadMark, Alert, AlertMail, ChatLine,
       MessageBlock, MemberIgnore, ConversationArchive, ConversationIgnore].each do |model|
       model.where(member: member).delete_all
     end
@@ -58,10 +59,12 @@ class AccountClosure
     ImportedRankHolder.where(member: member).delete_all
     ArchiveIdentity.where(member: member).delete_all
     Invitation.where(inviter: member).delete_all
+    InvitationCode.where(inviter: member).delete_all if InvitationCode.table_exists?
     ImportedHistory.where(member_id: member.id, kind: [BoardMove::MemberVisibility::KIND, BoardMove::WatchHistory::KIND, *BoardMove::AlertHistory::KINDS,
       BoardMove::SmfHistoryDetails::BOARD_READ, BoardMove::SmfHistoryDetails::SUBSCRIPTION]).delete_all
     ImportedHistory.where(member_id: member.id, kind: BoardMove::NativeTopicRatings::KIND).update_all(member_id: nil)
     ImportedHistory.pending_submissions.where(member_id: member.id).delete_all
+    DraftPhoto.where(post_review_id: PostReview.pending.where(member: member).select(:id)).delete_all
     PostReview.pending.where(member: member).update_all(decision: "withdrawn", payload: nil,
       reason: nil, updated_at: Time.current)
     Report.where(assignee: member).update_all(assignee_id: nil)

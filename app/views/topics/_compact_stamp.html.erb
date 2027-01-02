@@ -1,0 +1,5 @@
+<span class="compact-stamp">
+  <%= directory_stamp(post) %>
+  <%= link_to "##{number}", post_path(post), class: ("long-number" if number >= 100),
+        aria: { label: t("ui.permanent_post_link", number: number) }, title: t("ui.permanent_link") %>
+</span>

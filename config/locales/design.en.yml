@@ -45,6 +45,7 @@ en:
     more: More icon options
     entries: Plugin entries
     labels:
+      entry: Post layout
       index: Board index
       topics: Topic list
       authors: Author details
@@ -71,6 +72,11 @@ en:
         table: Classic table
         stream: Conversation list
         compact: Condensed
+      entry:
+        auto: Use theme default
+        classic: Classic
+        ledger: Compact log
+        byline: Byline
       authors:
         left: On the left
         right: On the right

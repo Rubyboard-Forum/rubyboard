@@ -31,4 +31,12 @@
   </section>
 <% end %>
 <%= render "boards/extensions", hook: "forum_header", forum: @forum %>
+<% if @prefixes.present? %>
+  <nav class="prefix-filter" aria-label="<%= t("prefixes.filter") %>">
+    <%= link_to t("prefixes.all"), forum_list_path(prefix: nil), aria: { current: ("page" unless @topic_filters[:prefix]) } %>
+    <% @prefixes.each do |prefix| %>
+      <%= link_to topic_prefix(prefix), forum_list_path(prefix: prefix.id), aria: { current: ("page" if @topic_filters[:prefix] == prefix.id) } %>
+    <% end %>
+  </nav>
+<% end %>
 <%= render "topics/list" %>

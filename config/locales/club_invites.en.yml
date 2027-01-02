@@ -1,0 +1,29 @@
+en:
+  club_invites:
+    title: Invitation codes
+    manage: Print or revoke invitation codes
+    about: Give each person their own code. They can join without an email address.
+    immediate: They can sign in as soon as they register.
+    approval: You’ll review each request before the member can sign in.
+    how_many: How many codes?
+    expires: Valid for
+    days:
+      one: 1 day
+      other: "%{count} days"
+    generate: Make codes
+    keep: You can print or copy the codes on the next page. Keep them private.
+    pending: Unused codes
+    ticket: "Ticket #%{id}"
+    once: Print this sheet, cut along the dotted lines and hand out one ticket per person. This is the only time you’ll see these codes.
+    single: One use
+    back: Back to invitations
+    none: No unused codes.
+    revoke: "Revoke ticket #%{id}"
+    revoked: Invitation code revoked.
+    code: Invitation code
+    hint: Enter the code on your ticket. You can leave out the dashes.
+    help: Ask the board owner for a single-use invitation code.
+    disabled: Choose a registration option that uses invitation codes.
+    invalid_code: "That code didn’t work. Check the letters and numbers or ask the owner for a new one."
+    invalid_batch: Pick between 1 and %{max} codes and a valid expiry.
+    limit: You can have up to %{max} unused codes. Revoke a few or ask for fewer.

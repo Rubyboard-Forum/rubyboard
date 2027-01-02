@@ -1,16 +1,29 @@
-<aside>
-  <span class="post-author">
-    <strong><%= author_link(author) %></strong>
-    <%= rank_label(author, post_count) %>
-  </span>
-  <%= member_badges(author) %>
-  <%= member_avatar(author) %>
-  <div>
-    <% if author.closed? %>
-      <%= t("ui.closed_account") %>
-    <% else %>
-      <%= t("ui.joined") %> <%= l(author.created_at.in_time_zone.to_date, format: "%b %Y") %>
-    <% end %><br><%= t("board.posts") %>: <%= post_count %>
-  </div>
-  <%= addon_slot(:after_author, author: author) %>
-</aside>
+<%= tag.aside(class: ("template-author" if theme_author_slots != ThemeTemplate::DEFAULT_SLOTS.fetch("author"))) do %>
+  <% theme_author_slots.each do |slot| %>
+    <% if slot == "name" %>
+      <span class="post-author">
+        <strong><%= author_link(author) %></strong>
+        <%= rank_label(author, post_count) %>
+      </span>
+    <% elsif slot == "badges" %>
+      <%= member_badges(author) %>
+    <% elsif slot == "avatar" %>
+      <%= member_avatar(author) %>
+    <% elsif slot == "stats" %>
+      <div class="author-stats">
+        <% if author.closed? %>
+          <%= t("ui.closed_account") %>
+        <% else %>
+          <%= t("ui.joined") %> <%= l(author.created_at.in_time_zone.to_date, format: "%b %Y") %>
+        <% end %><br><%= t("board.posts") %>: <%= post_count %>
+      </div>
+    <% elsif slot == "profile" %>
+      <%= post_profile_detail(author) %>
+    <% elsif slot == "plugins" %>
+      <%= addon_slot(:after_author, author: author) %>
+    <% elsif slot == "line" %>
+      <hr class="template-line">
+    <% end %>
+  <% end %>
+  <%= render "topics/compact_stamp", post: post, number: number if local_assigns[:post] %>
+<% end %>

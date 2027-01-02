@@ -1,4 +1,6 @@
 class Topic < ApplicationRecord
+  include AddonEvents::TopicEvents
+
   # An entirely hidden thread must not advertise its title or poll. Keep old
   # empty threads with no moderation history available for deleted permalinks.
   scope :visible_to, ->(member) {
@@ -17,6 +19,7 @@ class Topic < ApplicationRecord
   end
 
   belongs_to :forum
+  before_update :remove_old_prefix, if: :will_save_change_to_forum_id?
   has_many :posts, -> { order(:id) }
   has_many :post_redirects
 
@@ -52,5 +55,11 @@ class Topic < ApplicationRecord
   def pin_scope
     return "board" if board_pin?
     pinned? ? "forum" : "none"
+  end
+
+  private
+
+  def remove_old_prefix
+    TopicLabel.where(topic_id: id).delete_all if TopicLabel.table_exists?
   end
 end

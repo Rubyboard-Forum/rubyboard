@@ -1,7 +1,7 @@
 en:
   reading_discovery:
     continue_unread: Continue to first unread post
-    read_progress: Opening a later page marks posts through that page as read.
+    read_progress: Your place advances as you read. Jumping ahead leaves earlier replies unread.
     new_replies: New replies
     topic_lists: Topic lists
     guest_feed: "Recent topics are shown here. Sign in to track unread posts."
@@ -10,6 +10,9 @@ en:
     search_help: "All words must match. Dates include both days in %{zone}."
     saved_search: Saved search
     results_for: "Search results for “%{query}”"
+    topic_count:
+      one: "%{count} topic"
+      other: "%{count} topics"
     result_count:
       one: "%{count} post"
       other: "%{count} posts"

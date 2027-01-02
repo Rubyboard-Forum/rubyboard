@@ -20,6 +20,8 @@ Open [127.0.0.1:3417](http://127.0.0.1:3417/). The demo comes with a few discuss
 
 [Docker Compose](docs/container.md) · [Linux](docs/first-board.md) · [Kamal](docs/kamal.md)
 
-PostgreSQL is the default. SQLite works too. **This is an alpha.** Please keep it private and use sample accounts for now.
+PostgreSQL is the default. SQLite works too.
+
+**First public beta.** Before you invite everyone, [try the board as a regular member](docs/server/launch.md). If you’re bringing an old forum over, [work on a copy](docs/server/upgrade.md) and keep the original around.
 
 [Handbook](https://rubyboard.com/docs/) · [Themes](https://rubyboard.com/themes.html) · [Plugins](https://rubyboard.com/plugins.html) · [Community](https://community.rubyboard.com/) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT licence](LICENSE)

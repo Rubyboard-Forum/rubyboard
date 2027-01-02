@@ -4,11 +4,15 @@ class BoardPlugin
   LOCATIONS = %w[before_forums after_forums forum_header after_topic].freeze
   AUDIENCES = %w[everyone members guests].freeze
   HOME = LOCATIONS.first(2).freeze
-  Component = Data.define(:name, :partial, :locations, :audiences, :line_range, :server_key)
+  Component = Data.define(:name, :partial, :locations, :audiences, :line_range, :server_key) do
+    def panel? = partial.present?
+  end
 
   def self.register(name, partial:, locations: LOCATIONS, audiences: AUDIENCES, lines: nil, server_key: nil)
-    unless name.match?(/\A[a-z][a-z0-9_]{1,39}\z/) && partial.match?(%r{\A[a-z0-9_]+(?:/[a-z0-9_]+)+\z}) &&
-        locations.any? && (locations - LOCATIONS).empty? && audiences.any? && (audiences - AUDIENCES).empty? &&
+    panel = partial&.match?(%r{\A[a-z0-9_]+(?:/[a-z0-9_]+)+\z}) && locations.any?
+    no_panel = server_key && partial.nil? && locations.empty? && lines.nil?
+    unless name.match?(/\A[a-z][a-z0-9_]{1,39}\z/) && (panel || no_panel) &&
+        (locations - LOCATIONS).empty? && audiences.any? && (audiences - AUDIENCES).empty? &&
         (!lines || lines.is_a?(Range) && lines.min >= 1 && lines.max <= 50)
       raise ArgumentError, "Invalid board plugin registration"
     end
@@ -43,6 +47,11 @@ class BoardPlugin
     definition = find(type)
     unless definition && definition.server_key == server_key && (api == 2 || %w[chat notice].include?(type))
       raise BoardExtension::Invalid, "This board does not have the requested plugin component."
+    end
+
+    unless definition.panel?
+      return if api == 2 && options.keys.sort == %w[audience component] && definition.audiences.include?(options["audience"])
+      raise BoardExtension::Invalid, "Check the add-on audience."
     end
 
     keys = %w[component heading hook text]

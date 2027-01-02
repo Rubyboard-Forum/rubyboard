@@ -18,6 +18,13 @@ class ActiveSupport::TestCase
 end
 
 class ActionDispatch::IntegrationTest
+  # Rails request tests don't run the reading observer in the browser.
+  def finish_reading(topic, posts, revision: 0)
+    patch topic_reading_place_path(topic), params: { posts: Array(posts).map { |post| post.id.to_s },
+      revision: revision.to_s }, as: :json
+    assert_response :no_content
+  end
+
   def sign_in(member, password: "correct horse battery staple")
     post session_path, params: { email: member.email, password: password }
     return unless member.staff? && response.redirect? && response.location == new_two_factor_url

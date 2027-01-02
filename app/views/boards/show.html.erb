@@ -1,31 +1,19 @@
 <h1 class="sr"><%= t("navigation.index") %></h1>
-<% if board_config.announcement.present? %>
-  <section class="panel board-announcement">
-    <h2 class="bar"><%= t("board.announcement") %></h2>
-    <p class="pad"><%= board_config.announcement %></p>
-  </section>
-<% end %>
-<%= render "boards/extensions", hook: "before_forums" %>
-<%= render "boards/edition" if board_design["index"] == "edition" %>
-<% if board_design["index"] == "activity" %>
-  <%= render "boards/activity" %>
-  <%= render "boards/summary" %>
-<% elsif board_design["sidebar"] == "inline" %>
-  <%= render "boards/categories" %>
-  <%= render "boards/summary" %>
-<% else %>
-  <div class="board-columns">
-    <div class="board-content"><%= render "boards/categories" %></div>
-    <div class="board-sidebar">
-      <% if @categories.many? %>
-        <nav class="panel section-links" aria-label="<%= t("design.jump") %>">
-          <h2 class="bar"><%= t("design.jump") %></h2>
-          <% @categories.each do |category| %>
-            <%= link_to "##{dom_id(category)}" do %><%= category_symbol(category) %><%= category.name %><% end %>
-          <% end %>
-        </nav>
-      <% end %>
-      <%= render "boards/summary" %>
+<% slots = theme_slots("index") %>
+<% if theme_sidebar? %>
+  <% start = slots.index { |slot| slot.name == "forums" } %>
+  <% split = slots.index { |slot| slot.name == "sidebar" } %>
+  <%= render "boards/summary", slots: slots.take(start) %>
+  <% content = render "boards/summary", slots: slots[start...split] %>
+  <% sidebar = render "boards/summary", slots: slots.drop(split + 1) %>
+  <% if sidebar.present? %>
+    <div class="board-columns">
+      <div class="board-content"><%= content %></div>
+      <div class="board-sidebar"><%= sidebar %></div>
     </div>
-  </div>
+  <% else %>
+    <%= content %>
+  <% end %>
+<% else %>
+  <%= render "boards/summary", slots: slots %>
 <% end %>

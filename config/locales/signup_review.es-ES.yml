@@ -1,6 +1,8 @@
 es-ES:
   signup_review:
     title: Registro
+    access_html: "Antes de abrir el registro, consulta la %{link} para ver quién puede leer y publicar."
+    preview: vista previa del acceso
     today: Altas de hoy (UTC)
     unlimited: "%{used} (sin límite)."
     counted: "%{used} de %{limit}."
@@ -11,10 +13,12 @@ es-ES:
       open: Verificación por correo
       automatic: Sin correo · Activación inmediata
       approval: Sin correo · Aprobación de un administrador
-      invite: Solo con invitación
+      invite: Solo con invitación por correo
+      code: Código de invitación · Activación inmediata
+      code_approval: Código de invitación · Aprobación de un administrador
       closed: Registro cerrado
-    mail_missing: Configura el envío de correo en el servidor para habilitar las invitaciones y la verificación por correo.
-    policy_change: Las solicitudes pendientes se revisan igual. El registro por invitación anula los enlaces de registro público. Al cerrar el registro o pasar al registro sin correo se anulan también las invitaciones.
+    mail_missing: Los códigos funcionan sin correo. Configura el envío de correo para habilitar las invitaciones y la verificación por correo.
+    policy_change: Cambiar de opción anula los códigos impresos. Las invitaciones por correo anulan los enlaces públicos. Desactivar el registro por correo anula también las invitaciones de ese tipo. Las solicitudes pendientes se revisan igual.
     question_label: Pregunta para el registro con aprobación (opcional)
     question_hint: Solo aparece si se necesita aprobación. Haz una pregunta sencilla, como «¿Qué coleccionas?». Deja el campo en blanco para aceptar solicitudes solo con el nombre. No pidas datos personales.
     limit: Límite diario de altas

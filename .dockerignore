@@ -8,6 +8,7 @@
 !config.ru
 !addons/harbour/**
 !addons/pinboard/**
+!addons/solved/**
 !app/**/*.rb
 !app/views/**/*.erb
 !app/views/**/*.builder

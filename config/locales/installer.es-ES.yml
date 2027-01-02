@@ -15,6 +15,15 @@ es-ES:
     preview: "El nombre aparecerá en la cabecera del foro. Podrás cambiar ambas líneas cuando quieras."
     example: "El club del casete"
     motto: "Rebobina antes de publicar"
+    news: ¿Quién puede publicar en Announcements?
+    replies: Permitir que los miembros respondan a los anuncios
+    guest: Visitante
+    member: Miembro
+    staff: Equipo
+    read_only: Solo leer
+    read_reply: Leer y responder
+    publish: Publicar y responder
+    access: Al iniciar sesión, revisa los demás foros en Administración → Vista previa del acceso.
     owner: "La primera cuenta es la tuya."
     handle: "Usa de 2 a 24 letras (A-Z), cifras, puntos, guiones bajos o guiones. Empieza por una letra o una cifra."
     password_size: "La contraseña supera los 72 bytes. Prueba con una más corta."

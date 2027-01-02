@@ -67,10 +67,10 @@ class TopicsController < ApplicationController
     end
     @forum = @topic.forum
     load_posts
+    load_prefix if TopicPrefix.table_exists?
     public_page(topic_path(@topic), page: @page) if @posts.any?
     prepare_reply if current_member
-    mark_page_read if current_member && reader_visit?
-    @next_unread = @topic.first_unread(current_member) if current_member && @pages > 1
+    @place = ReadingPlace.new(current_member, @topic).load if current_member && reader_visit?
   end
 
   def new
@@ -85,6 +85,13 @@ class TopicsController < ApplicationController
   end
 
   private
+
+  def load_prefix
+    @topic_prefix = TopicLabel.for_topics([@topic])[@topic.id]
+    return unless current_member && !board_config.read_only?
+    return unless @topic_prefix || TopicPrefix.available(@forum, forum_access).exists?
+    @can_set_prefix = TopicLabel.editable?(@topic, current_member, forum_access, @topic_prefix)
+  end
 
   def record_topic_view
     return unless @topic && request.get? && response.status == 200 && response.media_type == "text/html"
@@ -101,6 +108,7 @@ class TopicsController < ApplicationController
     @posts = @topic.posts.includes(member: :groups).offset(@offset).limit(per_page).to_a
 
     author_ids = @posts.map(&:member_id).uniq
+    @saved_post_ids = current_member ? SavedPost.where(member: current_member, post: @posts).pluck(:post_id).to_set : Set.new
     @post_images = PostImage.for_page(@posts)
     @post_attachments = PostAttachment.for_page(@posts)
     @citations = PostCitation.for_page(@posts, current_member)
@@ -142,11 +150,6 @@ class TopicsController < ApplicationController
         @quote_limit_reached = true
       end
     end
-  end
-
-  def mark_page_read
-    current_member.mark_read(@topic, @posts.last&.id)
-    Alert.visible_to(current_member).unread.where(post_id: @posts.map(&:id)).update_all(read_at: Time.current)
   end
 
   def load_moderated_topic

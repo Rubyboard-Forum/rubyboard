@@ -1,0 +1,18 @@
+<%= form_with model: [:admin, @field], class: "editor" do |f| %>
+  <% if @field.persisted? %><%= hidden_field_tag :revision, @field.lock_version %><% end %>
+  <% if @field.errors.any? %><p role="alert" class="alert"><%= @field.errors.full_messages.to_sentence %></p><% end %>
+  <%= f.label :name, t("club_fields.name") %>
+  <%= f.text_field :name, maxlength: 32, required: true, placeholder: t("club_fields.example") %>
+  <%= f.label :hint, t("club_fields.hint") %>
+  <%= f.text_field :hint, maxlength: 120, aria: { describedby: "hint-help" } %>
+  <p class="acp-note" id="hint-help"><%= t("club_fields.hint_help") %></p>
+  <%= f.label :audience, t("club_fields.allowed") %>
+  <%= f.select :audience, ProfileField::AUDIENCES.map { |value| [t("club_fields.maximum.#{value}"), value] } %>
+  <p class="acp-note"><%= t("club_fields.help") %></p>
+  <%= f.label :in_posts do %>
+    <%= f.check_box :in_posts, aria: { describedby: "posts-help" } %> <%= t("club_fields.offer") %>
+  <% end %>
+  <p class="acp-note" id="posts-help"><%= t("club_fields.beside_help") %></p>
+  <%= f.submit t(@field.persisted? ? "club_fields.save" : "club_fields.create"), class: "button" %>
+  <% if @field.persisted? %><%= link_to t("club_fields.all"), admin_profile_fields_path %><% end %>
+<% end %>

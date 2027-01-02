@@ -41,7 +41,7 @@ begin
     puts "Installed addons/#{archive.slug}/."
     puts "Review the code before adding #{archive.slug} to RUBYBOARD_ADDONS. Keep the existing names."
     puts "Restart the board and its other processes with that setting."
-    puts "In Administration → Themes & plugins → Available on this server, choose Add to board, review Settings, then Activate."
+    puts "In Administration → Themes & plugins → Server add-ons, choose Add to board, review Settings, then Activate."
   end
 rescue StandardError, LoadError => error
   abort "Plugin command stopped. #{error.message.gsub(/[[:cntrl:]]/, ' ')}"

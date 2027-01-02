@@ -92,3 +92,14 @@ footer { margin-top:.7rem; color:#3e5874; text-align:center; font-size:.86rem }
   input:focus { outline:2px solid Highlight }
   li[aria-current] { border:2px solid Highlight }
 }
+
+.starter-access { margin:1.1rem 0 0; border:1px solid #b2c7df; padding:.35rem .7rem .75rem; min-width:0 }
+.starter-access legend { padding-inline:.25rem; font-weight:bold; color:#183e70 }
+.starter-access label { display:flex; align-items:center; gap:.55rem; margin:.2rem 0; font-weight:normal; cursor:pointer }
+.starter-access input { flex:none; width:1.12rem; height:1.12rem; margin:0; accent-color:#285a94 }
+.starter-access input:focus-visible { outline:2px solid #285a94; outline-offset:2px }
+.starter-access table { width:100%; table-layout:fixed; margin-block:.6rem; font-size:.92em; border-collapse:collapse }
+.starter-access :is(th,td) { text-align:center; border:1px solid #b2c7df; padding:.26rem; overflow-wrap:anywhere }
+.starter-access th { background:#e2eefc; color:#173863 }
+.starter-access .closed,.starter-access:has(input[type=checkbox]:not(:checked)) .allowed { display:none }
+.starter-access:has(input[type=checkbox]:not(:checked)) .closed { display:inline }

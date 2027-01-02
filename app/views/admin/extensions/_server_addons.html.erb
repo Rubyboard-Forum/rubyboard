@@ -1,16 +1,25 @@
-<% if addons.any? %>
-  <section class="panel" id="server-addons">
-    <h2 class="bar"><%= t("addons.title") %></h2>
-    <p class="pad"><%= t("addons.help") %></p>
-    <% addons.each do |addon| %>
-      <div class="extension-row pad">
-        <div>
-          <strong><%= addon.manifest.fetch("name") %></strong> <%= addon.manifest.fetch("version") %>
-          · <%= t("extensions.#{addon.manifest.fetch('kind')}") %>
-        </div>
-        <%= button_to t("addons.install"), admin_extensions_path, class: "button",
-          params: { addon: addon.key, locate: "1" } %>
+<section class="panel" id="server-addons">
+  <h2 class="bar"><%= t("addon_admin.author") %></h2>
+  <p class="pad"><%= t("addon_admin.explain") %>
+    <%= link_to t("addon_admin.manual"), "https://rubyboard.com/docs/developer-addons.html", rel: "noreferrer" %>
+  </p>
+  <% addons.each do |addon| %>
+    <div class="extension-row pad">
+      <div>
+        <strong><%= addon.manifest.fetch("name") %></strong> <%= addon.manifest.fetch("version") %>
+        · <%= t("addon_admin.ready") %>
+        <% if (description = t("#{addon.namespace}.description", default: "").presence) %><p><%= description %></p><% end %>
       </div>
-    <% end %>
-  </section>
-<% end %>
+      <%= button_to t("addons.install"), admin_extensions_path, class: "button",
+        params: { addon: addon.key, locate: "1" } %>
+    </div>
+  <% end %>
+  <% @waiting.each do |key| %>
+    <div class="extension-row pad">
+      <div>
+        <strong><%= key %></strong> · <%= t("addon_admin.restart") %>
+        <p><%= @installed.include?(key) ? t("addon_admin.same") : t("addon_admin.needs_start", key: key) %></p>
+      </div>
+    </div>
+  <% end %>
+</section>

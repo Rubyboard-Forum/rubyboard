@@ -256,13 +256,14 @@ module BoardPluginTool
         raise Invalid, "Expected a matching RubyBoard API 2 code plugin manifest."
       end
       options = data["options"]
-      unless options.is_a?(Hash) && [%w[audience component heading hook text], %w[audience component heading hook lines text]].include?(options.keys.sort) &&
-          options["component"] == slug.tr("-", "_") && %w[before_forums after_forums forum_header after_topic].include?(options["hook"]) &&
+      component = options.is_a?(Hash) && options["component"] == slug.tr("-", "_")
+      inline = component && options.keys.sort == %w[audience component] && %w[everyone members].include?(options["audience"])
+      panel = component && [%w[audience component heading hook text], %w[audience component heading hook lines text]].include?(options.keys.sort) &&
+          %w[before_forums after_forums forum_header after_topic].include?(options["hook"]) &&
           %w[everyone members guests].include?(options["audience"]) && valid_label?(options["heading"], 60) &&
           (options["text"] == "" || valid_label?(options["text"], 300)) &&
           (!options.key?("lines") || options["lines"].is_a?(Integer) && options["lines"].between?(1, 50))
-        raise Invalid, "Invalid code plugin component or panel settings."
-      end
+      raise Invalid, "Invalid code plugin component or panel settings." unless inline || panel
       @name = data.fetch("name").freeze
       @version = data.fetch("version").freeze
     rescue JSON::ParserError

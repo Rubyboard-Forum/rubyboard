@@ -1,0 +1,95 @@
+.template-studio { margin-top:1rem }
+.template-studio [hidden] { display:none !important }
+.template-studio :is(button,select,input) { font:inherit }
+.template-studio select,.template-studio input[type=text],.template-source textarea {
+  min-width:0; max-width:100%; padding:.42rem .5rem; border:1px solid var(--line); border-radius:3px;
+  color:inherit; background:var(--surface)
+}
+.template-studio :is(select,input[type=text],textarea):focus { border-color:var(--link) }
+.template-tabs { display:flex; flex-wrap:wrap; gap:.2rem; border-bottom:1px solid var(--line) }
+.template-tabs a {
+  display:flex; align-items:center; gap:.45rem; color:var(--link); text-decoration:none; padding:.45rem .8rem;
+  background:var(--tint); border:1px solid var(--line); border-bottom:0; border-radius:4px 4px 0 0
+}
+.template-tabs a[aria-current] { background:var(--bar); text-shadow:0 1px 2px #153459; color:#fff; font-weight:bold }
+.template-tabs a:hover { text-decoration:underline }
+.template-tabs small { font-size:.84em }
+.template-family,.template-size,.template-preview form,.template-save,.template-mode,.template-add {
+  display:flex; align-items:center; gap:.45rem .75rem; justify-content:space-between; flex-wrap:wrap
+}
+.template-family { padding:.63rem .15rem; color:var(--quiet) }
+.template-family summary,.template-changes summary { list-style:revert; cursor:pointer }
+.template-family summary,.template-changes .pad summary { color:var(--link); text-decoration:underline }
+.template-family details[open] { flex-basis:100% }
+.template-family details p,.template-changes details p { margin-block:.45rem }
+.template-family details p { max-width:65ch }
+.template-family details form { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .6rem }
+.template-family details input[type=text] { flex:1 1 11rem; max-width:26rem }
+.template-family details button { margin:0 }
+.template-workbench { display:grid; grid-template-columns:minmax(0, .88fr) minmax(0,1.12fr); align-items:start; gap:1rem }
+.template-workbench .panel + .panel { margin:0 }
+.template-workbench > .panel > .bar,.template-changes > .bar { font-size:1.04rem; padding:.52rem .8rem }
+.template-mode,.template-save,.template-add,.template-size,.template-preview form,.template-preview p {
+  padding:.62rem .8rem
+}
+.template-mode strong { flex:1 1 11rem; color:var(--quiet); font-size:.94rem; font-weight:normal }
+.template-save { justify-content:flex-start; background:var(--tint); border-top:1px solid var(--line) }
+.template-save small { color:var(--quiet); font-weight:bold }
+.template-layout .button { margin:0 }
+.template-studio .text-action { text-decoration:underline; padding:.25rem .15rem }
+.template-blocks { list-style:none; padding:0; margin:0 }
+.template-blocks li { display:flex; gap:.28rem; align-items:center; padding:.23rem .55rem .23rem .78rem; border-top:1px solid var(--line) }
+.template-blocks li:nth-child(odd) { background:var(--tint) }
+.template-blocks li:last-child { border-bottom:1px solid var(--line) }
+.template-blocks li[data-block="sidebar"] { border-top:2px dashed var(--quiet) }
+.template-block-label { overflow-wrap:anywhere; flex:1; min-width:0; font-size:.96rem; font-weight:bold }
+.template-blocks button[data-shift="hide"] { font-size:.91rem; margin-right:.35rem }
+.template-blocks button:not(.text-action),.template-size button {
+  min-width:2.1rem; min-height:2.06rem; color:var(--link); background:var(--surface);
+  border:1px solid var(--line); border-radius:3px; padding:.25rem .46rem
+}
+.template-blocks button:disabled,.template-add button:disabled { opacity:.4; cursor:default; text-decoration:none }
+.template-blocks button:not(.text-action):hover:not(:disabled),.template-size button[aria-pressed=true] {
+  color:white; background:var(--bar); border-color:#234772
+}
+.template-blocks .down { display:block; margin:auto }
+.template-up svg { transform:rotate(180deg) }
+.template-add select { flex:1 1 10rem }
+.template-heading-field { margin:.25rem .8rem .85rem; display:block }
+.template-heading-field input { display:block; width:100%; margin-top:.32rem }
+.template-source { padding:.38rem .8rem .7rem }
+.template-source textarea { width:100%; display:block; font:1rem/1.53 monospace; resize:vertical; margin-top:.5rem }
+.template-source p,.template-changes .pad p { color:var(--quiet); font-size:.94em; margin:.42rem 0 }
+.template-invalid:not(:empty) { color:var(--danger); font-weight:bold; margin:.5rem .8rem }
+.template-size [role=group] { display:flex; gap:.25rem }
+.template-preview form { padding-top:0 }
+.template-preview select { flex:1 1 9rem }
+.template-preview p { color:var(--quiet); font-size:.93rem }
+.template-glass { overflow:auto; background:var(--tint); border-block:1px solid var(--line) }
+.template-glass iframe { display:block; border:0; margin:auto; width:min(390px,100%); height:34rem }
+.template-workbench[data-screen=desktop] { grid-template-columns:minmax(0,1fr) }
+[data-screen=desktop] .template-preview { grid-row:1 }
+[data-screen=desktop] .template-glass iframe { width:100%; min-width:900px; height:37rem }
+.template-changes { margin-top:1rem }
+.template-changes pre,.template-diff { font: .97rem/1.5 monospace; white-space:pre-wrap; overflow-wrap:anywhere }
+.template-diff { width:100%; table-layout:fixed; border-collapse:collapse; margin:.5rem 0 }
+.template-diff :is(td,th) { padding:.24rem .55rem; border:1px solid var(--line); text-align:left }
+.template-diff th { font:bold 1rem/1.45 Arial,sans-serif; background:var(--tint) }
+.template-diff tr[data-different=true] td { font-weight:bold; background:var(--tint) }
+.template-diff tr[data-different=true] td::before { content:"• "; color:var(--link) }
+.template-changes details { margin-top:.75rem }
+.template-changes pre { background:var(--tint); margin:.5rem 0; padding:.5rem .75rem }
+@media (max-width:1070px) {
+  .template-workbench { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:.7rem }
+}
+@media (max-width:730px) {
+  .template-tabs { gap:.15rem }
+  .template-tabs a { flex:1; min-width:0; overflow-wrap:anywhere; flex-direction:column; text-align:center; justify-content:center; padding:.36rem .25rem; gap:.1rem }
+  .template-workbench { grid-template-columns:minmax(0,1fr) }
+  .template-blocks button:not(.text-action) { min-width:2.55rem; min-height:2.5rem }
+  .template-blocks button.text-action { min-height:2.45rem }
+  .template-family summary,.template-changes summary,.template-studio .text-action { min-height:2.1rem }
+  .template-mode,.template-size,.template-preview form,.template-save { padding:.46rem .58rem }
+  .template-glass iframe { height:min(34rem,68vh) }
+  .template-diff :is(td,th) { padding:.23rem .34rem }
+}

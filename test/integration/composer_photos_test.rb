@@ -17,7 +17,7 @@ class ComposerPhotosTest < ActionDispatch::IntegrationTest
       assert_select "form#composer[enctype='multipart/form-data']" do
         assert_select "input[name=image][type=file]"
         assert_select "input[name=alt_text][maxlength='250']"
-        assert_select "button[value=save][formenctype='application/x-www-form-urlencoded']"
+        assert_select "button[value=save][formnovalidate]:not([formenctype])"
       end
       data = @data.merge(submission_key: SecureRandom.uuid, member_id: @owner.id)
       data[:body_title] = "Paintings" if topic
@@ -69,37 +69,38 @@ class ComposerPhotosTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "a draft or preview never stores the photo, even if a file is sent directly" do
+  test "preview does not store a file and a saved draft keeps its private photo" do
     assert_no_difference %w[Post.count PostImage.count Alert.count Submission.count] do
       post topic_posts_path(@topic), params: @data.merge(intent: "preview", image: photo)
       assert_response :success
       assert_select "#preview .body", /private note/
-      assert_select "#preview .preview-photo[hidden] canvas[hidden]"
+      assert_empty DraftPhoto.all
       assert_select "#preview img, #preview figcaption:not(:empty)", 0
       post topic_posts_path(@topic), params: @data.merge(intent: "save", image: photo)
       assert_redirected_to drafts_path
       assert_equal @data[:body], Draft.sole.body
       get topic_path(@topic)
       assert_select "#alt_text[value='Sand and sea']", count: 0
+      assert_select ".photo-list .photo-description[value='Sand and sea']"
+      assert_equal "Sand and sea", DraftPhoto.sole.alt_text
       post topic_posts_path(@topic), params: @data.merge(intent: "publish", draft_version: Draft.sole.version, image: photo, alt_text: "")
       assert_response :unprocessable_content
       assert_equal @data[:body], Draft.sole.body
     end
   end
 
-  test "first posts under review never silently drop photos" do
+  test "a first post carries its private photo into review" do
     BoardSetting.current.update!(review_first_post: true)
     get topic_path(@topic)
-    assert_select ".compose-photo", count: 0
-    assert_no_difference %w[Post.count PostReview.count PostImage.count Alert.count] do
+    assert_select ".compose-photo"
+    assert_no_difference %w[Post.count PostImage.count Alert.count] do
       post topic_posts_path(@topic), params: @data.merge(image: photo)
-      assert_response :unprocessable_content
-      assert_select "#body", text: @data[:body]
-      assert_includes response.body, "after approval"
+      assert_redirected_to my_submissions_path
     end
-    post topic_posts_path(@topic), params: @data.except(:alt_text)
-    assert_redirected_to my_submissions_path
-    assert_equal 1, PostReview.count
+    assert_equal PostReview.sole, DraftPhoto.sole.post_review
+    assert_equal "Sand and sea", DraftPhoto.sole.alt_text
+    follow_redirect!
+    assert_select "img[src='#{draft_photo_path(DraftPhoto.sole)}'][alt='Sand and sea']"
   end
 
   test "the upload budget is shared with the existing post upload endpoint" do

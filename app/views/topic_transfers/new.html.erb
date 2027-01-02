@@ -1,6 +1,9 @@
 <% content_for :title, t("moderation_forms.organise") %>
 <div class="account-page transfers">
   <h1><%= @topic.title %></h1>
+  <p class="selection-link">
+    <%= link_to t(@first ? "reply_selection.alternative" : "reply_selection.choose"), new_topic_reply_selection_path(@topic, post_id: @first&.id) %>
+  </p>
   <% if @first %>
     <section class="panel">
       <h2 class="bar"><%= t("moderation_forms.split") %></h2>

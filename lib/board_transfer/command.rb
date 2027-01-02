@@ -170,6 +170,7 @@ module BoardTransfer
         puts target.write(@path, apply: apply).to_json
       end
       if @private_move
+        puts JSON.generate(move_summary: BoardMove::Summary.native(target, applied: apply))
         puts "#{target.accounts.aliases.size} renamed members. #{target.issues.size} items to review."
         puts JSON.generate(phpbb_participation: target.participation) if target.participation
         puts JSON.generate(restorations: target.restorations) if target.restorations.any?

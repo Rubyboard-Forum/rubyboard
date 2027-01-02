@@ -16,7 +16,8 @@ class TopicTransfersTest < ActionDispatch::IntegrationTest
     staff = @forum.category.forums.create!(name: "Staff", access_mode: "staff")
     visitor = open_session
     visitor.get search_path(q: "radio")
-    visitor.assert_select ".row", 3
+    visitor.assert_select ".row", 1
+    visitor.assert_select ".row a[href=?]", post_path(@topic.posts.first)
     get new_topic_transfer_path(@topic)
     assert_select "form[action=?]", topic_transfer_path(@topic), count: 2
     transfer("move", forum_id: staff.id)
@@ -45,7 +46,8 @@ class TopicTransfersTest < ActionDispatch::IntegrationTest
     get post_path(@reply)
     assert_redirected_to topic_path(split, page: 1, anchor: "post-#{@reply.id}")
     get search_path(q: "antennas")
-    assert_select ".row", 2
+    assert_select ".row", 1
+    assert_select ".row a[href=?]", post_path(@reply)
   end
 
   test "merge preserves oldest unread, private drafts, bookmarks and past links" do

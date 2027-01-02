@@ -1,7 +1,7 @@
 <% if @guide.restorations.any? %>
   <div class="move-restore">
-    <strong>Use a saved copy on the destination</strong>
-    <p>These choices add steps to your checklist. The original copies travel in protected history either way.</p>
+    <strong><%= t("move_summary.route.saved") %></strong>
+    <p><%= t("move_summary.route.saved_help") %></p>
     <% @guide.restorations.each do |option| %>
       <% selected = @guide.restore[option.key] %>
       <fieldset>
@@ -9,7 +9,7 @@
         <p><%= option.description %></p>
         <label>
           <%= radio_button_tag "restore[#{option.key}]", "", selected.nil?, id: "archive_#{option.key}", autocomplete: "off" %>
-          <span>Keep in protected history only</span>
+          <span><%= t("move_summary.route.protected") %></span>
         </label>
         <% option.copies.each do |copy| %>
           <div class="move-copy">
@@ -17,12 +17,12 @@
               <%= radio_button_tag "restore[#{option.key}]", copy.catalog, selected == copy.catalog, autocomplete: "off" %>
               <span>
                 <strong><%= copy.source %></strong> · <%= BoardMove::Guide::PROFILES.fetch(copy.engine) %>
-                · <%= pluralize(copy.rows, "entry") %>
+                · <%= t("move_summary.route.entries", count: copy.rows) %>
                 <small><%= copy.catalog %></small>
               </span>
             </label>
-            <%= link_to "Review", move_copy_review_path(option.key, copy), target: "_blank", rel: "noopener",
-              aria: { label: "Review #{option.title} from #{copy.source} in a new tab" } %>
+            <%= link_to t("move_summary.route.review"), move_copy_review_path(option.key, copy), target: "_blank", rel: "noopener",
+              aria: { label: t("move_summary.route.review_label", title: option.title, source: copy.source) } %>
           </div>
         <% end %>
       </fieldset>

@@ -61,6 +61,7 @@ class DiscussionLayoutTest < ActionDispatch::IntegrationTest
     get root_path
     assert_not_includes response.body, "A long sentence"
     get topic_path(@topic)
+    finish_reading(@topic, @topic.posts)
     get root_path
     assert_select ".discussion-new[href=?]", unread_topic_path(@topic), count: 0
   end

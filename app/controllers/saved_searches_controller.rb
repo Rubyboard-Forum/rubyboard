@@ -8,7 +8,9 @@ class SavedSearchesController < ApplicationController
 
   def show
     @saved_search = SavedSearch.available_to(current_member).find(params[:id])
-    prepare_search(@saved_search.filters.merge(page: params[:page]))
+    filters = @saved_search.filters.merge(page: params[:page])
+    filters[:view] = params[:view] if params[:view].present?
+    prepare_search(filters)
     render "boards/search"
   end
 
@@ -17,6 +19,7 @@ class SavedSearchesController < ApplicationController
     return head :bad_request unless fields.is_a?(ActionController::Parameters)
     limits = { q: 100, author: 24, forum_id: 19, from: 10, to: 10 }
     filters = fields.slice(*limits.keys)
+    filters[:view] = "topics" if fields[:view] == "topics"
     unless limits.all? { |key, max| !filters.key?(key) || (filters[key].is_a?(String) && filters[key].size <= max) }
       return head :unprocessable_content
     end

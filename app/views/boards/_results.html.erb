@@ -14,6 +14,10 @@
         <%= post_subject(post, post.topic) %>
         <div><%= search_excerpt(post, @query) %></div>
       <% end %>
+      <% if local_assigns[:saved_posts] %>
+        <%= button_to t("discussion.remove"), saved_post_path(post), method: :delete,
+          params: { list: 1, page: @page }, class: "text-action" %>
+      <% end %>
     </div>
   <% end %>
   <% if @posts.empty? %><p class="pad"><%= t("ui.no_posts_found") %></p><% end %>

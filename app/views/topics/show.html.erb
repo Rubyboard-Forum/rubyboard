@@ -1,69 +1,57 @@
 <% content_for :title, @topic.title %>
-<div class="heading">
+<% @discussion_addons = prepare_addons(:discussion, topic: @topic, posts: @posts) %>
+<div class="heading thread-heading">
   <div>
-    <h1><%= discussion_icons(:topic, [@topic])[@topic.id] %><%= @topic.title %></h1>
+    <h1><%= discussion_icons(:topic, [@topic])[@topic.id] %><%= topic_prefix(@topic_prefix) %><%= @topic.title %></h1>
+    <%= addon_slot(:topic_tools, topic: @topic, prepared: @discussion_addons) %>
     <% can_moderate = current_member&.staff? || (!@topic.board_pin? && forum_access.moderator?(@forum)) %>
     <% if can_moderate %>
       <div class="staff-links">
         <%= link_to t("member_forms.topic_settings"), edit_topic_path(@topic) %> · <%= link_to t("member_forms.move_merge"), new_topic_transfer_path(@topic) %>
+        <% if @post_count > 1 %> · <%= link_to t("reply_selection.choose"), new_topic_reply_selection_path(@topic, page: @page) %><% end %>
       </div>
     <% end %>
   </div>
-  <div class="topic-actions">
-    <% section = @offset / TopicPrintsController::PER_SECTION + 1 %>
-    <%= link_to print_topic_path(@topic, page: (section if section > 1)), class: "print-link" do %>
-      <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
-        <path fill="currentColor" d="M3 0h10v4h2v1h1v7h-3v4H3v-4H0V5h1V4h2z"/>
-        <path fill="#fff" d="M4 1h8v3H4zm0 9h8v5H4z"/>
-        <path fill="#8cafcc" d="M1 5h14v6h-2V9H3v2H1zM5 11h6v1H5zm0 2h5v1H5z"/>
-        <path fill="#165c36" d="M12 6h2v2h-2z"/>
-      </svg><%= t("ui.print_view") %>
-    <% end %>
-    <% if @topic.locked? %>
-      <b><%= t("ui.locked") %></b>
-    <% elsif @composition %>
-      <a class="button" href="#reply"><%= draft_only? ? t("ui.write_draft") : t("ui.post_reply") %></a>
-    <% elsif current_member || board_config.read_only? %>
-      <b><%= t("ui.read_only") %></b>
-    <% else %>
-      <%= link_to t("ui.sign_in_to_reply"), new_session_path, class: "button" %>
-    <% end %>
-  </div>
 </div>
+<% if @place&.next_post && (@place.number > 1 || @page > 1) %>
+  <div class="discussion-jumps">
+    <%= link_to t("discussion.resume", number: @place.number), post_path(@place.next_post),
+      class: "resume-post", title: t("discussion.resume_title") %>
+  </div>
+<% end %>
 <%= render "forum_bans/notice" if forum_access.posting_banned?(@forum) %>
 <%= render "forum_rules/notice", forum: @forum, placement: :topic %>
-<%= render "topics/following" %>
 <%= render "topics/poll" %>
-<% if @pages > 1 %>
-  <% if @next_unread %>
-    <p class="feed-links"><%= link_to t("reading_discovery.continue_unread"), post_path(@next_unread) %></p>
-  <% end %>
-  <% if current_member %><p><%= t("reading_discovery.read_progress") %></p><% end %>
-  <%= render "shared/pages", page: @page, pages: @pages, jump_path: topic_path(@topic), jump_id: "jump-page-top" %>
+<%= javascript_include_tag "discussion", defer: true %>
+<% if current_member %>
+  <%= javascript_include_tag "reading_place", defer: true if @place %>
+<% else %>
+  <%= javascript_include_tag "return_to_post", defer: true %>
 <% end %>
-<section class="panel">
-  <div class="bar heading"><strong><%= @forum.name %></strong> <% if @pages == @page && @posts.any? %>
-    <span role="status" data-activity="<%= activity_topic_path(@topic, after: @posts.last.id) %>" data-activity-label="<%= t("reading_discovery.new_replies") %>"><%= t("ui.page_position", page: @page, total: @pages) %></span>
-    <%= javascript_include_tag "activity", defer: true %>
-  <% else %>
-    <%= t("ui.page_position", page: @page, total: @pages) %>
-  <% end %></div>
+<section class="panel thread" id="thread" <%= tag.attributes(data: { reading_place: topic_reading_place_path(@topic), revision: @place.revision }) if @place %>>
+  <%= render "topics/page_bar", placement: "upper" %>
   <% icons = discussion_icons(:post, @posts) %>
   <% @posts.each_with_index do |post, i| %>
     <% number = @offset + i + 1 %>
     <% collapsed = @collapsed_authors.include?(post.member_id) && params[:show_post] != post.id.to_s %>
     <article id="post-<%= post.id %>">
-      <%= render "topics/post_author", author: post.member, post_count: @counts.fetch(post.member_id, 0) %>
+      <%= render "topics/post_author", author: post.member, post_count: @counts.fetch(post.member_id, 0), post: post, number: number %>
       <div class="message">
         <%= render "topics/post_header", post: post, number: number, icon: icons[post.id], forum: @forum, can_moderate: can_moderate %>
         <%= render "topics/post_body", post: post, number: number, topic: @topic, page: @page, collapsed: collapsed,
             parent: @reply_links[post.id], photos: @post_images.fetch(post.id, []),
             attachments: @post_attachments[post.id], citations: @citations[post.id] %>
+        <% if @place %><span data-post-end="<%= post.id %>" aria-hidden="true"></span><% end %>
       </div>
     </article>
   <% end %>
+  <% if @pages == @page && @posts.any? %>
+    <div role="status" class="new-replies" data-activity="<%= activity_topic_path(@topic, after: @posts.last.id) %>" data-activity-label="<%= t("reading_discovery.new_replies") %>"></div>
+    <%= javascript_include_tag "activity", defer: true %>
+  <% end %>
+  <%= render "topics/page_bar", placement: "lower" if @pages > 1 %>
 </section>
-<%= render "shared/pages", page: @page, pages: @pages, jump_path: topic_path(@topic) %>
+<div class="save-status" role="status"></div>
 <% if @composition %>
   <div class="quote-tray" hidden>
     <button class="button" type="button" id="add-quotes"><%= t("ui.quote_selected") %></button>

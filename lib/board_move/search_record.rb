@@ -5,7 +5,7 @@ module BoardMove
   # and verified author references are separate remappable numeric IDs.
   module SearchRecord
     REQUIRED = %w[filters forum member name type].freeze
-    FILTER_LIMITS = { "q" => 100, "author" => 24, "from" => 10, "to" => 10 }.freeze
+    FILTER_LIMITS = { "q" => 100, "author" => 24, "from" => 10, "to" => 10, "view" => 6 }.freeze
     MAX_ID = 2**63 - 1
     NAME_LIMIT = 48
 
@@ -19,7 +19,8 @@ module BoardMove
       end
       filters = row["filters"]
       unless filters.is_a?(Hash) && (filters.keys - FILTER_LIMITS.keys).empty? &&
-          (row["forum"].positive? || filters.any?) && filters.all? do |key, value|
+          (!filters.key?("view") || filters["view"] == "topics") &&
+          (row["forum"].positive? || filters.except("view").any?) && filters.all? do |key, value|
             valid_text?(value, FILTER_LIMITS.fetch(key), one_line: key != "q")
           end
         raise Invalid, "Invalid saved search filters"

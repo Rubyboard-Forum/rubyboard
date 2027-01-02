@@ -1,4 +1,6 @@
 class SessionsController < ApplicationController
+  include DiscussionReturn
+  helper_method :discussion_target
   before_action :redirect_signed_in, only: [:new, :create]
   before_action :require_member, only: [:index, :destroy, :revoke_all]
   rate_limit to: 15, within: 5.minutes, only: :create, name: "ip", with: :slow_down
@@ -28,6 +30,7 @@ class SessionsController < ApplicationController
       if member.staff? && !local_setup_optional?(member)
         remember_guest_language(member.locale)
         reset_session
+        session[:discussion_target] = discussion_target if discussion_target.present?
         session[:pending_id] = member.id
         session[:challenge_at] = Time.current.to_i
         session[:challenge] = SecureRandom.urlsafe_base64(32)
@@ -35,7 +38,7 @@ class SessionsController < ApplicationController
         redirect_to new_two_factor_path, status: :see_other
       else
         start_session_for(member)
-        redirect_to root_path, status: :see_other
+        redirect_to after_sign_in_path(member, discussion_target), status: :see_other
       end
     end
   end

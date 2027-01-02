@@ -45,6 +45,7 @@ es-ES:
     more: Más iconos
     entries: Entradas del complemento
     labels:
+      entry: Estilo de los mensajes
       index: Índice de foros
       topics: Temas
       authors: Datos del autor
@@ -71,6 +72,11 @@ es-ES:
         table: Tabla clásica
         stream: Conversaciones
         compact: Compacta
+      entry:
+        auto: El del tema
+        classic: Clásico
+        ledger: Registro compacto
+        byline: Firma editorial
       authors:
         left: A la izquierda
         right: A la derecha

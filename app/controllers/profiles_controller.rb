@@ -4,6 +4,7 @@ class ProfilesController < ApplicationController
 
   def edit
     @member = current_member
+    @profile_details = ProfileDetails.new(@member)
   end
 
   def update
@@ -11,6 +12,9 @@ class ProfilesController < ApplicationController
     saved = @member.with_lock do
       raise ForumWrite::Forbidden unless @member.login_allowed? && @member.sessions.active.exists?(current_login.id)
       @member.assign_attributes(profile_attributes)
+      details = request.request_parameters["profile_details"]
+      @profile_details = ProfileDetails.new(@member, lock: details.present?)
+      next false if details && !@profile_details.prepare(details)
       if !@member.staff? && @member.name_changed? && !@member.name_was.casecmp?(@member.name.to_s)
         SpamProtection.check_name!(@member.name)
       end
@@ -18,6 +22,7 @@ class ProfilesController < ApplicationController
         SpamProtection.check_edit!(@member, @member.signature_was, @member.signature)
       end
       next false unless @member.save
+      @profile_details.save! if details
 
       if (selection = request.request_parameters["discard_earlier_visibility"])
         EarlierVisibility.discard!(@member, selection)

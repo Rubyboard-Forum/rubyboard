@@ -4,11 +4,19 @@ Choose **New topic** in a forum or **Post reply** in a discussion. You have 120 
 
 **Visual** is ready to type in. Choose **Source** if you'd rather use [Markdown, BBCode or Plain text](formatting.md). Use **Preview** to check the post before you publish.
 
-**Quote** appends an excerpt. For several posts on one page, tick **Multi-quote** under each one and choose **Quote selected**. The excerpts go into your reply in reading order. Give them a look before posting, especially if part of the quoted message has since changed.
+## Reply to somebody
+
+**Reply** under a post adds a link back to it. Untick the box above your message to drop the link.
+
+Want just one sentence? Highlight it in the post and choose **Quote**. With nothing selected you get an excerpt.
+
+For a few different posts, tick **Multi-quote** under each one, even across pages. Pick up to eight, in the order you want them. Tap a number to drop it, or **Quote selected** to bring the lot into your reply. Check the wording before posting. The board reads the posts again when you insert them.
 
 ## Come back to a draft
 
-Wait for **Draft saved**, or choose **Save draft** yourself. The member menu's **Drafts** page has your saved work. There's one new-topic draft per forum and one reply draft per topic. Publishing clears the matching draft. **Drafts** also lets you discard work with a separate confirmation.
+Wait for **Draft saved**, or choose **Save draft** yourself. Open **Drafts** in the member menu on your other device. Your reply link, selected quotes and [photos](post-images.md) come with you.
+
+You have one new-topic draft per forum and one reply draft per topic. Posting clears that draft. You can also discard it from **Drafts**.
 
 If the connection drops, keep the tab open. Copy any unsaved text before signing in again or closing it.
 

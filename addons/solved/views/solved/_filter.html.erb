@@ -1,0 +1,11 @@
+<% if Solved::Answers.new(plugin).enabled?(forum) %>
+  <nav class="solved-filter" aria-label="<%= t("solved.filter") %>">
+    <% [[nil, "all"], ["open", "open"], ["answered", "title"]].each do |value, label| %>
+      <% if @topic_filters[:addon_solved] == value %>
+        <strong aria-current="page"><%= t("solved.#{label}") %></strong>
+      <% else %>
+        <%= link_to t("solved.#{label}"), forum_list_path(addon_solved: value) %>
+      <% end %>
+    <% end %>
+  </nav>
+<% end %>

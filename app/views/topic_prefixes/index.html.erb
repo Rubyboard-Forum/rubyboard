@@ -1,0 +1,29 @@
+<% content_for :title, t("prefixes.manage") %>
+<div class="account-page prefix-settings">
+  <h1><%= link_to @forum.name, @forum %> · <%= t("prefixes.manage") %></h1>
+  <section class="panel">
+    <h2 class="bar"><%= t("prefixes.create") %></h2>
+    <p class="pad"><%= t("prefixes.example") %></p>
+    <%= render "form", prefix: @new_prefix %>
+  </section>
+  <% if @prefixes.any? %>
+    <section class="panel">
+      <h2 class="bar"><%= t("prefixes.manage") %></h2>
+      <p class="pad"><%= t("prefixes.note") %></p>
+      <% @prefixes.each do |prefix| %>
+        <% editing = @editing&.id == prefix.id %>
+        <%= tag.details class: "disclosure prefix-row", open: editing do %>
+          <summary>
+            <%= topic_prefix(prefix) %>
+            <%= t("prefixes.used", count: @uses.fetch(prefix.id, 0)) %>
+            <% if prefix.staff_only? %> · <%= t("prefixes.limited") %><% end %>
+            <% if prefix.retired? %> · <strong><%= t("prefixes.retired") %></strong><% end %>
+            <span class="prefix-edit"><%= t("prefixes.edit") %></span>
+          </summary>
+          <%= render "form", prefix: editing ? @editing : prefix %>
+        <% end %>
+      <% end %>
+    </section>
+  <% end %>
+  <%= link_to t("prefixes.settings"), edit_forum_path(@forum) %>
+</div>

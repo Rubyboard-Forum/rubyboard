@@ -1,0 +1,120 @@
+es-ES:
+  templates:
+    link: Editar plantillas
+    title: "%{name} · Plantillas"
+    parts:
+      index: Índice
+      author: Datos del autor
+      message: Diseño del mensaje
+    guide:
+      index: Los bloques debajo de «Inicio de barra lateral» aparecerán junto a los foros si tu tema tiene barra lateral.
+      author: Prueba a colocar el avatar encima del nombre. Algunos datos solo aparecen cuando el miembro los rellena.
+      message: Pon la firma justo antes de los botones para que compartan fila. Mueve uno de los dos bloques para separarlos.
+    slots:
+      announcement: Anuncio
+      before: Complementos superiores
+      edition: Portada del periódico
+      forums: Foros
+      sidebar: Inicio de barra lateral
+      sections: Enlaces de sección
+      after: Complementos inferiores
+      statistics: Totales del foro
+      online: Quién está conectado
+      heading: Encabezado
+      line: Separador
+      recent: Cinco temas recientes
+      name: Nombre y rango
+      badges: Insignias
+      avatar: Avatar
+      stats: Alta y mensajes
+      profile: Dato del perfil
+      plugins: Complementos
+      reply: En respuesta a
+      subject: Asunto
+      body: Mensaje
+      photos: Fotos
+      files: Adjuntos
+      signature: Firma
+      actions: Botones del mensaje
+    settings: Ajustes del tema
+    active: En uso
+    custom: Editada
+    own: Tu versión
+    base: Paquete
+    inherited: Heredada
+    parent: Origen
+    review: Revisar
+    changed: "La plantilla de origen ha cambiado desde tu última edición. Compara las versiones de abajo. Hemos conservado tus cambios."
+    previous_base: "Original antes del cambio · %{version}"
+    last_saved: Última versión guardada
+    family: Temas derivados
+    inherit: Un tema derivado copia los colores y las ilustraciones. Hereda las plantillas de este tema hasta que las edites.
+    make_child: Crear tema derivado
+    child_name: "Derivado de %{name}"
+    created: Estás editando un tema derivado inactivo. Comprueba el resultado antes de activarlo.
+    also_used: "Al guardar esta plantilla también cambian %{names}."
+    detach: Independizar tema
+    detach_hint: Conserva las plantillas actuales y deja de recibir cambios. Se mantienen el nombre, las imágenes y los usuarios.
+    detached: Este tema ya tiene sus propias plantillas.
+    local_updates: Las plantillas que hayas editado se conservan al actualizar el paquete. Revisa los cambios en Editar plantillas.
+    defaults: Plantillas de RubyBoard
+    arrange: Ordenar
+    source: Código
+    help: Un bloque por línea. Usa solo los nombres de abajo.
+    required: Obligatorios
+    optional: Opcionales
+    heading_help: "Para poner un título, añade texto sin formato después de [heading]."
+    move_up: "Subir %{label}"
+    move_down: "Bajar %{label}"
+    hide: Ocultar
+    hide_named: "Ocultar %{label}"
+    add: Añadir
+    offer_slot: Añadir bloque…
+    edit_heading: Texto del título
+    new_heading: Por el foro
+    source_invalid: Revisa los nombres de los bloques y el encabezado. Deshacer recupera la versión guardada.
+    save: Guardar plantilla
+    save_live: Guardar para los miembros
+    saved: Plantilla guardada.
+    reset: Deshacer
+    unsaved: Cambios sin guardar
+    preview: Vista previa privada
+    preview_post: Ver el tema guardado con un mensaje real
+    refresh: Actualizar vista previa
+    sizing: Tamaño de la vista
+    phone: Móvil
+    desktop: Ordenador
+    sample_topic: Conversación de ejemplo
+    example: Ejemplo con una cita larga
+    example_subject: ¿Alguien tiene el boletín de marzo?
+    example_quote: Encontramos los tres primeros archivadores detrás de las estanterías de la sala de reuniones. Tenemos febrero y abril, pero alguien se llevó el número de marzo para la exposición de historia local. ¿Alguien conserva su ejemplar? El artículo sobre la antigua estación estaba en la página cuatro.
+    example_reply: Todavía tengo el mío. Lo llevaré el sábado.
+    example_signature: Casi siempre en el cuarto oscuro.
+    frozen: Solo lectura. Solo tú puedes ver estos cambios hasta que guardes.
+    full: Abrir tema guardado
+    diff: Comparar con el origen
+    diff_package: Comparar con el paquete
+    diff_hint: Un punto indica las líneas que han cambiado.
+    revisions: Versiones anteriores
+    restore: Restaurar esta versión
+    restored: Versión restaurada. La anterior está en el historial.
+    history_hint: El foro conserva las diez últimas versiones de esta plantilla.
+    revert: Revertir esta plantilla
+    revert_hint: Elimina tus cambios y vuelve a heredar futuras actualizaciones. Tu versión actual se guarda en el historial.
+    confirm_revert: Usar versión de origen
+    confirm_package: Usar versión del paquete
+    reverted: La plantilla vuelve a heredar los cambios.
+    errors:
+      name: Usa un nombre de hasta 50 caracteres de texto sin formato.
+      unknown: Elige el índice, los datos del autor o el diseño del mensaje.
+      size: "Elige una plantilla de hasta %{size} bytes."
+      line: "Revisa la línea %{line}. Pon un solo bloque en cada línea."
+      heading: "En la línea %{line}, escribe hasta 70 caracteres después de [heading]. Omite corchetes y etiquetas."
+      duplicate: "Usa [%{slot}] una sola vez."
+      missing: "No quites [%{slot}] de la plantilla."
+      sidebar: "Pon [sidebar] debajo de [forums]."
+      parent: Elige un tema instalado que no derive de otro.
+      stale: El tema o su origen ha cambiado en otra ventana. Revisa la comparación antes de guardar de nuevo.
+      in_use: Independiza primero los temas derivados para poder borrar el tema de origen.
+      child_file: Independiza el tema antes de reemplazar el paquete.
+      live_child: Hay un tema derivado en uso. Retíralo antes de reemplazar el tema de origen.

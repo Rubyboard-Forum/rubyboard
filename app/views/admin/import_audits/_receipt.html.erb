@@ -1,5 +1,5 @@
 <% review = receipt.review %>
-<section class="panel usage-panel move-receipt">
+<section class="panel usage-panel move-receipt" id="move-receipt">
   <h2 class="bar">Transfer receipt · <%= receipt.engine %></h2>
   <% if receipt.outcomes.present? %>
     <% skipped = receipt.outcomes.values.sum { |counts| counts.fetch("skipped") } %>

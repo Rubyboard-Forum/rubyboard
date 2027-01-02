@@ -26,6 +26,26 @@ module BoardAppearance
     PUBLIC_PAGES.include?(controller_path) || request.path_parameters[:rubyboard_addon].present?
   end
 
+  def filter_addon_topics(scope)
+    return scope if Rubyboard::Addons.definitions.empty?
+
+    active_plugins.each do |plugin|
+      addon = plugin.server_addon
+      next unless addon&.topic_filter
+      key = :"addon_#{addon.namespace}"
+      value = params[key]
+      next unless addon.filter_choices.include?(value)
+
+      selected = addon.topic_filter.call(plugin: plugin, forum: @forum, member: current_member, value: value)
+      next if selected.nil?
+
+      # Intersect with the existing visibility scope. No filter can add rows.
+      scope = scope.where(id: selected.reorder(nil).reselect(:id))
+      @topic_filters[key] = value
+    end
+    scope
+  end
+
   def check_addon_route
     key = request.path_parameters.fetch(:rubyboard_addon)
     @addon = active_plugins.find { |plugin| plugin.server_addon&.key == key }

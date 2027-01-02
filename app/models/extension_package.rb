@@ -48,7 +48,7 @@ class ExtensionPackage
   end
 
   def self.download(extension)
-    manifest = JSON.pretty_generate(extension.manifest) + "\n"
+    manifest = JSON.pretty_generate(extension.portable_manifest) + "\n"
     images = extension.theme_images.order(:slot).to_a
     return ["json", manifest] if images.empty?
 

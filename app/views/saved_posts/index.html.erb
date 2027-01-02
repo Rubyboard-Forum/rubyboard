@@ -1,0 +1,5 @@
+<% content_for :title, t("discussion.saved_posts") %>
+<h1><%= t("discussion.saved_posts") %></h1>
+<p class="feed-links"><%= link_to t("ui.bookmarks"), bookmarks_path %></p>
+<%= render "boards/results", title: t("discussion.saved_posts"), saved_posts: true %>
+<%= render "shared/pages", page: @page, pages: @pages, jump_path: saved_posts_path %>

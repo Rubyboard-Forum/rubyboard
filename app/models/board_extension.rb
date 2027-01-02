@@ -1,4 +1,5 @@
 class BoardExtension < ApplicationRecord
+  include TemplateFamily
   class Invalid < StandardError; end
 
   MAX_SIZE = ExtensionPackage::MAX_SIZE
@@ -19,6 +20,7 @@ class BoardExtension < ApplicationRecord
   scope :themes, -> { where(kind: "theme") }
   has_many :chat_lines
   has_many :theme_images
+  has_many :addon_links
 
   # The upgrade rehearsal can render a board that predates this column.
   def self.offered
@@ -203,13 +205,20 @@ class BoardExtension < ApplicationRecord
 
   # A copy is an independent, inactive package. Copy normalized images
   # directly so saving several variations never recompresses a JPEG.
-  def copy!
+  def copy!(as_child: false, label: nil)
     raise Invalid, I18n.t("addons.managed") if server?
     with_lock do
       raise Invalid, I18n.t("extensions.missing_component") unless valid_options?
-      label = I18n.t("extensions.copy_name", name: name).truncate(50, omission: "…")
-      data = manifest.merge("slug" => available_slug, "name" => label)
-      copy = self.class.create!(slug: data.fetch("slug"), kind: kind, manifest: data)
+      if as_child && (!templates_editable? || child_theme?)
+        raise Invalid, I18n.t("templates.errors.parent")
+      end
+      label ||= I18n.t(as_child ? "templates.child_name" : "extensions.copy_name", name: name).truncate(50, omission: "…")
+      base = as_child ? manifest.merge("api" => 2, "options" => editable_options.except("templates")) : portable_manifest
+      data = base.merge("slug" => available_slug, "name" => label)
+      self.class.validate_manifest!(data)
+      copy = self.class.new(slug: data.fetch("slug"), kind: kind, manifest: data)
+      copy.template_parent = self if as_child
+      copy.save!
       ThemeImage.attach!(copy, theme_images.pluck(:slot, :data).to_h)
       copy
     end
@@ -243,6 +252,7 @@ class BoardExtension < ApplicationRecord
     with_lock do
       raise Invalid, I18n.t("member_themes.active") if offered?
       raise Invalid, "Deactivate the package first." if active?
+      raise Invalid, I18n.t("templates.errors.in_use") if templates_editable? && template_children.exists?
       destroy!
     end
   end

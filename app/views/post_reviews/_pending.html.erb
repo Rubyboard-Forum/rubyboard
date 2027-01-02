@@ -1,10 +1,17 @@
 <div class="pending-submission">
   <% if fields[:title].present? %>
+    <%= topic_prefix(review.forum.topic_prefixes.find_by(id: fields[:topic_prefix_id])) if fields[:topic_prefix_id] %>
     <strong><%= fields[:title] %></strong>
   <% elsif (topic = recovery[:topic]) %>
     <strong><%= link_to topic.title, topic_path(topic) %></strong>
   <% end %>
-  <p><%= fields[:body].truncate(240) %></p>
+  <% if review.photo_headers.any? %>
+    <% placed = [] %>
+    <%= render "posts/body", body: fields[:body], markup: fields[:markup], inline_photo: draft_photo_renderer(review.photo_headers, placed) %>
+    <%= unplaced_photos(review.photo_headers, placed) %>
+  <% else %>
+    <p><%= fields[:body].truncate(240) %></p>
+  <% end %>
   <details>
     <summary><%= t("ui.submitted_text") %> · <%= t("ui.message_formats.#{fields[:markup]}") %></summary>
     <div class="submitted-text"><%= fields[:body] %></div>

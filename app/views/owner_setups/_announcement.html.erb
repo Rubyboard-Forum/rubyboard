@@ -1,0 +1,27 @@
+<fieldset class="starter-access">
+  <legend><%= t("installer.news") %></legend>
+  <%= form.label :announcement_replies do %>
+    <%= form.check_box :announcement_replies, checked: @details[:announcement_replies] != "0" %>
+    <%= t("installer.replies") %>
+  <% end %>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col"><%= t("installer.guest") %></th>
+        <th scope="col"><%= t("installer.member") %></th>
+        <th scope="col"><%= t("installer.staff") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><%= t("installer.read_only") %></td>
+        <td>
+          <span class="allowed"><%= t("installer.read_reply") %></span>
+          <span class="closed"><%= t("installer.read_only") %></span>
+        </td>
+        <td><%= t("installer.publish") %></td>
+      </tr>
+    </tbody>
+  </table>
+  <small><%= t("installer.access") %></small>
+</fieldset>

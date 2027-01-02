@@ -64,11 +64,19 @@ begin
     result = BoardMove::HistoryComparison.compare(ARGV[1], ARGV[2])
     puts JSON.pretty_generate(result)
     exit 1 unless result.fetch(:ok)
+  when "summary"
+    unless ARGV.length == 2 || (ARGV.length == 3 && ARGV[2] == "--es")
+      abort "Usage: bin/forum-move summary /private/transfer [--es]"
+    end
+    offline!
+    require_relative "../lib/board_move/summary"
+    puts BoardMove::Summary.text(BoardMove::Inventory.report(ARGV[1]), spanish: ARGV[2] == "--es")
   when "inspect"
     abort "Usage: bin/forum-move inspect /private/transfer" unless ARGV.length == 2
     puts JSON.pretty_generate(BoardMove::Inventory.report(ARGV.last))
   else
     %w[database source target command].each { |part| require_relative "../lib/board_transfer/#{part}" }
+    require_relative "../lib/board_move/summary"
     %w[native_preferences native_access_source native_access_target native_accounts native_tree native_media native_source native_target].each do |part|
       require_relative "../lib/board_move/#{part}"
     end

@@ -100,14 +100,20 @@ async function screenshot(page, name) {
     const description = 'Two negatives on a light table';
     await page.getByText('Add a photo', { exact: true }).click();
     await page.locator('.compose-photo input[type=file]').setInputFiles(photo);
-    await page.locator('#alt_text').fill(description);
+    await page.locator('.photo-description').fill(description);
     await page.getByRole('button', { name: 'Preview', exact: true }).click();
     await page.locator('#preview a[href="' + address + '"]').waitFor();
-    await page.locator('.preview-photo canvas:not([hidden])').waitFor();
-    assert.equal(await page.locator('.preview-photo figcaption').textContent(), description);
+    await page.locator('#preview .inline-photo img[alt="' + description + '"]').waitFor();
+    assert.equal(await page.locator('.editor-photo figcaption').textContent(), description);
+    assert.doesNotMatch(await page.locator('.ProseMirror').innerText(), /\{\{photo:/);
     await page.locator('button[value=save]').click();
-    await page.locator('.draft-state').filter({ hasText: 'Your photo is still in this tab.' }).waitFor();
-    assert.equal(await page.locator('.compose-photo input[type=file]').evaluate(input => input.files.length), 1);
+    await page.locator('.draft-state').filter({ hasText: 'Draft saved' }).waitFor();
+    assert.equal(await page.locator('.compose-photo input[type=file]').evaluate(input => input.files.length), 0);
+    await page.reload();
+    await page.locator('.editor-photo img[alt="' + description + '"]').waitFor();
+    assert.equal(await page.locator('.photo-description').inputValue(), description);
+    await page.getByRole('button', { name: 'Preview', exact: true }).click();
+    await page.locator('#preview .inline-photo img').waitFor();
     assert.equal(page.url(), topicEntry);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
     await screenshot(page, 'composer-preview-mobile.png');
@@ -115,7 +121,7 @@ async function screenshot(page, name) {
     await page.locator('button[value=publish]').click();
     await page.waitForURL(/\/topics\/\d+$/);
     await page.getByRole('heading', { name: title }).waitFor();
-    await page.locator('article .post-photos img[alt="' + description + '"]').waitFor();
+    await page.locator('article .inline-photo img[alt="' + description + '"]').waitFor();
 
     const edit = page.locator('article').getByRole('link', { name: /^Edit(?: post by .+)?$/ });
     await edit.click();
@@ -133,6 +139,7 @@ async function screenshot(page, name) {
     await page.locator('.multi-quote input').nth(0).check();
     await page.locator('.multi-quote input').nth(1).check();
     await page.getByRole('button', { name: 'Quote selected (2)', exact: true }).click();
+    await page.locator('.ProseMirror blockquote').nth(1).waitFor();
     assert.equal(await page.locator('.ProseMirror blockquote').count(), 2);
     await page.getByRole('button', { name: 'Preview', exact: true }).click();
     await page.locator('#preview blockquote').nth(1).waitFor();

@@ -5,6 +5,8 @@ class PostReview < ApplicationRecord
   belongs_to :reviewer, class_name: "Member", optional: true
   belongs_to :forum
   belongs_to :topic, optional: true
+  has_many :draft_photos, dependent: :delete_all
+  has_many :photo_headers, -> { metadata.order(:id) }, class_name: "DraftPhoto"
   encrypts :payload, :reason
   scope :pending, -> { where(decision: nil) }
   scope :queue_for, ->(actor) {
@@ -17,6 +19,7 @@ class PostReview < ApplicationRecord
     fields = { body: composition.body, markup: composition.markup, title: composition.subject }
     fields.merge!(composition.poll_fields.draft_attributes) if composition.poll_fields
     fields[:reply_to_id] = composition.reply_to.id if composition.reply_to
+    fields[:topic_prefix_id] = composition.topic_prefix_id if composition.topic_prefix_id
     fields
   end
 
@@ -48,6 +51,7 @@ class PostReview < ApplicationRecord
       raise PostingPolicy::Blocked, I18n.t("spam_staff.queue.decision_required") unless %w[approved declined].include?(decision)
       raise PostingPolicy::Blocked, I18n.t("spam_staff.queue.reason_required") unless (1..500).cover?(reason.strip.length)
       post = publish! if decision == "approved"
+      draft_photos.delete_all if decision == "declined"
       update!(decision: decision, reason: reason.strip, reviewer: actor, post_id: post&.id, payload: nil)
     end
   end
@@ -77,8 +81,17 @@ class PostReview < ApplicationRecord
           end
           # Keep the old submission key on the receipt. An empty version
           # tells the editor to refuse any competing working draft.
-          Composition.new(actor, destination, fields.merge(submission_key: SecureRandom.uuid)).save!
+          input = fields.merge(submission_key: SecureRandom.uuid)
+          if input[:topic_prefix_id] && !TopicPrefix.available(forum, ForumAccess.new(actor)).exists?(id: input[:topic_prefix_id])
+            input.delete(:topic_prefix_id)
+          end
+          writing = Composition.new(actor, destination, input)
+          writing.select_reply(submitted_fields[:reply_to_id]) if topic_id
+          draft = writing.save!
+          draft_photos.update_all(draft_id: draft.id, post_review_id: nil)
         end
+      else
+        draft_photos.delete_all
       end
       update!(decision: "withdrawn", payload: nil)
     end
@@ -109,12 +122,20 @@ class PostReview < ApplicationRecord
         end
       end
     else
+      prefix = TopicPrefix.choice!(board, data[:topic_prefix_id], access)
       target = board.start_topic(author, data[:title].strip, data[:body], markup: data[:markup])
+      TopicLabel.create!(topic: target, topic_prefix: prefix) if prefix
       PollFields.new(data).publish!(target, author)
       post = target.posts.first
+    end
+    if draft_photos.exists?
+      raise PostingPolicy::Blocked, I18n.t("spam_staff.queue.lost_access") unless access.allowed?(forum_id, :edit)
+      DraftPhoto.publish_from!(self, post)
     end
     Submission.create!(member: author, destination: topic_id ? target : board, source_forum_id: board.id,
       submission_key: submission_key, body_digest: digest, post_id: post.id)
     post
+  rescue PostImage::Invalid, BoardImage::Invalid => error
+    raise PostingPolicy::Blocked, error.message
   end
 end

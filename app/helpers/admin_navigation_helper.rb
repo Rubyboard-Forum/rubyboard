@@ -4,16 +4,17 @@ module AdminNavigationHelper
       [t("admin_navigation.forums"), administration_path, :forums, controller_path == "administration"],
       [t("forum_rules.title"), admin_forum_rules_path, :posts, controller_path == "admin/forum_rules"],
       [t("admin_navigation.settings"), admin_board_settings_path, :settings, controller_path == "admin/board_settings"],
-      [t("admin_navigation.extensions"), admin_extensions_path, :star, %w[admin/extensions admin/extension_replacements].include?(controller_path)]
+      [t("admin_navigation.extensions"), admin_extensions_path, :star, %w[admin/extensions admin/extension_replacements admin/theme_templates].include?(controller_path)]
     ]
     people = [
       [t("admin_navigation.registration"), registration_settings_path, :posts, controller_path == "registration_settings"],
+      [t("club_fields.title"), admin_profile_fields_path, :members, controller_path == "admin/profile_fields"],
       [t("admin_navigation.ranks"), admin_ranks_path, :star, controller_path == "admin/ranks"],
       [t("admin_navigation.groups"), admin_groups_path, :members, controller_path == "admin/groups"],
       [t("admin_navigation.permissions"), admin_permissions_path, :check, controller_path == "admin/permissions" && action_name != "preview"],
       [t("admin_navigation.preview"), admin_preview_path, :search, current_page?(admin_preview_path)]
     ]
-    if RegistrationSetting::MAIL_ENABLED.include?(Member.registration_mode)
+    if RegistrationSetting.invitations?
       people.insert(1, [t("admin_navigation.invitations"), invitations_path, :link, controller_path == "invitations"])
     end
     safety = [

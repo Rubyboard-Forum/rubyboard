@@ -10,10 +10,13 @@
     <h2 class="bar"><%= t(@package.theme? ? "extensions.theme_settings" : "extensions.plugin_settings") %></h2>
     <div class="pad">
       <p class="acp-note"><%= t(@package.live? ? "extensions.live_hint" : "extensions.off_hint") %>
+        <% if @package.templates_editable? %>
+          <%= link_to t("templates.link"), admin_extension_template_path(@package, "index") %> ·
+        <% end %>
         <% if @package.theme? %><%= link_to t("extensions.preview_saved"), preview_admin_extension_path(@package), data: { tab_label: t("extensions.preview_tab") } %> · <% end %>
         <% unless @package.server? %>
           <%= link_to t("extensions.download"), download_admin_extension_path(@package), download: true %>
-          <% unless @package.live? %>
+          <% unless @package.live? || @package.child_theme? %>
             · <%= link_to t("replacement.link"), admin_extension_replacement_path(@package) %>
           <% end %>
         <% end %>

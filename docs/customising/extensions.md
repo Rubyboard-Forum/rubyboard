@@ -1,6 +1,6 @@
 # Try a theme or put a panel on the board
 
-Open **Administration → Themes & plugins** as an owner. Install something under **Included themes** or **Included plugins**, or choose **Upload a package** for a JSON file or a ZIP with theme artwork. An installed package starts inactive.
+Open **Administration → Themes & plugins** as an owner. Install something under **Included themes** or **Board features**, or choose **Upload a package** for a JSON file or a ZIP with theme artwork. An installed package starts inactive.
 
 ## Change the look
 
@@ -24,4 +24,6 @@ In the plugin's **Settings**, choose a heading, **Display on** and **Visible to*
 
 Use **Download package** first. Deactivate the package and stop offering it to members if applicable. Choose **Update from file → Review changes** with the same slug, type and plugin component. Confirm **Replace installed version** within 15 minutes. Check the inactive result before putting it back.
 
-Removing a package deletes its settings and artwork. Removing a chat room also deletes its messages. Deactivate the room if it just needs to close for a while.
+A theme update keeps your edited templates. Check **Edit templates** for a **Review** notice. If a [child theme](theme-studio.md#keep-a-couple-of-variations) is in use, deactivate it and stop offering it before updating the parent. Make children independent before removing the parent.
+
+Removing a package deletes its settings, template history and artwork. Removing a chat room also deletes its messages. Deactivate the room if it just needs to close for a while.

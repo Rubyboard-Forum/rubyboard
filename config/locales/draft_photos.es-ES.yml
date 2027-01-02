@@ -1,0 +1,17 @@
+es-ES:
+  draft_photos:
+    quotes:
+      one: "1 cita seleccionada"
+      other: "%{count} citas seleccionadas"
+    choose: "Elige o pega hasta cuatro fotos. Añade una descripción a cada una antes de publicar."
+    retention: "Las fotos del borrador son privadas. Tras 30 días sin guardar, eliminamos las fotos y conservamos el texto."
+    full: "Puedes añadir hasta cuatro fotos por mensaje."
+    expired: "Las fotos caducaron a los 30 días. Conservamos el texto. Vuelve a elegir los archivos para incluirlos."
+    no_description: "Falta la descripción de la foto"
+    describe: "Describe esta foto"
+    place: "Insertar aquí"
+    up: "Subir"
+    down: "Bajar"
+    detach: "Debajo del texto"
+    use_quotes: "Añade las citas seleccionadas o borra la selección antes de publicar."
+    selection_changed: "Uno de los mensajes elegidos ya no está disponible. Revisa la respuesta antes de publicar."

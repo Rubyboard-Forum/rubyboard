@@ -35,6 +35,7 @@ class PersonalArchive
           # Use one cutoff so mail and its files cannot expire halfway through the export.
           @retention_cutoff = Time.current
           @drafts = Draft.visible_to(@member, at: @retention_cutoff)
+          @draft_photos = DraftPhoto.visible_to(@member, at: @retention_cutoff)
           @draft_files = DraftFile.released.where(draft_id: @drafts.originals.select(:id))
           @mail = ImportedMessage.retained_by(@member, at: @retention_cutoff)
           @mail_files = ImportedMailFile.released.where(imported_message_id: @mail.select(:id))
@@ -79,6 +80,8 @@ class PersonalArchive
     profile = @member.slice(:id, :name, :email, :created_at, :signature,
       :avatar, :time_zone, :locale, :theme, :show_online, :receive_private_messages, :role, :verified_at, :email_less_status,
       *ReadingPreferences::MEDIA_FIELDS)
+    details = ProfileValue.download(@member)
+    profile["profile_fields"] = details if details.any?
     profile["rank"] = @member.rank.name if @member.rank
     pending = ImportedRankHolder.find_by(member: @member)&.imported_rank
     profile["imported_title"] = pending.label if pending
@@ -103,6 +106,10 @@ class PersonalArchive
     avatar = Avatar.where(member: @member).pick(:jpeg_data)
     entry("avatar.jpg", avatar) if avatar
     @photos.find_each(batch_size: 4) { |photo| entry("photos/#{photo.id}.jpg", photo.jpeg) }
+    @draft_photos.find_each(batch_size: 1) { |photo| entry("draft-photos/#{photo.id}.jpg", photo.jpeg) }
+    private_photos = @draft_photos.metadata.order(:id).to_a
+    @by_draft = private_photos.group_by(&:draft_id)
+    @by_submission = private_photos.group_by(&:post_review_id)
     @failed_files = write_files(@attachments, "files", invalid: BoardMove::Invalid)
     @failed_mail_files = write_files(@mail_files, "private-files", invalid: ImportedPrivateFile::Invalid)
     @failed_draft_files = write_files(@draft_files, "draft-files", invalid: ImportedPrivateFile::Invalid)
@@ -220,6 +227,7 @@ class PersonalArchive
 
   def write_contribution_media
     records("photo", @photos.select(:id, :post_id, :alt_text), :id, :post_id, :alt_text)
+    records("draft_photo", @draft_photos.metadata, :id, :draft_id, :post_review_id, :alt_text, :byte_size)
     records("attachment", @attachments.metadata, :id, :post_id, :name, :byte_size, :sha256) do |file|
       { "included" => !@failed_files.include?(file.id) }
     end
@@ -249,7 +257,7 @@ class PersonalArchive
         body << "#{wording(:poll)}: #{fields[:poll_question]}" << fields[:poll_options]
         body << "#{wording(:poll_days)}: #{fields[:poll_days]}" if fields[:poll_days].present?
       end
-      text(:pending, review.created_at, heading, body.join("\n"))
+      text(:pending, review.created_at, heading, body.join("\n"), photos: @by_submission.fetch(review.id, []))
       { "submission" => fields }
     end
   end
@@ -277,9 +285,19 @@ class PersonalArchive
       forum_id = topic ? topic.forum_id : target.id
       forum = topic ? names.fetch(forum_id) : target.name
       heading = [wording(:draft), forum, topic&.title, draft.subject.presence].compact.join(" · ")
-      text(:drafts, draft.updated_at, heading, draft.body)
+      text(:drafts, draft.updated_at, heading, draft.body, photos: @by_draft.fetch(draft.id, []))
       details = { "destination_name" => topic ? topic.title : forum, "forum_id" => forum_id, "forum" => forum }
       details["smf_presentation"] = draft.smf_presentation if draft.smf_presentation
+      if !topic && (prefix_id = draft.reply_context&.fetch("topic_prefix_id", nil))
+        details["prefix"] = target.topic_prefixes.where(id: prefix_id).pick(:name)
+      end
+      if topic && draft.reply_context
+        parent = draft.reply_context["reply_to_id"]
+        quotes = draft.reply_context.fetch("quote_ids", []).map(&:to_i)
+        visible = topic.posts.where(id: [parent, *quotes].compact).pluck(:id)
+        details["reply_to_id"] = parent if visible.include?(parent)
+        details["quote_ids"] = quotes & visible if quotes.any?
+      end
       details
     end
   end
@@ -414,6 +432,9 @@ class PersonalArchive
       records("forum_ban", @forum_bans.preload(:forum), :forum_id, :expires_at) do |ban|
         { "name" => ban.forum.name }
       end
+    end
+    records("saved_post", SavedPost.available_to(@member).preload(post: :topic), :post_id, :created_at) do |entry|
+      { "topic_id" => entry.post.topic_id, "title" => entry.post.topic.title }
     end
     records("follow", TopicFollow.where(member: @member, topic_id: @topics).preload(:topic),
       :topic_id, :kind, :created_at) { |follow| { "title" => follow.topic.title } }

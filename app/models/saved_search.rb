@@ -24,7 +24,7 @@ class SavedSearch < ApplicationRecord
       end
 
       entry = new(member: member, forum: forum, name: name.strip,
-        criteria: JSON.generate(search.filters.except(:forum_id)))
+        criteria: JSON.generate(search.saved_filters.except(:forum_id)))
       entry.validate
       entry.errors.add(:base, "Enter keywords or choose a filter first.") if search.filters.empty?
       entry.errors.add(:base, search.error) if search.error

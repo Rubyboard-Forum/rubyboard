@@ -25,6 +25,15 @@ class SearchTest < ActionDispatch::IntegrationTest
     assert_select "p", text: "No posts found."
   end
 
+  test "search keeps non-ASCII letters in titles, subjects and replies" do
+    @topic.update!(title: "東京 by night")
+    @reply.update!(subject: "<edition>", body: "A café by the station—midnight.")
+
+    assert_equal [@topic.posts.first.id], PostSearch.new(nil, q: "東京").posts.ids
+    assert_equal [@reply.id], PostSearch.new(nil, q: "東京 café").posts.ids
+    assert_equal [@reply.id], PostSearch.new(nil, q: "edition café midnight", topic_id: @topic.id).posts.ids
+  end
+
   test "the filter form works without keywords and keeps the selected forum" do
     get search_path
     assert_select "form.find-posts select option", Forum.visible_to(nil).count + 1

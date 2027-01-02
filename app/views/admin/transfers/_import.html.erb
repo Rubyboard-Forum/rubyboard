@@ -5,6 +5,7 @@
   <% end %>
   <% if @counts %>
     <p><strong><%= @source %></strong> · <%= @engine %> · <%= @filename %></p>
+    <p class="move-counts"><%= t("move_summary.preview", **@holds) %></p>
     <table class="transfer-preview">
       <caption><%= t("discussion_move.contents") %></caption>
       <thead>

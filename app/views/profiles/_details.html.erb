@@ -1,0 +1,30 @@
+<fieldset class="profile-details" id="profile-details">
+  <legend><%= t("club_fields.title") %></legend>
+  <small><%= t("club_fields.optional", max: ProfileValue::MAX_LENGTH) %></small>
+  <%= hidden_field_tag "profile_details[revision]", details.revision %>
+  <% details.fields.each do |field| %>
+    <% answer = details.answer_for(field) %>
+    <% key = "profile_details[answers][#{field.id}]" %>
+    <div class="profile-answer">
+      <div>
+        <%= label_tag "#{key}[body]", field.name %>
+        <%= text_field_tag "#{key}[body]", answer.body, maxlength: ProfileValue::MAX_LENGTH,
+          autocomplete: "off", dir: "auto", aria: { describedby: (dom_id(field, :help) if field.hint.present?) } %>
+        <% if field.hint.present? %><small id="<%= dom_id(field, :help) %>"><%= field.hint %></small><% end %>
+      </div>
+      <div>
+        <%= label_tag "#{key}[audience]" do %>
+          <%= t("club_fields.shared_with") %> <span class="sr"> · <%= field.name %></span>
+        <% end %>
+        <%= select_tag "#{key}[audience]", options_for_select(field.choices.map { |audience|
+          [t("club_fields.audience.#{audience}"), audience] }, answer.audience) %>
+      </div>
+      <% if field.in_posts? %>
+        <label class="show-beside">
+          <%= check_box_tag "#{key}[in_posts]", "1", answer.in_posts? %>
+          <%= t("club_fields.show", name: field.name) %>
+        </label>
+      <% end %>
+    </div>
+  <% end %>
+</fieldset>

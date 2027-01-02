@@ -15,6 +15,15 @@ en:
     preview: "This name appears at the top of your board. You can change both lines later."
     example: "The Cassette Club"
     motto: "Please rewind before posting"
+    news: Who can post in Announcements?
+    replies: Let members reply to announcements
+    guest: Guest
+    member: Member
+    staff: Staff
+    read_only: Read only
+    read_reply: Read and reply
+    publish: Publish and reply
+    access: Once you sign in, check the other forums under Administration → Preview access.
     owner: "Meet member number one."
     handle: "Use 2 to 24 letters (A–Z), digits, dots, underscores or hyphens. Start with a letter or digit."
     password_size: "That password is over 72 bytes. Try a shorter one."

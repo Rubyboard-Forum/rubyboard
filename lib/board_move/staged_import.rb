@@ -39,6 +39,7 @@ module BoardMove
             # Release the category FK before the placeholder can be removed.
             @checkpoint.destroy!
             finish_import
+            verify_holds!
           end
         end
       end

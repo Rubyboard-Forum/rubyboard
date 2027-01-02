@@ -45,9 +45,11 @@ With a different data folder, put `--data /absolute/path` before each command, e
 
 ## Claim the first account
 
-Point your hostname at [an HTTPS proxy](production-runbook.md). Only the proxy should reach `127.0.0.1:3000`. Keep the site restricted while you try the alpha.
+Point your hostname at [an HTTPS proxy](production-runbook.md). Only the proxy should reach `127.0.0.1:3000`. Keep registration closed until you’ve claimed the board.
 
 Open `/setup` on that hostname within 30 minutes. Enter the code, board name, owner name and a unique password. If the code expires before you claim the board, run `bin/board token`.
+
+If you picked the starter forums, only staff can start topics in **Announcements**. Leave **Let members reply** checked if you want a discussion under each announcement.
 
 Sign in, scan the authenticator code and save the recovery codes somewhere private.
 
@@ -55,6 +57,6 @@ Sign in, scan the authenticator code and save the recovery codes somewhere priva
 
 Registration starts closed. I’d leave it that way until you’ve [made the forums](admin/forum-structure.md) and [checked who can see them](admin/permissions.md).
 
-Without outgoing mail, go to **Administration → Registration → No email · Admin approval**. You can ask a question when people join. Only use sample accounts for this alpha.
+Without outgoing mail, go to **Administration → Registration → No email · Admin approval**. You can ask a question when people join.
 
 [Back up the board](server/backup.md) before you start changing things.

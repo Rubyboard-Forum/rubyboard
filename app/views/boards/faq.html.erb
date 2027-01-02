@@ -24,8 +24,9 @@
           <% if @registration == "open" %>
             <%= t("faq.register_email") %>
           <% else %>
+            <%= t("club_invites.help") if RegistrationSetting.code_only?(@registration) %>
             <%= t("faq.register_no_email") %>
-            <%= t(@registration == "approval" ? "faq.registration_approval" : "faq.registration_immediate") %>
+            <%= t(RegistrationSetting.approval?(@registration) ? "faq.registration_approval" : "faq.registration_immediate") %>
           <% end %>
         <% end %>
       </p>

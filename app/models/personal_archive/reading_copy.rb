@@ -68,7 +68,8 @@ class PersonalArchive
     def filename(page) = page == 1 ? "index.html" : "writing-#{page}.html"
 
     def image(photo)
-      file = "photos/#{Integer(photo.id)}.jpg"
+      directory = photo.is_a?(DraftPhoto) ? "draft-photos" : "photos"
+      file = "#{directory}/#{Integer(photo.id)}.jpg"
       description = escape(photo.alt_text)
       %(<figure><a href="#{file}"><img loading="lazy" src="#{file}" alt="#{description}"></a><figcaption dir="auto">#{description}</figcaption></figure>)
     end

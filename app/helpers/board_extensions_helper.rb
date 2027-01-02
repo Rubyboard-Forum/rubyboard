@@ -13,7 +13,12 @@ module BoardExtensionsHelper
 
   def design_attributes
     return {} unless board_skin
-    board_design.transform_keys { |key| "data-#{key}" }
+    attributes = board_design.transform_keys { |key| "data-#{key}" }
+    # Keep installed LAN Party and The Crate packages working without re-upload.
+    if attributes["data-entry"] == "auto"
+      attributes["data-entry"] = ThemeDesign::ENTRY_BY_ICONS.fetch(board_design["icons"], "classic")
+    end
+    attributes
   end
 
   def category_symbol(category)

@@ -32,6 +32,7 @@ class PublicUpdatesTest < ActionDispatch::IntegrationTest
     get topic_path(@topic)
     path = activity_topic_path(@topic, after: @first.id)
     assert_select "[data-activity=?]", path
+    finish_reading(@topic, @first)
     get path
     assert_nil response.parsed_body.fetch("path")
     @topic.posts.create!(member: @author, body: "Hidden").update_columns(removed_at: Time.current)

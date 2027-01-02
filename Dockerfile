@@ -17,7 +17,7 @@ RUN gem install --no-document bundler -v 2.5.22 \
 FROM base
 LABEL org.opencontainers.image.title="RubyBoard" \
       org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.version="0.5.0-alpha.2"
+      org.opencontainers.image.version="0.5.0-beta.1"
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libvips-tools libyaml-0-2 postgresql-client tzdata \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --system --gid 10001 board \
@@ -29,6 +29,7 @@ COPY --from=gems /usr/local/bundle /usr/local/bundle
 COPY . .
 # Unzip can leave the source directories at 0700. Normalize only the image copy.
 RUN chmod -R u=rwX,go=rX . && chmod 0700 tmp && chmod 0555 bin/board bin/rails bin/rake \
+    && test -f addons/solved/addon.rb && test -f app/assets/javascripts/reading_place.js \
     && test -f app/views/feeds/show.rss.builder && test -f ops/snapshot_io.rb && test -r LICENSE && test -r editor/NOTICES \
     && test -f app/views/sitemaps/show.xml.builder && test -f public/error-pages.css \
     && test -f app/assets/images/field-book.svg && test -f app/assets/javascripts/theme_editor.js \

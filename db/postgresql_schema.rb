@@ -10,9 +10,26 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_30_160300) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "addon_links", force: :cascade do |t|
+    t.bigint "board_extension_id", null: false
+    t.bigint "forum_id", null: false
+    t.bigint "topic_id"
+    t.bigint "post_id"
+    t.string "name", limit: 40, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["board_extension_id", "forum_id", "name"], name: "addon_forum_keys", unique: true, where: "(topic_id IS NULL)"
+    t.index ["board_extension_id", "topic_id", "name"], name: "addon_topic_keys", unique: true, where: "(topic_id IS NOT NULL)"
+    t.index ["board_extension_id"], name: "index_addon_links_on_board_extension_id"
+    t.index ["forum_id"], name: "index_addon_links_on_forum_id"
+    t.index ["post_id"], name: "index_addon_links_on_post_id"
+    t.index ["topic_id"], name: "index_addon_links_on_topic_id"
+    t.check_constraint "post_id IS NULL OR topic_id IS NOT NULL", name: "addon_post_needs_topic"
+  end
 
   create_table "alert_mails", force: :cascade do |t|
     t.bigint "member_id", null: false
@@ -87,9 +104,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
     t.datetime "updated_at", null: false
     t.boolean "member_choice", default: false, null: false
     t.string "server_key", limit: 40
+    t.bigint "template_parent_id"
+    t.json "template_overrides", default: {}, null: false
     t.index ["kind"], name: "index_board_extensions_on_kind", unique: true, where: "((active = true) AND ((kind)::text = 'theme'::text))"
     t.index ["server_key"], name: "index_board_extensions_on_server_key", unique: true
     t.index ["slug"], name: "index_board_extensions_on_slug", unique: true
+    t.index ["template_parent_id"], name: "index_board_extensions_on_template_parent_id"
   end
 
   create_table "board_settings", force: :cascade do |t|
@@ -169,6 +189,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
     t.index ["draft_id"], name: "index_draft_files_on_draft_id"
   end
 
+  create_table "draft_photos", force: :cascade do |t|
+    t.bigint "draft_id"
+    t.bigint "post_review_id"
+    t.text "alt_text"
+    t.text "encoded_data", null: false
+    t.text "encoded_thumbnail"
+    t.integer "thumbnail_size", default: 0, null: false
+    t.integer "byte_size", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["draft_id"], name: "index_draft_photos_on_draft_id"
+    t.index ["post_review_id"], name: "index_draft_photos_on_post_review_id"
+    t.check_constraint "(draft_id IS NULL) <> (post_review_id IS NULL)", name: "one_private_photo_parent"
+    t.check_constraint "byte_size >= 1 AND byte_size <= 5242880", name: "private_photo_size"
+  end
+
   create_table "drafts", force: :cascade do |t|
     t.bigint "member_id", null: false
     t.string "destination_type", null: false
@@ -186,6 +222,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
     t.boolean "imported", default: false, null: false
     t.datetime "expires_at"
     t.text "smf_presentation"
+    t.text "reply_context"
     t.index ["destination_type", "destination_id"], name: "index_drafts_on_destination"
     t.index ["expires_at"], name: "index_drafts_on_expires_at"
     t.index ["member_id", "destination_type", "destination_id"], name: "one_working_draft_per_destination", unique: true, where: "(imported = false)"
@@ -662,6 +699,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
     t.check_constraint "origin_id >= 1 AND origin_id <= 200000 AND ((engine::text = ANY (ARRAY['smf20'::character varying::text, 'smf21'::character varying::text])) AND (kind::text = ANY (ARRAY['definition'::character varying::text, 'setting'::character varying::text])) OR engine::text = 'smf21'::text AND kind::text = 'mapping'::text)", name: "imported_smiley_valid_key"
   end
 
+  create_table "invitation_codes", force: :cascade do |t|
+    t.bigint "inviter_id", null: false
+    t.string "code_digest", null: false
+    t.datetime "expires_at", null: false
+    t.datetime "created_at", null: false
+    t.index ["code_digest"], name: "index_invitation_codes_on_code_digest", unique: true
+    t.index ["expires_at"], name: "index_invitation_codes_on_expires_at"
+    t.index ["inviter_id"], name: "index_invitation_codes_on_inviter_id"
+  end
+
   create_table "invitations", force: :cascade do |t|
     t.string "email", null: false
     t.string "token_digest", null: false
@@ -948,6 +995,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
     t.datetime "updated_at", null: false
     t.bigint "download_count", default: 0, null: false
     t.text "source_file"
+    t.bigint "draft_photo_id"
     t.index ["member_id"], name: "index_post_images_on_member_id"
     t.index ["post_id"], name: "index_post_images_on_post_id"
     t.check_constraint "length(alt_text::text) >= 1 AND length(alt_text::text) <= 250", name: "post_image_description"
@@ -995,7 +1043,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
   create_table "post_search_index", primary_key: "post_id", id: :bigint, default: nil, force: :cascade do |t|
     t.text "title", null: false
     t.text "body", null: false
-    t.virtual "document", type: :tsvector, as: "to_tsvector('simple'::regconfig, regexp_replace(((title || ' '::text) || body), '[^[:alnum:]]+'::text, ' '::text, 'g'::text))", stored: true
+    t.virtual "document", type: :tsvector, as: "to_tsvector('simple'::regconfig, regexp_replace(((title || ' '::text) || body), '[[:space:][:punct:]\\u2000-\\u206f]+'::text, ' '::text, 'g'::text))", stored: true
+    t.index "to_tsvector('simple'::regconfig, regexp_replace(body, '[[:space:][:punct:]\\u2000-\\u206f]+'::text, ' '::text, 'g'::text))", name: "index_post_search_text", using: :gin
     t.index ["document"], name: "post_search_document", using: :gin
   end
 
@@ -1057,6 +1106,33 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
     t.check_constraint "sender_id <> recipient_id", name: "private_message_pair"
   end
 
+  create_table "profile_fields", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "hint", default: "", null: false
+    t.string "audience", default: "members", null: false
+    t.boolean "in_posts", default: false, null: false
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "lower((name)::text)", name: "unique_profile_field_name", unique: true
+    t.index ["in_posts"], name: "one_post_profile_field", unique: true, where: "in_posts"
+    t.check_constraint "audience::text = ANY (ARRAY['members'::character varying, 'public'::character varying]::text[])", name: "valid_field_audience"
+  end
+
+  create_table "profile_values", force: :cascade do |t|
+    t.bigint "profile_field_id", null: false
+    t.bigint "member_id", null: false
+    t.text "body", null: false
+    t.string "audience", default: "members", null: false
+    t.boolean "in_posts", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["member_id", "profile_field_id"], name: "index_profile_values_on_member_id_and_profile_field_id", unique: true
+    t.index ["profile_field_id"], name: "index_profile_values_on_profile_field_id"
+    t.check_constraint "NOT in_posts OR audience::text <> 'private'::text", name: "private_fields_off_posts"
+    t.check_constraint "audience::text = ANY (ARRAY['private'::character varying, 'members'::character varying, 'public'::character varying]::text[])", name: "valid_profile_audience"
+  end
+
   create_table "ranks", force: :cascade do |t|
     t.string "name", null: false
     t.integer "minimum_posts"
@@ -1071,6 +1147,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
     t.bigint "topic_id", null: false
     t.bigint "member_id", null: false
     t.integer "post_id", null: false
+    t.integer "revision", default: 0, null: false
     t.index ["member_id", "topic_id"], name: "index_read_marks_on_member_id_and_topic_id", unique: true
     t.index ["member_id"], name: "index_read_marks_on_member_id"
     t.index ["topic_id"], name: "index_read_marks_on_topic_id"
@@ -1197,6 +1274,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
     t.check_constraint "kind::text = 'suspend'::text AND expires_at IS NOT NULL OR (kind::text = ANY (ARRAY['ban'::character varying::text, 'lift'::character varying::text])) AND expires_at IS NULL", name: "valid_sanction_kind"
   end
 
+  create_table "saved_posts", force: :cascade do |t|
+    t.bigint "member_id", null: false
+    t.bigint "post_id", null: false
+    t.datetime "created_at", null: false
+    t.index ["member_id", "id"], name: "index_saved_posts_on_member_id_and_id"
+    t.index ["member_id", "post_id"], name: "index_saved_posts_on_member_id_and_post_id", unique: true
+    t.index ["post_id"], name: "index_saved_posts_on_post_id"
+  end
+
   create_table "saved_searches", force: :cascade do |t|
     t.bigint "member_id", null: false
     t.bigint "forum_id"
@@ -1316,15 +1402,48 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
     t.index ["board_extension_id", "slot"], name: "index_theme_images_on_board_extension_id_and_slot", unique: true
   end
 
+  create_table "theme_template_versions", force: :cascade do |t|
+    t.bigint "board_extension_id", null: false
+    t.string "part", limit: 25, null: false
+    t.text "source", null: false
+    t.datetime "created_at", null: false
+    t.index ["board_extension_id", "part", "id"], name: "idx_on_board_extension_id_part_id_bb34175528"
+  end
+
   create_table "topic_follows", force: :cascade do |t|
     t.bigint "member_id", null: false
     t.bigint "topic_id", null: false
     t.string "kind", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "bookmark_post_id"
+    t.index ["bookmark_post_id"], name: "index_topic_follows_on_bookmark_post_id"
     t.index ["member_id", "kind", "topic_id"], name: "index_topic_follows_on_member_id_and_kind_and_topic_id", unique: true
     t.index ["topic_id"], name: "index_topic_follows_on_topic_id"
     t.check_constraint "kind::text = ANY (ARRAY['subscription'::character varying::text, 'bookmark'::character varying::text])"
+  end
+
+  create_table "topic_labels", force: :cascade do |t|
+    t.bigint "topic_id", null: false
+    t.bigint "topic_prefix_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["topic_id"], name: "index_topic_labels_on_topic_id", unique: true
+    t.index ["topic_prefix_id"], name: "index_topic_labels_on_topic_prefix_id"
+  end
+
+  create_table "topic_prefixes", force: :cascade do |t|
+    t.bigint "forum_id", null: false
+    t.string "name", limit: 24, null: false
+    t.string "tone", default: "blue", null: false
+    t.integer "position", default: 10, null: false
+    t.boolean "staff_only", default: false, null: false
+    t.boolean "retired", default: false, null: false
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "forum_id, lower((name)::text)", name: "prefix_name_per_forum", unique: true
+    t.index ["forum_id"], name: "index_topic_prefixes_on_forum_id"
   end
 
   create_table "topic_redirects", primary_key: "old_id", force: :cascade do |t|
@@ -1346,12 +1465,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
     t.index ["forum_id"], name: "index_topics_on_forum_id"
   end
 
+  add_foreign_key "addon_links", "board_extensions", on_delete: :cascade
+  add_foreign_key "addon_links", "forums", on_delete: :cascade
+  add_foreign_key "addon_links", "posts", on_delete: :cascade
+  add_foreign_key "addon_links", "topics", on_delete: :cascade
   add_foreign_key "alert_mails", "members", on_delete: :cascade
   add_foreign_key "alerts", "members", on_delete: :cascade
   add_foreign_key "alerts", "posts", on_delete: :cascade
   add_foreign_key "archive_identities", "members"
   add_foreign_key "archive_identities", "members", column: "reviewer_id"
   add_foreign_key "avatars", "members", on_delete: :cascade
+  add_foreign_key "board_extensions", "board_extensions", column: "template_parent_id", name: "board_extensions_template_parent_id_fkey"
   add_foreign_key "chat_lines", "board_extensions", on_delete: :cascade
   add_foreign_key "chat_lines", "members"
   add_foreign_key "conversation_archives", "members", column: "peer_id", on_delete: :cascade
@@ -1359,6 +1483,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
   add_foreign_key "conversation_ignores", "members", column: "peer_id", on_delete: :cascade
   add_foreign_key "conversation_ignores", "members", on_delete: :cascade
   add_foreign_key "draft_files", "drafts", on_delete: :cascade
+  add_foreign_key "draft_photos", "drafts", on_delete: :cascade
+  add_foreign_key "draft_photos", "post_reviews", on_delete: :cascade
   add_foreign_key "drafts", "members"
   add_foreign_key "forum_artwork_links", "forum_artworks", on_delete: :cascade
   add_foreign_key "forum_artwork_links", "posts", on_delete: :cascade
@@ -1410,6 +1536,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
   add_foreign_key "imported_ranks", "ranks", on_delete: :cascade
   add_foreign_key "imported_recipients", "imported_messages", on_delete: :cascade
   add_foreign_key "imported_recipients", "members"
+  add_foreign_key "invitation_codes", "members", column: "inviter_id", on_delete: :cascade
   add_foreign_key "invitations", "members", column: "inviter_id"
   add_foreign_key "mail_thread_links", "imported_messages", column: "child_imported_message_id", on_delete: :cascade
   add_foreign_key "mail_thread_links", "imported_messages", column: "root_imported_message_id", on_delete: :cascade
@@ -1459,6 +1586,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
   add_foreign_key "posts", "topics"
   add_foreign_key "private_messages", "members", column: "recipient_id"
   add_foreign_key "private_messages", "members", column: "sender_id"
+  add_foreign_key "profile_values", "members", on_delete: :cascade
+  add_foreign_key "profile_values", "profile_fields", on_delete: :cascade
   add_foreign_key "read_marks", "members"
   add_foreign_key "read_marks", "topics"
   add_foreign_key "registration_answers", "members", on_delete: :cascade
@@ -1475,6 +1604,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
   add_foreign_key "reports", "members", column: "reporter_id"
   add_foreign_key "sanctions", "members"
   add_foreign_key "sanctions", "members", column: "actor_id"
+  add_foreign_key "saved_posts", "members", on_delete: :cascade
+  add_foreign_key "saved_posts", "posts", on_delete: :cascade
   add_foreign_key "saved_searches", "forums", on_delete: :cascade
   add_foreign_key "saved_searches", "members", on_delete: :cascade
   add_foreign_key "sessions", "members"
@@ -1488,8 +1619,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
   add_foreign_key "spam_rules", "imported_histories"
   add_foreign_key "submissions", "members"
   add_foreign_key "theme_images", "board_extensions", on_delete: :cascade
+  add_foreign_key "theme_template_versions", "board_extensions", on_delete: :cascade
   add_foreign_key "topic_follows", "members", on_delete: :cascade
+  add_foreign_key "topic_follows", "posts", column: "bookmark_post_id", on_delete: :nullify
   add_foreign_key "topic_follows", "topics", on_delete: :cascade
+  add_foreign_key "topic_labels", "topic_prefixes", on_delete: :cascade
+  add_foreign_key "topic_labels", "topics", on_delete: :cascade
+  add_foreign_key "topic_prefixes", "forums", on_delete: :cascade
   add_foreign_key "topic_redirects", "topics"
   add_foreign_key "topics", "forums"
 end

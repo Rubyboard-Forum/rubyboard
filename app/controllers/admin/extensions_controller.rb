@@ -15,6 +15,8 @@ class Admin::ExtensionsController < Admin::BaseController
   def index
     @packages = BoardExtension.order(:kind, :slug).to_a
     @installed = @packages.map(&:slug)
+    @server_keys = Rubyboard::Addons.available_keys
+    @waiting = @server_keys - Rubyboard::Addons.definitions.keys - @packages.filter_map(&:server_key)
     offered = @packages.select(&:offered?).map(&:preference_key)
     @chosen = Member.where(theme: offered).group(:theme).count
   end

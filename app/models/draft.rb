@@ -11,6 +11,9 @@ class Draft < ApplicationRecord
   validates :poll_options, length: { maximum: 1200 }
   validates :poll_days, length: { maximum: 2 }
   has_many :draft_files, dependent: :delete_all
+  has_many :draft_photos, dependent: :delete_all
+  serialize :reply_context, coder: JSON
+  encrypts :reply_context
   validates :subject, length: { maximum: 120 }, unless: :imported?
   validates :body, length: { maximum: 10_000 }, unless: :imported?
   scope :working, -> { where(imported: false) }
@@ -25,6 +28,23 @@ class Draft < ApplicationRecord
     mine = available(at).where(member: member)
     mine.where(destination_type: "Forum", destination_id: Forum.visible_to(member).select(:id))
       .or(mine.where(destination_type: "Topic", destination_id: Topic.visible_to(member).select(:id)))
+  end
+
+  def stale_photos?(now = Time.current)
+    !imported? && updated_at <= now - DraftPhoto::RETENTION && draft_photos.exists?
+  end
+
+  def body_without_photos
+    missing = draft_photos.ids.index_with(nil)
+    DraftPhoto.rewrite(body, markup, missing)
+  end
+
+  def expire_photos!(now)
+    return unless stale_photos?(now)
+    # Keep the text, poll and reply target even if the files age out.
+    context = (reply_context || {}).merge("photos_expired" => true)
+    update!(body: body_without_photos, reply_context: context, version: SecureRandom.hex(16))
+    draft_photos.delete_all
   end
 
   def fits_editor?

@@ -10,5 +10,7 @@
     <%= f.submit t("member_forms.save_forum"), class: "button" %>
     <%= link_to t("ui.cancel"), @forum %>
   <% end %>
+  <%= addon_slot(:forum_settings, forum: @forum) %>
+  <p class="pad"><%= link_to t("prefixes.manage"), forum_topic_prefixes_path(@forum) %></p>
   <p class="pad"><%= link_to t("structure.remove_forum"), admin_forum_removal_path(@forum) %></p>
 </section>

@@ -136,6 +136,7 @@ en:
       chat_rate: "New member chat throttle"
     surfaces:
       profile_name: "Name change blocked"
+      profile_answer: "Profile answer blocked"
       registration: "Signup blocked"
       post_review: "Post sent for review"
       post_edit: "Edit blocked"

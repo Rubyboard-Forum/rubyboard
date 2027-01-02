@@ -3,7 +3,7 @@ es-ES:
     my_copy: Descarga tus datos
     whole_board: Trasladar una comunidad
     guide: Trasladar el foro completo
-    guide_hint: Elige phpBB 3.x, MyBB 1.8 o SMF 2.0–2.1 para preparar el traslado sin conexión. Revisa las cuentas, los archivos, los permisos y el historial privado antes de hacer cambios. La guía técnica está en inglés.
+    guide_hint: Elige phpBB 3.x, MyBB 1.8 o SMF 2.0–2.1 para preparar el traslado sin conexión. Revisa las cuentas, los archivos, los permisos y el historial privado antes de hacer cambios.
     fields: Guía de campos de migración
     fields_hint: Consulta en inglés qué campos se pueden trasladar, cuáles hay que revisar y cuáles se omiten.
     export: Exportar debates públicos

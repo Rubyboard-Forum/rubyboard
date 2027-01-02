@@ -6,6 +6,7 @@
 
   const body = form.elements.body;
   const subject = form.elements.namedItem("body_title");
+  const prefix = form.elements.namedItem("topic_prefix_id");
   const version = form.elements.draft_version;
   const status = form.querySelector(".draft-state");
   const preview = document.getElementById("preview");
@@ -181,6 +182,7 @@
     sourceButton.setAttribute("aria-pressed", "true");
     visualButton.setAttribute("aria-pressed", "false");
     updateTools();
+    photos?.sync();
     if (selection?.text) {
       const candidates = [];
       let start = body.value.indexOf(selection.text);
@@ -222,7 +224,7 @@
         body.value = value;
         body.dispatchEvent(new Event("input",{bubbles:true}));
         return true;
-      }, openLink, warn, messages);
+      }, openLink, warn, messages, photos?.lookup);
       showPicker(false);
       help.open = false;
       body.required = false;
@@ -230,6 +232,7 @@
       sourceButton.setAttribute("aria-pressed","false");
       visualButton.setAttribute("aria-pressed","true");
       updateTools();
+      photos?.sync();
       if (focus) {
         editor.selectRange(selection);
         editor.focus();
@@ -266,13 +269,16 @@
         "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]').content,
         "Content-Type":"application/json", Accept:"application/json"
       },
-      body:JSON.stringify({body:source, markup:mode, post_id:postId})
+      body:JSON.stringify({body:source, markup:mode, post_id:postId, ...(signal ? photos?.preview() : {})})
     });
     if (!response.ok) throw Error("Preview unavailable");
     const result = await response.json();
     const fragment = document.createElement("template");
     fragment.innerHTML = result.html;
-    return fragment.content;
+    if (!signal) return fragment.content;
+    const attachments = document.createElement("template");
+    attachments.innerHTML = result.attachments || "";
+    return {body: fragment.content, attachments: attachments.content};
   }
 
   function report(message, problem = false) {
@@ -292,11 +298,13 @@
     try {
       const fragment = await fetchFragment(source, mode, controller.signal, form.dataset.previewPost);
       if (request !== controller) return;
-      output.replaceChildren(fragment);
+      output.replaceChildren(fragment.body);
+      preview.querySelector(".preview-attachments")?.replaceChildren(fragment.attachments);
       previewStatus.textContent = "";
     } catch {
       if (request !== controller) return;
       output.textContent = source;
+      preview.querySelector(".preview-attachments")?.replaceChildren();
       previewStatus.textContent = messages.preview_unavailable;
     } finally {
       clearTimeout(timeout);
@@ -313,7 +321,8 @@
   function schedulePreview(delay) {
     cancelPreview();
     if (preview.hidden) return;
-    preview.querySelector(".preview-title").textContent = subject?.value.trim() || "";
+    const label = prefix?.value ? "[" + prefix.selectedOptions[0].textContent + "] " : "";
+    preview.querySelector(".preview-title").textContent = label + (subject?.value.trim() || "");
     previewStatus.textContent = messages.updating;
     nextPreview = setTimeout(renderPreview, delay);
   }
@@ -452,95 +461,18 @@
     if (!help.contains(event.target)) help.open = false;
   });
   body.addEventListener("input", changed);
-  form.querySelectorAll("[data-inline-photo]").forEach(button => {
-    button.hidden = false;
-    button.addEventListener("click", () => {
-      const marker = button.dataset.inlinePhoto;
-      if (editor) editor.standaloneLine(marker);
-      else {
-        const prefix = body.selectionStart && body.value[body.selectionStart-1] !== "\n" ? "\n" : "";
-        const suffix = body.value[body.selectionEnd] === "\n" ? "" : "\n";
-        const value = prefix + marker + suffix;
-        insert(value, value.length);
-      }
-    });
+  const photos = window.RubyBoardPhotos?.({
+    form, body, host, getEditor: () => editor, messages, changed, save, insert, warn
   });
   subject?.addEventListener("input", changed);
+  prefix?.addEventListener("change", changed);
   window.addEventListener("online", () => schedulePreview(0));
   form.querySelector(".poll-fields")?.addEventListener("input", changed);
   if (window.RubyBoardEditor && dialect !== "plain") visualMode(false);
   if (!version) return; // Editing a published post never changes the reply draft.
 
-  // The selected file stays in this tab until the publication request.
-  const photo = form.querySelector(".compose-photo");
-  const file = photo?.querySelector("input[type=file]");
-  const description = photo?.querySelector("input[name=alt_text]");
-  const photoSelected = () => file?.files.length || description?.value.trim();
-  if (photo) {
-    const clear = photo.querySelector("button");
-    const figure = preview.querySelector(".preview-photo");
-    const caption = figure.querySelector("figcaption");
-    const canvas = figure.querySelector("canvas");
-    function checkPhoto() {
-      const current = file.files[0];
-      clear.hidden = !photoSelected();
-      file.required = description.required = !clear.hidden;
-      file.setCustomValidity(current?.size > 5242880 ? messages.photo_size : "");
-      description.setCustomValidity(current && !description.value.trim() ? messages.photo_description : "");
-      figure.hidden = !current || !file.validity.valid;
-      caption.textContent = description.value.trim() || current?.name || "";
-      if (!current && status.textContent === messages.saved_photo) report(messages.saved);
-    }
-    photo.addEventListener("invalid", () => { photo.open = true; }, true);
-    description.addEventListener("input", checkPhoto);
-    checkPhoto();
-    clear.addEventListener("click", () => {
-      file.value = description.value = "";
-      canvas.hidden = true;
-      checkPhoto();
-      file.focus();
-    });
-    file.addEventListener("change", async () => {
-      canvas.hidden = true;
-      checkPhoto();
-      const current = file.files[0];
-      if (!current || !file.validity.valid || figure.dataset.thumbnail !== "true" || !window.createImageBitmap ||
-          !["image/jpeg", "image/png"].includes(current.type)) return;
-      try {
-        const bitmap = await createImageBitmap(current);
-        if (file.files[0] === current) {
-          const scale = Math.min(1, 320 / bitmap.width, 180 / bitmap.height);
-          canvas.width = Math.max(1, Math.round(bitmap.width * scale));
-          canvas.height = Math.max(1, Math.round(bitmap.height * scale));
-          canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-          canvas.hidden = false;
-        }
-        bitmap.close();
-      } catch {
-        // A missing thumbnail needn't block the server's own image checks.
-      }
-    });
-    form.addEventListener("paste", event => {
-      if (event.target !== body && !host.contains(event.target)) return;
-      const pasted = [...(event.clipboardData?.files || [])].find(item => ["image/jpeg", "image/png"].includes(item.type));
-      if (!pasted || event.clipboardData.getData("text/plain").trim()) return;
-      event.preventDefault();
-      event.stopPropagation();
-      if (file.files.length) return warn(messages.clear_photo_first);
-      try {
-        const transfer = new DataTransfer();
-        transfer.items.add(pasted);
-        file.files = transfer.files;
-        photo.open = true;
-        file.dispatchEvent(new Event("change"));
-        description.focus();
-      } catch {
-        warn(messages.choose_photo);
-      }
-    }, true);
-  }
-
   function changed() {
+    photos?.sync();
     schedulePreview(250);
     if (!version) return;
     draft.dirty = true;
@@ -567,47 +499,54 @@
     data.delete("image");
     data.delete("alt_text");
     data.set("intent", "save");
-    report(messages.saving);
-    draft.saving = sendDraft(data);
+    const upload = photos?.next(data);
+    report(upload ? messages.uploading : messages.saving);
+    draft.saving = sendDraft(data, upload);
   }
 
-  async function sendDraft(data) {
-    let saved = false;
+  async function sendDraft(data, upload) {
+    let saved = false, skipFile = false;
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
+    const timeout = setTimeout(() => controller.abort(), upload ? 60000 : 15000);
     try {
       const response = await fetch(form.action, {
         method: "POST", body: data, headers: { Accept: "application/json" },
-        credentials: "same-origin", redirect: "error", keepalive: true, signal: controller.signal
+        credentials: "same-origin", redirect: "error", keepalive: !upload, signal: controller.signal
       });
-      const result = await response.json();
+      const result = response.ok ? await response.json() : await response.json().catch(() => ({}));
       if (!response.ok) {
         draft.conflicted = response.status === 409;
         draft.dirty = true;
+        skipFile = !!upload && [413, 415, 422, 429].includes(response.status);
+        photos?.failed(upload, result.error, skipFile);
         report(result.error || messages.draft_not_saved, true);
         return false;
       }
       version.value = result.version;
+      if (result.body !== undefined && !editor && body.value === data.get("body")) body.value = result.body;
+      photos?.saved(data, upload, result.photo);
       saved = true;
-      const savedMessage = result.version ? (file?.files.length ? messages.saved_photo : messages.saved) : messages.cleared;
+      const savedMessage = result.version ? messages.saved : messages.cleared;
+      if (!draft.dirty) schedulePreview(0);
       report(draft.dirty ? messages.unsaved : savedMessage);
       return true;
     } catch {
       draft.dirty = true;
+      photos?.failed(upload, messages.draft_connection);
       report(messages.draft_connection, true);
       return false;
     } finally {
       clearTimeout(timeout);
       draft.saving = null;
       // Wait for the returned version before saving edits made during the request.
-      if (saved && draft.dirty && !draft.submitting) scheduleSave(400);
+      if ((saved || skipFile) && draft.dirty && !draft.submitting) scheduleSave(photos?.pending() ? 0 : 400);
     }
   }
 
   window.addEventListener("online", save);
   document.addEventListener("visibilitychange", () => { if (document.hidden) save(); });
   window.addEventListener("beforeunload", event => {
-    if ((draft.dirty || draft.saving || photoSelected()) && !draft.submitting) {
+    if ((draft.dirty || draft.saving || photos?.pending() || photos?.rejected()) && !draft.submitting) {
       event.preventDefault();
       event.returnValue = true;
     }
@@ -615,11 +554,14 @@
   window.addEventListener("pageshow", event => {
     if (event.persisted) {
       draft.submitting = false;
+      // Back/forward cache may contain the selection from a previous page.
+      if (!draft.dirty && !draft.saving && form.querySelector(".quote-picks")) return location.reload();
       schedulePreview(0);
     }
   });
 
   form.addEventListener("submit", async event => {
+    if (event.defaultPrevented) return;
     if (draft.submitting || draft.conflicted) {
       event.preventDefault();
       return;
@@ -627,12 +569,20 @@
     cancelSaveTimer();
     if (event.submitter === saveButton) {
       event.preventDefault();
-      if (draft.saving) {
-        await draft.saving;
-        if (!draft.dirty) return;
-      }
-      draft.dirty = true;
-      save();
+      if (!draft.saving) draft.dirty = true;
+      await flushDraft();
+      return;
+    }
+    if (photos?.rejected()) {
+      event.preventDefault();
+      report(messages.photo_outstanding, true);
+      form.querySelector(".retry-image")?.focus();
+      return;
+    }
+    if (photos?.pending()) {
+      event.preventDefault();
+      report(messages.photo_pending);
+      if (await flushDraft()) form.requestSubmit(event.submitter || undefined);
       return;
     }
     draft.submitting = true;
@@ -648,10 +598,34 @@
     if (saved) form.requestSubmit(button || undefined);
   });
 
-  // Direct replies keep the text (and any selected photo) in this tab.
+  // A fast click on Next must not race the selection's save request.
+  async function flushDraft() {
+    while (draft.saving || draft.dirty) {
+      if (draft.conflicted || draft.submitting) return false;
+      save();
+      if (!(await draft.saving)) return false;
+    }
+    return true;
+  }
+  document.addEventListener("click", async event => {
+    if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest("a[href]");
+    if (!link || link.target || link.hasAttribute("download") || link.origin !== location.origin ||
+        (link.pathname === location.pathname && link.search === location.search && link.hash)) return;
+    if (!draft.saving && !draft.dirty) return;
+    event.preventDefault();
+    if (await flushDraft()) location.assign(link.href);
+  });
+  document.addEventListener("submit", async event => {
+    if (event.defaultPrevented || !event.target.matches("form.page-jump") || (!draft.saving && !draft.dirty)) return;
+    event.preventDefault();
+    if (await flushDraft()) event.target.requestSubmit(event.submitter || undefined);
+  });
+
   // Normal links still open a preselected reply without JavaScript.
   const target = form.querySelector(".reply-target");
   if (target) {
+    target.querySelector("input").addEventListener("change", () => { changed(); save(); });
     for (const link of document.querySelectorAll(".reply-post")) {
       link.addEventListener("click", event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -662,60 +636,13 @@
         field.checked = true;
         target.querySelector("span").textContent = link.dataset.parentLabel;
         target.hidden = false;
+        changed();
+        save();
         focusMessage();
         form.scrollIntoView({ block: "nearest" });
       });
     }
   }
 
-  const tray = document.querySelector(".quote-tray");
-  if (!tray) return;
-  const add = document.getElementById("add-quotes");
-  const boxes = Array.from(document.querySelectorAll(".multi-quote input"));
-  const selected = () => boxes.filter(box => box.checked);
-  function refresh() {
-    const count = selected().length;
-    tray.hidden = !count;
-    add.textContent = messages.quote_selected.replace("%{count}", count);
-  }
-  function clearSelection() {
-    boxes.forEach(box => box.checked = false);
-    refresh();
-  }
-  function insertQuotes(elements) {
-    const quotations = elements.map(element =>
-      element.closest(".post-actions").querySelector("template").content.textContent
-    );
-    if (editor) {
-      if (editor.quote(quotations)) clearSelection();
-      form.scrollIntoView({block:"nearest"});
-      return;
-    }
-    const separator = !body.value || body.value.endsWith("\n\n") ? "" : body.value.endsWith("\n") ? "\n" : "\n\n";
-    const next = body.value + separator + quotations.join("");
-    if (next.length > body.maxLength) {
-      report(messages.quote_limit, true);
-    } else {
-      body.value = next;
-      body.setSelectionRange(next.length, next.length);
-      changed();
-      clearSelection();
-    }
-    form.scrollIntoView({ block: "nearest" });
-    body.focus({ preventScroll: true });
-    body.scrollTop = body.scrollHeight;
-  }
-  boxes.forEach(box => {
-    box.parentElement.hidden = false;
-    box.addEventListener("change", refresh);
-  });
-  add.addEventListener("click", () => insertQuotes(selected()));
-  document.getElementById("clear-quotes").addEventListener("click", clearSelection);
-  for (const link of document.querySelectorAll(".quote-post")) {
-    link.addEventListener("click", event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      insertQuotes([link]);
-    });
-  }
+  window.RubyBoardQuotes?.({form, body, getEditor: () => editor, messages, changed, save, report, warn});
 })();

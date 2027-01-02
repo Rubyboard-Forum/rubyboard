@@ -1,0 +1,46 @@
+es-ES:
+  club_fields:
+    title: Campos del perfil
+    on_board: En los perfiles
+    new: Añadir campo
+    empty: ¿De qué habláis en el foro? Prueba con «Mi proyecto», «Cámara» o «Disco favorito».
+    limit: Puedes tener hasta %{max} campos. Elimina uno antes de añadir otro.
+    name: Nombre del campo
+    example: Cámara
+    hint: Ayuda (opcional)
+    hint_help: Pon un ejemplo breve. No pidas contraseñas, direcciones ni otros datos sensibles.
+    allowed: ¿Con quién pueden compartir este dato los miembros?
+    maximum:
+      members: Solo miembros
+      public: Miembros y visitantes
+    help: Cada miembro puede restringir la visibilidad. Si permites que los visitantes vean este campo, las respuestas anteriores seguirán ocultas hasta que sus autores decidan compartirlas.
+    offer: Permitir que los miembros muestren este campo junto a sus mensajes
+    beside_help: Solo puede aparecer un campo junto a los mensajes. Al cambiar de campo se borra la selección anterior. Cada miembro decide si muestra su respuesta.
+    beside: Disponible junto a los mensajes
+    fill_in: Completar mi perfil
+    answers:
+      one: 1 respuesta
+      other: "%{count} respuestas"
+    edit_field: "Editar %{name}"
+    edit: Editar
+    all: Todos los campos
+    save: Guardar cambios
+    create: Añadir campo
+    created: Campo añadido al perfil.
+    saved: Campo del perfil actualizado.
+    remove: Eliminar campo
+    erases:
+      one: También se eliminará para siempre la respuesta de un miembro.
+      other: "También se eliminarán para siempre %{count} respuestas."
+    confirm: "Escribe %{name} para confirmar"
+    confirm_exact: Escribe el nombre del campo tal y como aparece.
+    deleted: Se han eliminado el campo y sus respuestas.
+    optional: "Estos datos son opcionales. Puedes escribir hasta %{max} caracteres en cada campo. Deja un campo en blanco para borrar tu respuesta."
+    shared_with: ¿Quién puede verlo?
+    audience:
+      private: Solo yo
+      members: Miembros
+      public: Todo el mundo
+    show: "Mostrar «%{name}» junto a mis mensajes cuando lo comparta"
+    changed: Los campos han cambiado desde que abriste la página. Revísalos antes de guardar.
+    invalid: "Revisa «%{name}». Escribe una sola línea de texto sin formato de hasta %{max} caracteres y elige quién puede verla."

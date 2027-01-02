@@ -51,6 +51,7 @@ Rails.application.routes.draw do
   resources :forums, only: [:show, :edit, :update] do
     post :mark_read, on: :member, path: "mark-read"
     resources :subforums, only: [:new, :create]
+    resources :topic_prefixes, path: "prefixes", only: %i[index create update]
     resources :topics, only: [:new, :create]
   end
   resources :posts, only: :show do
@@ -63,6 +64,7 @@ Rails.application.routes.draw do
     end
   end
   resources :topics, only: [:show, :edit, :update] do
+    resource :label, path: "prefix", only: %i[edit update], controller: :topic_labels
     get :unread, on: :member
     get :activity, on: :member, defaults: { format: :json }
     resources :posts, only: :create
@@ -76,6 +78,9 @@ Rails.application.routes.draw do
   get "local-inbox", to: "local_mail#index", as: :local_mail if Rails.env.development?
   resources :topics, only: [] do
     resource :transfer, only: %i[new create], controller: :topic_transfers
+    resource :reply_selection, only: %i[new create] do
+      post :review
+    end
   end
   resources :post_reviews, path: "moderation/first-posts", only: %i[index update] do
     post :selection, on: :collection
@@ -83,6 +88,7 @@ Rails.application.routes.draw do
   end
   patch "my-submissions/:id/recover", to: "post_reviews#recover", as: :recover_post_review
   get "my-submissions", to: "post_reviews#mine", as: :my_submissions
+  draw :discussion
   draw :discovery
   draw :printing
   draw :avatars

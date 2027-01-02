@@ -14,6 +14,12 @@ SMF 2.0 keeps the drafts in the encrypted store. phpBB, MyBB and SMF 2.1 can mak
 
 Review expiry before importing. An earlier deadline still applies after moving. phpBB and MyBB keep an explicitly expiring forum draft only in protected history. SMF 2.1 uses its board-wide setting and can expire drafts sooner. Keep the key and private transfer for the return read.
 
+## What stays on RubyBoard?
+
+Ask writers to use **Get your data** before the move. The private download includes their draft photos and pictures waiting for approval.
+
+A forum transfer carries the writing. It leaves out private editor photos, reply links and quotes the writer ticked but hasn’t inserted. A selection with no text or poll leaves no draft to move. The transfer lists these counts under warnings. Keep your RubyBoard backup until everyone has checked their writing.
+
 ## What about attached files?
 
 A draft file starts on hold, including after a restore. An operator can check its source file ID and SHA-256 on a stopped copy and review a release with `board:draft_files`. Only the writer can download a released file from a draft they can still open.

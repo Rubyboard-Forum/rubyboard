@@ -12,6 +12,7 @@ TOOLS = "board plugin forum-backup forum-bridge forum-move check demo dev instal
 KINDS = {
     # Never package a site owner's additional server modules.
     "addons/harbour": "rb erb css svg json", "addons/pinboard": "rb erb css js svg json yml",
+    "addons/solved": "rb erb css json yml md",
     "app": "rb erb builder js css png svg", "config": "rb yml", "db": "rb",
     "docs": "md", "editor": "json js", "lib": "rb rake css", "ops": "rb",
     "packages": "json", "public": "html txt js png svg", "test": "rb png cjs",

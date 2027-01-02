@@ -24,6 +24,9 @@ class OwnerSetup < ApplicationRecord
         raise Invalid, I18n.t("account_flow.setup.invalid")
       end
 
+      if params[:announcement_replies] == "0"
+        StarterAnnouncement.initial_grant.lock.first&.update!(can_reply: false, can_edit: false)
+      end
       BoardSetting.current.update!(name: params[:board_name].to_s, tagline: params[:tagline].to_s)
       Member.create!(name: params[:owner_name].to_s, role: "owner", email_less_status: "active", locale: I18n.locale.to_s,
         password: params[:password].to_s, password_confirmation: params[:password_confirmation].to_s)

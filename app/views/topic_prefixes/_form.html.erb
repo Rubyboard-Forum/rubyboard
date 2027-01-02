@@ -1,0 +1,22 @@
+<%= form_with model: [@forum, prefix], namespace: dom_id(prefix), class: "editor" do |f| %>
+  <%= f.hidden_field :lock_version if prefix.persisted? %>
+  <div class="prefix-fields">
+    <div>
+      <%= f.label :name, t("prefixes.name") %>
+      <%= f.text_field :name, maxlength: 24, required: true %>
+    </div>
+    <div>
+      <%= f.label :tone, t("prefixes.tone") %>
+      <%= f.select :tone, TopicPrefix::TONES.map { |tone| [t("prefixes.#{tone}"), tone] } %>
+    </div>
+    <div>
+      <%= f.label :position, t("prefixes.order") %>
+      <%= f.number_field :position, min: 0, max: 999, required: true %>
+    </div>
+  </div>
+  <label class="lock-topic"><%= f.check_box :staff_only %> <%= t("prefixes.staff") %></label>
+  <% if prefix.persisted? %>
+    <label class="lock-topic"><%= f.check_box :retired %> <%= t("prefixes.retire") %></label>
+  <% end %>
+  <%= f.submit t(prefix.persisted? ? "prefixes.save" : "prefixes.add"), class: "button" %>
+<% end %>

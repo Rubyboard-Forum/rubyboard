@@ -31,3 +31,21 @@
   .cleanup-post input { width:1.4rem; height:1.4rem }
   .moderation-center .button,.batch-review .button { min-height:42px }
 }
+
+.selection-link { margin:1em 0; font-weight:bold }
+.select-info,.selection-pages { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; padding:.75rem 1rem }
+.select-info { justify-content:space-between; background:var(--tint) }
+.select-reply { display:flex; padding:.72rem 1rem; gap:.75rem; align-items:start; border-bottom:1px solid var(--line) }
+label.select-reply { cursor:pointer }
+.select-reply:has(:checked),label.select-reply:hover { background:var(--tint) }
+.select-reply input { flex:none; margin:.18em 0 0; width:1.2em; height:1.2em }
+.select-reply span { display:block; min-width:0 }
+.select-reply em,.select-reply time { margin-left:.3em; font-size:.9em }
+.selection-pages input[type=number] { width:5em; border:1px solid var(--line); padding:.3em; background:var(--tint) }
+.selection .editor .selection-pages { padding:.85rem 0 0 }
+.selection .editor label + label { margin-top:1rem }
+.selection .split-title { margin:.6em 0 .4em 1.65rem }
+.selection-summary > * + * { margin-top:.62rem }
+.selection-audience { background:var(--tint); padding:.65rem 1rem; border-left:.3rem solid var(--line) }
+.selection-audience ul { margin:.2em 0 }
+

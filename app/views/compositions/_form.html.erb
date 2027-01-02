@@ -1,6 +1,8 @@
 <% topic = @composition.new_topic? %>
 <% action = topic ? forum_topics_path(@forum) : topic_posts_path(@topic) %>
-<% can_attach = !draft_only? && !first_post_review_required? && forum_access.allowed?(@forum, :edit) %>
+<% can_attach = !draft_only? && forum_access.allowed?(@forum, :edit) %>
+<% photos = @composition.saved_photos %>
+<% selected = @composition.selected_quotes %>
 <%= addon_slot(:before_editor, forum: @forum, topic: @topic) %>
 <section class="panel composer" id="reply" tabindex="-1">
   <% if topic %>
@@ -15,11 +17,30 @@
   <% if @quote_limit_reached %>
     <p class="alert" role="alert"><%= t("editor.js.quote_limit") %></p>
   <% end %>
-  <%= render "compositions/preview", body: @composition.body, markup: @composition.markup, subject: @composition.subject, attachment: can_attach %>
+  <%= render "compositions/preview", body: @composition.body, markup: @composition.markup, subject: @composition.subject, photos: photos %>
   <%= form_with url: action, multipart: true, class: "editor", id: "composer", data: { messages: t("editor.js").to_json, preview_url: preview_path } do |f| %>
     <%= f.hidden_field :submission_key, value: @composition.key %>
     <%= f.hidden_field :draft_version, value: @composition.version %>
-    <% if !topic && Post.reply_links? && !draft_only? %>
+    <% if @composition.photos_expired %>
+      <p class="notice"><%= t("draft_photos.expired") %></p>
+    <% end %>
+    <% if @composition.selection_changed %>
+      <p class="notice"><%= t("draft_photos.selection_changed") %></p>
+    <% end %>
+    <% unless topic %>
+      <div class="quote-picks" data-limit="<%= Composition::MAX_QUOTES %>">
+        <% selected.each do |post| %>
+          <%= hidden_field_tag "quote_ids[]", post.id, id: nil, data: { number: post.reply_number } %>
+        <% end %>
+      </div>
+      <% if selected.any? %>
+        <noscript>
+          <%= f.button t("editor.js.quote_selected", count: selected.size), name: "intent", value: "insert_quotes", class: "button", formnovalidate: true %>
+          <%= f.button t("ui.quote_clear"), name: "intent", value: "clear_quotes", class: "button secondary", formnovalidate: true %>
+        </noscript>
+      <% end %>
+    <% end %>
+    <% if !topic && Post.reply_links? %>
       <% parent = @composition.reply_to %>
       <%= tag.div class: "reply-target", hidden: !parent do %>
         <label>
@@ -29,6 +50,17 @@
       <% end %>
     <% end %>
     <% if topic %>
+      <% if TopicPrefix.table_exists? %>
+        <% choices = TopicPrefix.available(@forum, forum_access).to_a %>
+        <% selected_id = @composition.topic_prefix_id %>
+        <% if selected_id && choices.none? { |choice| choice.id.to_s == selected_id } %>
+          <p role="alert" class="notice"><%= t("prefixes.unavailable") %></p>
+        <% end %>
+        <% if choices.any? %>
+          <%= f.label :topic_prefix_id, t("prefixes.name") %>
+          <%= f.select :topic_prefix_id, topic_prefix_options(choices, selected_id) %>
+        <% end %>
+      <% end %>
       <%= f.label :body_title, t("ui.subject"), for: "title" %>
       <%= f.text_field :body_title, id: "title", value: @composition.subject, required: true, maxlength: 120 %>
     <% end %>
@@ -42,9 +74,8 @@
       </p>
     <% elsif first_post_review_required? %>
       <p class="review-hint"><%= t("ui.first_post_review") %></p>
-    <% elsif can_attach %>
-      <%= render "compositions/photo", f: f %>
     <% end %>
+    <%= render "compositions/photo", f: f, photos: photos, can_attach: can_attach if can_attach || photos.any? %>
     <%= render "compositions/poll_fields", f: f, fields: @composition.poll_fields if topic %>
     <div class="compose-actions">
       <% unless draft_only? %>
@@ -52,11 +83,11 @@
         <%= f.button first_post_review_required? ? t("ui.send_review") : label, name: "intent", value: "publish", class: "button" %>
       <% end %>
       <%= f.button t("ui.preview"), name: "intent", value: "preview", class: "button secondary", formenctype: "application/x-www-form-urlencoded", formnovalidate: true, aria: { controls: "preview" } %>
-      <%= f.button t("ui.save_draft"), name: "intent", value: "save", class: (draft_only? ? "button" : "text-action"), formenctype: "application/x-www-form-urlencoded", formnovalidate: true %>
+      <%= f.button t("ui.save_draft"), name: "intent", value: "save", class: (draft_only? ? "button" : "text-action"), formnovalidate: true %>
       <%= link_to t("ui.cancel"), @forum if topic %>
       <%= link_to t("ui.cancel"), @topic if !topic && local_assigns[:standalone] %>
       <span class="draft-state" role="status"><%= @composition.saved? ? t("ui.draft_restored") : "" %></span>
     </div>
   <% end %>
 </section>
-<%= javascript_include_tag "/visual.js?v=48", "/composer.js?v=52", skip_pipeline: true, defer: true %>
+<%= javascript_include_tag "/visual.js?v=49", "/composer.js?v=53", skip_pipeline: true, defer: true %>

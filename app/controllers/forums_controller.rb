@@ -8,8 +8,10 @@ class ForumsController < ApplicationController
     @muted = ForumMute.exists?(forum: @forum, member: current_member) if current_member
     @watching = ForumWatch.exists?(forum: @forum, member: current_member) if current_member
     @tree = ForumTree.new(current_member) if Forum.listed_for(current_member).exists?(parent_id: @forum.id)
-    @list = TopicList.new(Topic.visible_to(current_member).listed_in(@forum), current_member, params[:page], per_page: board_config.topics_per_page)
-    public_page(forum_path(@forum), page: @list.page)
+    @topic_filters = {}
+    topics = filter_addon_topics(filtered_topics)
+    @list = TopicList.new(topics, current_member, params[:page], per_page: board_config.topics_per_page)
+    public_page(forum_path(@forum), page: @list.page) if @topic_filters.empty?
   end
 
   def mark_read
@@ -60,6 +62,20 @@ class ForumsController < ApplicationController
   end
 
   private
+
+  def filtered_topics
+    topics = Topic.visible_to(current_member).listed_in(@forum)
+    return topics unless TopicPrefix.table_exists?
+
+    used = TopicLabel.where(topic_id: topics.reorder(nil).select(:id)).select(:topic_prefix_id)
+    choices = @forum.topic_prefixes
+    @prefixes = choices.current.or(choices.where(id: used)).listed.to_a
+    return topics unless params[:prefix].present?
+
+    prefix = @prefixes.find { |item| item.id.to_s == params[:prefix] } or raise ActiveRecord::RecordNotFound
+    @topic_filters[:prefix] = prefix.id
+    topics.where(forum: @forum, id: prefix.topic_labels.select(:topic_id))
+  end
 
   def load_forum
     @forum = Forum.visible_to(current_member).find(params[:id])

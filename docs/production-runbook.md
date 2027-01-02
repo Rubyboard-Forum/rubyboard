@@ -70,6 +70,6 @@ nginx -t
 systemctl reload nginx
 ```
 
-Visit `/up` over HTTPS, then [claim the board](first-board.md#claim-the-first-account). Keep the site private for this alpha. Once everything works, `systemctl enable rubyboard` starts the service after a reboot.
+Visit `/up` over HTTPS, then [claim the board](first-board.md#claim-the-first-account). [Check access and restore a backup](server/launch.md) before inviting members. Once everything works, `systemctl enable rubyboard` starts the service after a reboot.
 
 The proxy must replace forwarded headers and keep setup and recovery URLs out of its logs. Leave the app port closed to the internet.

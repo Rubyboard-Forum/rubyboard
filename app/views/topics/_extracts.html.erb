@@ -1,4 +1,6 @@
 <% topics = list.rows.map(&:topic) %>
+<% data = prepare_addons(:topic_list, topics: topics) %>
+<% labels = TopicLabel.for_topics(topics) %>
 <% icons = discussion_icons(:topic, topics) %>
 <% polls = Poll.where(topic_id: topics.map(&:id)).pluck(:topic_id).to_set %>
 <% if list.rows.empty? %>
@@ -22,7 +24,9 @@
         <% elsif topic.pinned? %><%= content_tag(:span, "", class: "discussion-pin", title: t("ui.pinned"), role: "img", aria: { label: t("ui.pinned") }) %><% end %>
         <% if topic.locked? %><%= content_tag(:span, "", class: "discussion-lock", title: t("ui.locked"), role: "img", aria: { label: t("ui.locked") }) %><% end %>
         <% if polls.include?(topic.id) %><%= content_tag(:span, "", class: "discussion-poll", title: t("ui.poll"), role: "img", aria: { label: t("ui.poll") }) %><% end %>
-        <strong><%= icons[topic.id] %><%= link_to topic.title, topic %></strong>
+        <%= addon_slot(:topic_marker, prepared: data, topic: topic) %>
+        <%= topic_prefix(labels[topic.id]) %>
+        <strong><%= icons[topic.id] %><%= link_to topic.title, @bookmark_places&.key?(topic.id) ? post_path(@bookmark_places.fetch(topic.id)) : topic %></strong>
         <% if @forum != topic.forum %>
           <%= link_to topic.forum.name, topic.forum, class: "discussion-source" %>
         <% elsif row.first && row.last&.member_id != row.first.member_id %>

@@ -81,6 +81,8 @@ class FollowingTest < ActionDispatch::IntegrationTest
     assert_select "a[href=?]", alerts_path, text: "Alerts (1)"
     get post_path(entry)
     follow_redirect!
+    assert_nil Alert.sole.read_at
+    finish_reading(@topic, entry)
     assert_not_nil Alert.sole.read_at
     Alert.publish(entry)
     assert_not_nil Alert.sole.read_at

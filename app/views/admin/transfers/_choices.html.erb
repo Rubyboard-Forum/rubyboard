@@ -1,0 +1,31 @@
+<%= form_with url: guide_admin_transfer_path(anchor: "move-plan"), method: :get, class: "move-choices" do %>
+  <%= hidden_field_tag "direction", @guide.direction, id: nil %>
+  <%= hidden_field_tag "engine", @guide.engine, id: nil %>
+  <fieldset id="move-options">
+    <legend><%= t("move_summary.route.options") %></legend>
+    <% @guide.option_groups.each do |group, choices| %>
+      <details class="move-choice-group">
+        <summary><%= t("move_summary.route.#{group}") %>
+          <span><%= choices.count { |option| @guide.selected.include?(option.key) } %> / <%= choices.size %></span>
+        </summary>
+        <div class="move-options-list">
+          <% choices.each do |option| %>
+            <label for="keep_<%= option.key %>">
+              <%= check_box_tag "keep[]", option.key, @guide.selected.include?(option.key), id: "keep_#{option.key}", autocomplete: "off" %>
+              <span><strong><%= option.title %></strong><small><%= option.description %></small></span>
+            </label>
+          <% end %>
+        </div>
+      </details>
+    <% end %>
+  </fieldset>
+  <%= render "restore" %>
+  <div class="move-actions">
+    <%= submit_tag t("move_summary.route.update"), name: nil, class: "button" %>
+    <% download = { engine: @guide.engine, direction: @guide.direction, format: :txt } %>
+    <% download[:restore] = @guide.restore if @guide.restore.any? %>
+    <% download[:keep] = @guide.selected if @guide.selected.any? %>
+    <%= link_to t("move_summary.route.save"), guide_admin_transfer_path(**download), download: "rubyboard-#{@guide.engine}-#{@guide.direction}.txt" %>
+    <span class="move-unsaved"><%= t("move_summary.route.unsaved") %></span>
+  </div>
+<% end %>
