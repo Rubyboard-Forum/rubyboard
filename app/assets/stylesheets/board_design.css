@@ -40,7 +40,7 @@ html:is([data-banner=coast],[data-banner=sunset],[data-banner=radio],[data-banne
   background:var(--skin-accent) var(--scene) 52% 50% / cover no-repeat; background-blend-mode:normal;
   min-height:0; aspect-ratio:6.7; align-items:center; padding:0 4.65%; text-decoration:none; border:0
 }
-html[data-masthead=strip] .banner { aspect-ratio:10; min-height:5.7rem; align-items:center; padding-block:0 }
+html[data-masthead=strip] .banner { aspect-ratio:auto; min-height:5.7rem; align-items:center; padding-block:.8% }
 html[data-masthead=tall] .banner { aspect-ratio:5.85; align-items:center; padding-block:0 }
 html:where([data-wordmark]:not([data-wordmark=original])) .banner > span:last-child {
   max-width:76%

@@ -20,7 +20,8 @@ module PostImagesHelper
   end
 
   def photo_download_control(post, photo)
-    link = link_to(t("file_downloads.photo"), post_image_path(post, photo, download: "1"), download: true,
+    path = post_image_path(post, photo, download: "1", theme_preview: @preview_extension&.id)
+    link = link_to(t("file_downloads.photo"), path, download: true,
       aria: { label: t("file_downloads.photo_named", description: photo.alt_text) })
     tag.span(safe_join([link, file_download_count(photo)], " · "), class: "photo-download")
   end

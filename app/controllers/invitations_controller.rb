@@ -27,13 +27,13 @@ class InvitationsController < ApplicationController
     if Member.exists?(email: email)
       return redirect_to invitations_path, alert: t("invite_desk.existing"), status: :see_other
     end
-    invitation, token = Invitation.issue!(email, inviter: current_member)
-    if AccountMailer.deliver(AccountMailer.registration(invitation, token))
+    if AccountMailer.send_invitation(email, remote_ip: request.remote_ip, inviter: current_member)
       redirect_to invitations_path, notice: (Rails.env.staging? ? t("invite_desk.captured") : t("invite_desk.sent")), status: :see_other
     else
-      invitation.destroy!
       redirect_to invitations_path, alert: t("invite_desk.failed"), status: :see_other
     end
+  rescue AccountMailAttempt::Blocked
+    redirect_to invitations_path, alert: t("invite_desk.limited"), status: :see_other
   rescue RegistrationCount::Full
     redirect_to invitations_path, status: :see_other
   rescue Invitation::RegistrationDisabled

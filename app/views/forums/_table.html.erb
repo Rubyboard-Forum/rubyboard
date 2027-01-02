@@ -18,8 +18,8 @@
         <%= render "forums/children", forum: forum %>
       </div>
     </div>
-    <div class="count"><%= summary.topics %><span class="sr"> <%= t("board.topics").downcase %></span></div>
-    <div class="count"><%= summary.posts %><span class="sr"> <%= t("board.posts").downcase %></span></div>
+    <div class="count"><%= summary.topics %><span class="sr"> <%= t("club.topics", count: summary.topics) %></span></div>
+    <div class="count"><%= summary.posts %><span class="sr"> <%= t("club.posts", count: summary.posts) %></span></div>
     <%= render "boards/last_post", post: summary.latest %>
   </div>
 <% end %>

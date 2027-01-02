@@ -34,11 +34,14 @@
 .studio-ruby { display:inline-block; width:1.04em; aspect-ratio:1; vertical-align:middle; margin-right:.35em; background:url("pixels.png") no-repeat 0 0/300% }
 .studio-drawing[data-mark=none] .studio-ruby, .studio-title [data-picture=logo]:not([hidden]) + .studio-ruby { display:none }
 .studio-title {
-  position:relative; isolation:isolate;
+  position:relative; isolation:isolate; display:flex; align-items:center;
   color:var(--swatch-lettering); font:bold clamp(.95rem,2.95cqw,1.56rem)/1.08 Georgia,serif;
   padding:.55em .45em; background:var(--swatch-accent) var(--plate,none) no-repeat center/cover;
-  min-height:2.55em; max-height:4.7em; overflow:hidden; overflow-wrap:anywhere
+  min-height:2.55em; overflow-wrap:anywhere
 }
+.studio-title .studio-ruby { flex:none }
+.studio-title > span { min-width:0; padding-inline-end:.32em }
+.studio-title > .long-name { font-size:.72em }
 .studio-drawing[data-backing=panel] .studio-title > span {
   background:var(--swatch-title-background);
   box-shadow:0 0 0 .11em var(--swatch-title-background)
@@ -53,7 +56,7 @@
 .studio-example .pixel canvas { width:100%; height:100%; object-fit:contain; vertical-align:top }
 .studio-example[data-icons=folders] .studio-states > span:has(canvas:not([hidden])) { display:grid }
 .studio-drawing[data-banner=paper] .studio-title { background:var(--swatch-surface) }
-.studio-drawing[data-navigation=masthead] .studio-title { text-align:center; font-family:Georgia,serif }
+.studio-drawing[data-navigation=masthead] .studio-title { justify-content:center; text-align:center; font-family:Georgia,serif }
 .studio-drawing[data-navigation=masthead] .studio-nav { justify-content:center; border-block:1px solid var(--swatch-lettering); background:var(--swatch-surface) }
 .studio-drawing[data-navigation=masthead] .studio-nav i { background:var(--swatch-lettering) }
 .studio-drawing[data-index=edition] .studio-icon-list::before { content:""; height:1.55rem; background:var(--swatch-surface); border-right:4rem solid var(--swatch-link) }
@@ -63,7 +66,9 @@
 .studio-drawing[data-navigation=club] .studio-nav { background:var(--swatch-surface); border-bottom:3px solid var(--swatch-accent); padding-bottom:0 }
 .studio-drawing[data-navigation=club] .studio-nav i { height:.65rem; background:var(--swatch-stripe) }
 .studio-drawing[data-navigation=club] .studio-nav i:first-child { background:var(--swatch-accent) }
-.studio-drawing[data-banner=mountains] { --plate:url("mountains.png") }
+.studio-drawing[data-banner=mountains] .studio-title {
+  --plate:url("mountains.png"); background-size:100% 252%; background-position:center 55.8%
+}
 .studio-drawing[data-banner=orbit] { --plate:url("orbit.svg") }
 .studio-drawing[data-banner=field_book] { --plate:url("field-book.svg") }
 .studio-drawing[data-banner=coast] { --plate:url("scene-coast.svg") }

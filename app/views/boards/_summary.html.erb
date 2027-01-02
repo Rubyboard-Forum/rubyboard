@@ -26,9 +26,9 @@
     <section class="panel board-totals">
       <h2 class="bar"><%= t("board.stats") %></h2>
       <div class="stats">
-        <span><%= icon :members %><b><%= @member_count %></b> <%= t("navigation.members").downcase %></span>
-        <span><%= icon :posts %><b><%= @tree.topic_count %></b> <%= t("board.topics").downcase %></span>
-        <span><%= icon :forums %><b><%= @tree.post_count %></b> <%= t("board.posts").downcase %></span>
+        <span><%= icon :members %><b><%= @member_count %></b> <%= t("club.members", count: @member_count) %></span>
+        <span><%= icon :posts %><b><%= @tree.topic_count %></b> <%= t("club.topics", count: @tree.topic_count) %></span>
+        <span><%= icon :forums %><b><%= @tree.post_count %></b> <%= t("club.posts", count: @tree.post_count) %></span>
         <% if @newest %><span><%= icon :star %><%= t("board.newest") %>: <%= link_to @newest.name, @newest %></span><% end %>
       </div>
     </section>

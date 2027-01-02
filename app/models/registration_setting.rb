@@ -23,11 +23,16 @@ class RegistrationSetting < ApplicationRecord
     format: { without: /[[:cntrl:]]/ }, if: -> { has_attribute?(:approval_question) }
 
   def self.available
-    if Rails.env.production? && !ActionMailer::Base.perform_deliveries
+    unless ActionMailer::Base.perform_deliveries
       MODES.except(*MAIL_ENABLED)
     else
       MODES
     end
+  end
+
+  def self.offer_email_signup?
+    ENV["RUBYBOARD_SMTP_HOST"].present? && ActionMailer::Base.perform_deliveries &&
+      !managed? && !exists? && !BoardSetting.exists?
   end
 
   def self.managed?

@@ -7,6 +7,6 @@ I’d start with two accounts in separate browser windows. Keep one as the owner
 3. Start a discussion and post a reply. Check the first unread link. Report one of the posts and see where the report goes.
 4. [Back up the forum](backup.md). Restore it somewhere separate and try to find that discussion and photo again.
 
-**Moving an existing forum?** This is the first beta. Try the import on a private copy and compare permissions before you switch. Keep your old forum and its backups.
+**Moving an existing forum?** RubyBoard is still in beta. Try the import on a private copy and compare permissions before you switch. Keep your old forum and its backups.
 
 [Report a problem privately](../../SECURITY.md) if one account can see things it shouldn’t.

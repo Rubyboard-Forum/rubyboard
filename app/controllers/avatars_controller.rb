@@ -4,10 +4,10 @@ class AvatarsController < ApplicationController
   rate_limit to: 10, within: 10.minutes, only: :update, by: -> { current_member.id }
 
   def show
-    data = Avatar.public_jpeg!(params[:member_id], params[:version])
+    data, format = Avatar.public_image!(params[:member_id], params[:version], motion: params[:motion] == "1")
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Cross-Origin-Resource-Policy"] = "same-origin"
-    send_data data, type: "image/jpeg", disposition: "inline", filename: "avatar.jpg"
+    send_data data, type: "image/#{format}", disposition: "inline", filename: format == "webp" ? "avatar.webp" : "avatar.jpg"
   end
 
   def edit
@@ -15,7 +15,7 @@ class AvatarsController < ApplicationController
 
   def update
     Avatar.replace!(current_member, params[:avatar_upload])
-    redirect_to edit_avatar_path, notice: "Avatar updated.", status: :see_other
+    redirect_to edit_avatar_path, notice: t("ui.avatar_updated"), status: :see_other
   rescue BoardImage::Invalid => error
     flash.now[:alert] = error.message
     render :edit, status: :unprocessable_content
@@ -23,6 +23,6 @@ class AvatarsController < ApplicationController
 
   def destroy
     Avatar.remove!(current_member)
-    redirect_to edit_avatar_path, notice: "Your classic avatar is back.", status: :see_other
+    redirect_to edit_avatar_path, notice: t("ui.avatar_removed"), status: :see_other
   end
 end

@@ -100,7 +100,7 @@ html[data-skin=journal] .subject strong { font-size:1.12em }
 /* Small Press keeps the paper flat and leaves space for long subject lines. */
 html[data-skin=press] body { max-width:1080px; margin-block:1rem }
 html[data-skin=press] :is(body,.panel,.banner,.button,.bar,.board-nav>a) { border-radius:0; box-shadow:none; text-shadow:none }
-html[data-skin=press] .banner { aspect-ratio:12; min-height:5rem; border-bottom:3px double var(--surface); padding-left:1.3rem }
+html[data-skin=press] .banner { aspect-ratio:auto; min-height:5rem; border-bottom:3px double var(--surface); padding:.95% 0 .95% 1.3rem }
 html[data-skin=press] .banner > span:last-child { font:900 4cqw/1 Georgia,serif; letter-spacing:-.14cqw; text-shadow:none }
 html[data-skin=press] .banner small { font:normal 1.25cqw/1.8 Tahoma,sans-serif; letter-spacing:.28cqw; margin:0 }
 html[data-skin=press] :is(.bar,.button:not(.secondary)) { background:var(--skin-accent) }

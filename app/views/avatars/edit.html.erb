@@ -17,7 +17,7 @@
     <%= form_with url: avatar_path, method: :patch, class: "editor" do |f| %>
       <%= f.label :avatar_upload, t("ui.choose_picture") %>
       <p id="avatar-rules"><%= t("ui.avatar_crop") %></p>
-      <%= f.file_field :avatar_upload, accept: "image/jpeg,image/png", required: true,
+      <%= f.file_field :avatar_upload, accept: "image/jpeg,image/png,image/gif,image/webp", required: true,
         aria: { describedby: "avatar-rules" } %>
       <%= f.submit current_member.avatar_version? ? t("ui.replace_picture") : t("ui.upload_picture"), class: "button" %>
     <% end %>

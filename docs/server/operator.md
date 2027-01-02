@@ -41,4 +41,15 @@ Restart the service. If `bin/board status` shows `mail_enabled`, send an invitat
 
 `RUBYBOARD_MEDIA_MIB=2048` gives the board 2,048 MiB for media. `RUBYBOARD_MAIL_LIMIT=2000` allows 2,000 recipient attempts per UTC month. At 1,800, notifications pause so there’s still room for account mail.
 
+Registration links, invites and password resets share a one-minute wait between sends to the same inbox. Clicking twice leaves the first link valid. SMTP failures count too.
+
+| Account mail | Last 10 minutes | Last 24 hours |
+| --- | ---: | ---: |
+| One inbox | 3 | 6 |
+| One IP address or IPv6 /64 | 10 | 40 |
+| One signed-in sender | 10 | 40 |
+| Whole board | 30 | 250 |
+
+The board groups plus tags and common Gmail aliases for these limits only. It still sends to the address entered. This check stores keyed fingerprints and timestamps. Each new delivery reservation clears entries older than 24 hours. Keep the monthly limit in place if your relay has a quota.
+
 [Updating the board](upgrade.md) · [Moving from SQLite](switch-databases.md) · [Troubleshooting](../troubleshooting.md)

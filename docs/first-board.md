@@ -55,7 +55,7 @@ Sign in, scan the authenticator code and save the recovery codes somewhere priva
 
 ## Who gets to register?
 
-Registration starts closed. I’d leave it that way until you’ve [made the forums](admin/forum-structure.md) and [checked who can see them](admin/permissions.md).
+If you’ve already configured [outgoing mail](server/operator.md#outgoing-mail), the installer checks the email signup box for you. Untick it to keep registration closed while you [set up the forums](admin/forum-structure.md) and [check who can see them](admin/permissions.md). Without outgoing mail, registration starts closed.
 
 Without outgoing mail, go to **Administration → Registration → No email · Admin approval**. You can ask a question when people join.
 

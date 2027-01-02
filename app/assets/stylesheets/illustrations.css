@@ -45,13 +45,18 @@ html:where([data-icons]:not([data-icons=folders])) [data-topic-kind=poll] .subje
   .board-sidebar { margin-top:1.1rem }
   .board-sidebar .section-links { display:none }
 }
+/* The landscape occupies rows 243–536 of the 728px mountain strip. */
+html[data-banner=mountains][data-masthead=tall] .banner,
+html[data-banner=mountains][data-masthead=original]:is([data-skin=compact],[data-skin=journal]) .banner {
+  background-size:auto 252%; background-position:82% 55.8%
+}
 @media (max-width:730px) {
   html[data-skin][data-width] body { width:100%; padding:0; margin:0; border:0 }
   html[data-skin][data-navigation] .board-nav { padding:.28rem .4rem; gap:.3em }
   html[data-skin][data-navigation] .board-nav > a { font-size:.96rem; padding:.63em .42em; gap:.32em }
   html[data-skin] .board-nav .search-form { margin:0 }
   html[data-skin][data-masthead] .banner { aspect-ratio:4; min-height:4.7rem; background-size:cover; background-position:61% 50% }
-  html[data-banner=mountains][data-masthead] .banner { aspect-ratio:5.35; background-position:82% 55% }
+  html[data-banner=mountains][data-masthead] .banner { aspect-ratio:auto; min-height:max(4.7rem,18.7vw); background-size:auto 252%; background-position:82% 55.8% }
   html[data-banner=orbit][data-masthead] .banner { background-size:auto 100% }
   html[data-skin][data-masthead] .banner { padding-left:3.6% }
   html[data-skin]:is([data-banner=coast],[data-banner=film],[data-banner=fuji],[data-banner=radio],[data-banner=sunset],[data-banner=airmail]) .banner { background-size:cover; background-position:56% 50%; aspect-ratio:5.2; min-height:4.1rem }

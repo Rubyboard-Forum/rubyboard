@@ -3,15 +3,15 @@ html { color:#142b45; background:#c9daec; font:15px/1.45 Arial,Helvetica,sans-se
 body { margin:clamp(12px,6vh,82px) auto 18px; width:min(820px,96%) }
 main { background:#fff; border:1px solid #264c78; border-radius:7px; overflow:hidden; box-shadow:0 2px 4px #19396840 }
 .masthead {
-  background:#eebba4 url("mountains.png") 50% 56%/100% auto no-repeat;
+  background:#eebba4 url("mountains.png") 50% 56%/auto 262% no-repeat;
   aspect-ratio:7.42; display:flex; align-items:flex-start; padding:1.55% 0 0 4.3%; container-type:inline-size
 }
 .gem { width:7.7cqw; aspect-ratio:1; margin-top:-1.3cqw; background:url("pixels.png") 0 0/300% no-repeat }
-.masthead div { max-width:76%; color:#101e37; text-shadow:0 1px #fffbdb }
-.masthead b { display:block; font:bold italic 4.6cqw/1 "DejaVu Sans",Arial,sans-serif; letter-spacing:-.24cqw }
+.masthead div { min-width:0; max-width:76%; overflow-wrap:anywhere; padding-bottom:.8cqw; color:#101e37; text-shadow:0 1px #fffbdb }
+/* Italic letters can extend beyond the end of the line. */
+.masthead b { display:block; padding-inline-end:.32em; font:bold italic 4.6cqw/1 "DejaVu Sans",Arial,sans-serif; letter-spacing:-.24cqw }
 .masthead .long { font-size:2.9cqw; letter-spacing:-.09cqw }
-#board-preview,#tagline-preview { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
-#tagline-preview { font:bold 1.24cqw/1.95 Verdana,sans-serif; letter-spacing:.48cqw; text-transform:uppercase; margin-left:.34cqw }
+#tagline-preview { display:block; font:bold 1.24cqw/1.95 Verdana,sans-serif; letter-spacing:.48cqw; text-transform:uppercase; margin-left:.34cqw }
 #board-preview.long + #tagline-preview { letter-spacing:.2cqw }
 header { padding:.46rem .95rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.3em;
   background:linear-gradient(#548dc2,#295b95 60%,#20477c); color:white; border-top:1px solid #b2d8fa; border-bottom:1px solid #0f3261 }
@@ -77,7 +77,7 @@ footer { margin-top:.7rem; color:#3e5874; text-align:center; font-size:.86rem }
   summary { padding-block:.45rem }
 }
 @media (max-width:510px) {
-  .masthead { aspect-ratio:5.85; background-size:125% auto; background-position:65% 58%; padding:2% 0 0 2.8% }
+  .masthead { aspect-ratio:5.85; background-size:auto 254%; background-position:65% 58%; padding:2% 0 0 2.8% }
   .gem { width:10cqw }
   .masthead b { font-size:5.6cqw }
   #tagline-preview { font-size:1.73cqw }

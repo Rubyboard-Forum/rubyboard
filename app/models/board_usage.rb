@@ -3,7 +3,7 @@ class BoardUsage
   def initialize
     @photos = PostImage.sum("length(jpeg)")
     @photos += DraftPhoto.sum("byte_size + thumbnail_size") if DraftPhoto.table_exists?
-    @avatars = Avatar.sum("length(jpeg_data)")
+    @avatars = Avatar.sum("length(jpeg_data) + coalesce(length(animation_data), 0)")
     @attachments = PostAttachment.sum(:byte_size) + ImportedMailFile.sum(:byte_size) +
       DraftFile.sum(:byte_size) + ImportedHistory.file_bytes
     @originals = ImportedImageOriginal.sum(:byte_size)

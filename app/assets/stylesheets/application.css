@@ -129,7 +129,7 @@ blockquote { background:#d2e3f7; border-left:3px solid var(--line); padding:.2em
 }
 @media (max-width:730px) {
   body { width:100%; margin:0; border:none }
-  .banner { aspect-ratio:5.35; background-size:142% auto; background-position:82% 55.8%; border-radius:0; padding:1.8% 0 0 2% }
+  .banner { aspect-ratio:auto; min-height:18.7vw; background-size:auto 252%; background-position:82% 55.8%; border-radius:0; padding:1.8% 0 0 2% }
   .banner > span:last-child { font-size:7cqw; letter-spacing:-.35cqw }
   .banner small { font-size:1.8cqw; letter-spacing:1.2cqw }
   .ruby { width:11cqw; margin-top:-1.6cqw }
@@ -433,8 +433,8 @@ aside .member-badges { justify-content:center }
   aside .member-badges { flex-basis:100%; order:1; justify-content:flex-start; margin:0 }
 }
 
-/* Keep longer board names clear of the watchtower and navigation. */
-.banner > span:last-child { min-width:0; max-width:76%; padding-right:1cqw }
+/* Leave room for the last italic letter, even when there’s no tagline. */
+.banner > span:last-child { min-width:0; max-width:76%; padding-inline-end:.32em }
 .banner > span.long-name { font-size:2.7cqw; letter-spacing:-.1cqw; line-height:1.04 }
 .banner small.long-tagline { font-size:1.25cqw; letter-spacing:.18cqw; line-height:1.35; margin-top:.6cqw }
 .board-announcement .pad { white-space:pre-wrap; line-height:1.5 }

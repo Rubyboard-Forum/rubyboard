@@ -12,6 +12,9 @@
       <% if @daily_limit.positive? && @used >= @daily_limit %><%= t("signup_review.resumes") %><% end %>
     </p>
   <% end %>
+  <% unless RegistrationSetting.available.key?("open") %>
+    <p class="pad"><%= t("signup_review.mail_missing") %></p>
+  <% end %>
   <% if RegistrationSetting.managed? %>
     <p class="pad"><strong><%= t("signup_review.modes.#{@mode}") %></strong> <%= t("signup_review.managed") %></p>
   <% else %>
@@ -22,9 +25,6 @@
           <label><%= f.radio_button :mode, value, checked: value == @mode %> <%= t("signup_review.modes.#{value}") %></label>
         <% end %>
       </fieldset>
-      <% unless RegistrationSetting.available.key?("open") %>
-        <p><%= t("signup_review.mail_missing") %></p>
-      <% end %>
       <p><%= t("signup_review.policy_change") %></p>
       <% if RegistrationSetting.supports_questions? %>
         <%= f.label :approval_question, t("signup_review.question_label") %>

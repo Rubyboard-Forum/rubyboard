@@ -27,7 +27,7 @@ class DraftsController < ApplicationController
   def download
     scope = DraftFile.released.where(draft_id: @visible.originals.where(id: params[:id]).select(:id))
     file = scope.find(params[:file_id])
-    send_attachment(file, count_scope: scope)
+    send_attachment(file)
   end
 
   def resume

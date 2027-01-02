@@ -5,7 +5,11 @@ module AvatarsHelper
     version = member.avatar_version
     return pixel(member.avatar) unless version&.match?(/\A[0-9a-f]{24}\z/) && member.login_allowed?
 
-    image_tag member_avatar_path(member, version: version), class: "pixel member-photo",
-      alt: "", loading: "lazy", decoding: "async", size: "128x128"
+    still = member_avatar_path(member, version: version)
+    motion = member_avatar_path(member, version: version, motion: 1)
+    tag.picture(class: "pixel avatar-picture") do
+      tag.source(srcset: motion, type: "image/webp", media: "(prefers-reduced-motion: no-preference)") +
+        image_tag(still, class: "member-photo", alt: "", loading: "lazy", decoding: "async", size: "128x128")
+    end
   end
 end

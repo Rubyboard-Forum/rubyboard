@@ -178,6 +178,7 @@ class SpanishAccountFlowTest < ActionDispatch::IntegrationTest
     assert_redirected_to new_session_path
     member = Member.find_by!(name: "MailReader")
     assert_equal "es-ES", member.locale
+    travel 61.seconds
     get new_password_path(language: "en")
     assert_emails 1 do
       post password_path, params: { email: member.email }

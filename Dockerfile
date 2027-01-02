@@ -17,7 +17,7 @@ RUN gem install --no-document bundler -v 2.5.22 \
 FROM base
 LABEL org.opencontainers.image.title="RubyBoard" \
       org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.version="0.5.0-beta.1"
+      org.opencontainers.image.version="0.5.0-beta.2"
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libvips-tools libyaml-0-2 postgresql-client tzdata \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --system --gid 10001 board \

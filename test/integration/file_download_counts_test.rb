@@ -125,7 +125,108 @@ class FileDownloadCountsTest < ActionDispatch::IntegrationTest
     assert_equal 1, image.reload.download_count
   end
 
-  test "private mail and draft counters are carried privately and never expose another reader's activity" do
+  test "a second click serves the bytes without counting again or setting a tracking cookie" do
+    file = released_file
+    url = post_attachment_path(@post, file)
+    click = { "Sec-Fetch-Mode" => "navigate", "Sec-Fetch-Dest" => "empty", "Sec-Fetch-Site" => "same-origin" }
+    keys = []
+    observe = ->(*args) { keys << args.last[:key] if args.last[:key].to_s.start_with?("file-download:") }
+    ActiveSupport::Notifications.subscribed(observe, "cache_write.active_support") do
+      2.times do
+        get url, headers: click
+        assert_response :ok
+        assert_equal @bytes, response.body.b
+        assert_nil response.headers["Set-Cookie"]
+      end
+    end
+    assert_match(/\Afile-download:[a-f0-9]{64}\z/, keys.uniq.sole)
+    assert_equal 1, file.reload.download_count
+    travel 61.seconds
+    get url, headers: click
+    assert_equal 2, file.reload.download_count
+    get topic_path(@topic)
+    assert_select ".post-attachments li", /Bytes\s*·\s*2 downloads/i
+  end
+
+  test "background requests, crawlers, partial and conditional reads do not consume the next click" do
+    file = released_file
+    url = post_attachment_path(@post, file)
+    [{ "Purpose" => "preview" }, { "Sec-Purpose" => "prefetch;prerender" },
+      { "X-Moz" => "prefetch" }, { "X-Purpose" => "preview" },
+      { "Sec-Fetch-Dest" => "image" }, { "Sec-Fetch-Dest" => "iframe" },
+      { "Sec-Fetch-Mode" => "cors" }, { "Sec-Fetch-User" => "?0" },
+      { "X-Requested-With" => "XMLHttpRequest" }, { "Range" => "bytes=0-5" },
+      { "If-None-Match" => "preview" }, { "User-Agent" => "Googlebot/2.1" },
+      { "User-Agent" => "Slackbot-LinkExpanding 1.0" }, { "User-Agent" => "curl/8.1" }].each do |headers|
+      get url, headers: headers
+      assert_response :ok
+      assert_equal 0, file.reload.download_count, headers.inspect
+    end
+    get url, headers: { "Sec-Fetch-Mode" => "navigate", "Sec-Fetch-Dest" => "document", "Sec-Fetch-User" => "?1" }
+    assert_equal 1, file.reload.download_count
+  end
+
+  test "a theme preview can inspect the files without changing photo or attachment totals" do
+    file = released_file
+    photo = PostImage.create!(post: @post, member: @author, alt_text: "Sky", jpeg: "synthetic jpeg".b)
+    theme = BoardExtension.start_theme!
+    sign_in(@owner)
+    get topic_path(@topic, theme_preview: theme.id)
+    assert_response :ok
+    links = css_select(".post-attachments a[download], .photo-download a[download]").map { |link| link["href"] }
+    assert_equal 2, links.size
+    links.each do |url|
+      assert_includes url, "theme_preview="
+      get url
+      assert_response :ok
+    end
+    assert_equal [0, 0], [file.reload.download_count, photo.reload.download_count]
+    get post_attachment_path(@post, file)
+    2.times { get post_image_path(@post, photo, download: "1") }
+    assert_equal [1, 1], [file.reload.download_count, photo.reload.download_count]
+  end
+
+  test "only readers with access to the restricted post see its total and each session counts separately" do
+    file = released_file
+    url = post_attachment_path(@post, file)
+    @forum.update!(access_mode: "groups")
+    club = Group.create!(name: "Club members")
+    club.members << @reader << @author
+    @forum.forum_grants.create!(audience: "group", group: club, can_view: true, can_read: true)
+    [nil, @outsider].each do |member|
+      sign_in(member) if member
+      get topic_path(@topic)
+      assert_response :not_found
+      assert_select ".post-attachments", 0
+      get url
+      assert_response :not_found
+      assert_equal 0, file.reload.download_count
+      delete session_path if member
+    end
+    [@reader, @author].each_with_index do |member, index|
+      sign_in(member)
+      2.times do
+        get url
+        assert_response :ok
+      end
+      assert_equal index + 1, file.reload.download_count
+      delete session_path
+    end
+  end
+
+  test "a frozen board serves the file without starting the click timer" do
+    file = released_file
+    url = post_attachment_path(@post, file)
+    BoardSetting.current.update!(read_only: true)
+    get url
+    assert_response :ok
+    assert_equal 0, file.reload.download_count
+    BoardSetting.current.update!(read_only: false)
+    get url
+    assert_equal 1, file.reload.download_count
+  end
+
+  test "private mail and drafts keep only their imported counts" do
     letter = ImportedMessage.create!(sender: @author, sent_copy: true, body: "Camera notes", expires_at: 4.hours.from_now)
     copy = letter.recipients.create!(member: @reader, kept: true, blind: true, opened: false)
     file = ImportedMailFile.hold!(message: letter, name: "Private notes.txt", bytes: @bytes, download_count: 73)
@@ -151,17 +252,17 @@ class FileDownloadCountsTest < ActionDispatch::IntegrationTest
       get url
       assert_response :success
       assert_equal @bytes, response.body.b
-      assert_equal original + 1, record.reload.download_count
+      assert_equal original, record.reload.download_count
       assert_equal updated_at, record.updated_at
       assert_equal lock_version, record.lock_version
     end
     assert_not copy.reload.opened?
     get imported_message_path(letter)
     assert_select "a[href=?]", mail_url
-    assert_no_match(/74 downloads|download_count/, response.body)
+    assert_no_match(/73 downloads|download_count/, response.body)
     get draft_path(draft)
     assert_select "a[href=?]", draft_url
-    assert_no_match(/92 downloads|download_count/, response.body)
+    assert_no_match(/91 downloads|download_count/, response.body)
     post personal_export_path, params: { current_password: "correct horse battery staple" }
     assert_response :success
     Zip::File.open_buffer(StringIO.new(response.body.b)) do |zip|
@@ -170,21 +271,27 @@ class FileDownloadCountsTest < ActionDispatch::IntegrationTest
       assert_equal 2, private_files.size
       assert private_files.none? { |row| row.key?("download_count") }
     end
-    assert_equal 74, file.reload.download_count
-    assert_equal 92, draft_file.reload.download_count
+    assert_equal 73, file.reload.download_count
+    assert_equal 91, draft_file.reload.download_count
     BoardSetting.current.update!(read_only: true)
     [mail_url, draft_url].each { |url| get url; assert_response :success }
-    assert_equal 74, file.reload.download_count
-    assert_equal 92, draft_file.reload.download_count
+    assert_equal 73, file.reload.download_count
+    assert_equal 91, draft_file.reload.download_count
     BoardSetting.current.update!(read_only: false)
     travel 5.hours do
       [mail_url, draft_url].each { |url| get url; assert_response :not_found }
     end
-    assert_equal 74, file.reload.download_count
-    assert_equal 92, draft_file.reload.download_count
+    assert_equal 73, file.reload.download_count
+    assert_equal 91, draft_file.reload.download_count
   end
 
   private
+
+  def released_file
+    file = PostAttachment.hold!(@post, "Field notes.txt", @bytes)
+    file.update!(released_at: Time.current)
+    file
+  end
 
   def prefetch(url)
     get url, headers: { "Sec-Purpose" => "prefetch" }

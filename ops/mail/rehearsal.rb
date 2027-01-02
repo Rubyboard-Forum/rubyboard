@@ -1,6 +1,7 @@
 require_relative "../board/instance"
 require_relative "relay"
 require "tmpdir"
+require "securerandom"
 require "rack/mock_request"
 require "nokogiri"
 
@@ -88,7 +89,7 @@ module MailRehearsal
         @relay.trust_ca if mode == :mismatch
         @relay.capture(mode) do
           begin
-            AccountMailer.recovery(Member.new(email: READER), SecureRandom.hex(16)).deliver_now
+            AccountMailer.recovery(Member.new(email: "transport-#{mode}@example.test"), SecureRandom.hex(16)).deliver_now
             raise "Unsafe SMTP handshake."
           rescue Net::SMTPUnsupportedCommand
             raise unless mode == :no_tls
@@ -121,6 +122,8 @@ module MailRehearsal
     end
 
     def recovery
+      # Move the isolated registration attempt past the resend cooldown.
+      AccountMailAttempt.update_all(attempted_at: 61.seconds.ago)
       guest = Visitor.new
       guest.open("/password/new")
       message = @relay.capture { guest.submit("/password", email: READER) }

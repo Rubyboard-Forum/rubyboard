@@ -17,7 +17,7 @@ Keep the setup code private. Anyone with it can claim your board.
 
 1. Point DNS at your server. Put an [HTTPS proxy](production-runbook.md) in front of `127.0.0.1:3418`. The nginx example uses port 3000, so change the upstream port to **3418** for Docker.
 2. Visit `https://YOUR-HOST/setup` within 30 minutes. Choose the board and owner names, sign in, set up your authenticator and save the recovery codes.
-3. Go to [Administration](admin/forum-structure.md) to name your forums. Registration starts closed. You can run a board [without email](admin/accounts.md).
+3. Go to [Administration](admin/forum-structure.md) to name your forums. If you set up outgoing mail before claiming the board, the installer offers verified email signup. Otherwise registration starts closed. You can run a board [without email](admin/accounts.md).
 
 ### A small Caddy example
 

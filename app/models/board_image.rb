@@ -15,14 +15,17 @@ class BoardImage
   JPEG_HEADER = "\xff\xd8\xff".b.freeze
   JPEG_END = "\xff\xd9".b.freeze
 
-  def self.process!(upload, avatar: false)
+  def self.read_upload(upload)
     raise Invalid unless upload.respond_to?(:read)
     upload.rewind if upload.respond_to?(:rewind)
     bytes = upload.read(MAX_BYTES + 1)
     raise Invalid unless bytes.is_a?(String)
     raise Invalid, "Choose an image of 5 MB or less." if bytes.bytesize > MAX_BYTES
+    bytes.b
+  end
 
-    new(bytes.b).convert(avatar)
+  def self.process!(upload, avatar: false)
+    new(read_upload(upload)).convert(avatar)
   rescue SystemCallError, IOError
     raise Invalid, "The image could not be processed. Please try again."
   end
@@ -42,12 +45,7 @@ class BoardImage
   end
 
   def convert(avatar)
-    with_source do |dir, input|
-      thumbnail!(dir, input, avatar)
-      output = File.binread(File.join(dir, "photo.jpg"), MAX_BYTES + 1)
-      raise Invalid unless output && output.bytesize <= MAX_BYTES && output.start_with?(JPEG_HEADER) && output.end_with?(JPEG_END)
-      output
-    end
+    with_source { |dir, input| BoardImage.jpeg_thumbnail!(dir, input, avatar: avatar) }
   end
 
   # Logos, tiled backgrounds and forum icons often have transparent
@@ -117,9 +115,12 @@ class BoardImage
     raise Invalid
   end
 
-  def thumbnail!(dir, input, avatar)
+  def self.jpeg_thumbnail!(dir, input, avatar:)
     size = avatar ? ["128", "--height=128", "--size=both", "--crop=centre"] : ["1600", "--height=1600", "--size=down"]
-    BoardImage.thumbnail!(dir, input, "photo.jpg[Q=85,keep=none,background=255]", size)
+    thumbnail!(dir, input, "photo.jpg[Q=85,keep=none,background=255]", size)
+    output = File.binread(File.join(dir, "photo.jpg"), MAX_BYTES + 1)
+    raise Invalid unless output && output.bytesize <= MAX_BYTES && output.start_with?(JPEG_HEADER) && output.end_with?(JPEG_END)
+    output
   end
 
   def self.thumbnail!(dir, input, output, size)

@@ -22,7 +22,7 @@ In a private Bash terminal, use a registry token limited to that image. Choose a
 read -rs -p 'Registry token: ' KAMAL_REGISTRY_PASSWORD
 printf '\n'
 export KAMAL_REGISTRY_PASSWORD
-export VERSION=0.5.0-beta.1
+export VERSION=0.5.0-beta.2
 kamal config
 kamal build deliver
 kamal proxy boot

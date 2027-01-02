@@ -7,7 +7,8 @@
   <div class="studio-drawing" data-page="home" data-entries="<%= ThemeDesign::ENTRY_BY_ICONS.to_json %>" aria-hidden="true">
     <canvas data-picture="background" hidden></canvas>
     <div class="studio-title">
-      <canvas data-picture="banner" hidden></canvas><canvas data-picture="logo" hidden></canvas><i class="studio-ruby"></i><span><%= board_config.name %></span>
+      <canvas data-picture="banner" hidden></canvas><canvas data-picture="logo" hidden></canvas><i class="studio-ruby"></i>
+      <%= tag.span board_config.name, class: class_names("long-name": board_config.name.length > 12) %>
     </div>
     <div class="studio-nav"><i></i><i></i><i></i></div>
     <div class="studio-shape">

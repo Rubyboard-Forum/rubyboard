@@ -25,8 +25,8 @@ class ForumPrivacyTest < ActionDispatch::IntegrationTest
     assert_select "summary strong", text: "Empty hall"
     assert_select "summary strong", text: hidden.name, count: 0
     assert_select ".row.grid", 1
-    assert_select ".row.grid .count", text: "1 topics"
-    assert_select ".row.grid .count", text: "1 posts"
+    assert_select ".row.grid .count", text: "1 topic"
+    assert_select ".row.grid .count", text: "1 post"
     assert_select ".stats b", text: "1", count: 2
     assert_select ".last a[href=?]", post_path(@open_topic.posts.first)
     get forum_path(@public)

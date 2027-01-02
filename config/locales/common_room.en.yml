@@ -25,6 +25,7 @@ en:
     profile: My account
     inbox: Inbox
     date: "%b %-d, %Y"
+    members: {one: member, other: members}
     topics: {one: topic, other: topics}
     posts: {one: post, other: posts}
     hour: "%H:%M"

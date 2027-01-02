@@ -103,8 +103,9 @@ class PersonalArchive
   end
 
   def write_media
-    avatar = Avatar.where(member: @member).pick(:jpeg_data)
+    avatar, animation = Avatar.where(member: @member).pick(:jpeg_data, :animation_data)
     entry("avatar.jpg", avatar) if avatar
+    entry("avatar.webp", animation) if animation
     @photos.find_each(batch_size: 4) { |photo| entry("photos/#{photo.id}.jpg", photo.jpeg) }
     @draft_photos.find_each(batch_size: 1) { |photo| entry("draft-photos/#{photo.id}.jpg", photo.jpeg) }
     private_photos = @draft_photos.metadata.order(:id).to_a

@@ -3,7 +3,7 @@ class PasswordsController < ApplicationController
   before_action :require_mail_delivery, only: %i[new create]
   rate_limit to: 10, within: 10.minutes, only: :create, scope: "account_mail", name: "ip"
   rate_limit to: 3, within: 10.minutes, only: :create, scope: "account_mail", name: "address",
-             by: -> { Digest::SHA256.hexdigest(email) }
+             by: -> { AccountMailAttempt.request_key(request.remote_ip, email) }
   rate_limit to: 15, within: 5.minutes, only: :update, name: "update"
 
   def new
@@ -11,10 +11,10 @@ class PasswordsController < ApplicationController
 
   def create
     member = Member.recoverable.find_by(email: email)
-    if (token = member&.issue_recovery_token!)
-      AccountMailer.deliver(AccountMailer.recovery(member, token))
-    end
-    redirect_to new_password_path, notice: I18n.t("account_flow.password.reset_sent"), status: :see_other
+    AccountMailer.send_recovery(member, remote_ip: request.remote_ip)
+    check_inbox
+  rescue AccountMailAttempt::Blocked
+    check_inbox
   end
 
   def edit
@@ -37,6 +37,10 @@ class PasswordsController < ApplicationController
   end
 
   private
+
+  def check_inbox
+    redirect_to new_password_path, notice: I18n.t("account_flow.password.reset_sent"), status: :see_other
+  end
 
   def require_mail_delivery
     return if AccountMailer.perform_deliveries

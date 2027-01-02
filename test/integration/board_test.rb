@@ -1,6 +1,19 @@
 require "test_helper"
 
 class EmptyBoardTest < ActionDispatch::IntegrationTest
+  test "board totals agree with each count" do
+    get root_path
+    assert_select ".stats span", text: "0 members"
+    author = create_member
+    forum = Category.create!(name: "Community").forums.create!(name: "News")
+    forum.start_topic(author, "Welcome", "Hello everyone")
+    get root_path
+    %w[member topic post].each { |noun| assert_select ".stats span", text: "1 #{noun}" }
+
+    get root_path, params: { language: "es-ES" }
+    %w[miembro tema mensaje].each { |noun| assert_select ".stats span", text: "1 #{noun}" }
+  end
+
   test "an empty board can be read before the first registration" do
     get root_path
     assert_response :success

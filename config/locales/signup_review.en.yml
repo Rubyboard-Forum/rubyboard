@@ -17,7 +17,7 @@ en:
       code: Invitation code · Activate immediately
       code_approval: Invitation code · Admin approval
       closed: Closed
-    mail_missing: Invitation codes work without email. Set up outgoing mail to enable email invitations and verification.
+    mail_missing: Set up outgoing mail (SMTP) to use email verification or email invitations. Invitation codes work without it.
     policy_change: Switching modes cancels printed codes. Choosing email invitations cancels public links. Disabling email signup cancels email invites too. Pending requests still need a decision.
     question_label: Question for admin approval (optional)
     question_hint: Only shown with admin approval. Ask something simple, such as “What do you collect?” Leave blank to accept requests by name alone. Never ask for private information.
@@ -62,6 +62,7 @@ en:
     existing: That address already has an account.
     captured: Invitation saved to the staging mailbox.
     sent: Invitation sent.
+    limited: Give it a minute before resending. If the board has hit its mail limit, try again later.
     failed: Delivery failed. Check mail settings and try again.
     invalid: Enter a valid email address.
     duplicate: An invitation is already pending.

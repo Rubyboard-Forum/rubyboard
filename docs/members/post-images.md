@@ -4,6 +4,12 @@ Open **Add a photo** below the message box, choose a JPEG or PNG and say what th
 
 Pick up to four files at once, or paste a photo into the message. Put each one where you want it with [Insert here](inline-photos.md). Check **Preview** before posting.
 
+## What counts as a download?
+
+Opening a topic or viewing a photo doesn't count. Choosing **Download photo** or a released attachment does. You'll see the total beside the download link. Quick repeat clicks within a minute usually count once. The total is an estimate, since a browser can cancel after the board starts sending the file.
+
+The board keeps any totals brought over with the files. It doesn't count new downloads of private messages or drafts.
+
 ## Can I finish this on my phone?
 
 Yes. Wait for **Draft saved** and open **Drafts** on your phone. The photos stay private. After 30 days without a save the board deletes the pictures and keeps the text.

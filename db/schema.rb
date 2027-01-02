@@ -10,7 +10,15 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_30_160300) do
+ActiveRecord::Schema[8.1].define(version: 2027_01_02_121000) do
+  create_table "account_mail_attempts", force: :cascade do |t|
+    t.string "recipient_key", limit: 64, null: false
+    t.string "source_key", limit: 64, null: false
+    t.string "sender_key", limit: 64
+    t.datetime "attempted_at", null: false
+    t.index ["attempted_at"], name: "index_account_mail_attempts_on_attempted_at"
+  end
+
   create_table "addon_links", force: :cascade do |t|
     t.integer "board_extension_id", null: false
     t.integer "forum_id", null: false
@@ -89,6 +97,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_160300) do
     t.binary "jpeg_data", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.binary "animation_data"
     t.index ["member_id"], name: "index_avatars_on_member_id", unique: true
   end
 

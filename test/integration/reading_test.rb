@@ -210,7 +210,7 @@ class ReadingTest < ActionDispatch::IntegrationTest
       assert_select ".subject strong a", text: "Club news", count: 1
     end
     get root_path
-    assert_select ".row.grid:last-of-type .count", text: /1 topics/
+    assert_select ".row.grid:last-of-type .count", text: "1 topic"
     patch topic_path(@topic), params: { title: "Club news", reason: "Update topic placement and replies", pin_scope: "none" }
     assert_equal original, @topic.reload.updated_at
     assert_equal "none", @topic.pin_scope

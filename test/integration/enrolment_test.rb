@@ -49,6 +49,7 @@ class EnrolmentTest < ActionDispatch::IntegrationTest
   test "resend retires old links and a mail scanner visiting the fresh link does not consume it" do
     post verification_path, params: { email: @email }
     stale = delivered_token
+    travel 61.seconds
     post verification_path, params: { email: @email }
     fresh = delivered_token
     get new_registration_path(token: stale)
@@ -140,6 +141,7 @@ class EnrolmentTest < ActionDispatch::IntegrationTest
       assert_redirected_to invitations_path
     end
     first = delivered_token
+    travel 61.seconds
     post invitations_path, params: { email: @email }
     second = delivered_token
     assert_nil Invitation.for_token(first)
@@ -182,6 +184,7 @@ class EnrolmentTest < ActionDispatch::IntegrationTest
     create_member(email: @email)
     post password_path, params: { email: @email.upcase }
     stale = delivered_token
+    travel 61.seconds
     post password_path, params: { email: @email }
     token = delivered_token
     get edit_password_path(token: stale)
@@ -242,6 +245,7 @@ class EnrolmentTest < ActionDispatch::IntegrationTest
     ensure
       ActionMailer::Base.delivery_method = previous
     end
+    travel 61.seconds
     assert_emails 1 do
       post verification_path, params: { email: "fresh@example.test" }
     end

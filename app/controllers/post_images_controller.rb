@@ -6,8 +6,8 @@ class PostImagesController < ApplicationController
 
   def show
     readable = Post.visible_to(current_member).where(id: params[:post_id]).select(:id)
-    image = PostImage.where(post_id: readable, id: params[:id])
-    jpeg = image.pick(:jpeg)
+    images = PostImage.where(post_id: readable)
+    image_id, jpeg = images.where(id: params[:id]).pick(:id, :jpeg)
     return head :not_found unless jpeg
 
     response.headers["Cache-Control"] = "no-store"
@@ -15,7 +15,7 @@ class PostImagesController < ApplicationController
     response.headers["X-Content-Type-Options"] = "nosniff"
     download = params[:download] == "1"
     send_data jpeg, type: "image/jpeg", disposition: (download ? "attachment" : "inline"), filename: "photo.jpg"
-    record_file_download(image) if download
+    record_file_download(images, image_id) if download
   end
 
   def create

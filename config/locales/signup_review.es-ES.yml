@@ -17,7 +17,7 @@ es-ES:
       code: Código de invitación · Activación inmediata
       code_approval: Código de invitación · Aprobación de un administrador
       closed: Registro cerrado
-    mail_missing: Los códigos funcionan sin correo. Configura el envío de correo para habilitar las invitaciones y la verificación por correo.
+    mail_missing: Configura el correo saliente (SMTP) para verificar direcciones o enviar invitaciones. Los códigos de invitación funcionan sin correo.
     policy_change: Cambiar de opción anula los códigos impresos. Las invitaciones por correo anulan los enlaces públicos. Desactivar el registro por correo anula también las invitaciones de ese tipo. Las solicitudes pendientes se revisan igual.
     question_label: Pregunta para el registro con aprobación (opcional)
     question_hint: Solo aparece si se necesita aprobación. Haz una pregunta sencilla, como «¿Qué coleccionas?». Deja el campo en blanco para aceptar solicitudes solo con el nombre. No pidas datos personales.
@@ -62,6 +62,7 @@ es-ES:
     existing: Ya hay una cuenta con esa dirección de correo.
     captured: Invitación guardada en el buzón de pruebas.
     sent: Invitación enviada.
+    limited: Espera un minuto antes de reenviar. Si el foro ha alcanzado su límite de correo, inténtalo más tarde.
     failed: No se pudo enviar la invitación. Revisa la configuración del correo e inténtalo de nuevo.
     invalid: Escribe una dirección de correo válida.
     duplicate: Ya hay una invitación pendiente.

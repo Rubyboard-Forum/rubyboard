@@ -46,7 +46,20 @@
       <%= form.text_field :tagline, value: @details[:tagline], placeholder: t("installer.motto"),
         maxlength: 80, autocomplete: "off" %>
       <%= render "announcement", form: form if @starter_announcement %>
-      <p class="note"><%= t("account_flow.setup.closed") %></p>
+      <% if RegistrationSetting.offer_email_signup? %>
+        <fieldset class="starter-access">
+          <legend><%= t("signup_review.title") %></legend>
+          <%= form.label :email_signup do %>
+            <%= form.check_box :email_signup, checked: @details[:email_signup] != "0" %>
+            <%= t("account_flow.setup.email_signup") %>
+          <% end %>
+          <small><%= t("account_flow.setup.email_choice") %></small>
+        </fieldset>
+      <% elsif RegistrationSetting.managed? || RegistrationSetting.exists? %>
+        <p class="note"><%= t("account_flow.setup.keep_policy") %></p>
+      <% else %>
+        <p class="note"><%= t("account_flow.setup.closed") %></p>
+      <% end %>
     </section>
 
     <section aria-labelledby="owner-title">

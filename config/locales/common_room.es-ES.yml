@@ -25,6 +25,7 @@ es-ES:
     profile: Mi cuenta
     inbox: Bandeja de entrada
     date: "%-d %b %Y"
+    members: {one: miembro, other: miembros}
     topics: {one: tema, other: temas}
     posts: {one: mensaje, other: mensajes}
     hour: "%H:%M"

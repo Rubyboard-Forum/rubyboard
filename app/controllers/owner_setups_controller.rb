@@ -13,9 +13,11 @@ class OwnerSetupsController < ApplicationController
   end
 
   def create
-    fields = request.request_parameters.slice("board_name", "tagline", "owner_name", "announcement_replies")
+    fields = request.request_parameters.slice("board_name", "tagline", "owner_name", "announcement_replies", "email_signup")
     raise ActionController::BadRequest unless fields.values.all?(String)
-    raise ActionController::BadRequest unless %w[0 1].include?(fields.fetch("announcement_replies", "1"))
+    %w[announcement_replies email_signup].each do |option|
+      raise ActionController::BadRequest if fields.key?(option) && !%w[0 1].include?(fields[option])
+    end
 
     @details = fields.symbolize_keys
     OwnerSetup.install!(@details.merge(token: submitted_secret(:token), password: submitted_secret(:password),

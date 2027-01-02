@@ -3,17 +3,14 @@ class Avatar < ApplicationRecord
 
   def self.replace!(member, upload)
     check_uploads_open!
-    unless upload.is_a?(ActionDispatch::Http::UploadedFile)
-      raise BoardImage::Invalid, "Choose a JPEG or PNG file to upload."
-    end
-
-    jpeg = BoardImage.process!(upload, avatar: true)
+    jpeg, animation = AvatarImage.convert!(upload)
     change_for(member) do |owner|
       check_uploads_open!
       photo = find_or_initialize_by(member_id: owner.id)
       ImportedImageOriginal.where(avatar_id: photo.id).delete_all if photo.persisted?
-      MediaBudget.check!(jpeg.bytesize - photo.jpeg_data.to_s.bytesize)
-      photo.update!(jpeg_data: jpeg)
+      old_size = photo.jpeg_data.to_s.bytesize + photo.animation_data.to_s.bytesize
+      MediaBudget.check!(jpeg.bytesize + animation.to_s.bytesize - old_size)
+      photo.update!(jpeg_data: jpeg, animation_data: animation)
       owner.update!(avatar_version: SecureRandom.hex(12))
     end
   end
@@ -27,12 +24,21 @@ class Avatar < ApplicationRecord
 
   # Match the version and read its bytes together. An old link must never
   # serve a replacement photo, even if an upload finishes during this request.
-  def self.public_jpeg!(member_id, version)
+  def self.public_image!(member_id, version, motion:)
     members = Member.directory.unsuspended.where(id: member_id, avatar_version: version)
       .where.not(password_digest: [nil, ""])
-    data = joins(:member).merge(members).pick(:jpeg_data)
-    raise ActiveRecord::RecordNotFound unless data&.start_with?("\xff\xd8".b) && data.end_with?("\xff\xd9".b)
-    data
+    visible = joins(:member).merge(members)
+    if motion
+      jpeg, webp = visible.pick(:jpeg_data, :animation_data)
+      if webp
+        raise ActiveRecord::RecordNotFound unless AvatarImage.animation?(webp)
+        return [webp, "webp"]
+      end
+    else
+      jpeg = visible.pick(:jpeg_data)
+    end
+    raise ActiveRecord::RecordNotFound unless jpeg&.start_with?(BoardImage::JPEG_HEADER) && jpeg.end_with?(BoardImage::JPEG_END)
+    [jpeg, "jpeg"]
   end
 
   def self.change_for(member)
@@ -46,7 +52,7 @@ class Avatar < ApplicationRecord
   end
 
   def self.check_uploads_open!
-    raise BoardImage::Invalid, "Avatar uploads are paused while the board is read-only." if BoardSetting.current.read_only?
+    raise BoardImage::Invalid, I18n.t("ui.uploads_readonly") if BoardSetting.current.read_only?
   end
 
   private_class_method :change_for, :check_uploads_open!

@@ -29,8 +29,8 @@
         </div>
         <% if readable %>
           <div class="entry-counts">
-            <span><b><%= number_with_delimiter(summary.topics) %></b> <%= t("board.topics").downcase %></span>
-            <span><b><%= number_with_delimiter(summary.posts) %></b> <%= t("board.posts").downcase %></span>
+            <span><b><%= number_with_delimiter(summary.topics) %></b> <%= t("club.topics", count: summary.topics) %></span>
+            <span><b><%= number_with_delimiter(summary.posts) %></b> <%= t("club.posts", count: summary.posts) %></span>
           </div>
           <%= render "boards/last_post", post: summary.latest %>
         <% end %>
